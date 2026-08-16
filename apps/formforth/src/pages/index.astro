@@ -1,0 +1,75 @@
+---
+
+---
+
+<html lang="ja">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="Formforth — form を前へ進める。" />
+		<title>Formforth</title>
+	</head>
+	<body>
+		<main>
+			<p class="eyebrow">FORMFORTH</p>
+			<h1>Formforth</h1>
+			<p class="meaning">form を、前へ。</p>
+			<p class="description">考えを整え、次の一歩へ進めるための場所です。</p>
+		</main>
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		min-width: 320px;
+		background: #f7f5f0;
+		color: #1e2a28;
+		font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+	}
+
+	main {
+		display: grid;
+		min-height: 100svh;
+		place-content: center;
+		padding: 3rem 1.5rem;
+	}
+
+	.eyebrow {
+		margin: 0 0 1.5rem;
+		color: #60716a;
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.22em;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(4rem, 15vw, 10rem);
+		font-weight: 500;
+		letter-spacing: -0.07em;
+		line-height: 0.9;
+	}
+
+	.meaning {
+		margin: 2rem 0 0;
+		font-size: clamp(1.5rem, 4vw, 2.5rem);
+	}
+
+	.description {
+		max-width: 34rem;
+		margin: 0.7rem 0 0;
+		color: #60716a;
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+</style>
