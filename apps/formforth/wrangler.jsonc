@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "formforth",
+  "compatibility_date": "2026-08-16",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "formforth.com",
+      "custom_domain": true
+    }
+  ]
+}
