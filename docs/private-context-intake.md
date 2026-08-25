@@ -16,8 +16,9 @@ Do not add any of the following to this repository:
 
 - credentials, API tokens, keys, recovery codes, or secret-bearing
   configuration;
-- personal identifiers or contact details that are not required for the
-  repository's public product work;
+- personal identifiers or contact details; use a separately defined
+  product-data or public-profile process when those data are legitimately
+  needed for product work;
 - tax evidence, receipts, invoices, contracts, accounting records, or other
   source financial documents;
 - raw exports from personal tools, archives, or services.
