@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { validateArticleId } from '../../content/article-id.mjs';
+
+export async function getStaticPaths() {
+	const articles = await getCollection('articles');
+
+	return articles.map((article) => ({
+		params: { slug: validateArticleId(article.id) },
+		props: { article },
+	}));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+
+<BaseLayout title={`${article.data.title} | Workbench`} description={article.data.description}>
+	<article>
+		<h1>{article.data.title}</h1>
+		<p class="lede">{article.data.description}</p>
+		<Content />
+	</article>
+</BaseLayout>
