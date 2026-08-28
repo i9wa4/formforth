@@ -1,0 +1,24 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const articles = defineCollection({
+	loader: glob({
+		base: './src/content/articles',
+		pattern: '**/*.md',
+	}),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		tags: z.array(z.string()).optional(),
+		series: z.string().optional(),
+		newsletter: z
+			.object({
+				include: z.boolean().optional(),
+				subject: z.string().optional(),
+				preheader: z.string().optional(),
+			})
+			.optional(),
+	}),
+});
+
+export const collections = { articles };

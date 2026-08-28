@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "workbench",
+  "compatibility_date": "2026-08-16",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "workbench.formforth.com",
+      "custom_domain": true
+    }
+  ]
+}

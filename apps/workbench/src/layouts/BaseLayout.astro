@@ -1,0 +1,51 @@
+---
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		{description && <meta name="description" content={description} />}
+		<title>{title}</title>
+	</head>
+	<body>
+		<header>
+			<a href="/">Workbench</a>
+			<nav aria-label="Primary navigation">
+				<a href="/articles/">Articles</a>
+			</nav>
+		</header>
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style>
+	:global(*) { box-sizing: border-box; }
+	:global(body) {
+		margin: 0;
+		background: #faf8f2;
+		color: #1e2a28;
+		font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+		line-height: 1.6;
+	}
+	header, main { width: min(100% - 3rem, 44rem); margin-inline: auto; }
+	header { display: flex; justify-content: space-between; padding-block: 1.5rem; }
+	header > a { font-weight: 700; text-decoration: none; }
+	a { color: inherit; }
+	main { padding-block: 3rem 5rem; }
+	:global(h1) { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; }
+	:global(article) { max-width: 42rem; }
+	:global(.lede) { color: #53645e; font-size: 1.2rem; }
+	:global(.article-list) { list-style: none; margin: 0; padding: 0; }
+	:global(.article-list li) { border-top: 1px solid #cad1c8; padding-block: 1.25rem; }
+</style>
