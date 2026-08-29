@@ -19,3 +19,19 @@ articles/YYYY-MM-DD-example.mdx -> /articles/YYYY-MM-DD-example/
 
 If a local rename between `.md` and `.mdx` leaves stale development artifacts,
 stop the dev server, remove `node_modules/.astro`, and rebuild.
+
+## Client JavaScript
+
+Workbench is static-first: render articles, metadata, and other
+non-interactive enrichment during the build whenever possible. Do not add
+browser JavaScript merely for implementation convenience.
+
+When a feature genuinely needs browser behavior, keep it small and isolated
+and opt into client execution explicitly at that feature boundary. Examples
+include a theme toggle or active table-of-contents highlighting. Static HTML,
+ordinary links, inline SVG, and build-time processing remain the default for
+article rendering, navigation, icons, OGP metadata, and external-link
+enrichment.
+
+Do not introduce a framework-wide client runtime, hydration, client-side
+fetching, or a runtime service without a concrete interactive requirement.
