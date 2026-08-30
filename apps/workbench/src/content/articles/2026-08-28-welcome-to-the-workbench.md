@@ -1,6 +1,7 @@
 ---
 title: "Welcome to the Workbench"
 description: "A small, durable place to publish notes, experiments, and discoveries."
+updatedDate: 2026-08-30
 tags:
   - introduction
 ---
