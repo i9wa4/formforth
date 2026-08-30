@@ -14,12 +14,18 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
+const publishedDate = article.id.slice(0, 'YYYY-MM-DD'.length);
+const updatedDate = article.data.updatedDate?.toISOString().slice(0, 'YYYY-MM-DD'.length);
 ---
 
 <BaseLayout title={`${article.data.title} | Workbench`} description={article.data.description}>
 	<article>
 		<h1>{article.data.title}</h1>
 		<p class="lede">{article.data.description}</p>
+		<p class="article-dates">
+			Published: <time datetime={publishedDate}>{publishedDate}</time>
+			{updatedDate && <>, updated: <time datetime={updatedDate}>{updatedDate}</time></>}
+		</p>
 		<Content />
 	</article>
 </BaseLayout>

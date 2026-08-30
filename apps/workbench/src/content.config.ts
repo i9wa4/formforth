@@ -10,6 +10,7 @@ const articles = defineCollection({
 		title: z.string(),
 		description: z.string(),
 		draft: z.boolean().default(false),
+		updatedDate: z.coerce.date().optional(),
 		tags: z.array(z.string()).optional(),
 		series: z.string().optional(),
 		newsletter: z
