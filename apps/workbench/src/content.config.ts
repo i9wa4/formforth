@@ -9,6 +9,7 @@ const articles = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
+		draft: z.boolean().default(false),
 		tags: z.array(z.string()).optional(),
 		series: z.string().optional(),
 		newsletter: z

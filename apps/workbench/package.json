@@ -9,8 +9,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "check:article-ids": "node scripts/check-article-id.mjs",
+	"preview": "astro preview",
+	"check:article-ids": "node scripts/check-article-id.mjs",
+	"check:production-drafts": "node scripts/check-production-drafts.mjs",
     "dev:wrangler": "wrangler dev --local",
     "deploy": "wrangler deploy",
     "astro": "astro"

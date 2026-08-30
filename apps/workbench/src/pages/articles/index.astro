@@ -3,7 +3,9 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { validateArticleId } from '../../content/article-id.mjs';
 
-const articles = (await getCollection('articles')).sort((left, right) => right.id.localeCompare(left.id));
+const articles = (
+	await getCollection('articles', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort((left, right) => right.id.localeCompare(left.id));
 const articlePath = (id: string) => `/articles/${validateArticleId(id)}/`;
 ---
 
