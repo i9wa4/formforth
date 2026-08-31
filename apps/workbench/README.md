@@ -1,5 +1,17 @@
 # Workbench
 
+## Article link-card check
+
+Run the focused static rendering check after changing external-link handling:
+
+```sh
+pnpm check:link-cards
+```
+
+`check:link-cards` verifies standalone URL detection, build-time metadata
+fetching, failure fallback to ordinary links, metadata escaping, and generated
+production HTML without client-side JavaScript.
+
 ## Production WebKit regression check
 
 Run the focused browser check locally after installing the WebKit browser once:
