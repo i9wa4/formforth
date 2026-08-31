@@ -1,7 +1,14 @@
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
+
 const DEFAULT_TIMEOUT_MS = 2_000;
+const DEFAULT_MAX_BYTES = 128 * 1024;
+const DEFAULT_MAX_REDIRECTS = 3;
+const DEFAULT_MAX_LINKS_PER_DOCUMENT = 20;
 const USER_AGENT = 'formforth-workbench-link-cards/1.0';
 
 const standaloneUrlPattern = /^https?:\/\/[^\s<>()]+$/u;
+const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 
 function textContent(node) {
 	if (!node) {
@@ -60,6 +67,126 @@ function absolutizeUrl(url, baseUrl) {
 	}
 }
 
+function isPrivateIpv4(address) {
+	const [first, second, third] = address.split('.').map(Number);
+	return (
+		first === 0 ||
+		first === 10 ||
+		first === 127 ||
+		first >= 224 ||
+		(first === 172 && second >= 16 && second <= 31) ||
+		(first === 169 && second === 254) ||
+		(first === 192 && second === 168) ||
+		(first === 192 && second === 0) ||
+		(first === 198 && second === 51 && third === 100) ||
+		(first === 203 && second === 0 && third === 113)
+	);
+}
+
+function expandIpv6(address) {
+	if (address.includes('.')) {
+		return [];
+	}
+	const [head = '', tail = ''] = address.toLowerCase().split('::');
+	const headParts = head ? head.split(':') : [];
+	const tailParts = tail ? tail.split(':') : [];
+	const missing = 8 - headParts.length - tailParts.length;
+	return [...headParts, ...Array(Math.max(missing, 0)).fill('0'), ...tailParts].map((part) => part.padStart(4, '0'));
+}
+
+function isPrivateIpv6(address) {
+	if (address.includes('.')) {
+		return true;
+	}
+	const parts = expandIpv6(address);
+	const first = Number.parseInt(parts[0] ?? '0', 16);
+	const second = Number.parseInt(parts[1] ?? '0', 16);
+	return (
+		address === '::' ||
+		address === '::1' ||
+		(first & 0xfe00) === 0xfc00 ||
+		(first & 0xffc0) === 0xfe80 ||
+		(first & 0xff00) === 0xff00 ||
+		(first === 0x0064 && (second & 0xffc0) === 0xff80) ||
+		(first === 0x2001 && second === 0x0db8) ||
+		(first === 0x2001 && second < 0x0200)
+	);
+}
+
+export function isPublicIp(address) {
+	const family = isIP(address);
+	if (family === 4) {
+		return !isPrivateIpv4(address);
+	}
+	if (family === 6) {
+		return !isPrivateIpv6(address);
+	}
+	return false;
+}
+
+async function defaultResolver(hostname) {
+	return lookup(hostname, { all: true, verbatim: true });
+}
+
+export async function validatePublicUrl(url, { resolver = defaultResolver } = {}) {
+	let parsed;
+	try {
+		parsed = new URL(url);
+	} catch {
+		return false;
+	}
+	if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname) {
+		return false;
+	}
+	if (isIP(parsed.hostname)) {
+		return isPublicIp(parsed.hostname);
+	}
+	let resolved;
+	try {
+		resolved = await resolver(parsed.hostname);
+	} catch {
+		return false;
+	}
+	if (!Array.isArray(resolved) || resolved.length === 0) {
+		return false;
+	}
+	return resolved.every((entry) => isPublicIp(entry.address ?? entry));
+}
+
+async function readTextWithLimit(response, maxBytes) {
+	const reader = response.body?.getReader?.();
+	if (!reader) {
+		const text = await response.text();
+		return new TextEncoder().encode(text).byteLength <= maxBytes ? text : undefined;
+	}
+	const chunks = [];
+	let receivedBytes = 0;
+	while (true) {
+		const { done, value } = await reader.read();
+		if (done) {
+			break;
+		}
+		receivedBytes += value.byteLength;
+		if (receivedBytes > maxBytes) {
+			await reader.cancel();
+			return undefined;
+		}
+		chunks.push(value);
+	}
+	return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
+function fixtureMetadataFromEnvironment(url) {
+	if (!process.env.WORKBENCH_LINK_CARD_FIXTURES) {
+		return undefined;
+	}
+	try {
+		return JSON.parse(process.env.WORKBENCH_LINK_CARD_FIXTURES)[url];
+	} catch {
+		return undefined;
+	}
+}
+
 function firstMetaContent(html, names) {
 	for (const name of names) {
 		const pattern = new RegExp(`<meta\\s+[^>]*(?:property|name)=["']${name}["'][^>]*content=["']([^"']+)["'][^>]*>`, 'iu');
@@ -87,14 +214,48 @@ export function parseLinkMetadata(html, pageUrl) {
 	};
 }
 
-export async function fetchLinkMetadata(url, { fetcher = fetch, timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+export async function fetchLinkMetadata(
+	url,
+	{
+		fetcher = fetch,
+		resolver = defaultResolver,
+		timeoutMs = DEFAULT_TIMEOUT_MS,
+		maxBytes = DEFAULT_MAX_BYTES,
+		maxRedirects = DEFAULT_MAX_REDIRECTS,
+		fixtureMetadata = fixtureMetadataFromEnvironment,
+	} = {},
+) {
+	const fixture = fixtureMetadata(url);
+	if (fixture) {
+		return fixture;
+	}
+	if (!(await validatePublicUrl(url, { resolver }))) {
+		return {};
+	}
 	const controller = new AbortController();
 	const timeout = setTimeout(() => controller.abort(), timeoutMs);
 	try {
-		const response = await fetcher(url, {
-			headers: { accept: 'text/html,application/xhtml+xml', 'user-agent': USER_AGENT },
-			signal: controller.signal,
-		});
+		let currentUrl = url;
+		let response;
+		for (let redirects = 0; redirects <= maxRedirects; redirects += 1) {
+			response = await fetcher(currentUrl, {
+				headers: { accept: 'text/html,application/xhtml+xml', 'user-agent': USER_AGENT },
+				redirect: 'manual',
+				signal: controller.signal,
+			});
+			if (!redirectStatuses.has(response.status)) {
+				break;
+			}
+			const location = response.headers.get('location');
+			if (!location || redirects === maxRedirects) {
+				return {};
+			}
+			const nextUrl = absolutizeUrl(location, currentUrl);
+			if (!nextUrl || !(await validatePublicUrl(nextUrl, { resolver }))) {
+				return {};
+			}
+			currentUrl = nextUrl;
+		}
 		if (!response.ok) {
 			return {};
 		}
@@ -102,7 +263,8 @@ export async function fetchLinkMetadata(url, { fetcher = fetch, timeoutMs = DEFA
 		if (contentType && !contentType.toLowerCase().includes('html')) {
 			return {};
 		}
-		return parseLinkMetadata(await response.text(), url);
+		const html = await readTextWithLimit(response, maxBytes);
+		return html === undefined ? {} : parseLinkMetadata(html, response.url || currentUrl);
 	} catch {
 		return {};
 	} finally {
@@ -136,11 +298,14 @@ async function transformNode(node, options) {
 	if (!node || !Array.isArray(node.children)) {
 		return;
 	}
+	const budget = options.budget ?? { links: 0 };
+	const maxLinksPerDocument = options.maxLinksPerDocument ?? DEFAULT_MAX_LINKS_PER_DOCUMENT;
 	for (let index = 0; index < node.children.length; index += 1) {
 		const child = node.children[index];
 		const url = standaloneParagraphUrl(child);
 		if (url) {
-			const metadata = await fetchLinkMetadata(url, options);
+			budget.links += 1;
+			const metadata = budget.links <= maxLinksPerDocument ? await fetchLinkMetadata(url, options) : {};
 			node.children[index] = {
 				type: 'html',
 				value: hasLinkCardMetadata(metadata) ? renderLinkCard(url, metadata) : renderOrdinaryLink(url),
@@ -154,7 +319,7 @@ async function transformNode(node, options) {
 export default function linkCards(options = {}) {
 	return function transformer() {
 		return async function transform(tree) {
-			await transformNode(tree, options);
+			await transformNode(tree, { ...options, budget: { links: 0 } });
 		};
 	};
 }

@@ -37,5 +37,7 @@ jobs:
         run: pnpm --dir apps/workbench install --frozen-lockfile
       - name: Install WebKit
         run: pnpm --dir apps/workbench exec playwright install --with-deps webkit
+      - name: Run link-card check
+        run: pnpm --dir apps/workbench check:link-cards
       - name: Run production WebKit check
         run: pnpm --dir apps/workbench check:webkit

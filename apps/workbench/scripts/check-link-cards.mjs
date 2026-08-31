@@ -1,17 +1,39 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { createServer } from 'node:http';
-import { readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { once } from 'node:events';
+import { readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import {
 	fetchLinkMetadata,
 	default as linkCards,
+	isPublicIp,
 	parseLinkMetadata,
 	renderLinkCard,
 	renderOrdinaryLink,
 	standaloneParagraphUrl,
+	validatePublicUrl,
 } from '../src/content/link-cards.mjs';
+
+const publicResolver = async (hostname) => {
+	if (hostname === 'public.example.test' || hostname === 'redirect.example.test') {
+		return [{ address: '93.184.216.34', family: 4 }];
+	}
+	if (hostname === 'private.example.test') {
+		return [{ address: '127.0.0.1', family: 4 }];
+	}
+	if (hostname === 'metadata.example.test') {
+		return [{ address: '169.254.169.254', family: 4 }];
+	}
+	return [];
+};
+
+function buildFromCleanState(env) {
+	rmSync(resolve('dist'), { force: true, recursive: true });
+	rmSync(resolve('.astro'), { force: true, recursive: true });
+	rmSync(resolve('node_modules/.astro'), { force: true, recursive: true });
+	execFileSync('pnpm', ['build'], { env: { ...process.env, ...env }, stdio: 'inherit' });
+}
 
 assert.equal(
 	standaloneParagraphUrl({ type: 'paragraph', children: [{ type: 'text', value: 'https://example.test/post' }] }),
@@ -32,6 +54,24 @@ assert.equal(
 	undefined,
 );
 
+assert.equal(isPublicIp('93.184.216.34'), true);
+assert.equal(isPublicIp('127.0.0.1'), false);
+assert.equal(isPublicIp('10.0.0.1'), false);
+assert.equal(isPublicIp('172.16.0.1'), false);
+assert.equal(isPublicIp('192.168.0.1'), false);
+assert.equal(isPublicIp('169.254.169.254'), false);
+assert.equal(isPublicIp('::1'), false);
+assert.equal(isPublicIp('fc00::1'), false);
+assert.equal(isPublicIp('fe80::1'), false);
+assert.equal(isPublicIp('2001:4860:4860::8888'), true);
+
+assert.equal(await validatePublicUrl('https://public.example.test/post', { resolver: publicResolver }), true);
+assert.equal(await validatePublicUrl('http://127.0.0.1/post', { resolver: publicResolver }), false);
+assert.equal(await validatePublicUrl('http://[::1]/post', { resolver: publicResolver }), false);
+assert.equal(await validatePublicUrl('https://private.example.test/post', { resolver: publicResolver }), false);
+assert.equal(await validatePublicUrl('https://metadata.example.test/latest', { resolver: publicResolver }), false);
+assert.equal(await validatePublicUrl('file:///etc/passwd', { resolver: publicResolver }), false);
+
 assert.deepEqual(
 	parseLinkMetadata(
 		`<title>Fallback title</title><meta property="og:title" content="OG title"><meta name="description" content="Description"><meta property="og:image" content="/image.png">`,
@@ -49,10 +89,49 @@ assert.match(renderLinkCard('https://www.example.test/post', { title: '<Title>',
 assert.match(renderLinkCard('https://www.example.test/post', { title: '<Title>', description: 'A & B' }), /A &amp; B/);
 assert.equal(renderOrdinaryLink('https://example.test/fallback'), '<p><a href="https://example.test/fallback">https://example.test/fallback</a></p>');
 
+let fetchedBlockedInitial = false;
+assert.deepEqual(
+	await fetchLinkMetadata('http://127.0.0.1:1234/metadata', {
+		fetcher: async () => {
+			fetchedBlockedInitial = true;
+			return new Response('blocked');
+		},
+		resolver: publicResolver,
+	}),
+	{},
+);
+assert.equal(fetchedBlockedInitial, false);
+
 const server = createServer((request, response) => {
-	if (request.url === '/metadata') {
+	if (request.url === '/public') {
 		response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-		response.end('<meta property="og:title" content="Fetched title"><meta property="og:description" content="Fetched description">');
+		response.end('<meta property="og:title" content="Allowed public title"><meta property="og:description" content="Allowed public description">');
+		return;
+	}
+	if (request.url === '/redirect-private') {
+		response.writeHead(302, { location: 'http://127.0.0.1/private' });
+		response.end();
+		return;
+	}
+	if (request.url === '/redirect-final') {
+		response.writeHead(302, { location: '/final/page' });
+		response.end();
+		return;
+	}
+	if (request.url === '/final/page') {
+		response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+		response.end('<meta property="og:title" content="Redirect title"><meta property="og:image" content="../images/card.png">');
+		return;
+	}
+	if (request.url?.startsWith('/loop')) {
+		const next = Number(request.url.slice('/loop'.length)) + 1;
+		response.writeHead(302, { location: `/loop${next}` });
+		response.end();
+		return;
+	}
+	if (request.url === '/large') {
+		response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+		response.end('x'.repeat(64));
 		return;
 	}
 	response.writeHead(500);
@@ -61,13 +140,31 @@ const server = createServer((request, response) => {
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const { port } = server.address();
+const fetchLocal = async (url, init) => {
+	const parsed = new URL(url);
+	parsed.protocol = 'http:';
+	parsed.hostname = '127.0.0.1';
+	parsed.port = String(port);
+	const response = await fetch(parsed, init);
+	Object.defineProperty(response, 'url', { value: url });
+	return response;
+};
+
 try {
-	assert.deepEqual(await fetchLinkMetadata(`http://127.0.0.1:${port}/metadata`), {
-		title: 'Fetched title',
-		description: 'Fetched description',
+	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/public', { fetcher: fetchLocal, resolver: publicResolver }), {
+		title: 'Allowed public title',
+		description: 'Allowed public description',
 		image: undefined,
 	});
-	assert.deepEqual(await fetchLinkMetadata(`http://127.0.0.1:${port}/failure`), {});
+	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/failure', { fetcher: fetchLocal, resolver: publicResolver }), {});
+	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/redirect-private', { fetcher: fetchLocal, resolver: publicResolver }), {});
+	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/loop0', { fetcher: fetchLocal, resolver: publicResolver, maxRedirects: 2 }), {});
+	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/large', { fetcher: fetchLocal, resolver: publicResolver, maxBytes: 8 }), {});
+	assert.deepEqual(await fetchLinkMetadata('https://redirect.example.test/redirect-final', { fetcher: fetchLocal, resolver: publicResolver }), {
+		title: 'Redirect title',
+		description: undefined,
+		image: 'https://redirect.example.test/images/card.png',
+	});
 } finally {
 	server.close();
 	await once(server, 'close');
@@ -75,25 +172,34 @@ try {
 
 const successfulTree = {
 	type: 'root',
-	children: [{ type: 'paragraph', children: [{ type: 'text', value: 'https://example.test/standalone' }] }],
+	children: [{ type: 'paragraph', children: [{ type: 'text', value: 'https://public.example.test/standalone' }] }],
 };
 await linkCards({
-	fetcher: async () =>
-		new Response('<meta property="og:title" content="Build-time title">', {
-			headers: { 'content-type': 'text/html' },
-		}),
+	fixtureMetadata: () => ({ title: 'Build-time title', description: 'Build-time description' }),
 })()(successfulTree);
 assert.match(successfulTree.children[0].value, /class="external-link-card"/);
 assert.match(successfulTree.children[0].value, /Build-time title/);
 
 const fallbackTree = {
 	type: 'root',
-	children: [{ type: 'paragraph', children: [{ type: 'text', value: 'https://example.test/fallback' }] }],
+	children: [{ type: 'paragraph', children: [{ type: 'text', value: 'https://private.example.test/fallback' }] }],
+};
+await linkCards({ resolver: publicResolver })()(fallbackTree);
+assert.equal(fallbackTree.children[0].value, '<p><a href="https://private.example.test/fallback">https://private.example.test/fallback</a></p>');
+
+const budgetTree = {
+	type: 'root',
+	children: [
+		{ type: 'paragraph', children: [{ type: 'text', value: 'https://public.example.test/one' }] },
+		{ type: 'paragraph', children: [{ type: 'text', value: 'https://public.example.test/two' }] },
+	],
 };
 await linkCards({
-	fetcher: async () => new Response('server error', { status: 500 }),
-})()(fallbackTree);
-assert.equal(fallbackTree.children[0].value, '<p><a href="https://example.test/fallback">https://example.test/fallback</a></p>');
+	maxLinksPerDocument: 1,
+	fixtureMetadata: () => ({ title: 'Budgeted card' }),
+})()(budgetTree);
+assert.match(budgetTree.children[0].value, /class="external-link-card"/);
+assert.equal(budgetTree.children[1].value, '<p><a href="https://public.example.test/two">https://public.example.test/two</a></p>');
 
 const fixturePath = resolve('src/content/articles/2026-09-01-link-card-fixture.md');
 writeFileSync(
@@ -103,21 +209,39 @@ title: "Link card fixture"
 description: "A temporary fixture for checking build-time link-card output."
 ---
 
-<https://example.com/workbench-reference>
+<https://fixture.example.test/success>
 
-This ordinary inline link stays inline: <https://example.com/inline-reference>.
+<https://fixture.example.test/fallback>
+
+This ordinary inline link stays inline: <https://fixture.example.test/inline-reference>.
 `,
 );
 
 try {
-	execFileSync('pnpm', ['build'], { stdio: 'inherit' });
+	const fixtureMetadata = JSON.stringify({
+		'https://fixture.example.test/success': {
+			title: 'Hermetic fixture title',
+			description: 'Hermetic fixture description',
+			image: 'https://fixture.example.test/card.png',
+		},
+	});
+	buildFromCleanState({ WORKBENCH_LINK_CARD_FIXTURES: fixtureMetadata });
 
 	const html = readFileSync(resolve('dist/articles/2026-09-01-link-card-fixture/index.html'), 'utf8');
-	assert.match(html, /href="https:\/\/example\.com\/workbench-reference"/);
+	assert.match(html, /class="external-link-card"/);
+	assert.match(html, /Hermetic fixture title/);
+	assert.match(html, /Hermetic fixture description/);
+	assert.match(html, /src="https:\/\/fixture\.example\.test\/card\.png"/);
+	assert.match(html, /<p><a href="https:\/\/fixture\.example\.test\/fallback">https:\/\/fixture\.example\.test\/fallback<\/a><\/p>/);
 	assert.match(html, /This ordinary inline link stays inline/);
 	assert.doesNotMatch(html, /<script\b/);
+
+	buildFromCleanState({ WORKBENCH_LINK_CARD_FIXTURES: '{}' });
+	const fallbackHtml = readFileSync(resolve('dist/articles/2026-09-01-link-card-fixture/index.html'), 'utf8');
+	assert.doesNotMatch(fallbackHtml, /class="external-link-card"/);
+	assert.match(fallbackHtml, /<p><a href="https:\/\/fixture\.example\.test\/success">https:\/\/fixture\.example\.test\/success<\/a><\/p>/);
 } finally {
 	unlinkSync(fixturePath);
 }
 
-console.log('Link cards render standalone article URLs as static semantic cards, escape metadata, fetch build-time metadata, fall back to ordinary links, and preserve inline links.');
+console.log('Link cards reject non-public destinations, cap redirects and bytes, resolve final metadata URLs, render hermetic semantic cards, fall back safely, and preserve inline links.');
