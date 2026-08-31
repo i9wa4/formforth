@@ -120,7 +120,7 @@ const server = createServer((request, response) => {
 	}
 	if (request.url === '/final/page') {
 		response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-		response.end('<meta property="og:title" content="Redirect title"><meta property="og:image" content="../images/card.png">');
+		response.end('<meta property="og:title" content="Redirect title"><meta property="og:image" content="images/card.png">');
 		return;
 	}
 	if (request.url?.startsWith('/loop')) {
@@ -163,7 +163,7 @@ try {
 	assert.deepEqual(await fetchLinkMetadata('https://redirect.example.test/redirect-final', { fetcher: fetchLocal, resolver: publicResolver }), {
 		title: 'Redirect title',
 		description: undefined,
-		image: 'https://redirect.example.test/images/card.png',
+		image: 'https://redirect.example.test/final/images/card.png',
 	});
 } finally {
 	server.close();
