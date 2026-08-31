@@ -45,6 +45,7 @@ Run the focused checks for the area you changed:
 git diff --check
 pnpm --dir apps/formforth build
 pnpm --dir apps/workbench check:article-ids
+pnpm --dir apps/workbench check:article-toc
 pnpm --dir apps/workbench build
 ```
 
