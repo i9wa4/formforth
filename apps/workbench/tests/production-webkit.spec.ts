@@ -8,6 +8,8 @@ test('an article opens at the top after production CSS is ready', async ({ page 
 });
 test('mobile WebKit can navigate from an article to the article index', async ({ page }) => {
 	await page.goto(articlePath);
+	await expect(page.getByRole('navigation', { name: 'Table of contents' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Stable public identifiers' })).toBeVisible();
 	await page.getByRole('link', { name: 'Articles' }).click();
 	await expect(page).toHaveURL('/articles/');
 	await expect(page.getByRole('heading', { name: 'Articles' })).toBeVisible();
