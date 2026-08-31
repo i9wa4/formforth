@@ -12,6 +12,7 @@
 	"preview": "astro preview",
 	"check:article-ids": "node scripts/check-article-id.mjs",
 	"check:production-drafts": "node scripts/check-production-drafts.mjs",
+	"check:webkit": "pnpm build && playwright test --project=webkit-mobile",
     "dev:wrangler": "wrangler dev --local",
     "deploy": "wrangler deploy",
     "astro": "astro"
@@ -21,6 +22,7 @@
     "astro": "7.2.1"
   },
   "devDependencies": {
-    "wrangler": "4.123.0"
+	"@playwright/test": "1.62.1",
+	"wrangler": "4.123.0"
   }
 }
