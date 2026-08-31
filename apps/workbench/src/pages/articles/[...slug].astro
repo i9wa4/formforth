@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import TableOfContentsList from '../../components/TableOfContentsList.astro';
+import { buildArticleToc } from '../../content/article-toc.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { validateArticleId } from '../../content/article-id.mjs';
 
@@ -13,7 +15,8 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
+const tableOfContents = buildArticleToc(headings);
 const publishedDate = article.id.slice(0, 'YYYY-MM-DD'.length);
 const updatedDate = article.data.updatedDate?.toISOString().slice(0, 'YYYY-MM-DD'.length);
 ---
@@ -26,6 +29,30 @@ const updatedDate = article.data.updatedDate?.toISOString().slice(0, 'YYYY-MM-DD
 			Published: <time datetime={publishedDate}>{publishedDate}</time>
 			{updatedDate && <>, updated: <time datetime={updatedDate}>{updatedDate}</time></>}
 		</p>
+		{tableOfContents.length > 0 && (
+			<nav class="table-of-contents" aria-label="Table of contents">
+				<h2>On this page</h2>
+				<TableOfContentsList items={tableOfContents} />
+			</nav>
+		)}
 		<Content />
 	</article>
 </BaseLayout>
+
+<style>
+	.table-of-contents {
+		border-block: 1px solid #cad1c8;
+		margin-block: 2rem;
+		padding-block: 1rem;
+	}
+
+	.table-of-contents h2 {
+		font-size: 1rem;
+		margin: 0;
+	}
+
+	.table-of-contents ol {
+		margin: 0.5rem 0 0;
+		padding-left: 1.25rem;
+	}
+</style>
