@@ -1,13 +1,13 @@
 # Private-context intake boundary
 
-Formforth is not a default destination for personal-context material. Any
+FormForth is not a default destination for personal-context material. Any
 private-context intake must be intentional, summarized, and reviewable in this
 repository.
 
 ## Allowed shape
 
 An intake may contain durable, non-secret knowledge that has a clear
-Formforth-specific purpose. It must be a new, human-readable summary rather
+FormForth-specific purpose. It must be a new, human-readable summary rather
 than a raw export or a copy of the source material.
 
 ## Never add
@@ -29,7 +29,7 @@ Every proposed intake needs its own GitHub issue and reviewable pull request.
 The issue must record:
 
 - the source category and provenance without reproducing sensitive content;
-- the intended role of the summary in Formforth;
+- the intended role of the summary in FormForth;
 - why this repository is the right receiver; and
 - a sensitivity assessment confirming that the exclusions above do not apply.
 

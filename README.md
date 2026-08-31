@@ -1,5 +1,59 @@
-# formforth
+# FormForth
+
+FormForth is a private monorepo for the root FormForth site and related
+publishing surfaces.
+
+## Apps
+
+- `apps/formforth`: the root FormForth site for `formforth.com`.
+- `apps/workbench`: the Workbench site for `workbench.formforth.com`.
+
+There is no root-level package script yet. Run commands from the app directory
+or with `pnpm --dir <app>`.
+
+## Local Preview
+
+Use fixed ports when running more than one app locally:
+
+```sh
+pnpm --dir apps/formforth dev -- --host 127.0.0.1 --port 4321
+pnpm --dir apps/workbench dev -- --host 127.0.0.1 --port 4322
+```
+
+Local URLs:
+
+- FormForth root site: <http://127.0.0.1:4321/>
+- Workbench: <http://127.0.0.1:4322/>
+- Workbench articles: <http://127.0.0.1:4322/articles/>
+
+For production-build previews, build first and then run the matching preview
+command:
+
+```sh
+pnpm --dir apps/formforth build
+pnpm --dir apps/formforth preview -- --host 127.0.0.1 --port 4321
+
+pnpm --dir apps/workbench build
+pnpm --dir apps/workbench preview -- --host 127.0.0.1 --port 4322
+```
+
+## Validation
+
+Run the focused checks for the area you changed:
+
+```sh
+git diff --check
+pnpm --dir apps/formforth build
+pnpm --dir apps/workbench check:article-ids
+pnpm --dir apps/workbench build
+```
+
+`apps/workbench` supports both Markdown and MDX articles, but ordinary articles
+should start from Markdown. See
+`apps/workbench/src/content/README.md` for the article authoring convention.
 
 Repository policies:
 
 - [Private-context intake boundary](docs/private-context-intake.md)
+
+Contributor procedure lives in [CONTRIBUTING.md](CONTRIBUTING.md).
