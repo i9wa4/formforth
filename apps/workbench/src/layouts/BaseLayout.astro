@@ -48,4 +48,51 @@ const { title, description } = Astro.props;
 	:global(.lede) { color: #53645e; font-size: 1.2rem; }
 	:global(.article-list) { list-style: none; margin: 0; padding: 0; }
 	:global(.article-list li) { border-top: 1px solid #cad1c8; padding-block: 1.25rem; }
+	:global(.external-link-card) {
+		border: 1px solid #cad1c8;
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: minmax(0, 1fr);
+		margin-block: 1.5rem;
+		padding: 1rem;
+		text-decoration: none;
+	}
+	:global(.external-link-card:focus-visible) {
+		outline: 3px solid #53645e;
+		outline-offset: 3px;
+	}
+	:global(.external-link-card__media) {
+		aspect-ratio: 1.91 / 1;
+		background: #e7ded0;
+		overflow: hidden;
+	}
+	:global(.external-link-card__media img) {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+	:global(.external-link-card__body) {
+		display: grid;
+		gap: 0.25rem;
+		min-width: 0;
+	}
+	:global(.external-link-card__source),
+	:global(.external-link-card__url) {
+		color: #53645e;
+		font-family: ui-sans-serif, system-ui, sans-serif;
+		font-size: 0.875rem;
+		overflow-wrap: anywhere;
+	}
+	:global(.external-link-card__title) {
+		font-weight: 700;
+	}
+	:global(.external-link-card__description) {
+		color: #34413d;
+	}
+	@media (min-width: 40rem) {
+		:global(.external-link-card:has(.external-link-card__media)) {
+			grid-template-columns: 10rem minmax(0, 1fr);
+		}
+	}
 </style>

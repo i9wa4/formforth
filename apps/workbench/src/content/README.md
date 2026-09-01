@@ -35,3 +35,16 @@ enrichment.
 
 Do not introduce a framework-wide client runtime, hydration, client-side
 fetching, or a runtime service without a concrete interactive requirement.
+
+## External Link Cards
+
+Place an external URL alone in its own paragraph when it should render as a
+link card:
+
+```markdown
+<https://example.com/reference>
+```
+
+The Workbench build attempts to fetch page metadata and renders the result as
+static HTML. If metadata cannot be fetched, the paragraph falls back to an
+ordinary link. Inline links stay inline.
