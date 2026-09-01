@@ -32,6 +32,7 @@ Run the local consumer-readiness check from this directory:
 pnpm check:preview-consumer
 ```
 
-The check starts or reuses the localhost dev server, fetches the root page, and
-verifies the title, favicon links, and gateway ownership boundary without using
-Cloudflare, DNS, external accounts, deployment, or production data.
+The check refuses a pre-existing localhost listener, starts its own dev server,
+fetches the root page, verifies the title, favicon links, and gateway ownership
+boundary, then confirms cleanup releases the port without using Cloudflare, DNS,
+external accounts, deployment, or production data.
