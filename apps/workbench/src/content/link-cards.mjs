@@ -109,6 +109,30 @@ function isPrivateIpv4(address) {
 	);
 }
 
+function ipv4FromMappedIpv6(address) {
+	const lowerAddress = address.toLowerCase();
+	if (lowerAddress.includes('.')) {
+		const lastColon = lowerAddress.lastIndexOf(':');
+		const mappedIpv4 = lastColon === -1 ? undefined : lowerAddress.slice(lastColon + 1);
+		if (lowerAddress.slice(0, lastColon).endsWith(':ffff') && isIP(mappedIpv4) === 4) {
+			return mappedIpv4;
+		}
+		return undefined;
+	}
+	const parts = expandIpv6(lowerAddress);
+	if (
+		parts.length === 8 &&
+		parts.slice(0, 5).every((part) => part === '0000') &&
+		parts[5] === 'ffff'
+	) {
+		return [parts[6], parts[7]]
+			.map((part) => Number.parseInt(part, 16))
+			.flatMap((value) => [(value >> 8) & 0xff, value & 0xff])
+			.join('.');
+	}
+	return undefined;
+}
+
 function expandIpv6(address) {
 	if (address.includes('.')) {
 		return [];
@@ -121,6 +145,10 @@ function expandIpv6(address) {
 }
 
 function isPrivateIpv6(address) {
+	const mappedIpv4 = ipv4FromMappedIpv6(address);
+	if (mappedIpv4) {
+		return isPrivateIpv4(mappedIpv4);
+	}
 	if (address.includes('.')) {
 		return true;
 	}
@@ -164,12 +192,13 @@ async function resolvePublicUrlAddresses(url, { resolver = defaultResolver } = {
 	if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname) {
 		return undefined;
 	}
-	if (isIP(parsed.hostname)) {
-		return isPublicIp(parsed.hostname) ? [{ address: parsed.hostname, family: isIP(parsed.hostname) }] : undefined;
+	const hostname = parsed.hostname.replace(/^\[(.*)\]$/u, '$1');
+	if (isIP(hostname)) {
+		return isPublicIp(hostname) ? [{ address: hostname, family: isIP(hostname) }] : undefined;
 	}
 	let resolved;
 	try {
-		resolved = await resolver(parsed.hostname);
+		resolved = await resolver(hostname);
 	} catch {
 		return undefined;
 	}
@@ -205,10 +234,11 @@ async function validatePublicUrlAfterRedirects(
 		for (let redirects = 0; redirects <= maxRedirects; redirects += 1) {
 			const response = await fetcher(currentUrl, {
 				headers: { accept: 'image/*,*/*;q=0.8', 'user-agent': USER_AGENT },
-				method: 'HEAD',
+				method: 'GET',
 				redirect: 'manual',
 				signal,
 			}, { addresses: currentAddresses });
+			await response.body?.cancel?.();
 			if (!redirectStatuses.has(response.status)) {
 				return response.ok;
 			}
@@ -383,12 +413,15 @@ export async function fetchLinkMetadata(
 			return {};
 		}
 		const metadata = parseLinkMetadata(html, response.url || currentUrl);
-		if (metadata.image && !(await validatePublicUrlAfterRedirects(metadata.image, {
-			fetcher,
-			maxRedirects,
-			resolver,
-			signal: controller.signal,
-		}))) {
+		if (metadata.image) {
+			// Without a controlled proxy or stored local copy, the browser would
+			// perform a fresh, unconstrained image GET at render time.
+			await validatePublicUrlAfterRedirects(metadata.image, {
+				fetcher,
+				maxRedirects,
+				resolver,
+				signal: controller.signal,
+			});
 			metadata.image = undefined;
 		}
 		return metadata;
