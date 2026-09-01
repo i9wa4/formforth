@@ -19,9 +19,10 @@ const { Content, headings } = await render(article);
 const tableOfContents = buildArticleToc(headings);
 const publishedDate = article.id.slice(0, 'YYYY-MM-DD'.length);
 const updatedDate = article.data.updatedDate?.toISOString().slice(0, 'YYYY-MM-DD'.length);
+const image = new URL(`/og/${validateArticleId(article.id)}.png`, Astro.site).toString();
 ---
 
-<BaseLayout title={`${article.data.title} | Workbench`} description={article.data.description}>
+<BaseLayout title={`${article.data.title} | Workbench`} description={article.data.description} image={image}>
 	<article>
 		<h1>{article.data.title}</h1>
 		<p class="lede">{article.data.description}</p>

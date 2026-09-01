@@ -1,5 +1,19 @@
 # Workbench
 
+## Build-time article social images
+
+`pnpm build` renders one static 1200×630 PNG at `/og/<article-id>.png` for
+each published article. Each article route references its image with absolute
+Open Graph and Twitter metadata using the canonical `https://workbench.formforth.com`
+origin configured in `astro.config.mjs`. Draft articles produce neither a
+production article route nor an OGP image.
+
+Run the focused contract check after changing article metadata or image output:
+
+```sh
+pnpm check:og-images
+```
+
 ## Article link-card check
 
 Run the focused static rendering check after changing external-link handling:
