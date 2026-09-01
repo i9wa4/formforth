@@ -43,11 +43,22 @@ assert.equal(
 	'https://example.test/post',
 );
 assert.equal(
+	standaloneParagraphUrl({ type: 'paragraph', children: [{ type: 'text', value: 'https://example.test/post(2026)/notes' }] }),
+	'https://example.test/post(2026)/notes',
+);
+assert.equal(
 	standaloneParagraphUrl({
 		type: 'paragraph',
 		children: [{ type: 'link', url: 'https://example.test/post', children: [{ type: 'text', value: 'https://example.test/post' }] }],
 	}),
 	'https://example.test/post',
+);
+assert.equal(
+	standaloneParagraphUrl({
+		type: 'paragraph',
+		children: [{ type: 'link', url: 'https://example.test/post(2026)/notes', children: [{ type: 'text', value: 'https://example.test/post(2026)/notes' }] }],
+	}),
+	'https://example.test/post(2026)/notes',
 );
 assert.equal(
 	standaloneParagraphUrl({
@@ -65,6 +76,13 @@ assert.equal(isPublicIp('192.168.0.1'), false);
 assert.equal(isPublicIp('169.254.169.254'), false);
 assert.equal(isPublicIp('100.64.0.1'), false);
 assert.equal(isPublicIp('100.127.255.255'), false);
+assert.equal(isPublicIp('192.0.0.1'), false);
+assert.equal(isPublicIp('192.0.0.8'), false);
+assert.equal(isPublicIp('192.0.0.9'), true);
+assert.equal(isPublicIp('192.0.0.10'), true);
+assert.equal(isPublicIp('192.0.0.170'), false);
+assert.equal(isPublicIp('192.0.0.171'), false);
+assert.equal(isPublicIp('192.0.1.1'), true);
 assert.equal(isPublicIp('192.0.2.1'), false);
 assert.equal(isPublicIp('192.88.99.1'), false);
 assert.equal(isPublicIp('198.18.0.1'), false);

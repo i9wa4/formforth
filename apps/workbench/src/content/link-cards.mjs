@@ -10,7 +10,6 @@ const DEFAULT_MAX_REDIRECTS = 3;
 const DEFAULT_MAX_LINKS_PER_DOCUMENT = 20;
 const USER_AGENT = 'formforth-workbench-link-cards/1.0';
 
-const standaloneUrlPattern = /^https?:\/\/[^\s<>()]+$/u;
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
 
 function textContent(node) {
@@ -33,17 +32,26 @@ export function standaloneParagraphUrl(node) {
 	if (node.children?.length === 1 && node.children[0].type === 'link') {
 		const [child] = node.children;
 		const label = textContent(child).trim();
-		if (standaloneUrlPattern.test(child.url) && (!label || label === child.url)) {
+		if (isStandaloneHttpUrl(child.url) && (!label || label === child.url)) {
 			return child.url;
 		}
 	}
 	if (node.children?.length === 1 && node.children[0].type === 'text') {
 		const value = node.children[0].value.trim();
-		if (standaloneUrlPattern.test(value)) {
+		if (isStandaloneHttpUrl(value)) {
 			return value;
 		}
 	}
 	return undefined;
+}
+
+function isStandaloneHttpUrl(value) {
+	try {
+		const parsed = new URL(value);
+		return ['http:', 'https:'].includes(parsed.protocol) && parsed.href === value;
+	} catch {
+		return false;
+	}
 }
 
 function escapeHtml(value) {
@@ -71,7 +79,7 @@ function absolutizeUrl(url, baseUrl) {
 }
 
 function isPrivateIpv4(address) {
-	const [first, second, third] = address.split('.').map(Number);
+	const [first, second, third, fourth] = address.split('.').map(Number);
 	return (
 		first === 0 ||
 		first === 10 ||
@@ -81,7 +89,8 @@ function isPrivateIpv4(address) {
 		(first === 172 && second >= 16 && second <= 31) ||
 		(first === 169 && second === 254) ||
 		(first === 192 && second === 168) ||
-		(first === 192 && second === 0) ||
+		(first === 192 && second === 0 && third === 0 && fourth !== 9 && fourth !== 10) ||
+		(first === 192 && second === 0 && third === 2) ||
 		(first === 192 && second === 88 && third === 99) ||
 		(first === 198 && (second === 18 || second === 19)) ||
 		(first === 198 && second === 51 && third === 100) ||
