@@ -143,6 +143,18 @@ function ipv4FromMappedIpv6(parts) {
 	return undefined;
 }
 
+function ipv4FromTranslatedIpv6(parts) {
+	if (
+		parts.length === 8 &&
+		parts.slice(0, 4).every((part) => part === '0000') &&
+		parts[4] === 'ffff' &&
+		parts[5] === '0000'
+	) {
+		return ipv4FromParts(parts[6], parts[7]);
+	}
+	return undefined;
+}
+
 function ipv4FromCompatibleIpv6(parts) {
 	if (parts.length === 8 && parts.slice(0, 6).every((part) => part === '0000')) {
 		return ipv4FromParts(parts[6], parts[7]);
@@ -181,6 +193,7 @@ function isPrivateIpv6(address) {
 	const parts = expandIpv6(address);
 	for (const embeddedIpv4 of [
 		ipv4FromMappedIpv6(parts),
+		ipv4FromTranslatedIpv6(parts),
 		ipv4FromCompatibleIpv6(parts),
 		ipv4FromNat64WellKnownIpv6(parts),
 		ipv4From6to4Ipv6(parts),
