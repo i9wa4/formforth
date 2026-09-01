@@ -57,4 +57,8 @@ Repository policies:
 
 - [Private-context intake boundary](docs/private-context-intake.md)
 
+Architecture decisions:
+
+- [Namespace and app boundaries](docs/decisions/0001-namespace-and-app-boundaries.md)
+
 Contributor procedure lives in [CONTRIBUTING.md](CONTRIBUTING.md).
