@@ -1,5 +1,8 @@
 import { lookup } from 'node:dns/promises';
+import { request as requestHttp } from 'node:http';
+import { request as requestHttps } from 'node:https';
 import { isIP } from 'node:net';
+import { Readable } from 'node:stream';
 
 const DEFAULT_TIMEOUT_MS = 2_000;
 const DEFAULT_MAX_BYTES = 128 * 1024;
@@ -74,10 +77,13 @@ function isPrivateIpv4(address) {
 		first === 10 ||
 		first === 127 ||
 		first >= 224 ||
+		(first === 100 && second >= 64 && second <= 127) ||
 		(first === 172 && second >= 16 && second <= 31) ||
 		(first === 169 && second === 254) ||
 		(first === 192 && second === 168) ||
 		(first === 192 && second === 0) ||
+		(first === 192 && second === 88 && third === 99) ||
+		(first === 198 && (second === 18 || second === 19)) ||
 		(first === 198 && second === 51 && third === 100) ||
 		(first === 203 && second === 0 && third === 113)
 	);
@@ -128,29 +134,72 @@ async function defaultResolver(hostname) {
 	return lookup(hostname, { all: true, verbatim: true });
 }
 
-export async function validatePublicUrl(url, { resolver = defaultResolver } = {}) {
+async function resolvePublicUrlAddresses(url, { resolver = defaultResolver } = {}) {
 	let parsed;
 	try {
 		parsed = new URL(url);
 	} catch {
-		return false;
+		return undefined;
 	}
 	if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname) {
-		return false;
+		return undefined;
 	}
 	if (isIP(parsed.hostname)) {
-		return isPublicIp(parsed.hostname);
+		return isPublicIp(parsed.hostname) ? [{ address: parsed.hostname, family: isIP(parsed.hostname) }] : undefined;
 	}
 	let resolved;
 	try {
 		resolved = await resolver(parsed.hostname);
 	} catch {
-		return false;
+		return undefined;
 	}
 	if (!Array.isArray(resolved) || resolved.length === 0) {
-		return false;
+		return undefined;
 	}
-	return resolved.every((entry) => isPublicIp(entry.address ?? entry));
+	const addresses = resolved.map((entry) => ({
+		address: entry.address ?? entry,
+		family: entry.family ?? isIP(entry.address ?? entry),
+	}));
+	return addresses.every((entry) => isPublicIp(entry.address)) ? addresses : undefined;
+}
+
+export async function validatePublicUrl(url, { resolver = defaultResolver } = {}) {
+	return Boolean(await resolvePublicUrlAddresses(url, { resolver }));
+}
+
+function fetchWithValidatedAddresses(url, init, { addresses }) {
+	const parsed = new URL(url);
+	const request = parsed.protocol === 'http:' ? requestHttp : requestHttps;
+	let addressIndex = 0;
+	const lookupAddress = (_hostname, options, callback) => {
+		const all = typeof options === 'object' && options?.all;
+		if (all) {
+			callback(null, addresses);
+			return;
+		}
+		const address = addresses[addressIndex % addresses.length];
+		addressIndex += 1;
+		callback(null, address.address, address.family);
+	};
+	return new Promise((resolveResponse, reject) => {
+		const requestOptions = {
+			headers: init.headers,
+			lookup: lookupAddress,
+			method: init.method ?? 'GET',
+			signal: init.signal,
+		};
+		const outbound = request(url, requestOptions, (incoming) => {
+			resolveResponse(
+				new Response(Readable.toWeb(incoming), {
+					headers: incoming.headers,
+					status: incoming.statusCode,
+					statusText: incoming.statusMessage,
+				}),
+			);
+		});
+		outbound.on('error', reject);
+		outbound.end();
+	});
 }
 
 async function readTextWithLimit(response, maxBytes) {
@@ -217,7 +266,7 @@ export function parseLinkMetadata(html, pageUrl) {
 export async function fetchLinkMetadata(
 	url,
 	{
-		fetcher = fetch,
+		fetcher = fetchWithValidatedAddresses,
 		resolver = defaultResolver,
 		timeoutMs = DEFAULT_TIMEOUT_MS,
 		maxBytes = DEFAULT_MAX_BYTES,
@@ -229,7 +278,8 @@ export async function fetchLinkMetadata(
 	if (fixture) {
 		return fixture;
 	}
-	if (!(await validatePublicUrl(url, { resolver }))) {
+	let currentAddresses = await resolvePublicUrlAddresses(url, { resolver });
+	if (!currentAddresses) {
 		return {};
 	}
 	const controller = new AbortController();
@@ -242,7 +292,7 @@ export async function fetchLinkMetadata(
 				headers: { accept: 'text/html,application/xhtml+xml', 'user-agent': USER_AGENT },
 				redirect: 'manual',
 				signal: controller.signal,
-			});
+			}, { addresses: currentAddresses });
 			if (!redirectStatuses.has(response.status)) {
 				break;
 			}
@@ -251,10 +301,12 @@ export async function fetchLinkMetadata(
 				return {};
 			}
 			const nextUrl = absolutizeUrl(location, currentUrl);
-			if (!nextUrl || !(await validatePublicUrl(nextUrl, { resolver }))) {
+			const nextAddresses = nextUrl ? await resolvePublicUrlAddresses(nextUrl, { resolver }) : undefined;
+			if (!nextUrl || !nextAddresses) {
 				return {};
 			}
 			currentUrl = nextUrl;
+			currentAddresses = nextAddresses;
 		}
 		if (!response.ok) {
 			return {};
@@ -264,7 +316,14 @@ export async function fetchLinkMetadata(
 			return {};
 		}
 		const html = await readTextWithLimit(response, maxBytes);
-		return html === undefined ? {} : parseLinkMetadata(html, response.url || currentUrl);
+		if (html === undefined) {
+			return {};
+		}
+		const metadata = parseLinkMetadata(html, response.url || currentUrl);
+		if (metadata.image && !(await validatePublicUrl(metadata.image, { resolver }))) {
+			metadata.image = undefined;
+		}
+		return metadata;
 	} catch {
 		return {};
 	} finally {

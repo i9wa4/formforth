@@ -25,6 +25,9 @@ const publicResolver = async (hostname) => {
 	if (hostname === 'metadata.example.test') {
 		return [{ address: '169.254.169.254', family: 4 }];
 	}
+	if (hostname === 'image-private.example.test') {
+		return [{ address: '10.0.0.2', family: 4 }];
+	}
 	return [];
 };
 
@@ -60,6 +63,12 @@ assert.equal(isPublicIp('10.0.0.1'), false);
 assert.equal(isPublicIp('172.16.0.1'), false);
 assert.equal(isPublicIp('192.168.0.1'), false);
 assert.equal(isPublicIp('169.254.169.254'), false);
+assert.equal(isPublicIp('100.64.0.1'), false);
+assert.equal(isPublicIp('100.127.255.255'), false);
+assert.equal(isPublicIp('192.0.2.1'), false);
+assert.equal(isPublicIp('192.88.99.1'), false);
+assert.equal(isPublicIp('198.18.0.1'), false);
+assert.equal(isPublicIp('198.19.255.255'), false);
 assert.equal(isPublicIp('::1'), false);
 assert.equal(isPublicIp('fc00::1'), false);
 assert.equal(isPublicIp('fe80::1'), false);
@@ -108,6 +117,11 @@ const server = createServer((request, response) => {
 		response.end('<meta property="og:title" content="Allowed public title"><meta property="og:description" content="Allowed public description">');
 		return;
 	}
+	if (request.url === '/private-image') {
+		response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+		response.end('<meta property="og:title" content="Image-safe title"><meta property="og:image" content="http://image-private.example.test/card.png">');
+		return;
+	}
 	if (request.url === '/redirect-private') {
 		response.writeHead(302, { location: 'http://127.0.0.1/private' });
 		response.end();
@@ -140,7 +154,10 @@ const server = createServer((request, response) => {
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const { port } = server.address();
-const fetchLocal = async (url, init) => {
+const connectionConstrainedFetches = [];
+const fetchLocal = async (url, init, connectionPolicy) => {
+	assert.deepEqual(connectionPolicy?.addresses, [{ address: '93.184.216.34', family: 4 }]);
+	connectionConstrainedFetches.push(url);
 	const parsed = new URL(url);
 	parsed.protocol = 'http:';
 	parsed.hostname = '127.0.0.1';
@@ -156,6 +173,11 @@ try {
 		description: 'Allowed public description',
 		image: undefined,
 	});
+	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/private-image', { fetcher: fetchLocal, resolver: publicResolver }), {
+		title: 'Image-safe title',
+		description: undefined,
+		image: undefined,
+	});
 	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/failure', { fetcher: fetchLocal, resolver: publicResolver }), {});
 	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/redirect-private', { fetcher: fetchLocal, resolver: publicResolver }), {});
 	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/loop0', { fetcher: fetchLocal, resolver: publicResolver, maxRedirects: 2 }), {});
@@ -165,6 +187,10 @@ try {
 		description: undefined,
 		image: 'https://redirect.example.test/final/images/card.png',
 	});
+	assert.deepEqual(
+		connectionConstrainedFetches.filter((url) => url.startsWith('https://redirect.example.test/')),
+		['https://redirect.example.test/redirect-final', 'https://redirect.example.test/final/page'],
+	);
 } finally {
 	server.close();
 	await once(server, 'close');
