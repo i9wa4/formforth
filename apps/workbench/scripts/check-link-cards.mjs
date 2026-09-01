@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { once } from 'node:events';
-import { readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import {
@@ -47,6 +47,14 @@ assert.equal(
 	'https://example.test/post(2026)/notes',
 );
 assert.equal(
+	standaloneParagraphUrl({ type: 'paragraph', children: [{ type: 'text', value: 'https://example.test' }] }),
+	'https://example.test/',
+);
+assert.equal(
+	standaloneParagraphUrl({ type: 'paragraph', children: [{ type: 'text', value: 'https://example.test?from=standalone' }] }),
+	'https://example.test/?from=standalone',
+);
+assert.equal(
 	standaloneParagraphUrl({
 		type: 'paragraph',
 		children: [{ type: 'link', url: 'https://example.test/post', children: [{ type: 'text', value: 'https://example.test/post' }] }],
@@ -59,6 +67,20 @@ assert.equal(
 		children: [{ type: 'link', url: 'https://example.test/post(2026)/notes', children: [{ type: 'text', value: 'https://example.test/post(2026)/notes' }] }],
 	}),
 	'https://example.test/post(2026)/notes',
+);
+assert.equal(
+	standaloneParagraphUrl({
+		type: 'paragraph',
+		children: [{ type: 'link', url: 'https://example.test', children: [{ type: 'text', value: 'https://example.test' }] }],
+	}),
+	'https://example.test/',
+);
+assert.equal(
+	standaloneParagraphUrl({
+		type: 'paragraph',
+		children: [{ type: 'link', url: 'https://example.test?from=link', children: [{ type: 'text', value: 'https://example.test?from=link' }] }],
+	}),
+	'https://example.test/?from=link',
 );
 assert.equal(
 	standaloneParagraphUrl({
@@ -140,6 +162,16 @@ const server = createServer((request, response) => {
 		response.end('<meta property="og:title" content="Image-safe title"><meta property="og:image" content="http://image-private.example.test/card.png">');
 		return;
 	}
+	if (request.url === '/redirect-private-image') {
+		response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+		response.end('<meta property="og:title" content="Redirect-image-safe title"><meta property="og:image" content="https://public.example.test/image-redirect-private">');
+		return;
+	}
+	if (request.url === '/image-redirect-private') {
+		response.writeHead(302, { location: 'http://127.0.0.1/private-image-target.png' });
+		response.end();
+		return;
+	}
 	if (request.url === '/redirect-private') {
 		response.writeHead(302, { location: 'http://127.0.0.1/private' });
 		response.end();
@@ -153,6 +185,11 @@ const server = createServer((request, response) => {
 	if (request.url === '/final/page') {
 		response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
 		response.end('<meta property="og:title" content="Redirect title"><meta property="og:image" content="images/card.png">');
+		return;
+	}
+	if (request.url === '/final/images/card.png') {
+		response.writeHead(200, { 'content-type': 'image/png' });
+		response.end('');
 		return;
 	}
 	if (request.url?.startsWith('/loop')) {
@@ -196,6 +233,11 @@ try {
 		description: undefined,
 		image: undefined,
 	});
+	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/redirect-private-image', { fetcher: fetchLocal, resolver: publicResolver }), {
+		title: 'Redirect-image-safe title',
+		description: undefined,
+		image: undefined,
+	});
 	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/failure', { fetcher: fetchLocal, resolver: publicResolver }), {});
 	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/redirect-private', { fetcher: fetchLocal, resolver: publicResolver }), {});
 	assert.deepEqual(await fetchLinkMetadata('https://public.example.test/loop0', { fetcher: fetchLocal, resolver: publicResolver, maxRedirects: 2 }), {});
@@ -207,7 +249,7 @@ try {
 	});
 	assert.deepEqual(
 		connectionConstrainedFetches.filter((url) => url.startsWith('https://redirect.example.test/')),
-		['https://redirect.example.test/redirect-final', 'https://redirect.example.test/final/page'],
+		['https://redirect.example.test/redirect-final', 'https://redirect.example.test/final/page', 'https://redirect.example.test/final/images/card.png'],
 	);
 } finally {
 	server.close();
@@ -245,7 +287,8 @@ await linkCards({
 assert.match(budgetTree.children[0].value, /class="external-link-card"/);
 assert.equal(budgetTree.children[1].value, '<p><a href="https://public.example.test/two">https://public.example.test/two</a></p>');
 
-const fixturePath = resolve('src/content/articles/2026-09-01-link-card-fixture.md');
+const fixtureId = `2026-09-01-link-card-fixture-${process.pid}-${Date.now()}`;
+const fixturePath = resolve('src/content/articles', `${fixtureId}.md`);
 writeFileSync(
 	fixturePath,
 	`---
@@ -271,7 +314,7 @@ try {
 	});
 	buildFromCleanState({ WORKBENCH_LINK_CARD_FIXTURES: fixtureMetadata });
 
-	const html = readFileSync(resolve('dist/articles/2026-09-01-link-card-fixture/index.html'), 'utf8');
+	const html = readFileSync(resolve('dist/articles', fixtureId, 'index.html'), 'utf8');
 	assert.match(html, /class="external-link-card"/);
 	assert.match(html, /Hermetic fixture title/);
 	assert.match(html, /Hermetic fixture description/);
@@ -281,11 +324,11 @@ try {
 	assert.doesNotMatch(html, /<script\b/);
 
 	buildFromCleanState({ WORKBENCH_LINK_CARD_FIXTURES: '{}' });
-	const fallbackHtml = readFileSync(resolve('dist/articles/2026-09-01-link-card-fixture/index.html'), 'utf8');
+	const fallbackHtml = readFileSync(resolve('dist/articles', fixtureId, 'index.html'), 'utf8');
 	assert.doesNotMatch(fallbackHtml, /class="external-link-card"/);
 	assert.match(fallbackHtml, /<p><a href="https:\/\/fixture\.example\.test\/success">https:\/\/fixture\.example\.test\/success<\/a><\/p>/);
 } finally {
-	unlinkSync(fixturePath);
+	rmSync(fixturePath, { force: true });
 }
 
 console.log('Link cards reject non-public destinations, cap redirects and bytes, resolve final metadata URLs, render hermetic semantic cards, fall back safely, and preserve inline links.');

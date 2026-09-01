@@ -32,25 +32,36 @@ export function standaloneParagraphUrl(node) {
 	if (node.children?.length === 1 && node.children[0].type === 'link') {
 		const [child] = node.children;
 		const label = textContent(child).trim();
-		if (isStandaloneHttpUrl(child.url) && (!label || label === child.url)) {
-			return child.url;
+		const url = standaloneHttpUrl(child.url);
+		if (url && (!label || label === child.url || label === url)) {
+			return url;
 		}
 	}
 	if (node.children?.length === 1 && node.children[0].type === 'text') {
 		const value = node.children[0].value.trim();
-		if (isStandaloneHttpUrl(value)) {
-			return value;
+		const url = standaloneHttpUrl(value);
+		if (url) {
+			return url;
 		}
 	}
 	return undefined;
 }
 
-function isStandaloneHttpUrl(value) {
+function standaloneHttpUrl(value) {
 	try {
 		const parsed = new URL(value);
-		return ['http:', 'https:'].includes(parsed.protocol) && parsed.href === value;
+		if (!['http:', 'https:'].includes(parsed.protocol)) {
+			return undefined;
+		}
+		if (parsed.href === value || parsed.href === `${value}/`) {
+			return parsed.href;
+		}
+		if (parsed.pathname === '/' && parsed.href === value.replace(parsed.origin, `${parsed.origin}/`)) {
+			return parsed.href;
+		}
+		return undefined;
 	} catch {
-		return false;
+		return undefined;
 	}
 }
 
@@ -174,6 +185,49 @@ async function resolvePublicUrlAddresses(url, { resolver = defaultResolver } = {
 
 export async function validatePublicUrl(url, { resolver = defaultResolver } = {}) {
 	return Boolean(await resolvePublicUrlAddresses(url, { resolver }));
+}
+
+async function validatePublicUrlAfterRedirects(
+	url,
+	{
+		fetcher = fetchWithValidatedAddresses,
+		resolver = defaultResolver,
+		maxRedirects = DEFAULT_MAX_REDIRECTS,
+		signal,
+	} = {},
+) {
+	let currentUrl = url;
+	let currentAddresses = await resolvePublicUrlAddresses(currentUrl, { resolver });
+	if (!currentAddresses) {
+		return false;
+	}
+	try {
+		for (let redirects = 0; redirects <= maxRedirects; redirects += 1) {
+			const response = await fetcher(currentUrl, {
+				headers: { accept: 'image/*,*/*;q=0.8', 'user-agent': USER_AGENT },
+				method: 'HEAD',
+				redirect: 'manual',
+				signal,
+			}, { addresses: currentAddresses });
+			if (!redirectStatuses.has(response.status)) {
+				return response.ok;
+			}
+			const location = response.headers.get('location');
+			if (!location || redirects === maxRedirects) {
+				return false;
+			}
+			const nextUrl = absolutizeUrl(location, currentUrl);
+			const nextAddresses = nextUrl ? await resolvePublicUrlAddresses(nextUrl, { resolver }) : undefined;
+			if (!nextUrl || !nextAddresses) {
+				return false;
+			}
+			currentUrl = nextUrl;
+			currentAddresses = nextAddresses;
+		}
+		return false;
+	} catch {
+		return false;
+	}
 }
 
 function fetchWithValidatedAddresses(url, init, { addresses }) {
@@ -329,7 +383,12 @@ export async function fetchLinkMetadata(
 			return {};
 		}
 		const metadata = parseLinkMetadata(html, response.url || currentUrl);
-		if (metadata.image && !(await validatePublicUrl(metadata.image, { resolver }))) {
+		if (metadata.image && !(await validatePublicUrlAfterRedirects(metadata.image, {
+			fetcher,
+			maxRedirects,
+			resolver,
+			signal: controller.signal,
+		}))) {
 			metadata.image = undefined;
 		}
 		return metadata;
