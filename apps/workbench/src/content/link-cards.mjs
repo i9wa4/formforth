@@ -109,35 +109,68 @@ function isPrivateIpv4(address) {
 	);
 }
 
-function ipv4FromMappedIpv6(address) {
+function ipv4FromParts(firstPart, secondPart) {
+	const first = Number.parseInt(firstPart, 16);
+	const second = Number.parseInt(secondPart, 16);
+	return [(first >> 8) & 0xff, first & 0xff, (second >> 8) & 0xff, second & 0xff].join('.');
+}
+
+function normalizeDottedIpv6(address) {
 	const lowerAddress = address.toLowerCase();
 	if (lowerAddress.includes('.')) {
 		const lastColon = lowerAddress.lastIndexOf(':');
-		const mappedIpv4 = lastColon === -1 ? undefined : lowerAddress.slice(lastColon + 1);
-		if (lowerAddress.slice(0, lastColon).endsWith(':ffff') && isIP(mappedIpv4) === 4) {
-			return mappedIpv4;
+		const embeddedIpv4 = lastColon === -1 ? undefined : lowerAddress.slice(lastColon + 1);
+		if (isIP(embeddedIpv4) !== 4) {
+			return lowerAddress;
 		}
-		return undefined;
+		const octets = embeddedIpv4.split('.').map(Number);
+		const ipv6Prefix = lowerAddress.slice(0, lastColon);
+		const firstPart = ((octets[0] << 8) | octets[1]).toString(16);
+		const secondPart = ((octets[2] << 8) | octets[3]).toString(16);
+		return `${ipv6Prefix}:${firstPart}:${secondPart}`;
 	}
-	const parts = expandIpv6(lowerAddress);
+	return lowerAddress;
+}
+
+function ipv4FromMappedIpv6(parts) {
 	if (
 		parts.length === 8 &&
 		parts.slice(0, 5).every((part) => part === '0000') &&
 		parts[5] === 'ffff'
 	) {
-		return [parts[6], parts[7]]
-			.map((part) => Number.parseInt(part, 16))
-			.flatMap((value) => [(value >> 8) & 0xff, value & 0xff])
-			.join('.');
+		return ipv4FromParts(parts[6], parts[7]);
+	}
+	return undefined;
+}
+
+function ipv4FromCompatibleIpv6(parts) {
+	if (parts.length === 8 && parts.slice(0, 6).every((part) => part === '0000')) {
+		return ipv4FromParts(parts[6], parts[7]);
+	}
+	return undefined;
+}
+
+function ipv4FromNat64WellKnownIpv6(parts) {
+	if (
+		parts.length === 8 &&
+		parts[0] === '0064' &&
+		parts[1] === 'ff9b' &&
+		parts.slice(2, 6).every((part) => part === '0000')
+	) {
+		return ipv4FromParts(parts[6], parts[7]);
+	}
+	return undefined;
+}
+
+function ipv4From6to4Ipv6(parts) {
+	if (parts.length === 8 && parts[0] === '2002') {
+		return ipv4FromParts(parts[1], parts[2]);
 	}
 	return undefined;
 }
 
 function expandIpv6(address) {
-	if (address.includes('.')) {
-		return [];
-	}
-	const [head = '', tail = ''] = address.toLowerCase().split('::');
+	const [head = '', tail = ''] = normalizeDottedIpv6(address).split('::');
 	const headParts = head ? head.split(':') : [];
 	const tailParts = tail ? tail.split(':') : [];
 	const missing = 8 - headParts.length - tailParts.length;
@@ -145,14 +178,17 @@ function expandIpv6(address) {
 }
 
 function isPrivateIpv6(address) {
-	const mappedIpv4 = ipv4FromMappedIpv6(address);
-	if (mappedIpv4) {
-		return isPrivateIpv4(mappedIpv4);
-	}
-	if (address.includes('.')) {
-		return true;
-	}
 	const parts = expandIpv6(address);
+	for (const embeddedIpv4 of [
+		ipv4FromMappedIpv6(parts),
+		ipv4FromCompatibleIpv6(parts),
+		ipv4FromNat64WellKnownIpv6(parts),
+		ipv4From6to4Ipv6(parts),
+	]) {
+		if (embeddedIpv4) {
+			return isPrivateIpv4(embeddedIpv4);
+		}
+	}
 	const first = Number.parseInt(parts[0] ?? '0', 16);
 	const second = Number.parseInt(parts[1] ?? '0', 16);
 	return (
