@@ -18,9 +18,10 @@ The FormForth root site lives in `apps/formforth`.
 Common commands:
 
 ```sh
-pnpm --dir apps/formforth dev -- --host 127.0.0.1 --port 4321
+pnpm --dir apps/formforth exec astro dev --host 127.0.0.1 --port 4321
+pnpm --dir apps/formforth check:preview-consumer
 pnpm --dir apps/formforth build
-pnpm --dir apps/formforth preview -- --host 127.0.0.1 --port 4321
+pnpm --dir apps/formforth exec astro preview --host 127.0.0.1 --port 4321
 ```
 
 Local URL:
@@ -76,6 +77,7 @@ Run the smallest relevant check first, then the app build:
 
 ```sh
 git diff --check
+pnpm --dir apps/formforth check:preview-consumer
 pnpm --dir apps/formforth build
 pnpm --dir apps/workbench check:article-ids
 pnpm --dir apps/workbench check:article-toc
