@@ -49,10 +49,14 @@ for (const invalidId of [
 	'2026-08-28_bad-slug',
 	'2026-08-28-slug with spaces',
 	'2026-08-28-日本語',
-	'nested/2026-08-28-slug',
 ]) {
 	assert.throws(() => validateArticleId(invalidId), /Invalid article ID/);
 }
+
+assert.throws(
+	() => validateArticleId('nested/2026-08-28-slug'),
+	/Nested published article sources are not supported/,
+);
 
 assertUniqueArticleIds();
 
