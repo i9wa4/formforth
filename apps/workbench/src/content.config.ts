@@ -23,4 +23,24 @@ const articles = defineCollection({
 	}),
 });
 
-export const collections = { articles };
+const podcast = defineCollection({
+	loader: glob({
+		base: './src/content/podcast',
+		pattern: '**/*.{md,mdx}',
+	}),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		draft: z.boolean().default(false),
+		pubDate: z.coerce.date(),
+		duration: z.string().regex(/^\d{1,2}:\d{2}(?::\d{2})?$/),
+		audio: z.object({
+			url: z.string().url(),
+			bytes: z.number().int().positive(),
+			mimeType: z.string().default('audio/mpeg'),
+		}),
+		guid: z.string().optional(),
+	}),
+});
+
+export const collections = { articles, podcast };

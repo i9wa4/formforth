@@ -13,6 +13,7 @@
     "check:article-ids": "node scripts/check-article-id.mjs",
     "check:production-drafts": "node scripts/check-production-drafts.mjs",
     "check:og-images": "node scripts/check-og-images.mjs",
+    "check:podcast": "node scripts/check-podcast-feed.mjs",
     "check:article-toc": "node scripts/check-article-toc.mjs",
     "check:link-cards": "node scripts/check-link-cards.mjs",
     "check:webkit": "pnpm build && playwright test --project=webkit-mobile",

@@ -28,6 +28,7 @@ const { title, description, image } = Astro.props;
 			<a href="/">Workbench</a>
 			<nav aria-label="Primary navigation">
 				<a href="/articles/">Articles</a>
+				<a href="/podcast/">Podcast</a>
 			</nav>
 		</header>
 		<main>
@@ -46,8 +47,9 @@ const { title, description, image } = Astro.props;
 		line-height: 1.6;
 	}
 	header, main { width: min(100% - 3rem, 44rem); margin-inline: auto; }
-	header { display: flex; justify-content: space-between; padding-block: 1.5rem; }
+	header { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
 	header > a { font-weight: 700; text-decoration: none; }
+	nav { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }
 	a { color: inherit; }
 	main { padding-block: 3rem 5rem; }
 	:global(h1) { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; }
