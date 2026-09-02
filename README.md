@@ -16,7 +16,7 @@ or with `pnpm --dir <app>`.
 Use fixed ports when running more than one app locally:
 
 ```sh
-pnpm --dir apps/formforth dev -- --host 127.0.0.1 --port 4321
+pnpm --dir apps/formforth exec astro dev --host 127.0.0.1 --port 4321
 pnpm --dir apps/workbench dev -- --host 127.0.0.1 --port 4322
 ```
 
@@ -31,7 +31,7 @@ command:
 
 ```sh
 pnpm --dir apps/formforth build
-pnpm --dir apps/formforth preview -- --host 127.0.0.1 --port 4321
+pnpm --dir apps/formforth exec astro preview --host 127.0.0.1 --port 4321
 
 pnpm --dir apps/workbench build
 pnpm --dir apps/workbench preview -- --host 127.0.0.1 --port 4322
@@ -43,6 +43,7 @@ Run the focused checks for the area you changed:
 
 ```sh
 git diff --check
+pnpm --dir apps/formforth check:preview-consumer
 pnpm --dir apps/formforth build
 pnpm --dir apps/workbench check:article-ids
 pnpm --dir apps/workbench check:article-toc
