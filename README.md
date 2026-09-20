@@ -82,5 +82,6 @@ Repository policies:
 Architecture decisions:
 
 - [Namespace and app boundaries](docs/decisions/0001-namespace-and-app-boundaries.md)
+- [Formforth favicon brand direction](docs/decisions/0002-formforth-favicon-brand-direction.md)
 
 Contributor procedure lives in [CONTRIBUTING.md](CONTRIBUTING.md).
