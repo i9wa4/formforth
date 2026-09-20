@@ -3,6 +3,18 @@
 FormForth is a private monorepo for the root FormForth site and related
 publishing surfaces.
 
+## Brand
+
+Formforth is the company name (and the planned name for a future corporation);
+Workbench is a Formforth product. This does not state that Formforth is already
+incorporated, and Formforth's activity is not limited to Workbench or a
+particular technology or profession.
+
+| Brand | English | Japanese |
+| --- | --- | --- |
+| Formforth | Shape what matters. Move it forward. | 大切なことをかたちにして、その先へ |
+| Workbench | A place to tinker. Room to wander. | 試すことも寄り道もできる場所 |
+
 ## Apps
 
 - `apps/formforth`: the root FormForth site for `formforth.com`.
