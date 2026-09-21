@@ -1,16 +1,23 @@
-name: Deploy Formforth
+name: Validate Formforth
 
 on:
+  pull_request:
+    paths:
+      - apps/formforth/**
+      - .github/workflows/deploy.yml
   push:
     branches:
       - main
+    paths:
+      - apps/formforth/**
+      - .github/workflows/deploy.yml
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
-    name: Build and deploy
+  validate:
+    name: Build and validate
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -33,13 +40,8 @@ jobs:
       - name: Install dependencies
         run: pnpm --dir apps/formforth install --frozen-lockfile
 
+      - name: Check preview consumer
+        run: pnpm --dir apps/formforth check:preview-consumer
+
       - name: Build static site
         run: pnpm --dir apps/formforth build
-
-      - name: Deploy Workers Static Assets
-        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: apps/formforth
-          command: deploy
