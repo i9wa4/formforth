@@ -8,6 +8,11 @@ const width = 1200;
 const height = 630;
 const articlesRoot = resolve(process.env.OG_ARTICLES_ROOT ?? 'src/content/articles');
 const outputRoot = resolve(process.env.OG_OUTPUT_ROOT ?? 'dist/og');
+const ogFontFiles = [
+	resolve('src/assets/fonts/DejaVuSerif-Regular.ttf'),
+	resolve('src/assets/fonts/DejaVuSerif-Bold.ttf'),
+];
+const ogFontFamily = 'DejaVu Serif';
 
 async function articleSourceFiles(directory = articlesRoot) {
 	const entries = await readdir(directory, { withFileTypes: true });
@@ -43,7 +48,7 @@ function svg({ title, description }) {
 	const titleText = titleLines.map((line, index) => `<text x="92" y="${210 + index * 78}" class="title">${escapeXml(line)}</text>`).join('');
 	const descriptionY = 260 + titleLines.length * 78;
 	const descriptionText = descriptionLines.map((line, index) => `<text x="96" y="${descriptionY + index * 38}" class="description">${escapeXml(line)}</text>`).join('');
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>.brand{font:600 28px serif;letter-spacing:4px}.title{font:700 64px serif}.description{font:400 28px serif}.rule{stroke:#53645e;stroke-width:3}</style><rect width="1200" height="630" fill="#faf8f2"/><rect x="0" width="28" height="630" fill="#53645e"/><text x="96" y="108" class="brand" fill="#53645e">WORKBENCH</text><line x1="96" y1="140" x2="1104" y2="140" class="rule"/>${titleText}${descriptionText}<text x="96" y="566" class="brand" fill="#53645e">workbench.formforth.com</text></svg>`;
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><style>.brand{font:600 28px '${ogFontFamily}';letter-spacing:4px}.title{font:700 64px '${ogFontFamily}'}.description{font:400 28px '${ogFontFamily}'}.rule{stroke:#53645e;stroke-width:3}</style><rect width="1200" height="630" fill="#faf8f2"/><rect x="0" width="28" height="630" fill="#53645e"/><text x="96" y="108" class="brand" fill="#53645e">WORKBENCH</text><line x1="96" y1="140" x2="1104" y2="140" class="rule"/>${titleText}${descriptionText}<text x="96" y="566" class="brand" fill="#53645e">workbench.formforth.com</text></svg>`;
 }
 
 const articles = await Promise.all((await articleSourceFiles()).map(async (path) => {
@@ -62,7 +67,13 @@ await mkdir(outputRoot, { recursive: true });
 for (const { file, id, metadata } of articles) {
 	if (metadata.draft) continue;
 	const { title, description } = metadata;
-	const png = new Resvg(svg({ title, description }), { font: { loadSystemFonts: true, defaultFontFamily: 'serif' } }).render().asPng();
+	const png = new Resvg(svg({ title, description }), {
+		font: {
+			fontFiles: ogFontFiles,
+			loadSystemFonts: false,
+			defaultFontFamily: ogFontFamily,
+		},
+	}).render().asPng();
 	if (png.length === 0) throw new Error(`OG image renderer produced an empty PNG: ${file}`);
 	await writeFile(resolve(outputRoot, `${id}.png`), png);
 }

@@ -10,6 +10,19 @@ const draftId = '2026-08-29-draft-workbench-note';
 const outputRoot = resolve('dist');
 const pngPath = resolve(outputRoot, 'og', `${publishedId}.png`);
 const articlePath = resolve(outputRoot, 'articles', publishedId, 'index.html');
+const generatorPath = resolve('scripts/generate-og-images.mjs');
+const ogFontPaths = [
+	resolve('src/assets/fonts/DejaVuSerif-Regular.ttf'),
+	resolve('src/assets/fonts/DejaVuSerif-Bold.ttf'),
+];
+
+const generatorSource = readFileSync(generatorPath, 'utf8');
+assert.match(generatorSource, /fontFiles:\s*ogFontFiles/, 'OG rendering must load repository-controlled font files.');
+assert.match(generatorSource, /loadSystemFonts:\s*false/, 'OG rendering must not discover host system fonts.');
+for (const fontPath of ogFontPaths) {
+	assert.equal(existsSync(fontPath), true, `Required repository font is missing: ${fontPath}`);
+	assert.deepEqual([...readFileSync(fontPath).subarray(0, 4)], [0, 1, 0, 0], `Repository font is not a TrueType font: ${fontPath}`);
+}
 
 execFileSync('pnpm', ['build'], { stdio: 'inherit' });
 
