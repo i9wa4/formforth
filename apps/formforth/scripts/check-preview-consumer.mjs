@@ -10,6 +10,9 @@ const origin = `http://${host}:${port}`;
 const startupTimeoutMs = 20_000;
 const astroBin = resolve('node_modules/astro/bin/astro.mjs');
 const realAstroBin = realpathSync(astroBin);
+const escapedAstroBinPaths = [astroBin, realAstroBin]
+	.map((path) => path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+	.join('|');
 const signalReadyLine = 'FORMFORTH_PREVIEW_CHECK_SIGNAL_READY';
 const mode = process.env.FORMFORTH_PREVIEW_CHECK_MODE ?? 'check';
 const activeServer = {
@@ -120,7 +123,7 @@ function assertOwnedAstroListener() {
 		const command = commandLine(pid);
 		assert.match(
 			command,
-			new RegExp(`${realAstroBin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`),
+			new RegExp(`(?:${escapedAstroBinPaths})\\b`),
 			`Listener PID ${pid} is not the Astro dev server started by this check: ${command}`,
 		);
 	}
