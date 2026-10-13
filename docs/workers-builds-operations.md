@@ -7,6 +7,10 @@
 本番先は利用者が確認した Cloudflare アカウントだが、アカウント識別子や
 認証情報はここに記載しない。
 
+2026-10-14 に追加した既存 Workers Builds 設定の manifest と、読み取り中心の
+照合手順は [Workers Builds のリポジトリ管理](workers-builds-repo-config.md) を参照。
+以下の 2026-10-04 時点の実測記録は、その後の Cloudflare 設定を証明しない。
+
 ## 現在の公開経路
 
 3 つのアプリは、コミット
@@ -95,9 +99,13 @@ Linux の `/proc/<pid>/cmdline` を参照して失敗した。
 | レビュー | この文書と公開証跡は作業者が記録した。 | Guardian/critic のレビューと指摘の解消。 |
 
 [Cloudflare の Builds API 手順](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/)
-では、初回の GitHub App 認可を Dashboard で行い、API 設定には
+では、GitHub App の初回認可を Dashboard で行い、API 設定には
 Workers Builds Configuration Edit と Workers Scripts Read を持つ
 user-scoped token が必要とされる。
+既存接続を利用できる Worker に新たな初回認可は不要。
+2026-10-13 の `daikimawatari` の build は repository の clone 後に
+`pnpm install` で失敗しており、その時点では Git 接続が機能していた。
+現在の接続状態と `formforth`、`workbench` の接続状態は未確認。
 [Builds の設定資料](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 にある自動生成 build token の権限は Workers Scripts、KV、R2、
 全ゾーンの Workers Routes などに及ぶ。これを無条件には採用しない。
@@ -107,13 +115,15 @@ Wrangler の OAuth 資格情報を取り出して API 呼び出しに転用し�
 
 ## 残る設定と完了条件
 
-1. Cloudflare Workers and Pages GitHub App の実際の権限を確認し、
-   必要性を判断したうえで対象リポジトリを `i9wa4/formforth` に限定して
-   Git 接続する。権限が受け入れられない場合は、別の公開方式を選ぶ。
-2. 3 つの既存 Worker ごとに Workers Builds の `main`、アプリの
-   root directory、build `pnpm install --frozen-lockfile && pnpm build`、
-   deploy `pnpm run deploy`、Node 22、pnpm 11、watch path、
-   preview と token を設定して読み返す。これは**提案値**であり、
+1. 各既存 Worker の Builds trigger と Git 接続を読み取りで確認し、
+   `i9wa4/formforth` への利用可能な接続は再利用する。接続がない、または
+   利用できない Worker に限り Cloudflare Workers and Pages GitHub App の
+   実際の権限を確認し、必要な認可を対象 repository に限定して行う。
+   権限が受け入れられない場合は、別の公開方式を選ぶ。
+2. 3 つの既存 Worker ごとに、[現在の manifest](../config/workers-builds.json)
+   に記載した `main`、アプリの root directory、build/deploy コマンド、
+   build variable、watch path を実際の Workers Builds 設定と照合する。
+   preview と token も別途読み返す。manifest は**提案値**であり、
    現在 Cloudflare に保存済みと確認した値ではない。
 3. 各 Worker で意図した commit の controlled build を 1 回実行し、
    build log、生成バージョン、active deployment、Custom Domain、

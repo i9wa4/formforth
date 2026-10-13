@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "cloudflare_account_id": null,
+  "repository": {
+    "provider_type": "github",
+    "provider_account_name": "i9wa4",
+    "repo_name": "formforth",
+    "provider_account_id": null,
+    "repo_id": null
+  },
+  "workers": {
+    "formforth": {
+      "repo_connection_uuid": null,
+      "root_directory": "/apps/formforth",
+      "build_command": "pnpm --version && pnpm install --frozen-lockfile && pnpm run build",
+      "deploy_command": "npx wrangler deploy",
+      "branch_includes": ["main"],
+      "branch_excludes": [],
+      "path_includes": ["apps/formforth/*"],
+      "path_excludes": [],
+      "build_variables": {
+        "PNPM_VERSION": "11",
+        "SKIP_DEPENDENCY_INSTALL": "1"
+      }
+    },
+    "workbench": {
+      "repo_connection_uuid": null,
+      "root_directory": "/apps/workbench",
+      "build_command": "pnpm --version && pnpm install --frozen-lockfile && pnpm run build",
+      "deploy_command": "npx wrangler deploy",
+      "branch_includes": ["main"],
+      "branch_excludes": [],
+      "path_includes": ["apps/workbench/*"],
+      "path_excludes": [],
+      "build_variables": {
+        "PNPM_VERSION": "11",
+        "SKIP_DEPENDENCY_INSTALL": "1"
+      }
+    },
+    "daikimawatari": {
+      "repo_connection_uuid": null,
+      "root_directory": "/apps/daikimawatari",
+      "build_command": "pnpm --version && pnpm install --frozen-lockfile && pnpm run build",
+      "deploy_command": "npx wrangler deploy",
+      "branch_includes": ["main"],
+      "branch_excludes": [],
+      "path_includes": ["apps/daikimawatari/*"],
+      "path_excludes": [],
+      "build_variables": {
+        "PNPM_VERSION": "11",
+        "SKIP_DEPENDENCY_INSTALL": "1"
+      }
+    }
+  }
+}
