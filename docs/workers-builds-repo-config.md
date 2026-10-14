@@ -45,6 +45,40 @@ build token の権限と保管は Dashboard 側で別途確認する。
 `pnpm install` で失敗したため、その時点では Git 接続が機能していた。
 現在の接続状態と他の 2 Worker の接続状態は未確認である。
 
+## 確認済みの自動インストール失敗
+
+利用者が示した過去の build log では、`daikimawatari` は 2026-10-13
+14:04:21 に初期化され、clone 後に pnpm 10.11.1 と Node 24.18.0 が
+検出された。Cloudflare の自動 `pnpm install --frozen-lockfile` は
+`ERROR packages field missing or empty` で停止し、build/deploy
+コマンドには到達していない。検出された pnpm の版だけでは、そのエラーを
+出した実行バイナリの版までは確定しない。
+
+別途示された `formforth` の Build #60939250（commit `10748e8`）も
+clone 後の自動インストールで同じエラーになった。この履歴に
+示された保存値は root `/apps/formforth`、build command なし、deploy
+command `npx wrangler preview`、build variable なしである。
+`npx wrangler preview` は自動インストール失敗の原因ではない。ただし、
+production trigger の deploy command として適切かは、保存済み trigger
+を読み取り、後続の設定差分として別に確認する。これらは**過去の build
+時点の値**であり、現在の保存値を証明しない。
+
+各アプリには独立した `package.json` と `pnpm-lock.yaml` があり、lockfile
+の importer は `.`。従来の `pnpm-workspace.yaml` は `allowBuilds` だけで
+`packages` を省略していた。[pnpm の既知事例](https://github.com/pnpm/pnpm/issues/9361)では
+古い実行バイナリでこの形から上記のエラーが報告されているため、3 アプリとも
+root package を `packages: ['.']` と
+明示する。`daikimawatari` と `formforth` は実際のエラーに対応する変更で、
+`workbench` は同じ構造への予防的な変更である。[現在の pnpm](https://pnpm.io/settings)は省略時も
+root package を選ぶため、この追加は package の範囲を広げない。
+Cloudflare の自動インストール抑止と明示的な install/build は manifest
+に宣言済みの**提案値**で、Cloudflare へはまだ反映していない。
+
+PR #73 の commit `3cb2f229ed989c7c9f280b54f602af12e4c10646` に
+紐付く 3 Worker の failed Build 通知はあるが、それぞれの詳細 log と
+保存済み設定は未取得である。過去の 2 件から、この 3 件や `workbench`
+の失敗原因まで断定しない。
+
 ## 読み取りと計画
 
 ローカルの構造チェックには Cloudflare 認証情報が要らない。
@@ -54,9 +88,13 @@ node scripts/workers-builds-config.mjs validate
 node --test scripts/workers-builds-config.test.mjs
 ```
 
-Cloudflare 設定の読み取りには、対象アカウント ID と、Workers Builds
-設定の読み取りおよび Workers Scripts の読み取りができる user-scoped API token
-を環境変数で与える。必要な権限名は実際の Cloudflare UI/API に照らして確認する。
+Cloudflare 設定の読み取りには、対象アカウント ID と、
+`Workers CI Read` および `Workers Scripts Read` を持つ
+**user-scoped** API token を環境変数で与える。Cloudflare の Builds API は
+account-scoped token を受け付けない。既存 Wrangler OAuth token による
+Workers Scripts 一覧は成功したが、3 Worker の Builds trigger 一覧は
+いずれも HTTP 403 で読み取れなかった。新しい token で GET だけを行い、
+対象アカウントと Worker tag の対応を確認してから先へ進む。
 API token やその他の認証情報は、コマンド履歴、issue、ログ、リポジトリへ
 記録しない。上記の識別子はレビュー後に manifest へ記録する。
 
@@ -76,6 +114,15 @@ build variable 一覧は、API の `result_info` が 1 ページで件数が一�
 完全とみなす。メタデータがない、矛盾する、または複数ページを示す場合は停止する。
 Cloudflare の資料はページ取得方法を示しておらず、例の件数にも不整合があるため、
 その場合は API/UI の実データを確認してから別途対応する。
+
+まず GET で各 Worker の tag、production/preview trigger、全 build
+variable、対象 commit の build record/log を読み、現在の保存値と
+過去の build 時点の値を分ける。固定 ID を独立確認して manifest に
+記録した後、上記の CLI `plan` を実行する。`formforth` の過去の
+build/deploy command と manifest の提案値との差も、ここで原因・影響を
+確認する。`plan` の差分を見ずに apply しない。対象 SHA の 3 件の失敗は
+正確な full commit hash で build record を照合し、別 commit の履歴を
+同じ原因として扱わない。
 
 ## 反映前の確認
 

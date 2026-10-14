@@ -11,6 +11,13 @@
 照合手順は [Workers Builds のリポジトリ管理](workers-builds-repo-config.md) を参照。
 以下の 2026-10-04 時点の実測記録は、その後の Cloudflare 設定を証明しない。
 
+2026-10-13 の `daikimawatari` と、別途示された `formforth` の過去の
+Workers Build は、clone 後の自動 pnpm install 中に
+`ERROR packages field missing or empty` で失敗した。各アプリの
+`pnpm-workspace.yaml` に root package を明示する修正候補、個々の
+build の証拠、PR #73 の failed 通知との区別は上記の文書に記録した。
+これらの失敗を成功した自動公開として扱わない。
+
 ## 現在の公開経路
 
 3 つのアプリは、コミット
@@ -109,9 +116,11 @@ user-scoped token が必要とされる。
 [Builds の設定資料](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 にある自動生成 build token の権限は Workers Scripts、KV、R2、
 全ゾーンの Workers Routes などに及ぶ。これを無条件には採用しない。
-現在の作業環境には認証済み Dashboard を操作する手段がなく、
+2026-10-04 の作業では認証済み Dashboard を操作する手段がなく、
 以前の GitHub installation API の読み取りは HTTP 401 だった。
-Wrangler の OAuth 資格情報を取り出して API 呼び出しに転用していない。
+2026-10-14 には既存 Wrangler OAuth 認証を使った GET で Workers Scripts
+一覧を確認したが、3 Worker の Builds trigger 一覧はすべて HTTP 403
+だった。Cloudflare 設定への書き込み、build の再実行、deploy はしていない。
 
 ## 残る設定と完了条件
 
