@@ -79,6 +79,24 @@ PR #73 の commit `3cb2f229ed989c7c9f280b54f602af12e4c10646` に
 保存済み設定は未取得である。過去の 2 件から、この 3 件や `workbench`
 の失敗原因まで断定しない。
 
+## PR head の Workbench Build と preview 設定
+
+PR #73 の head `042d88a681e71e42c68a5fd0da0e43d3a9747c88` に対する
+2026-10-15 の Workbench Build `db34fd62-fef1-43ac-b93c-7fae221aa431` は、
+build command が `None`、deploy command が `npx wrangler preview` の状態で
+実行され、`apps/workbench/dist` がないため失敗した。この build では
+Workbench の `pnpm run build` が実行されていない。
+
+別途示された Settings > Builds > Previews Base の画面では、preview branches の
+build command が `pnpm run build` と表示された。画面の表示値と上記 build が
+使用した設定が食い違う理由は未確認である。build 詳細で選択された trigger と
+branch の対象範囲、設定画面を再読み込みした後の保存値を照合する。
+`npx wrangler preview` や PR の Preview 通知だけを根拠に、次の PR branch push が
+production deployment に影響しないとは判断しない。
+選択された trigger、branch の対象範囲、設定画面を再読み込みした後の保存値、
+および Preview/PR 実行が production deployment に影響しないことの4点を
+すべて確認できるまでは、次の PR branch push を承認・実行しない。
+
 ## 読み取りと計画
 
 ローカルの構造チェックには Cloudflare 認証情報が要らない。
