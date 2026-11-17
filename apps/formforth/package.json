@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check:profile": "node scripts/check-profile-page.mjs",
     "check:preview-consumer": "node scripts/check-preview-consumer.mjs",
     "preview": "astro preview",
     "dev:wrangler": "wrangler dev --local",

@@ -45,3 +45,6 @@ jobs:
 
       - name: Build static site
         run: pnpm --dir apps/formforth build
+
+      - name: Check profile page
+        run: pnpm --dir apps/formforth check:profile

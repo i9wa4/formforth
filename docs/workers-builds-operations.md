@@ -1,13 +1,20 @@
 # FormForth の本番公開と Workers Builds
 
-最終確認: 2026-10-04 16:08 JST
+本番の最終確認: 2026-10-04 16:08 JST
 
 この文書は、リポジトリの設定と、2026-10-04 に実測した本番状態を記録する。
 公開済みの状態と、Workers Builds への移行で残っている設定を分ける。
 本番先は利用者が確認した Cloudflare アカウントだが、アカウント識別子や
 認証情報はここに記載しない。
 
-## 現在の公開経路
+2026-11-11 のリポジトリ変更では、個人プロフィールをルートサイトの
+`/daikimawatari` に移し、専用アプリを廃止する。この文書の
+`daikimawatari.formforth.com` と3つの Worker に関する値は
+2026-10-04 に観測した**履歴**であり、新URLでの本番公開を示さない。
+旧サブドメインと Worker の Cloudflare 側の停止・削除、DNS の整理、
+新URLの公開確認は別途承認と実施が必要。リダイレクトは作成しない。
+
+## 2026-10-04 に確認した公開経路
 
 3 つのアプリは、コミット
 `0bcd0a22f61181601f94b7698cf6fa2786ebdf39` のクリーンな `main`
@@ -39,9 +46,9 @@ flowchart LR
 ```
 
 上の手動操作は今回の公開方法を示す。継続的な自動デプロイ設定を示すものではない。
-リポジトリにある GitHub Actions は、Root の build と preview-consumer、
+2026-10-04 時点の GitHub Actions は、Root の build と preview-consumer、
 Workbench の WebKit、Daiki の build とページ契約を検証する。
-現在の各 workflow に本番デプロイ手順はない。
+当時の各 workflow に本番デプロイ手順はない。
 Cloudflare 側に別の書き込み経路がないことまでは、この確認では証明していない。
 
 ## 公開後の検証
@@ -81,7 +88,7 @@ Linux の `/proc/<pid>/cmdline` を参照して失敗した。
 そのチェックを通過したとは記録せず、Root の production build、
 稼働バージョン、公開 HTML の一致を別に確認した。
 
-## 自動公開の設定状況
+## 2026-10-04 時点の自動公開の設定状況
 
 | 項目 | 2026-10-04 時点で確認できたこと | 未確認・未完了 |
 | --- | --- | --- |
@@ -101,34 +108,48 @@ user-scoped token が必要とされる。
 [Builds の設定資料](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 にある自動生成 build token の権限は Workers Scripts、KV、R2、
 全ゾーンの Workers Routes などに及ぶ。これを無条件には採用しない。
-現在の作業環境には認証済み Dashboard を操作する手段がなく、
+当時の作業環境には認証済み Dashboard を操作する手段がなく、
 以前の GitHub installation API の読み取りは HTTP 401 だった。
 Wrangler の OAuth 資格情報を取り出して API 呼び出しに転用していない。
 
-## 残る設定と完了条件
+## 移設後の公開目標と残る操作
 
-1. Cloudflare Workers and Pages GitHub App の実際の権限を確認し、
-   必要性を判断したうえで対象リポジトリを `i9wa4/formforth` に限定して
-   Git 接続する。権限が受け入れられない場合は、別の公開方式を選ぶ。
-2. 3 つの既存 Worker ごとに Workers Builds の `main`、アプリの
-   root directory、build `pnpm install --frozen-lockfile && pnpm build`、
-   deploy `pnpm run deploy`、Node 22、pnpm 11、watch path、
-   preview と token を設定して読み返す。これは**提案値**であり、
-   現在 Cloudflare に保存済みと確認した値ではない。
-3. 各 Worker で意図した commit の controlled build を 1 回実行し、
-   build log、生成バージョン、active deployment、Custom Domain、
-   公開 DNS・証明書・HTTPS・内容を照合する。Dashboard 内の
-   DNS・Domains & Routes・Edge Certificates も読み返す。
-4. 切替中と切替後の本番書き込み元を一つに保つため、手動公開を止める時点、
-   担当者、ロールバックするバージョンと手順を記録して検証する。
-   Guardian/critic のレビューで残る指摘を解消する。
+2026-10-04 に記録した「3 Worker を設定・検証する」手順は、
+個人プロフィールの移設によって**失効**した。現行リポジトリの公開目標は
+次の 2 Worker である。これはコード上の目標であり、本番に反映済みという
+意味ではない。
 
-この手順は未完了の設定を示すもので、Connect や Save and Deploy の
-実行承認を意味しない。現時点で 3 ホストの公開は確認済みだが、
-Workers Builds・アカウント内設定・単一書き込み元・ロールバック・レビューの
-受け入れは未完了。**元のチェックリスト: FAIL**。
+| Worker | アプリと公開先 | 担当するページ |
+| --- | --- | --- |
+| `formforth` | `apps/formforth` → `formforth.com` | ルートと `/daikimawatari` |
+| `workbench` | `apps/workbench` → `workbench.formforth.com` | Workbench |
 
-## リポジトリ内の根拠
+1. 2 Worker の保存済み Builds 設定、選択 trigger、失敗中の Build の
+   最初のエラーを読み取り専用で確認する。#72 / PR #73 の3 Worker 前提の
+   設定案は、この2 Worker 構成と整合させるまで反映・マージしない。
+   GitHub App の権限、API token と build token の用途も確認する。
+2. 承認された完全な commit SHA について、`formforth` の build と
+   deployment、active version、`formforth.com/` と
+   `formforth.com/daikimawatari` の HTTPS・内容を照合する。
+   `workbench` は別の Worker として設定・公開状態を確認する。
+3. 旧 `daikimawatari` Worker、Custom Domain、DNS レコードの現状と
+   影響を読み取り、停止・削除の対象を個別に承認してから整理する。
+   旧 URL からのリダイレクトは作成しない。
+4. 本番の書き込み元、手動公開を止める時点、担当者、ロールバック先と手順を
+   定めて検証し、Guardian/critic のレビュー指摘を解消する。
+
+Cloudflare の設定保存、Build 再実行、デプロイ、旧 Worker・ドメイン・DNS の
+停止や削除には、それぞれ対象、完全な SHA、差分と本番影響を示した別途承認が
+必要である。2026-10-04 に3ホストの公開を確認した事実は上記のとおりだが、
+新 URL の本番公開、旧サブドメインの廃止、2 Worker 構成の受け入れは未確認。
+**移設後の運用チェックリスト: FAIL**。
+
+## 2026-10-04 時点のリポジトリ内の根拠
+
+以下の `daikimawatari` 専用 workflow と Worker 設定は今回の移設で
+現行ツリーから削除した。履歴の確認には
+[`076257b` 時点のツリー](https://github.com/i9wa4/formforth/tree/076257b00fe8ed70db0b1cfce1adf3a6db2140e6)
+を使う。
 
 - `.github/workflows/deploy.yml`、`.github/workflows/workbench-webkit.yml`、
   `.github/workflows/daikimawatari-build.yml`

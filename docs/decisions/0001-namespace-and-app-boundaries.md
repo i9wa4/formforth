@@ -7,14 +7,15 @@ Accepted for the current bootstrap phase.
 ## Context
 
 FormForth is the umbrella namespace for long-lived public work that may grow
-from a personal project into a company. The repository currently contains three
+from a personal project into a company. The repository currently contains two
 Astro apps:
 
 - `apps/formforth`: the root FormForth site for `formforth.com`
 - `apps/workbench`: the Workbench publishing surface for
   `workbench.formforth.com`
-- `apps/daikimawatari`: the personal profile surface for
-  `daikimawatari.formforth.com`
+
+The personal profile is a route under `apps/formforth` at
+`formforth.com/daikimawatari`. It previously had a separate app and subdomain.
 
 Issue #1 also sketches future surfaces such as a personal site, resume, slides,
 membership, billing, and syndication. Those are intentionally not all present in
@@ -22,19 +23,19 @@ the repository yet.
 
 ## Decision
 
-Use `formforth.com` as the root namespace and keep each public surface in an
-app-specific directory under `apps/`.
+Use `formforth.com` as the root namespace. Give separately deployed public
+surfaces their own app directory under `apps/`; routes sharing a deployment
+remain in the owning app.
 
 Current app ownership:
 
 - `apps/formforth` owns root brand and namespace pages for `formforth.com`.
 - `apps/workbench` owns Workbench article publishing and related content
   tooling for `workbench.formforth.com`.
-- `apps/daikimawatari` owns the minimal personal profile surface for
-  `daikimawatari.formforth.com`.
-- Future public surfaces should get their own app directory when they need a
-  distinct route boundary, build pipeline, deployment target, or ownership
-  model.
+- `apps/formforth` also owns the minimal personal profile route at
+  `formforth.com/daikimawatari`.
+- Future public surfaces should get their own app directory when they need an
+  independent build pipeline, deployment target, or ownership model.
 
 Shared repository docs belong under `docs/`. App-specific authoring,
 validation, and operational notes belong in the relevant app directory.

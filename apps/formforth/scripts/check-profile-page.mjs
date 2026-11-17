@@ -1,12 +1,13 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
-const html = readFileSync(join('dist', 'index.html'), 'utf8');
+const html = readFileSync(join('dist', 'daikimawatari', 'index.html'), 'utf8');
+const rootHtml = readFileSync(join('dist', 'index.html'), 'utf8');
 const title = 'Daiki Mawatari';
 const description =
 	'Daiki Mawatari の公開プロフィール。FormForth の個人向け公開面です。';
-const canonicalUrl = 'https://daikimawatari.formforth.com/';
+const canonicalUrl = 'https://formforth.com/daikimawatari';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -69,14 +70,17 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="ja"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 expectMeta('name', 'description', description);
-assert.equal(html.includes('href="/favicon.svg"'), true);
+assert.equal(html.includes('href="/daikimawatari/favicon.svg"'), true);
+assert.equal(existsSync(join('dist', 'daikimawatari', 'favicon.svg')), true);
+assert.equal(rootHtml.includes('href="/daikimawatari/"'), true);
+assert.equal(html.includes(`<link rel="canonical" href="${canonicalUrl}"`), true);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
 expectMeta('property', 'og:type', 'website');
 expectMeta('property', 'og:title', title);
 expectMeta('property', 'og:description', description);
 expectMeta('property', 'og:url', canonicalUrl);
 expectProfileLink({ href: 'https://github.com/i9wa4', text: 'GitHub' });
-expectProfileLink({ href: 'https://zenn.dev/uma002', text: 'Zenn' });
+expectProfileLink({ href: 'https://zenn.dev/i9wa4', text: 'Zenn' });
 assert.equal(html.includes('href="/resume/'), false);
 assert.equal(html.includes('href="/slides/'), false);
 assert.match(
