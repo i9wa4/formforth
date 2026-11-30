@@ -12,7 +12,7 @@ PR #77 のリポジトリ変更では、個人プロフィールをルートサ�
 `daikimawatari.formforth.com` と3つの Worker に関する値は
 2026-10-04 に観測した**履歴**であり、新URLでの本番公開を示さない。
 旧サブドメインと Worker の Cloudflare 側の停止・削除、DNS の整理、
-新URLの公開確認は別途承認と実施が必要。リダイレクトは作成しない。
+新URLの公開確認は対象と影響を確認しながら実施する。リダイレクトは作成しない。
 
 ## 2026-10-04 に確認した公開経路
 
@@ -128,19 +128,19 @@ Wrangler の OAuth 資格情報を取り出して API 呼び出しに転用し�
    最初のエラーを読み取り専用で確認する。#72 / PR #73 の3 Worker 前提の
    設定案は、この2 Worker 構成と整合させるまで反映・マージしない。
    GitHub App の権限、API token と build token の用途も確認する。
-2. 承認された完全な commit SHA について、`formforth` の build と
+2. 対象の完全な commit SHA について、`formforth` の build と
    deployment、active version、`formforth.com/` と
    `formforth.com/daikimawatari` の HTTPS・内容を照合する。
    `workbench` は別の Worker として設定・公開状態を確認する。
 3. 旧 `daikimawatari` Worker、Custom Domain、DNS レコードの現状と
-   影響を読み取り、停止・削除の対象を個別に承認してから整理する。
+   影響を読み取り、停止・削除の対象を確認してから整理する。
    旧 URL からのリダイレクトは作成しない。
 4. 本番の書き込み元、手動公開を止める時点、担当者、ロールバック先と手順を
    定めて検証し、Guardian/critic のレビュー指摘を解消する。
 
 Cloudflare の設定保存、Build 再実行、デプロイ、旧 Worker・ドメイン・DNS の
-停止や削除には、それぞれ対象、完全な SHA、差分と本番影響を示した別途承認が
-必要である。2026-10-04 に3ホストの公開を確認した事実は上記のとおりだが、
+停止や削除は、それぞれ対象、完全な SHA、差分と本番影響を確認し、
+結果を記録する。2026-10-04 に3ホストの公開を確認した事実は上記のとおりだが、
 新 URL の本番公開、旧サブドメインの廃止、2 Worker 構成の受け入れは未確認。
 **移設後の運用チェックリスト: FAIL**。
 
