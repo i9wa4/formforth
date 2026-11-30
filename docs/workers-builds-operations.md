@@ -130,7 +130,7 @@ Wrangler の OAuth 資格情報を取り出して API 呼び出しに転用し�
    GitHub App の権限、API token と build token の用途も確認する。
 2. 対象の完全な commit SHA について、`formforth` の build と
    deployment、active version、`formforth.com/` と
-   `formforth.com/daikimawatari` の HTTPS・内容を照合する。
+   `formforth.com/daikimawatari/` の HTTPS・内容を照合する。
    `workbench` は別の Worker として設定・公開状態を確認する。
 3. 旧 `daikimawatari` Worker、Custom Domain、DNS レコードの現状と
    影響を読み取り、停止・削除の対象を確認してから整理する。

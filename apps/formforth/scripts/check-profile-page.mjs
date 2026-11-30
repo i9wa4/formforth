@@ -7,7 +7,7 @@ const rootHtml = readFileSync(join('dist', 'index.html'), 'utf8');
 const title = 'Daiki Mawatari';
 const description =
 	'Daiki Mawatari の公開プロフィール。FormForth の個人向け公開面です。';
-const canonicalUrl = 'https://formforth.com/daikimawatari';
+const canonicalUrl = 'https://formforth.com/daikimawatari/';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
