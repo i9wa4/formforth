@@ -151,6 +151,12 @@ GitHub Actions は検証を担当する。ほかの書き込み経路の有無�
 Guardian の P1 指摘への再受け入れ、2 Worker の同一 SHA の本番公開確認、
 旧 Worker と Custom Domain・DNS の影響確認、token 参照の整理と廃止、
 Dashboard の DNS・Domains & Routes・証明書状態とロールバック手順の確認。
+PR #77 の新経路と PR #83 の2 Worker 設定について、同一 SHA の本番稼働を
+受け入れた後、旧 `daikimawatari` 専用 Builds の production・Preview
+trigger UUID と build token の参照先を読み取る。対象を特定して旧 Daiki 専用
+Builds trigger だけを接続解除し、trigger の不在と新旧の公開経路を再確認する。
+この段階では稼働中の旧 Worker・ホスト名と共有 Git 接続を保持する。
+旧 token は依存先を再読して参照解消を確認してから廃止する。
 公開 DNS と TLS の直近の詳細証跡は上記 2026-10-04 の履歴であり、
 12 月 1 日に再検証していない。**切替の受け入れ: FAIL**。
 
