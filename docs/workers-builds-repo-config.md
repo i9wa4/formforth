@@ -198,6 +198,9 @@ node scripts/workers-builds-config.mjs apply \
 ```
 
 `apply` は承認文字列と現在状態・希望設定を照合し、書き込む直前に再取得する。
+承認文字列は保持対象の状態にも結び付く。再取得後に状態が変わっていれば
+PATCH 前に停止する。ただし API に ETag/CAS がないため、再取得後から
+PATCH までの同時変更は完全には防げない。
 変更があれば既存 production trigger と宣言した variable だけを PATCH し、
 再取得して、保持される trigger/変数を含む承認済みの期待状態と照合する。
 書き込み後に API エラーや照合失敗が起きた場合は、GET だけの再取得を

@@ -190,6 +190,7 @@ export function buildPlan(name, manifest, scripts, triggers, variables, account 
       });
     }
   }
+  const currentStateHash = digest(normalizeState(tag, trigger, others, variables));
   const fingerprint = digest({
     worker: name,
     desired: wanted,
@@ -201,6 +202,7 @@ export function buildPlan(name, manifest, scripts, triggers, variables, account 
       .map((field) => [field, trigger[field]])),
     others,
     variables,
+    current_state_hash: currentStateHash,
   });
   return {
     worker: name, trigger_uuid: trigger.trigger_uuid, fingerprint,
@@ -218,7 +220,7 @@ export function buildPlan(name, manifest, scripts, triggers, variables, account 
     preview_trigger_count: others.length,
     expected_post_write_hash: digest(normalizeState(tag, { ...trigger, ...triggerPatch }, others,
       { ...variables, ...variablePatch })),
-    current_state_hash: digest(normalizeState(tag, trigger, others, variables)),
+    current_state_hash: currentStateHash,
   };
 }
 

@@ -99,6 +99,17 @@ test('the plan hash changes when desired settings change', () => {
   assert.notEqual(first.fingerprint, second.fingerprint);
 });
 
+test('approval fingerprint binds retained trigger fields but ignores timestamps', () => {
+  const initial = buildPlan('formforth', boundManifest, scripts,
+    [{ ...production, trigger_name: 'original', modified_on: 'old' }], variables, 'test-account');
+  const changed = buildPlan('formforth', boundManifest, scripts,
+    [{ ...production, trigger_name: 'changed', modified_on: 'old' }], variables, 'test-account');
+  const timestampOnly = buildPlan('formforth', boundManifest, scripts,
+    [{ ...production, trigger_name: 'original', modified_on: 'new' }], variables, 'test-account');
+  assert.notEqual(initial.fingerprint, changed.fingerprint);
+  assert.equal(initial.fingerprint, timestampOnly.fingerprint);
+});
+
 const cliEnv = { CLOUDFLARE_ACCOUNT_ID: 'test-account', CLOUDFLARE_API_TOKEN: 'test-token' };
 
 function requestFixture(initialTrigger = production, initialVariables = variables, initialOthers = []) {
@@ -182,6 +193,17 @@ test('CLI rejects state drift before any PATCH', async () => {
   await assert.rejects(runCli(['apply', '--worker', 'formforth', '--plan-hash', plan.fingerprint,
     '--approve', `apply:formforth:${plan.fingerprint}`],
   { env: cliEnv, request, write: () => {}, manifest: boundManifest }), /state changed/);
+  assert.equal(fixture.calls.some(({ method }) => method === 'PATCH'), false);
+});
+
+test('retained trigger-name drift before first GET invalidates approval without PATCH', async () => {
+  const initial = { ...production, build_command: 'old build', trigger_name: 'original' };
+  const plan = buildPlan('formforth', boundManifest, scripts, [initial], variables, 'test-account');
+  const fixture = requestFixture({ ...initial, trigger_name: 'changed before first GET' });
+  await assert.rejects(runCli(['apply', '--worker', 'formforth', '--plan-hash', plan.fingerprint,
+    '--approve', `apply:formforth:${plan.fingerprint}`], {
+    env: cliEnv, request: fixture.request, write: () => {}, manifest: boundManifest,
+  }), /fingerprint mismatch/);
   assert.equal(fixture.calls.some(({ method }) => method === 'PATCH'), false);
 });
 
