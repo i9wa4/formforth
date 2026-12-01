@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "cloudflare_account_id": null,
+  "repository": {
+    "provider_type": "github",
+    "provider_account_name": "i9wa4",
+    "repo_name": "formforth",
+    "provider_account_id": null,
+    "repo_id": null
+  },
+  "workers": {
+    "formforth": {
+      "repo_connection_uuid": null,
+      "root_directory": "/apps/formforth",
+      "build_command": "pnpm run build",
+      "deploy_command": "npx wrangler deploy",
+      "branch_includes": ["main"],
+      "branch_excludes": [],
+      "path_includes": ["apps/formforth/*", "config/workers-builds.json", "scripts/workers-builds-config.mjs"],
+      "path_excludes": [],
+      "build_variables": {
+        "PNPM_VERSION": "12.9.0"
+      }
+    },
+    "workbench": {
+      "repo_connection_uuid": null,
+      "root_directory": "/apps/workbench",
+      "build_command": "pnpm run build",
+      "deploy_command": "npx wrangler deploy",
+      "branch_includes": ["main"],
+      "branch_excludes": [],
+      "path_includes": ["apps/workbench/*", "config/workers-builds.json", "scripts/workers-builds-config.mjs"],
+      "path_excludes": [],
+      "build_variables": {
+        "PNPM_VERSION": "12.9.0"
+      }
+    }
+  }
+}
