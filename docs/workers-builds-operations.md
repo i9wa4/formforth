@@ -1,8 +1,9 @@
 # FormForth の本番公開と Workers Builds
 
-本番の最終確認: 2026-10-04 16:08 JST
+本番の公開経路の最終確認: 2026-12-01 09:43 JST
 
 この文書は、リポジトリの設定と、2026-10-04 に実測した本番状態を記録する。
+直近の切替前の確認結果は「2026-12-01 の切替前確認」に追記する。
 公開済みの状態と、Workers Builds への移行で残っている設定を分ける。
 本番先は利用者が確認した Cloudflare アカウントだが、アカウント識別子や
 認証情報はここに記載しない。
@@ -111,6 +112,47 @@ user-scoped token が必要とされる。
 当時の作業環境には認証済み Dashboard を操作する手段がなく、
 以前の GitHub installation API の読み取りは HTTP 401 だった。
 Wrangler の OAuth 資格情報を取り出して API 呼び出しに転用していない。
+
+## 2026-12-01 の切替前確認
+
+09:43 JST に Cloudflare の稼働バージョンと公開応答、GitHub の
+[PR #77](https://github.com/i9wa4/formforth/pull/77) のチェックを確認した。
+この確認は本番切替の完了を示さない。
+
+| Worker | 本番で 100% 稼働するバージョン | 公開応答 |
+| --- | --- | --- |
+| `formforth` | `7948995c-2c52-47f7-a80f-f898c2955530` | `formforth.com/` は HTTP 200 |
+| `workbench` | `cdf51a90-7f8d-44cd-9ce4-a108f1bcb0e9` | `workbench.formforth.com/` は HTTP 200 |
+| `daikimawatari` | `a7e7e355-76ac-4421-9805-93a8b5ed7395` | `daikimawatari.formforth.com/` は HTTP 200。リダイレクトなし |
+
+PR #77 の head は `17240963e6dc63c48639281bb385cb2497a13754`。
+GitHub Actions と `formforth` の Cloudflare チェックは成功、
+`workbench` と `daikimawatari` の Cloudflare チェックは失敗している。
+同じ SHA の `formforth` Preview は Build API の commit hash と一致し、
+`/` と `/daikimawatari/` の HTTP 200、後者の canonical URL と
+`og:url` の末尾スラッシュを確認した。本番の新 URL は未確認。
+
+`formforth` と `workbench` の production Builds 設定には新しい build token と
+`PNPM_VERSION=12.9.0` を保存済み。`workbench` の別 SHA の手動 Preview は
+build と deploy に成功したが、Build API の commit hash が空で、PR #77 の
+同一 SHA の成功証跡にはならない。旧 `daikimawatari` Worker の production
+trigger と自動 build は有効なまま。3 Worker は同じ Git 接続を共有するため、
+接続全体の削除は対象にしない。旧 token は Preview 設定にも残っており、
+参照を解消するまで廃止しない。
+
+切替後の本番書き込み元は Workers Builds の production trigger に一本化する方針。
+GitHub Actions は検証を担当する。ほかの書き込み経路の有無を確認し、
+手動 Wrangler 公開は切替時の操作として明示的に記録する。
+旧 Worker の稼働バージョンを切替前の復旧先として保持し、
+新 URL の本番応答と稼働バージョンを確認してから旧経路を整理する。
+ロールバック操作と担当者の実地確認は未完了。
+
+**未完了の運用チェックリスト:** PR #77 の失敗チェックの解消、
+Guardian の P1 指摘への再受け入れ、2 Worker の同一 SHA の本番公開確認、
+旧 Worker と Custom Domain・DNS の影響確認、token 参照の整理と廃止、
+Dashboard の DNS・Domains & Routes・証明書状態とロールバック手順の確認。
+公開 DNS と TLS の直近の詳細証跡は上記 2026-10-04 の履歴であり、
+12 月 1 日に再検証していない。**切替の受け入れ: FAIL**。
 
 ## 移設後の公開目標と残る操作
 
