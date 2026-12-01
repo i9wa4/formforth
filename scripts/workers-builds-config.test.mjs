@@ -185,6 +185,25 @@ test('CLI rejects state drift before any PATCH', async () => {
   assert.equal(fixture.calls.some(({ method }) => method === 'PATCH'), false);
 });
 
+test('retained trigger-name drift before PATCH stops production apply', async () => {
+  const initialTrigger = { ...production, build_command: 'old build', trigger_name: 'original' };
+  const fixture = requestFixture(initialTrigger);
+  const plan = buildPlan('formforth', boundManifest, scripts, [initialTrigger], variables, 'test-account');
+  let triggerReads = 0;
+  const request = async (...args) => {
+    const result = await fixture.request(...args);
+    if (args[2] === 'GET' && args[3] === `/builds/workers/${tag}/triggers` && ++triggerReads === 2) {
+      return [{ ...result[0], trigger_name: 'changed concurrently' }];
+    }
+    return result;
+  };
+  await assert.rejects(runCli(['apply', '--worker', 'formforth', '--plan-hash', plan.fingerprint,
+    '--approve', `apply:formforth:${plan.fingerprint}`], {
+    env: cliEnv, request, write: () => {}, manifest: boundManifest,
+  }), /state changed since the reviewed plan; no PATCH sent/);
+  assert.equal(fixture.calls.some(({ method }) => method === 'PATCH'), false);
+});
+
 test('CLI rejects unsafe preview before any PATCH', async () => {
   const fixture = requestFixture();
   const request = async (...args) => {

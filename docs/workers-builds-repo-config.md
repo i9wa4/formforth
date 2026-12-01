@@ -198,7 +198,7 @@ node scripts/workers-builds-config.mjs apply \
 ```
 
 `apply` は承認文字列と現在状態・希望設定を照合し、書き込む直前に再取得する。
-変更があれば既存 production trigger と宣言した 2 variable だけを PATCH し、
+変更があれば既存 production trigger と宣言した variable だけを PATCH し、
 再取得して、保持される trigger/変数を含む承認済みの期待状態と照合する。
 書き込み後に API エラーや照合失敗が起きた場合は、GET だけの再取得を
 最善努力で行い、状態を部分的または不明として報告する。再試行せず、

@@ -370,7 +370,8 @@ export async function runCli(args, {
     // There is no documented ETag/CAS support. This second GET narrows the race window.
     const fresh = await readState(name, account, token, request);
     const refreshed = buildPlan(name, manifest, fresh.scripts, fresh.triggers, fresh.variables, account);
-    if (refreshed.fingerprint !== plan.fingerprint || refreshed.trigger_uuid !== plan.trigger_uuid) {
+    if (refreshed.fingerprint !== plan.fingerprint || refreshed.trigger_uuid !== plan.trigger_uuid ||
+        refreshed.current_state_hash !== plan.current_state_hash) {
       fail(`${name}: state changed since the reviewed plan; no PATCH sent`);
     }
     let issuedWrites = 0;
