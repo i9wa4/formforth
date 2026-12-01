@@ -12,13 +12,15 @@ boundManifest.cloudflare_account_id = 'test-account';
 boundManifest.repository.provider_account_id = 'account-123';
 boundManifest.repository.repo_id = 'repo-456';
 boundManifest.workers.formforth.repo_connection_uuid = 'connection-uuid';
+boundManifest.workers.formforth.verified_trigger_uuids = ['production-uuid'];
 const names = Object.fromEntries(Object.keys(manifest.workers).map((name) => [name, name]));
 const tag = 'worker-tag';
 const scripts = [{ id: 'formforth', tag }];
 const production = {
   trigger_uuid: 'production-uuid', external_script_id: tag, build_token_uuid: 'token-uuid',
   repo_connection: { ...boundManifest.repository, repo_connection_uuid: 'connection-uuid', deleted_on: null },
-  ...Object.fromEntries(Object.entries(manifest.workers.formforth).filter(([key]) => key !== 'build_variables')),
+  ...Object.fromEntries(Object.entries(manifest.workers.formforth).filter(([key]) =>
+    key !== 'build_variables' && key !== 'verified_trigger_uuids')),
 };
 const variables = {
   PNPM_VERSION: { is_secret: false, value: '12.9.0' },
@@ -202,10 +204,12 @@ test('CLI applies only to production when a safe legacy preview is present', asy
   const preview = { ...production, trigger_uuid: 'preview-uuid', branch_includes: ['*'],
     branch_excludes: ['main'], deploy_command: 'npx wrangler preview' };
   const fixture = requestFixture(initial, variables, [preview]);
-  const plan = buildPlan('formforth', boundManifest, scripts, [initial, preview], variables, 'test-account');
+  const reviewedManifest = structuredClone(boundManifest);
+  reviewedManifest.workers.formforth.verified_trigger_uuids = ['production-uuid', 'preview-uuid'];
+  const plan = buildPlan('formforth', reviewedManifest, scripts, [initial, preview], variables, 'test-account');
   await runCli(['apply', '--worker', 'formforth', '--plan-hash', plan.fingerprint,
     '--approve', `apply:formforth:${plan.fingerprint}`], {
-    env: cliEnv, request: fixture.request, write: () => {}, manifest: boundManifest,
+    env: cliEnv, request: fixture.request, write: () => {}, manifest: reviewedManifest,
   });
   assert.deepEqual(fixture.calls.filter(({ method }) => method === 'PATCH').map(({ suffix }) => suffix),
     ['/builds/triggers/production-uuid']);
@@ -217,7 +221,9 @@ test('preview drift before PATCH stops production apply', async () => {
   const preview = { ...production, trigger_uuid: 'preview-uuid', branch_includes: ['*'],
     branch_excludes: ['main'], deploy_command: 'npx wrangler preview' };
   const fixture = requestFixture(initial, variables, [preview]);
-  const plan = buildPlan('formforth', boundManifest, scripts, [initial, preview], variables, 'test-account');
+  const reviewedManifest = structuredClone(boundManifest);
+  reviewedManifest.workers.formforth.verified_trigger_uuids = ['production-uuid', 'preview-uuid'];
+  const plan = buildPlan('formforth', reviewedManifest, scripts, [initial, preview], variables, 'test-account');
   let reads = 0;
   const request = async (...args) => {
     const result = await fixture.request(...args);
@@ -228,9 +234,45 @@ test('preview drift before PATCH stops production apply', async () => {
   };
   await assert.rejects(runCli(['apply', '--worker', 'formforth', '--plan-hash', plan.fingerprint,
     '--approve', `apply:formforth:${plan.fingerprint}`], {
-    env: cliEnv, request, write: () => {}, manifest: boundManifest,
+    env: cliEnv, request, write: () => {}, manifest: reviewedManifest,
   }), /state changed since the reviewed plan/);
   assert.equal(fixture.calls.some(({ method }) => method === 'PATCH'), false);
+});
+
+test('incomplete trigger page stops before PATCH even with reviewed UUIDs', async () => {
+  const initial = { ...production, build_command: 'old build' };
+  const fixture = requestFixture(initial);
+  const request = async (...args) => {
+    const result = await fixture.request(...args);
+    if (args[2] === 'GET' && args[3] === `/builds/workers/${tag}/triggers`) {
+      return { result, result_info: { page: 1, total_pages: 2, count: 1, total_count: 2 } };
+    }
+    return result;
+  };
+  await assert.rejects(runCli(['apply', '--worker', 'formforth', '--plan-hash', 'a'.repeat(64),
+    '--approve', 'wrong'], { env: cliEnv, request, write: () => {}, manifest: boundManifest }),
+  /trigger list pagination or count is incomplete/);
+  assert.equal(fixture.calls.some(({ method }) => method === 'PATCH'), false);
+});
+
+test('missing external trigger inventory stops before PATCH when API omits metadata', async () => {
+  const unreviewed = structuredClone(boundManifest);
+  unreviewed.workers.formforth.verified_trigger_uuids = null;
+  const initial = { ...production, build_command: 'old build' };
+  const fixture = requestFixture(initial);
+  const plan = buildPlan('formforth', unreviewed, scripts, [initial], variables, 'test-account');
+  await assert.rejects(runCli(['apply', '--worker', 'formforth', '--plan-hash', plan.fingerprint,
+    '--approve', `apply:formforth:${plan.fingerprint}`], {
+    env: cliEnv, request: fixture.request, write: () => {}, manifest: unreviewed,
+  }), /Dashboard trigger UUID inventory must be independently verified/);
+  assert.equal(fixture.calls.some(({ method }) => method === 'PATCH'), false);
+});
+
+test('reviewed trigger inventory must match API UUID set', () => {
+  const mismatched = structuredClone(boundManifest);
+  mismatched.workers.formforth.verified_trigger_uuids = ['different-uuid'];
+  assert.throws(() => buildPlan('formforth', mismatched, scripts, [production], variables, 'test-account'),
+    /trigger inventory differs/);
 });
 
 test('CLI rejects unbound or mismatched account and stable repository IDs without PATCH', async () => {

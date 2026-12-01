@@ -32,7 +32,8 @@ root の `/apps/<name>` 形式は Cloudflare の資料にある表記に合わ�
 GitHub の `i9wa4/formforth` 接続、build token を確認する。
 未知の追加 trigger、秘密値と衝突する宣言済み variable、欠落した情報があれば停止する。
 manifest の Cloudflare account ID、GitHub provider account ID、repo ID、
-Worker ごとの connection UUID は未入力（`null`）で、現状の apply は必ず停止する。
+Worker ごとの connection UUID と Dashboard で確認する trigger UUID 一覧は
+未入力（`null`）で、現状の apply は必ず停止する。
 これらは認証情報ではない固定の識別子で、Cloudflare Dashboard/API と
 認証済み GitHub API で独立に確認した後、この private repository の
 manifest に意図的に記録し、plan を取り直す。
@@ -67,12 +68,13 @@ production trigger の deploy command として適切かは、保存済み trigg
 移設前の各アプリには独立した `package.json` と `pnpm-lock.yaml` があり、
 lockfile の importer は `.`。従来の `pnpm-workspace.yaml` は `allowBuilds` だけで
 `packages` を省略していた。[pnpm の既知事例](https://github.com/pnpm/pnpm/issues/9361)では
-古い実行バイナリでこの形から上記のエラーが報告されている。目標構成に残る
-`formforth` と `workbench` の root package を `packages: ['.']` と明示する。
-`formforth` は実際のエラーに対応する変更で、`workbench` は同じ構造への
-予防的な変更である。退役対象の `daikimawatari` の失敗は履歴として残す。
-[現在の pnpm](https://pnpm.io/settings)は省略時も
-root package を選ぶため、この追加は package の範囲を広げない。
+古い実行バイナリでこの形から上記のエラーが報告されている。現行の
+`formforth` と `workbench` の `pnpm-workspace.yaml` は `allowBuilds` のみで、
+`packages` は指定していない。この PR は両ファイルを変更しない。
+2026-12-01 の Workbench Preview build では pnpm 12.9.0 による導入と
+build/deploy が成功した。退役対象の `daikimawatari` の失敗は履歴として残す。
+[現在の pnpm](https://pnpm.io/settings)は `packages` の省略時も
+root package を選ぶ。
 manifest の build 設定は現在の production trigger と照合し、差分があれば
 個別に確認する。watch path には各アプリの配下に加え、共有の設定 manifest と
 適用スクリプトを含める。
@@ -158,7 +160,11 @@ build/deploy command と manifest の提案値との差も、ここで原因・�
 同じ原因として扱わない。
 
 trigger 一覧 API は現在の読み取りで `result_info` を返さず、API 資料にも
-ページ指定の方法がない。スクリプトは返された一覧から対象 Worker の tag、
+ページ指定の方法がない。応答にページ情報がある場合、複数ページや件数の
+不一致を検出するとスクリプトは停止する。ページ情報がない場合も、対象
+Worker の trigger UUID 一覧を Dashboard で別途確認して manifest の
+`verified_trigger_uuids` に記録するまで apply は停止する。
+スクリプトは返された一覧から対象 Worker の tag、
 ちょうど 1 つの `main` production trigger、最大 1 つの legacy preview
 trigger を検証する。preview がある場合は `main` を除外し、Preview 用の
 deploy command と同じ Git 接続を持つことを確認する。一覧の欠落を独立に

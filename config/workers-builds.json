@@ -11,6 +11,7 @@
   "workers": {
     "formforth": {
       "repo_connection_uuid": null,
+      "verified_trigger_uuids": null,
       "root_directory": "/apps/formforth",
       "build_command": "pnpm run build",
       "deploy_command": "npx wrangler deploy",
@@ -24,6 +25,7 @@
     },
     "workbench": {
       "repo_connection_uuid": null,
+      "verified_trigger_uuids": null,
       "root_directory": "/apps/workbench",
       "build_command": "pnpm run build",
       "deploy_command": "npx wrangler deploy",

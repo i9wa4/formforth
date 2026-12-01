@@ -51,6 +51,13 @@ export function validateManifest(manifest, wranglerNames) {
   for (const name of names) {
     const wanted = manifest.workers[name];
     if (!boundId(wanted.repo_connection_uuid)) fail(`${name}: invalid repository connection binding`);
+    if (wanted.verified_trigger_uuids !== null &&
+        (!Array.isArray(wanted.verified_trigger_uuids) ||
+          wanted.verified_trigger_uuids.length < 1 || wanted.verified_trigger_uuids.length > 2 ||
+          new Set(wanted.verified_trigger_uuids).size !== wanted.verified_trigger_uuids.length ||
+          wanted.verified_trigger_uuids.some((uuid) => typeof uuid !== 'string' || !uuid))) {
+      fail(`${name}: invalid independently verified trigger UUID inventory`);
+    }
     if (wranglerNames[name] !== name) fail(`${name}: Wrangler Worker name differs`);
     if (wanted.root_directory !== `/apps/${name}`) fail(`${name}: unexpected app root`);
     if (wanted.deploy_command !== 'npx wrangler deploy') fail(`${name}: deploy command changed`);
@@ -139,6 +146,11 @@ export function buildPlan(name, manifest, scripts, triggers, variables, account 
   const wanted = manifest.workers[name];
   if (!wanted) fail(`unknown Worker: ${name}`);
   const { tag, trigger, others } = selectExistingProduction(name, manifest.repository, scripts, triggers);
+  const observedTriggerUuids = [trigger, ...others].map((item) => item.trigger_uuid).sort();
+  if (wanted.verified_trigger_uuids !== null &&
+      JSON.stringify(observedTriggerUuids) !== JSON.stringify([...wanted.verified_trigger_uuids].sort())) {
+    fail(`${name}: trigger inventory differs from independently verified Dashboard UUIDs`);
+  }
   if (manifest.cloudflare_account_id !== null && account !== manifest.cloudflare_account_id) {
     fail(`${name}: Cloudflare account differs from reviewed manifest`);
   }
@@ -200,6 +212,7 @@ export function buildPlan(name, manifest, scripts, triggers, variables, account 
     },
     identity_bound: Boolean(manifest.cloudflare_account_id && manifest.repository.provider_account_id &&
       manifest.repository.repo_id && wanted.repo_connection_uuid),
+    trigger_inventory_bound: wanted.verified_trigger_uuids !== null,
     changes, triggerPatch, variablePatch,
     variable_names_present: Object.keys(variables).sort(),
     preview_trigger_count: others.length,
@@ -217,6 +230,7 @@ function printablePlan(plan) {
     account_id: plan.account_id,
     repository_ids: plan.repository_ids,
     identity_bound: plan.identity_bound,
+    trigger_inventory_bound: plan.trigger_inventory_bound,
     changes: plan.changes,
     build_variable_names_present: plan.variable_names_present,
     preview_trigger_count: plan.preview_trigger_count,
@@ -247,6 +261,8 @@ async function api(account, token, method, suffix, body) {
   }
   return suffix.endsWith('/environment_variables') && method === 'GET'
     ? { result: json.result, result_info: json.result_info }
+    : suffix.endsWith('/triggers') && method === 'GET'
+      ? { result: json.result, result_info: json.result_info }
     : json.result;
 }
 
@@ -255,8 +271,14 @@ async function readState(name, account, token, request) {
   if (!Array.isArray(scripts)) fail('Workers Scripts list response is incomplete');
   const matches = scripts.filter((script) => script?.id === name);
   if (matches.length !== 1 || !matches[0].tag) fail(`${name}: Worker tag not uniquely found`);
-  const triggers = await request(account, token, 'GET', `/builds/workers/${encodeURIComponent(matches[0].tag)}/triggers`);
+  const triggerPage = await request(account, token, 'GET', `/builds/workers/${encodeURIComponent(matches[0].tag)}/triggers`);
+  const triggers = Array.isArray(triggerPage) ? triggerPage : triggerPage?.result;
   if (!Array.isArray(triggers)) fail(`${name}: trigger list response is incomplete`);
+  const triggerInfo = Array.isArray(triggerPage) ? null : triggerPage?.result_info;
+  if (triggerInfo && (triggerInfo.page !== 1 || triggerInfo.total_pages !== 1 ||
+      triggerInfo.count !== triggers.length || triggerInfo.total_count !== triggers.length)) {
+    fail(`${name}: trigger list pagination or count is incomplete; no changes allowed`);
+  }
   const prod = triggers.filter((trigger) => JSON.stringify(trigger?.branch_includes) === '["main"]' &&
     JSON.stringify(trigger?.branch_excludes) === '[]');
   if (prod.length !== 1 || !prod[0].trigger_uuid) fail(`${name}: production trigger is not unique`);
@@ -274,6 +296,7 @@ async function readState(name, account, token, request) {
 
 export function assertApplyApproval(options, plan) {
   if (!plan.identity_bound) fail('stable account and repository IDs must be independently verified in manifest before apply');
+  if (!plan.trigger_inventory_bound) fail('Dashboard trigger UUID inventory must be independently verified in manifest before apply');
   if (!/^[0-9a-f]{64}$/.test(options.planHash ?? '') || options.planHash !== plan.fingerprint) {
     fail('plan fingerprint mismatch; run plan again and obtain new approval');
   }
