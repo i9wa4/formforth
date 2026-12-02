@@ -12,11 +12,12 @@ GitHub Actions は既存の検証用 workflow を使い、デプロイ用 workfl
 
 各 Worker には `main`、`/apps/<name>`、`pnpm run build`、
 `npx wrangler deploy`、全変更を監視する watch path `*`、`PNPM_VERSION=12.9.0` を
-**候補値**として置く。これらは 3 Worker すべての現在の保存値としては未確認である。
-特に Daiki の保存済み build/deploy コマンド、pnpm 版、production/preview
-trigger、build token を読み取るまで、一致や安全な変更は主張しない。
+宣言する。2026-12-03 には Daiki の production と Preview 基本設定の
+`PNPM_VERSION=12.9.0` を保存・読み戻し、同じ main の SHA からの成功 build と
+active version を確認した。他の設定項目すべての一致や、旧 trigger 一覧の
+完全性まで、この事実からは推定しない。
 watch path は共有ルートファイルの依存関係が未確認のため `*` とし、全変更で build が起こり得る。Cloudflare 側の条件によって build を完全には隔離しない。
-Preview 設定は宣言・変更せず、適用前後に保持を検査する。
+この manifest と CLI は Preview 設定を宣言・変更せず、適用前後に保持を検査する。上記の運用修正は別経路で行った。
 
 Cloudflare account ID、GitHub provider account ID と repo ID、各 Worker の
 Git connection UUID と Dashboard で独立に確認する trigger UUID 一覧は `null` のままにする。
@@ -36,8 +37,9 @@ node scripts/workers-builds-config.mjs plan --worker daikimawatari
 
 `validate` とテストに認証情報は不要。`plan` は `CLOUDFLARE_ACCOUNT_ID` と
 読み取り可能な user-scoped `CLOUDFLARE_API_TOKEN` を環境から取得し、GET だけを使う。
-この pane では Wrangler は未認証で、Cloudflare の最新保存値は未取得。
-認証後の `plan` で 3 Worker それぞれの Worker tag、production/preview
+2026-12-03 の限定的な Cloudflare 設定読み戻しと本番ビルド結果は
+[本番公開と Workers Builds](workers-builds-operations.md) に記録した。
+この CLI の `plan` では引き続き 3 Worker それぞれの Worker tag、production/preview
 trigger、Git 接続、build token の参照、build variables、現在値と候補値の差を確認する。
 現在値の平文は出さず SHA-256 で示す。表示される ID と差分はローカルで扱い、
 公開 issue にそのまま貼らない。trigger 一覧の `result_info` は API 仕様上省略され得る。

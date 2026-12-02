@@ -1,6 +1,6 @@
 # Workers Builds successor plan
 
-This successor design was merged into `main` by PR #85 at `58d53e6760c485094dba94bffb2d8f42b6f99c9d`. It uses broad watch paths and includes a missing-variable-metadata regression test. The merge did not apply Cloudflare settings. The CLI remains fail-closed and is not apply-ready until the inventory and API mapping gates below are satisfied.
+This successor design was merged into `main` by PR #85 at `58d53e6760c485094dba94bffb2d8f42b6f99c9d`. It uses broad watch paths and includes a missing-variable-metadata regression test. The merge did not apply Cloudflare settings. A later bounded Daiki-only PNPM_VERSION setting repair and same-SHA production retry succeeded; that operation did not use this CLI or clear its inventory gates. The CLI remains fail-closed and is not apply-ready until the inventory and API mapping gates below are satisfied.
 
 ## Watch paths
 

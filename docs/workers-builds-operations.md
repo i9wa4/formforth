@@ -1,6 +1,6 @@
 # FormForth の本番公開と Workers Builds
 
-記録した観測日: 2026-10-04 16:08 JST、2026-12-01 09:43 JST、2026-12-03 00:55 JST
+記録した観測日: 2026-10-04 16:08 JST、2026-12-01 09:43 JST、2026-12-03 00:55・01:31～01:38 JST
 
 この文書は、リポジトリの設定と、2026-10-04、2026-12-01、2026-12-03 に確認した本番状態を日付別に記録する。
 公開済みの状態と、Workers Builds への移行で残っている設定を分ける。
@@ -167,6 +167,62 @@ HTTPS の応答だけでこれらを確認済みとは扱わない。
 3 Worker が同じ対象 SHA から公開された証跡が揃うまで、**#66 の運用チェックリストは FAIL**。
 公開と設定確認の作業順は [本番公開手順](production-release-procedure.md) を参照する。
 
+## 2026-12-03 01:31～01:38 JST の本番切替確認
+
+2026-12-02 16:31 UTC に Cloudflare の active deployment、100% 稼働中の
+version、version から引いた build のコミット SHA を照合した。
+3 Worker とも [PR #85](https://github.com/i9wa4/formforth/pull/85) の
+マージコミット `58d53e6760c485094dba94bffb2d8f42b6f99c9d` の
+成功ビルドに結び付いた。
+
+| Worker | active deployment | 100% active version | 対応する成功 build |
+| --- | --- | --- | --- |
+| `formforth` | `71dfeaac-b326-4dc2-9fee-9c3608d0b88b` | `2f7b7af4-2b67-4d6c-b8ec-78f7385a60ad` | `0dd20fb0-f915-4716-8d1d-add117bbba37` |
+| `workbench` | `20a736c7-8915-4ea2-a88d-0e083b7833cb` | `45882171-6150-44d1-8c68-a675a8549096` | `10df05ed-058c-45ee-baf2-e397650d0401` |
+| `daikimawatari` | `5c0065a2-e090-4f8c-88af-fd1aa0fde082` | `d2a82818-c6f7-47e0-a37d-8a45cd92ad39` | `682e3274-3b6f-417a-853b-5b362cc8d25d` |
+
+公開 HTTPS の各 `/` は HTTP 200。`formforth.com` はタイトルと
+見出しが `Formforth`、`workbench.formforth.com` は `Workbench` で、
+両ページのリンクは 0 件。`daikimawatari.formforth.com` はタイトルと
+見出しが `Daiki Mawatari`、Zenn リンクが新しい
+`https://zenn.dev/i9wa4` で、旧 `uma002` は含まれていない。
+
+2026-12-02 16:38 UTC の独立した読み取り確認では、公開 DNS の
+authoritative NS は `jessica.ns.cloudflare.com` と
+`viddy.ns.cloudflare.com`。3 ホストとも A/AAAA 応答は Cloudflare edge を指し、
+Cloudflare の zone GET は active/full、DNS records GET では apex、
+Workbench、Daiki の各 proxied AAAA `100::` と TTL 自動を確認した。
+3 ホストとも TLS 1.3 のホスト名検証に成功し、Google Trust Services
+WE1 の証明書は SAN が一致して 2027-03-02 まで有効だった。
+各 `/` は HTTPS 200、`text/html` を返した。
+
+Daiki の先行ビルドは自動依存インストール時に pnpm 9.10.0 で
+`packages field missing or empty` と失敗した。他の 2 Worker は
+`PNPM_VERSION=12.9.0` の本番設定で成功していた。
+Daiki だけ Cloudflare Builds の production と Preview 基本設定に
+同じ非 secret 変数を保存し、両方の読み戻しを確認した。
+他の Builds 設定はこの変更で維持された。対象 SHA の再実行は
+2026-12-02 16:28:22 UTC に成功し、上記の Daiki active version に
+結び付いた。Daiki のソース変更は本番切替に使っていない。
+
+現在、3 Worker の production と Preview 基本設定の build token 参照は
+同じ稼働中の共有 token UUID を指す。旧 token の退役を調べるため、
+保存済みの有効な運用 token で Cloudflare の `GET /user/tokens` を
+読み取り専用で試したが、HTTP 403、code `9109` だった。
+user token 一覧は取得できず、旧 token は削除していない。
+共有参照の確認だけでは user-owned token の削除安全性は判断できない。
+
+この確認で、3 Worker の同一 SHA の成功 build、active version、
+公開 DNS・TLS・HTTPS とページ内容の照合は完了した。
+マージ済み `main` の GitHub Actions は 2 workflow とも検証専用で、
+`contents: read`、deploy step と Cloudflare secret 参照はない。
+稼働中の version は Workers Builds に結び付いている。
+一方、アカウント側に別の書き込み元や手動 Wrangler 公開がないこと、
+Dashboard の Domains & Routes と Edge Certificates の状態、
+ロールバック先・権限・手順の実地検証、旧 token の安全な退役は未確認。
+**本番公開の確認は成功。#66 の運用チェックリスト全体は FAIL。**
+Guardian レビューと残る運用ゲートの確認が必要である。
+
 ## 3 Worker の目標と残る確認
 
 現在の対象は、`main` から公開する次の3つの独立したアプリ、Worker、ホスト名である。
@@ -196,12 +252,11 @@ HTTPS の応答だけでこれらを確認済みとは扱わない。
    branch、root directory、watch path、build・deploy 設定、変数と token の
    用途を読み取る。リポジトリの #72 設定案との差分を比較し、
    trigger 一覧の完全性と対象の識別子を確認する。
-2. 対象の完全な commit SHA ごとに、意図した Worker の build log、
+2. 今後の対象 commit SHA ごとに、意図した Worker の build log、
    生成バージョン、active deployment、Custom Domain、公開 HTTPS と内容を
-   照合する。3 Worker それぞれで同じ SHA の証跡を記録する。
-3. 公開 DNS・TLS と Dashboard の DNS、Domains & Routes、
-   Edge Certificates を新たに確認する。10 月の証跡だけで現在の状態を
-   確定しない。
+   照合する。今回の 3 Worker の同一 SHA の証跡は上記に記録した。
+3. 公開 DNS・TLS と Cloudflare zone・DNS records API は上記のとおり確認済み。
+   Dashboard の Domains & Routes、Edge Certificates の状態を別途照合する。
 4. 本番書き込み元を一つに保つ運用、手動 Wrangler 公開の扱い、
    担当者、ロールバック先と手順を決めて検証する。
    Guardian/critic の現行変更に対するレビュー指摘を解消する。
@@ -209,9 +264,11 @@ HTTPS の応答だけでこれらを確認済みとは扱わない。
 Cloudflare 設定の保存、build の再実行、デプロイには、対象 Worker、
 完全な commit SHA、設定差分、本番への影響を実行前に確認し、
 実行時の承認・権限制御に従って結果を記録する。
-この文書の観測履歴は実行の承認を意味しない。3 Worker の現在の設定、
-同じ SHA の本番公開、アカウント内設定、ロールバックの受け入れは未完了。
-**3 Worker の運用チェックリスト: FAIL**。
+この文書の観測履歴は実行の承認を意味しない。同じ SHA の本番公開、
+公開 DNS・TLS と zone・DNS records API は上記のとおり確認した。
+アカウント側の別の書き込み元、Dashboard の Domains & Routes と
+Edge Certificates、ロールバック、旧 token の安全な退役は未確認。
+**3 Worker の本番公開確認は成功。#66 の運用チェックリスト全体は FAIL。**
 
 ## リポジトリ内の根拠
 
