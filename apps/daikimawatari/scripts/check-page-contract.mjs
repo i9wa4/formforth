@@ -76,7 +76,7 @@ expectMeta('property', 'og:title', title);
 expectMeta('property', 'og:description', description);
 expectMeta('property', 'og:url', canonicalUrl);
 expectProfileLink({ href: 'https://github.com/i9wa4', text: 'GitHub' });
-expectProfileLink({ href: 'https://zenn.dev/uma002', text: 'Zenn' });
+expectProfileLink({ href: 'https://zenn.dev/i9wa4', text: 'Zenn' });
 assert.equal(html.includes('href="/resume/'), false);
 assert.equal(html.includes('href="/slides/'), false);
 assert.match(
