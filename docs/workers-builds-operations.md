@@ -1,8 +1,8 @@
 # FormForth の本番公開と Workers Builds
 
-記録した観測日: 2026-10-04 16:08 JST、2026-12-01 09:43 JST
+記録した観測日: 2026-10-04 16:08 JST、2026-12-01 09:43 JST、2026-12-03 00:55 JST
 
-この文書は、リポジトリの設定と、2026-10-04 および 2026-12-01 に確認した本番状態を日付別に記録する。
+この文書は、リポジトリの設定と、2026-10-04、2026-12-01、2026-12-03 に確認した本番状態を日付別に記録する。
 公開済みの状態と、Workers Builds への移行で残っている設定を分ける。
 本番先は利用者が確認した Cloudflare アカウントだが、アカウント識別子や
 認証情報はここに記載しない。
@@ -137,6 +137,36 @@ Edge Certificates の詳細を再確認していない。上の 2026-10-04 の�
 12 月 1 日の検証結果として扱わない。単一の本番書き込み元、
 担当者、ロールバック先と手順の実地確認も未完了だった。
 
+## 2026-12-03 00:55 JST の公開状況
+
+[PR #85](https://github.com/i9wa4/formforth/pull/85) は `main` のコミット
+`58d53e6760c485094dba94bffb2d8f42b6f99c9d` にマージされた。
+[同コミットのチェック](https://github.com/i9wa4/formforth/commit/58d53e6760c485094dba94bffb2d8f42b6f99c9d/checks)を読み返すと、
+GitHub Actions の `Build` と `Build and validate` は成功、Workers Builds は
+`formforth` と `workbench` が成功、`daikimawatari` が失敗だった。
+
+2026-12-02 15:55 UTC に公開 HTTPS の `/` を取得した。3 ホストとも HTTP 200 で
+リダイレクトはなかった。公開内容を同コミットのソースと比べた結果は次のとおり。
+
+| ホスト | 公開内容 | この確認で言えること |
+| --- | --- | --- |
+| `formforth.com` | タイトルと見出しは `Formforth`、本文は `Shape what matters. Move it forward.`。 | 最小ページの内容と一致。active version と build SHA の一致は未確認。 |
+| `workbench.formforth.com` | タイトルと見出しは `Workbench`、本文は `A place to tinker. Room to wander.`。 | 最小ページの内容と一致。active version と build SHA の一致は未確認。 |
+| `daikimawatari.formforth.com` | プロフィールは表示されるが、Zenn リンクは旧 `https://zenn.dev/uma002`。 | 同コミットの `https://zenn.dev/i9wa4` は未反映。 |
+
+`daikimawatari` の Workers Builds 失敗理由は、チェックの結論だけでは確定できない。
+PR #85 での Daiki Preview 作成にも `Authentication error` があったが、
+これを今回の production build 失敗の原因とは断定しない。
+この worker pane の Wrangler 4.123.0 は未認証。一方、保存済み運用トークンの
+公式 verification GET は 2026-12-02 15:54 UTC に active を返し、
+権限を絞ったアカウント読み取りが進行中である。トークンの値は記録しない。
+この時点で Cloudflare Dashboard の保存済み Builds 設定、active version、
+Custom Domain の割当、DNS・証明書の現在値は照合が完了していない。
+HTTPS の応答だけでこれらを確認済みとは扱わない。
+単一の本番書き込み元、ロールバック先と手順の実地確認も未完了。
+3 Worker が同じ対象 SHA から公開された証跡が揃うまで、**#66 の運用チェックリストは FAIL**。
+公開と設定確認の作業順は [本番公開手順](production-release-procedure.md) を参照する。
+
 ## 3 Worker の目標と残る確認
 
 現在の対象は、`main` から公開する次の3つの独立したアプリ、Worker、ホスト名である。
@@ -152,8 +182,8 @@ Edge Certificates の詳細を再確認していない。上の 2026-10-04 の�
 
 この変更では Worker、ホスト名、Builds trigger、token の退役を計画しない。
 
-2026-12-02 時点の #72 は、3 Worker の設定をリポジトリで管理するための
-**ローカル提案**であり、Cloudflare の保存済み設定には反映していない。
+#72 の後継設定案は PR #85 で `main` にマージされた。ただし、リポジトリへの
+マージは Cloudflare の保存済み設定への反映を証明しない。
 後継案では共有ルートファイルの依存関係を未確認のまま狭い watch path を
 採用せず、3 Worker とも `*` を候補にした。旧 trigger と build variable の
 一覧 API は完全性を示す `result_info` を省略し得るため、取得した行だけで

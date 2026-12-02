@@ -3,8 +3,8 @@
 `config/workers-builds.json` に、独立した 3 Worker（`formforth`、`workbench`、
 `daikimawatari`）の production Builds 設定候補を記録する。各 Worker は
 `apps/<name>` をビルドし、既存の Workers Builds から公開する。
-`formforth.com` は専用プロフィールサイトへのリンクを持つ最小限のルートサイト、
-`daikimawatari.formforth.com` は独立したプロフィールサイトのまま維持する。
+`formforth.com` と `workbench.formforth.com` は相互リンクのない最小限の
+ランディングページ、`daikimawatari.formforth.com` は独立したプロフィールサイトである。
 この manifest は Cloudflare の保存済み設定を証明せず、マージだけでは設定を変更しない。
 GitHub Actions は既存の検証用 workflow を使い、デプロイ用 workflow は追加しない。
 
