@@ -33,6 +33,7 @@
 			<h1>FormForth</h1>
 			<p class="meaning" lang="en">Shape what matters. Move it forward.</p>
 			<p class="description">大切なことをかたちにして、その先へ</p>
+			<p class="profile-link"><a href="https://daikimawatari.formforth.com/">Daiki Mawatari</a></p>
 		</main>
 		<script>
 			const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
@@ -153,5 +154,16 @@
 	.description {
 		margin: 0.5rem 0 0;
 		color: var(--muted);
+	}
+	.profile-link {
+		margin: 2rem 0 0;
+	}
+	.profile-link a {
+		color: inherit;
+		text-underline-offset: 0.2em;
+	}
+	.profile-link a:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
 	}
 </style>
