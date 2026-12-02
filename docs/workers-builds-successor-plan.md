@@ -1,6 +1,6 @@
 # Workers Builds successor plan
 
-This is a local design artifact in the isolated `issue-72-successor-safe-config` worktree. It does not authorize or perform a Cloudflare change. The original four-file #72 review target remains unchanged in its separate worktree. This successor uses broad watch paths and adds a missing-variable-metadata regression test; it remains local and unapplied.
+This successor design was merged into `main` by PR #85 at `58d53e6760c485094dba94bffb2d8f42b6f99c9d`. It uses broad watch paths and includes a missing-variable-metadata regression test. The merge did not apply Cloudflare settings. A later bounded Daiki-only PNPM_VERSION setting repair and same-SHA production retry succeeded; that operation did not use this CLI or clear its inventory gates. The CLI remains fail-closed and is not apply-ready until the inventory and API mapping gates below are satisfied.
 
 ## Watch paths
 
