@@ -1,13 +1,13 @@
 # FormForth の本番公開と Workers Builds
 
-最終確認: 2026-10-04 16:08 JST
+記録した観測日: 2026-10-04 16:08 JST、2026-12-01 09:43 JST
 
-この文書は、リポジトリの設定と、2026-10-04 に実測した本番状態を記録する。
+この文書は、リポジトリの設定と、2026-10-04 および 2026-12-01 に確認した本番状態を日付別に記録する。
 公開済みの状態と、Workers Builds への移行で残っている設定を分ける。
 本番先は利用者が確認した Cloudflare アカウントだが、アカウント識別子や
 認証情報はここに記載しない。
 
-## 現在の公開経路
+## 2026-10-04 に確認した公開経路
 
 3 つのアプリは、コミット
 `0bcd0a22f61181601f94b7698cf6fa2786ebdf39` のクリーンな `main`
@@ -39,9 +39,9 @@ flowchart LR
 ```
 
 上の手動操作は今回の公開方法を示す。継続的な自動デプロイ設定を示すものではない。
-リポジトリにある GitHub Actions は、Root の build と preview-consumer、
-Workbench の WebKit、Daiki の build とページ契約を検証する。
-現在の各 workflow に本番デプロイ手順はない。
+当時リポジトリにあった GitHub Actions は、Root の build と preview-consumer、
+Workbench の WebKit、Daiki の build とページ契約を検証した。
+2026-10-04 時点の各 workflow に本番デプロイ手順はなかった。
 Cloudflare 側に別の書き込み経路がないことまでは、この確認では証明していない。
 
 ## 公開後の検証
@@ -81,9 +81,9 @@ Linux の `/proc/<pid>/cmdline` を参照して失敗した。
 そのチェックを通過したとは記録せず、Root の production build、
 稼働バージョン、公開 HTML の一致を別に確認した。
 
-## 自動公開の設定状況
+## 2026-10-04 時点の自動公開の設定状況
 
-| 項目 | 2026-10-04 時点で確認できたこと | 未確認・未完了 |
+| 項目 | 2026-10-04 時点で確認できたこと | 当時の未確認・未完了 |
 | --- | --- | --- |
 | GitHub Actions | Root、Workbench、Daiki の workflow はリポジトリ上で検証専用。Root から `wrangler deploy` と Cloudflare デプロイ secret の参照を除去済み。 | リポジトリ外に存在する本番書き込み経路の有無。 |
 | Workers Builds | 今回の 3 公開は手動 Wrangler。Builds による commit SHA、build log、生成バージョンの受け入れ実績はない。 | 3 Worker の Git 接続、production branch、build/deploy 設定、preview、watch path、初回 build。既存の Cloudflare 側設定の読み返し。 |
@@ -101,37 +101,91 @@ user-scoped token が必要とされる。
 [Builds の設定資料](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
 にある自動生成 build token の権限は Workers Scripts、KV、R2、
 全ゾーンの Workers Routes などに及ぶ。これを無条件には採用しない。
-現在の作業環境には認証済み Dashboard を操作する手段がなく、
+当時の作業環境には認証済み Dashboard を操作する手段がなく、
 以前の GitHub installation API の読み取りは HTTP 401 だった。
 Wrangler の OAuth 資格情報を取り出して API 呼び出しに転用していない。
 
-## 残る設定と完了条件
+## 2026-12-01 09:43 JST の切替前確認
 
-1. Cloudflare Workers and Pages GitHub App の実際の権限を確認し、
-   必要性を判断したうえで対象リポジトリを `i9wa4/formforth` に限定して
-   Git 接続する。権限が受け入れられない場合は、別の公開方式を選ぶ。
-2. 3 つの既存 Worker ごとに Workers Builds の `main`、アプリの
-   root directory、build `pnpm install --frozen-lockfile && pnpm build`、
-   deploy `pnpm run deploy`、Node 22、pnpm 11、watch path、
-   preview と token を設定して読み返す。これは**提案値**であり、
-   現在 Cloudflare に保存済みと確認した値ではない。
-3. 各 Worker で意図した commit の controlled build を 1 回実行し、
-   build log、生成バージョン、active deployment、Custom Domain、
-   公開 DNS・証明書・HTTPS・内容を照合する。Dashboard 内の
-   DNS・Domains & Routes・Edge Certificates も読み返す。
-4. 切替中と切替後の本番書き込み元を一つに保つため、手動公開を止める時点、
-   担当者、ロールバックするバージョンと手順を記録して検証する。
-   Guardian/critic のレビューで残る指摘を解消する。
+この時点で Cloudflare の稼働バージョンと公開応答、
+[PR #77](https://github.com/i9wa4/formforth/pull/77) のチェックを確認した。
+以下はその日の観測であり、現在の Cloudflare 設定や新しい変更の公開状態を示さない。
 
-この手順は未完了の設定を示すもので、Connect や Save and Deploy の
-実行承認を意味しない。現時点で 3 ホストの公開は確認済みだが、
-Workers Builds・アカウント内設定・単一書き込み元・ロールバック・レビューの
-受け入れは未完了。**元のチェックリスト: FAIL**。
+| Worker | 本番で 100% 稼働していたバージョン | 公開応答 |
+| --- | --- | --- |
+| `formforth` | `7948995c-2c52-47f7-a80f-f898c2955530` | `formforth.com/` は HTTP 200 |
+| `workbench` | `cdf51a90-7f8d-44cd-9ce4-a108f1bcb0e9` | `workbench.formforth.com/` は HTTP 200 |
+| `daikimawatari` | `a7e7e355-76ac-4421-9805-93a8b5ed7395` | `daikimawatari.formforth.com/` は HTTP 200。リダイレクトなし |
+
+当時の PR #77 head は `17240963e6dc63c48639281bb385cb2497a13754`。
+GitHub Actions と `formforth` の Cloudflare チェックは成功し、
+`workbench` と `daikimawatari` の Cloudflare チェックは失敗していた。
+同じ SHA の `formforth` Preview は Build API の commit hash と一致し、
+`/` と `/daikimawatari/` の HTTP 200、後者の canonical URL と
+`og:url` の末尾スラッシュを確認した。これは現在採用していない
+プロフィール移設案の Preview 証跡であり、現在の3サイト構成の受け入れには使わない。
+
+`formforth` と `workbench` の production Builds 設定には、新しい build token と
+`PNPM_VERSION=12.9.0` が保存されていた。`workbench` の別 SHA の手動 Preview は
+build と deploy に成功したが、Build API の commit hash は空だった。
+`daikimawatari` の production trigger と自動 build は有効だった。
+3 Worker は同じ Git 接続を共有していた。旧 token は Preview 設定にも残り、
+参照先の確認が必要だった。これらの設定と token の現在値は再確認していない。
+
+12 月 1 日には公開 DNS・TLS と Dashboard の DNS、Domains & Routes、
+Edge Certificates の詳細を再確認していない。上の 2026-10-04 の結果を
+12 月 1 日の検証結果として扱わない。単一の本番書き込み元、
+担当者、ロールバック先と手順の実地確認も未完了だった。
+
+## 3 Worker の目標と残る確認
+
+現在の対象は、`main` から公開する次の3つの独立したアプリ、Worker、ホスト名である。
+プロフィールを Formforth の `/daikimawatari/` に移す PR #77 と、
+その上に積まれた2 Worker 設定の PR #83 は、現在の目標に使わない。
+両 PR のチェック結果は上記の日付付き履歴としてのみ残す。
+
+| アプリ | Worker | 公開ホスト名 |
+| --- | --- | --- |
+| `apps/formforth` | `formforth` | `formforth.com` |
+| `apps/workbench` | `workbench` | `workbench.formforth.com` |
+| `apps/daikimawatari` | `daikimawatari` | `daikimawatari.formforth.com` |
+
+この変更では Worker、ホスト名、Builds trigger、token の退役を計画しない。
+
+2026-12-02 時点の #72 は、3 Worker の設定をリポジトリで管理するための
+**ローカル提案**であり、Cloudflare の保存済み設定には反映していない。
+後継案では共有ルートファイルの依存関係を未確認のまま狭い watch path を
+採用せず、3 Worker とも `*` を候補にした。旧 trigger と build variable の
+一覧 API は完全性を示す `result_info` を省略し得るため、取得した行だけで
+全件と判断しない。Worker 単位の設定 API と旧 trigger の対応、Preview の
+扱い、secret 値を読み戻せない範囲を確認するまで、設定反映の受け入れには
+進まない。認証付きの追加 GET と設定変更は、それぞれ安全な認証経路と
+実行時の権限確認を経てから行う。
+
+1. 各 Worker の保存済み Git 接続、production と Preview の trigger、
+   branch、root directory、watch path、build・deploy 設定、変数と token の
+   用途を読み取る。リポジトリの #72 設定案との差分を比較し、
+   trigger 一覧の完全性と対象の識別子を確認する。
+2. 対象の完全な commit SHA ごとに、意図した Worker の build log、
+   生成バージョン、active deployment、Custom Domain、公開 HTTPS と内容を
+   照合する。3 Worker それぞれで同じ SHA の証跡を記録する。
+3. 公開 DNS・TLS と Dashboard の DNS、Domains & Routes、
+   Edge Certificates を新たに確認する。10 月の証跡だけで現在の状態を
+   確定しない。
+4. 本番書き込み元を一つに保つ運用、手動 Wrangler 公開の扱い、
+   担当者、ロールバック先と手順を決めて検証する。
+   Guardian/critic の現行変更に対するレビュー指摘を解消する。
+
+Cloudflare 設定の保存、build の再実行、デプロイには、対象 Worker、
+完全な commit SHA、設定差分、本番への影響を実行前に確認し、
+実行時の承認・権限制御に従って結果を記録する。
+この文書の観測履歴は実行の承認を意味しない。3 Worker の現在の設定、
+同じ SHA の本番公開、アカウント内設定、ロールバックの受け入れは未完了。
+**3 Worker の運用チェックリスト: FAIL**。
 
 ## リポジトリ内の根拠
 
-- `.github/workflows/deploy.yml`、`.github/workflows/workbench-webkit.yml`、
-  `.github/workflows/daikimawatari-build.yml`
+- `.github/workflows/deploy.yml`、`.github/workflows/daikimawatari-build.yml`
 - `apps/formforth/wrangler.jsonc`、`apps/workbench/wrangler.jsonc`、
   `apps/daikimawatari/wrangler.jsonc`
 - 各アプリの `package.json` と lockfile

@@ -2,176 +2,59 @@
 
 ---
 
-<html lang="ja">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Shape what matters. Move it forward. 大切なことをかたちにして、その先へ" />
-		<title>FormForth</title>
-		<script is:inline>
-			try {
-				const theme = localStorage.getItem("formforth-theme");
-				if (theme === "light" || theme === "dark") {
-					document.documentElement.dataset.theme = theme;
-				}
-			} catch {
-				// Keep the system-preference CSS fallback when storage is unavailable.
-			}
-		</script>
+		<meta name="description" content="Shape what matters. Move it forward." />
+		<title>Formforth</title>
 	</head>
 	<body>
-		<main>
-			<div class="header">
-				<p class="eyebrow">FormForth</p>
-				<button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
-					Theme
-				</button>
-			</div>
-			<h1>FormForth</h1>
-			<p class="meaning" lang="en">Shape what matters. Move it forward.</p>
-			<p class="description">大切なことをかたちにして、その先へ</p>
+		<main aria-labelledby="site-title">
+			<h1 id="site-title">Formforth</h1>
+			<p>Shape what matters. Move it forward.</p>
 		</main>
-		<script>
-			const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
-			const root = document.documentElement;
-
-			const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-			const currentTheme = () =>
-				root.dataset.theme ??
-				(systemTheme.matches ? "dark" : "light");
-
-			const updateToggleState = () => {
-				if (!toggle) return;
-				toggle.setAttribute("aria-pressed", String(currentTheme() === "dark"));
-			};
-
-			updateToggleState();
-			systemTheme.addEventListener("change", () => {
-				if (!root.dataset.theme) updateToggleState();
-			});
-			toggle?.addEventListener("click", () => {
-				const theme = currentTheme() === "dark" ? "light" : "dark";
-				root.dataset.theme = theme;
-				try {
-					localStorage.setItem("formforth-theme", theme);
-				} catch {
-					// The selected theme still applies for this page view.
-				}
-				updateToggleState();
-			});
-		</script>
 	</body>
 </html>
 
 <style>
 	:global(:root) {
 		color-scheme: light dark;
-		--background: #f7f5f0;
-		--foreground: #1e2a28;
-		--muted: #60716a;
-		--button-border: #a7b3ad;
+		--background: #fefefe;
+		--foreground: #1b1b1b;
 	}
-
-	:global(:root[data-theme="dark"]) {
-		color-scheme: dark;
-		--background: #17201e;
-		--foreground: #edf1eb;
-		--muted: #b8c4bd;
-		--button-border: #718179;
-	}
-
-	:global(:root[data-theme="light"]) {
-		color-scheme: light;
-	}
-
 	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-theme])) {
-			--background: #17201e;
-			--foreground: #edf1eb;
-			--muted: #b8c4bd;
-			--button-border: #718179;
+		:global(:root) {
+			--background: #171717;
+			--foreground: #f5f5f5;
 		}
 	}
-
 	:global(*) {
 		box-sizing: border-box;
 	}
-
 	:global(body) {
 		margin: 0;
 		min-width: 320px;
 		background: var(--background);
 		color: var(--foreground);
-		font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
-		transition: background-color 150ms ease, color 150ms ease;
+		font-family: system-ui, sans-serif;
+		line-height: 1.6;
 	}
-
 	main {
 		display: grid;
 		min-height: 100svh;
-		place-content: center;
-		padding: 3rem 1.5rem;
+		align-content: center;
+		width: min(100% - 3rem, 44rem);
+		margin-inline: auto;
+		padding-block: 4rem;
 	}
-
-	.header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
-	}
-
-	.eyebrow {
-		margin: 0 0 1.5rem;
-		color: var(--muted);
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-	}
-
 	h1 {
 		margin: 0;
-		font-size: clamp(4rem, 15vw, 10rem);
-		font-weight: 500;
-		letter-spacing: -0.07em;
-		line-height: 0.9;
+		font-size: clamp(2.5rem, 8vw, 4rem);
+		line-height: 1.1;
 	}
-
-	.theme-toggle {
-		margin: 0 0 1.5rem;
-		border: 1px solid var(--button-border);
-		border-radius: 999px;
-		background: transparent;
-		color: var(--foreground);
-		cursor: pointer;
-		font: 700 0.75rem/1 ui-sans-serif, system-ui, sans-serif;
-		letter-spacing: 0.08em;
-		padding: 0.65rem 0.9rem;
-	}
-
-	.theme-toggle:hover {
-		background: color-mix(in srgb, var(--foreground) 10%, transparent);
-	}
-
-	.theme-toggle:focus-visible {
-		outline: 2px solid var(--foreground);
-		outline-offset: 3px;
-	}
-
-	.meaning {
-		margin: 2rem 0 0;
-		font-size: clamp(1.5rem, 4vw, 2.5rem);
-	}
-
-	.description {
-		max-width: 34rem;
-		margin: 0.7rem 0 0;
-		color: var(--muted);
-		font-family: ui-sans-serif, system-ui, sans-serif;
-		font-size: 1rem;
-		line-height: 1.8;
+	p {
+		margin: 1.5rem 0 0;
 	}
 </style>

@@ -5,7 +5,8 @@ import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 
 const host = '127.0.0.1';
-const port = 4321;
+const port = Number(process.env.FORMFORTH_PREVIEW_PORT ?? 4321);
+assert.ok(Number.isInteger(port) && port >= 1024 && port <= 65535, 'FORMFORTH_PREVIEW_PORT must be an unprivileged TCP port.');
 const origin = `http://${host}:${port}`;
 const startupTimeoutMs = 20_000;
 const astroBin = resolve('node_modules/astro/bin/astro.mjs');
@@ -73,7 +74,7 @@ async function assertPortAvailable(hostname, portNumber) {
 	} catch (error) {
 		if (error?.code === 'EADDRINUSE') {
 			throw new Error(
-				`Refusing to validate existing listener on http://${hostname}:${portNumber}/. Stop that process so this check can start and verify its own FormForth dev server.`,
+				`Refusing to validate existing listener on http://${hostname}:${portNumber}/. Stop that process so this check can start and verify its own Formforth dev server.`,
 			);
 		}
 
@@ -112,7 +113,10 @@ function listeningPids(portNumber) {
 }
 
 function commandLine(pid) {
-	return readFileSync(`/proc/${pid}/cmdline`, 'utf8').replaceAll('\0', ' ').trim();
+	if (process.platform === 'linux') {
+		return readFileSync(`/proc/${pid}/cmdline`, 'utf8').replaceAll('\0', ' ').trim();
+	}
+	return execFileSync('ps', ['-p', String(pid), '-o', 'command='], { encoding: 'utf8' }).trim();
 }
 
 function assertOwnedAstroListener() {
@@ -371,24 +375,15 @@ function assertPreviewConsumerContract(html) {
 	assert.deepEqual(
 		wranglerConfig.routes.map((route) => route.pattern),
 		['formforth.com'],
-		'FormForth should not add a dev.formforth.com production route.',
+		'Formforth should not add a dev.formforth.com production route.',
 	);
 	assert.doesNotMatch(
 		astroConfig,
 		/\bbase\s*:/,
-		'FormForth should not require an Astro base path for the shared preview gateway.',
+		'Formforth should not require an Astro base path for the shared preview gateway.',
 	);
-	assert.match(html, /<title>\s*FormForth\s*<\/title>/, 'Root HTML should expose the actual FormForth title.');
-	assert.match(
-		html,
-		/<link\b[^>]*rel="icon"[^>]*href="\/favicon\.svg"/,
-		'The SVG favicon link should remain root-relative.',
-	);
-	assert.match(
-		html,
-		/<link\b[^>]*rel="icon"[^>]*href="\/favicon\.ico"/,
-		'The ICO favicon link should remain root-relative.',
-	);
+	assert.match(html, /<title>\s*Formforth\s*<\/title>/, 'Root HTML should expose the Formforth title.');
+	assert.doesNotMatch(html, /<link\b[^>]*rel=[\"'](?:shortcut )?icon[\"']/i, 'Root HTML should not link an icon.');
 }
 
 installSignalHandlers();
@@ -401,6 +396,6 @@ if (mode === 'signal-target') {
 	assertPreviewConsumerContract(await rootHtml());
 
 	console.log(
-		`FormForth preview consumer check passed for ${origin}/: owned localhost dev endpoint, title, root-relative favicon links, gateway ownership boundary, pre-existing-listener rejection, and SIGINT cleanup are intact.`,
+		`Formforth preview consumer check passed for ${origin}/: owned localhost dev endpoint, title, no icon links, gateway ownership boundary, pre-existing-listener rejection, and SIGINT cleanup are intact.`,
 	);
 }

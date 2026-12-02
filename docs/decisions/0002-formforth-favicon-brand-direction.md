@@ -2,11 +2,11 @@
 
 ## Status
 
-Accepted as a design direction; asset implementation is deferred.
+Superseded on 2026-12-02 by the decision to use no icon on the minimal Formforth root site. This record preserves the earlier direction only.
 
 ## Context
 
-The root site currently has a template-derived favicon. Issue #7 asks for a
+At the time, the root site had a template-derived favicon. Issue #7 asked for a
 direction, not a production asset implementation. The finalized brand hierarchy
 states that Formforth is the company name and Workbench is one Formforth
 product, so the root favicon must not present the two as peer products.

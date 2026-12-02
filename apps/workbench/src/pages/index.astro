@@ -1,11 +1,60 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+
 ---
 
-<BaseLayout title="Workbench" description="A place to tinker. Room to wander. 試すことも寄り道もできる場所">
-	<p lang="ja">試すことも寄り道もできる場所</p>
-	<h1>A place to tinker. Room to wander.</h1>
-	<p class="lede">A publishing surface with room for notes, experiments, and discoveries.</p>
-	<p><a href="/articles/">Read the articles</a></p>
-	<p><a href="/podcast/">Listen to the podcast</a></p>
-</BaseLayout>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content="A place to tinker. Room to wander." />
+		<title>Workbench</title>
+	</head>
+	<body>
+		<main aria-labelledby="site-title">
+			<h1 id="site-title">Workbench</h1>
+			<p>A place to tinker. Room to wander.</p>
+		</main>
+	</body>
+</html>
+
+<style>
+	:global(:root) {
+		color-scheme: light dark;
+		--background: #fefefe;
+		--foreground: #1b1b1b;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root) {
+			--background: #171717;
+			--foreground: #f5f5f5;
+		}
+	}
+	:global(*) {
+		box-sizing: border-box;
+	}
+	:global(body) {
+		margin: 0;
+		min-width: 320px;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: system-ui, sans-serif;
+		line-height: 1.6;
+	}
+	main {
+		display: grid;
+		min-height: 100svh;
+		align-content: center;
+		width: min(100% - 3rem, 44rem);
+		margin-inline: auto;
+		padding-block: 4rem;
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(2.5rem, 8vw, 4rem);
+		line-height: 1.1;
+	}
+	p {
+		margin: 1.5rem 0 0;
+	}
+</style>
