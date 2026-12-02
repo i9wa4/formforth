@@ -130,8 +130,7 @@ Workers Builds・アカウント内設定・単一書き込み元・ロールバ
 
 ## リポジトリ内の根拠
 
-- `.github/workflows/deploy.yml`、`.github/workflows/workbench-webkit.yml`、
-  `.github/workflows/daikimawatari-build.yml`
+- `.github/workflows/deploy.yml`、`.github/workflows/daikimawatari-build.yml`
 - `apps/formforth/wrangler.jsonc`、`apps/workbench/wrangler.jsonc`、
   `apps/daikimawatari/wrangler.jsonc`
 - 各アプリの `package.json` と lockfile

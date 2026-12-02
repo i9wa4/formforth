@@ -39,7 +39,6 @@ Local URLs:
 
 - FormForth root site: <http://127.0.0.1:4321/>
 - Workbench: <http://127.0.0.1:4322/>
-- Workbench articles: <http://127.0.0.1:4322/articles/>
 - Daiki Mawatari profile: <http://127.0.0.1:4323/>
 
 For production-build previews, build first and then run the matching preview
@@ -64,16 +63,10 @@ Run the focused checks for the area you changed:
 git diff --check
 pnpm --dir apps/formforth check:preview-consumer
 pnpm --dir apps/formforth build
-pnpm --dir apps/workbench check:article-ids
-pnpm --dir apps/workbench check:article-toc
 pnpm --dir apps/workbench build
 pnpm --dir apps/daikimawatari build
 pnpm --dir apps/daikimawatari check:page
 ```
-
-`apps/workbench` supports both Markdown and MDX articles, but ordinary articles
-should start from Markdown. See
-`apps/workbench/src/content/README.md` for the article authoring convention.
 
 Repository policies:
 

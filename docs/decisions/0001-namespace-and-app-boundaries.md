@@ -11,7 +11,7 @@ from a personal project into a company. The repository currently contains three
 Astro apps:
 
 - `apps/formforth`: the root FormForth site for `formforth.com`
-- `apps/workbench`: the Workbench publishing surface for
+- `apps/workbench`: the Workbench landing surface for
   `workbench.formforth.com`
 - `apps/daikimawatari`: the personal profile surface for
   `daikimawatari.formforth.com`
@@ -28,8 +28,8 @@ app-specific directory under `apps/`.
 Current app ownership:
 
 - `apps/formforth` owns root brand and namespace pages for `formforth.com`.
-- `apps/workbench` owns Workbench article publishing and related content
-  tooling for `workbench.formforth.com`.
+- `apps/workbench` owns the Workbench landing site for
+  `workbench.formforth.com`; article and podcast publishing are deferred.
 - `apps/daikimawatari` owns the minimal personal profile surface for
   `daikimawatari.formforth.com`.
 - Future public surfaces should get their own app directory when they need a

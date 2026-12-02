@@ -34,42 +34,22 @@ Use `FormForth` for user-facing product text. Preserve technical identifiers
 such as `formforth.com`, package names, storage keys, branch names, and file
 paths.
 
-## Updating Workbench Content
+## Updating The Workbench Landing Site
 
-Workbench lives in `apps/workbench`.
+Workbench lives in `apps/workbench` and currently serves one landing page.
 
 Common commands:
 
 ```sh
 pnpm --dir apps/workbench dev -- --host 127.0.0.1 --port 4322
-pnpm --dir apps/workbench check:article-ids
-pnpm --dir apps/workbench check:article-toc
 pnpm --dir apps/workbench build
 pnpm --dir apps/workbench preview -- --host 127.0.0.1 --port 4322
 ```
 
-Local URLs:
+Local URL: `http://127.0.0.1:4322/`.
 
-```text
-http://127.0.0.1:4322/
-http://127.0.0.1:4322/articles/
-```
-
-Create ordinary Workbench articles as Markdown under
-`apps/workbench/src/content/articles/`. Copy
-`apps/workbench/src/content/article-template.md` for a new article. Use MDX
-only when the article needs embedded component behavior.
-
-Article routes are generated from the extensionless article ID:
-
-```text
-apps/workbench/src/content/articles/2026-08-28-welcome-to-the-workbench.md
--> /articles/2026-08-28-welcome-to-the-workbench/
-```
-
-Run `pnpm --dir apps/workbench check:article-ids` before building after content
-changes. It catches invalid article IDs and duplicate IDs across Markdown and
-MDX sources.
+Article and podcast publishing are deferred; their previous routes and authoring
+tools are no longer part of this app.
 
 ## Updating The Daiki Mawatari Profile Site
 
@@ -101,8 +81,6 @@ Run the smallest relevant check first, then the app build:
 git diff --check
 pnpm --dir apps/formforth check:preview-consumer
 pnpm --dir apps/formforth build
-pnpm --dir apps/workbench check:article-ids
-pnpm --dir apps/workbench check:article-toc
 pnpm --dir apps/workbench build
 pnpm --dir apps/daikimawatari build
 pnpm --dir apps/daikimawatari check:page
