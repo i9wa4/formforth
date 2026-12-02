@@ -41,11 +41,14 @@ node scripts/workers-builds-config.mjs plan --worker daikimawatari
 trigger、Git 接続、build token の参照、build variables、現在値と候補値の差を確認する。
 現在値の平文は出さず SHA-256 で示す。表示される ID と差分はローカルで扱い、
 公開 issue にそのまま貼らない。trigger 一覧の `result_info` は API 仕様上省略され得る。
-省略時の `plan` は暫定情報として表示するが、`apply` は停止する。
+trigger 一覧の `result_info` だけが省略され、build variable 一覧の完全性を確認できる場合、
+`plan` は `trigger_list_complete: false` の暫定情報を表示するが、`apply` は停止する。
+build variable 一覧の `result_info` が省略または不完全な場合は、該当 Worker の
+`plan` を表示する前にエラーで停止する。
 `apply` の最初の取得、PATCH 直前の再取得、書き込み後の読み戻しでは、
 1 ページ目が全件であると件数・総件数から確認できなければ進まない。
-build variable の件数・ページが不完全な場合も停止する。未知の trigger、`SKIP_DEPENDENCY_INSTALL`、
-宣言対象と衝突する secret、別の Git 接続があれば適用しない。
+未知の trigger、`SKIP_DEPENDENCY_INSTALL`、宣言対象と衝突する secret、
+別の Git 接続があれば適用しない。
 
 読み取り用 token と build/deploy 用 token は別の用途である。`apply` には
 Workers Builds の設定変更に必要な user-scoped 権限が要る。権限を推測して
