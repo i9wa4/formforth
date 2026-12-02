@@ -13,7 +13,7 @@ or document that owns the behavior you are changing.
 
 ## Updating The Root Site
 
-The FormForth root site lives in `apps/formforth`.
+The Formforth root site lives in `apps/formforth`.
 
 Common commands:
 
@@ -30,7 +30,7 @@ Local URL:
 http://127.0.0.1:4321/
 ```
 
-Use `FormForth` for user-facing product text. Preserve technical identifiers
+Use `Formforth` for user-facing company text. Preserve technical identifiers
 such as `formforth.com`, package names, storage keys, branch names, and file
 paths.
 

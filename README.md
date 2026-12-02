@@ -1,6 +1,6 @@
-# FormForth
+# Formforth
 
-FormForth is a private monorepo for the root FormForth site and related
+Formforth is a private monorepo for the root Formforth site and related
 publishing surfaces.
 
 ## Brand
@@ -17,7 +17,7 @@ particular technology or profession.
 
 ## Apps
 
-- `apps/formforth`: the root FormForth site for `formforth.com`.
+- `apps/formforth`: the root Formforth site for `formforth.com`.
 - `apps/workbench`: the Workbench site for `workbench.formforth.com`.
 - `apps/daikimawatari`: the personal profile site for
   `daikimawatari.formforth.com`.
@@ -37,7 +37,7 @@ pnpm --dir apps/daikimawatari dev -- --host 127.0.0.1 --port 4323
 
 Local URLs:
 
-- FormForth root site: <http://127.0.0.1:4321/>
+- Formforth root site: <http://127.0.0.1:4321/>
 - Workbench: <http://127.0.0.1:4322/>
 - Daiki Mawatari profile: <http://127.0.0.1:4323/>
 
@@ -75,6 +75,6 @@ Repository policies:
 Architecture decisions:
 
 - [Namespace and app boundaries](docs/decisions/0001-namespace-and-app-boundaries.md)
-- [Formforth favicon brand direction](docs/decisions/0002-formforth-favicon-brand-direction.md)
+- [Superseded Formforth favicon direction](docs/decisions/0002-formforth-favicon-brand-direction.md)
 
 Contributor procedure lives in [CONTRIBUTING.md](CONTRIBUTING.md).
