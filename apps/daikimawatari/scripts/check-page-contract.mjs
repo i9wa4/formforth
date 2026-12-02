@@ -4,8 +4,7 @@ import assert from 'node:assert/strict';
 
 const html = readFileSync(join('dist', 'index.html'), 'utf8');
 const title = 'Daiki Mawatari';
-const description =
-	'Daiki Mawatari の公開プロフィール。FormForth の個人向け公開面です。';
+const description = 'Daiki Mawatari on GitHub.';
 const canonicalUrl = 'https://daikimawatari.formforth.com/';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -66,8 +65,10 @@ const expectProfileLink = ({ href, text }) => {
 	assert.match(html, expression);
 };
 
-assert.match(html, /<html\b[^>]*\blang="ja"/);
+assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
+assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
+assert.equal((html.match(/<a\b/g) ?? []).length, 1);
 expectMeta('name', 'description', description);
 assert.equal(html.includes('href="/favicon.svg"'), true);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
@@ -76,18 +77,14 @@ expectMeta('property', 'og:title', title);
 expectMeta('property', 'og:description', description);
 expectMeta('property', 'og:url', canonicalUrl);
 expectProfileLink({ href: 'https://github.com/i9wa4', text: 'GitHub' });
-expectProfileLink({ href: 'https://zenn.dev/i9wa4', text: 'Zenn' });
+assert.equal(html.includes('FormForth'), false);
+assert.equal(html.includes('Zenn'), false);
 assert.equal(html.includes('href="/resume/'), false);
 assert.equal(html.includes('href="/slides/'), false);
-assert.match(
-	html,
-	/\.lede[^{]*\{[^}]*color:var\(--muted\)/,
-	'Expected emitted .lede CSS to consume var(--muted)',
-);
 assert.ok(
 	contrastRatio(
-		extractRootCustomProperty('--muted'),
+		extractRootCustomProperty('--foreground'),
 		extractRootCustomProperty('--background'),
 	) >= 4.5,
-	`Light-mode lede contrast must be at least 4.5:1; got ${contrastRatio(extractRootCustomProperty('--muted'), extractRootCustomProperty('--background')).toFixed(3)}:1`,
+	`Light-mode text contrast must be at least 4.5:1; got ${contrastRatio(extractRootCustomProperty('--foreground'), extractRootCustomProperty('--background')).toFixed(3)}:1`,
 );

@@ -1,10 +1,9 @@
 ---
 const title = 'Daiki Mawatari';
-const description =
-	'Daiki Mawatari の公開プロフィール。FormForth の個人向け公開面です。';
+const description = 'Daiki Mawatari on GitHub.';
 ---
 
-<html lang="ja">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,13 +18,8 @@ const description =
 	</head>
 	<body>
 		<main aria-labelledby="profile-title">
-			<p class="namespace">FormForth / profile</p>
 			<h1 id="profile-title">Daiki Mawatari</h1>
-			<p class="lede">FormForth のかたわらで、道具、文章、公開活動を少しずつ整えています。</p>
-			<ul aria-label="Profile links">
-				<li><a href="https://github.com/i9wa4" rel="me">GitHub</a></li>
-				<li><a href="https://zenn.dev/i9wa4" rel="me">Zenn</a></li>
-			</ul>
+			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a></p>
 		</main>
 	</body>
 </html>
@@ -35,13 +29,11 @@ const description =
 		color-scheme: light dark;
 		--background: #fefefe;
 		--foreground: #1b1b1b;
-		--muted: #595959;
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(:root) {
 			--background: #171717;
 			--foreground: #f5f5f5;
-			--muted: #b0b0b0;
 		}
 	}
 	:global(*) {
@@ -63,28 +55,13 @@ const description =
 		margin-inline: auto;
 		padding-block: 4rem;
 	}
-	.namespace {
-		margin: 0 0 1.5rem;
-		color: var(--muted);
-		font-size: 0.875rem;
-	}
 	h1 {
 		margin: 0;
 		font-size: clamp(2.5rem, 8vw, 4rem);
 		line-height: 1.1;
 	}
-	.lede {
-		margin: 1.5rem 0 0;
-		color: var(--muted);
-		font-size: 1.25rem;
-	}
-	ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem 1.5rem;
+	.link {
 		margin: 2rem 0 0;
-		padding: 0;
-		list-style: none;
 	}
 	a {
 		color: inherit;
