@@ -14,7 +14,7 @@
 
 ## 1. 公開するソースを固定する
 
-1. 3 サイトの採用する変更を統合した単一のコミットを決め、完全な SHA と `git status --short` の結果を記録する。現在の `f6d4294`、`9edf9e6`、#72 の `3a269b6` は別のローカルブランチにある。必要な変更が入る前に公開しない。
+1. 3 サイトの採用する変更を統合した単一のコミットを決め、完全な SHA と `git status --short` の結果を記録する。元の `f6d4294`、`9edf9e6`、#72 の `3a269b6` は個別ブランチで準備された変更であり、採用コミットに統合されたことを差分で確認する。必要な変更が入る前に公開しない。
 2. そのコミットで `git diff --check` を実行し、各アプリの `pnpm --dir apps/<app> build` を実行する。Workbench は `dist/index.html` だけが生成され、タイトルと英語の文言が期待どおりか確認する。
 3. #72 の設定案では `node scripts/workers-builds-config.mjs validate`、`node --test scripts/workers-builds-config.test.mjs` を実行する。候補値は `config/workers-builds.json` にあり、保存済みの Cloudflare 設定ではない。
 
