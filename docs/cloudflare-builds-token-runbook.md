@@ -24,6 +24,8 @@ Cloudflare が自動生成する build token は Workers Scripts、KV、R2、す
 3. Cloudflare Dashboard の **Workers & Pages > 対象 Worker > Settings > Build** で既存の値を読み取る。GitHub App の接続が必要なら `i9wa4/formforth` だけを承認する。3 Worker とも production branch は `main`。root directory は順に `/apps/formforth`、`/apps/workbench`、`/apps/daikimawatari`。build command は各アプリの `pnpm run build`、deploy command は保存済みの Wrangler command と `wrangler` 設定を突き合わせる。Preview command、watch paths、変数、Git 接続は読み取り結果を確認し、無関係な値を変更しない。
 4. 前節で旧参照先を記録した設定に限り、Build settings の production と Preview 基本設定に意図した build token を設定する。`PNPM_VERSION=12.9.0` を両方の build 環境で確認する。個別 Preview には基本設定と異なる token override があり得るため、各 Preview の設定も列挙して照合する。設定保存後は各設定を読み返す。secret 値が API 応答に出ないことを、未設定と解釈しない。
 
+`previews_base_config` の変更は、通常は変更後に新しく作られる Preview に適用される。既存の Preview は各自の設定コピーを持つため、個別に詳細を読み取り、必要なものだけ更新する。API の `?patch_existing_previews=true` は既存 Preview 全件にも変更を適用するため、第2節で各 Preview の旧 token-record UUID と override を記録し、対象・差分・保持する設定を確認した独立の変更として扱う。
+
 CLI で設定を計画する場合は [#72 の設定手順](workers-builds-repo-config.md) に従う。既存 trigger の対応が確定しない場合は `apply` を実行しない。
 
 ## 4. 発行後の確認
