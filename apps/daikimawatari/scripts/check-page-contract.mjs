@@ -70,7 +70,7 @@ assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
 assert.equal((html.match(/<a\b/g) ?? []).length, 1);
 expectMeta('name', 'description', description);
-assert.equal(html.includes('href="/favicon.svg"'), true);
+assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
 expectMeta('property', 'og:type', 'website');
 expectMeta('property', 'og:title', title);
