@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
-import { readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 
@@ -24,7 +24,9 @@ let cleanupPromise;
 
 const packageJson = JSON.parse(readFileSync(resolve('package.json'), 'utf8'));
 const wranglerConfig = JSON.parse(readFileSync(resolve('wrangler.jsonc'), 'utf8'));
-const astroConfig = readFileSync(resolve('astro.config.mjs'), 'utf8');
+const astroConfig = existsSync(resolve('astro.config.mjs'))
+	? readFileSync(resolve('astro.config.mjs'), 'utf8')
+	: '';
 
 function fetchWithTimeout(url, timeoutMs = 2_000) {
 	const controller = new AbortController();
