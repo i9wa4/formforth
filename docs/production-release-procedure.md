@@ -1,5 +1,7 @@
 # 3 サイトの本番公開手順
 
+Workers Builds のトークン発行・切り替え・退役は [トークン運用手順](cloudflare-builds-token-runbook.md) を参照する。
+
 観測日時: 2026-12-02 23:07 JST。対象は `formforth`、`workbench`、`daikimawatari` の独立した 3 Worker と、対応する 3 ホストである。この文書は次の公開で使う作業順と現在の阻害要因を記録する。過去の公開証跡は [Workers Builds 運用記録](workers-builds-operations.md)、設定候補と CLI の制約は [#72 のリポジトリ管理手順](workers-builds-repo-config.md) を参照する。
 
 ## 2026-12-02 の実測
