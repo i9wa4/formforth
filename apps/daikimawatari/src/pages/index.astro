@@ -1,6 +1,7 @@
 ---
 const title = 'Daiki Mawatari';
 const description = 'Daiki Mawatari on GitHub.';
+const canonicalUrl = 'https://daikimawatari.formforth.com/';
 ---
 
 <html lang="en">
@@ -9,10 +10,15 @@ const description = 'Daiki Mawatari on GitHub.';
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content="https://daikimawatari.formforth.com/" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content={title} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
 		<title>{title}</title>
 	</head>
 	<body>
