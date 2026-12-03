@@ -141,3 +141,11 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Local app tooling
+.astro/
+.wrangler/
+.dev.vars
+.idea/
+.DS_Store
+pnpm-debug.log*
