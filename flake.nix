@@ -21,6 +21,7 @@
         {
           default = pkgs.mkShellNoCC {
             packages = [
+              pkgs.cf
               pkgs.nodejs_22
               pkgs.pnpm
               pkgs.rumdl
