@@ -88,3 +88,28 @@ pnpm --dir apps/daikimawatari check:page
 
 Do not deploy, publish, use credentials, probe domains, or mutate production
 state as part of local validation.
+
+## Nix Development Shell
+
+Run `nix develop` from the repository root for Node.js, pnpm, and the `rumdl`
+Markdown formatter. Dependencies remain app-local; install them only in the app
+you are working on, for example:
+
+```sh
+nix develop
+pnpm --dir apps/formforth install --frozen-lockfile
+rumdl check CONTRIBUTING.md
+```
+
+Use `rumdl fmt <file.md>` to format Markdown. The shell does not install Git
+hooks, use credentials, or deploy anything. Wrangler stays pinned in each app's
+`package.json`; use that app's `pnpm exec wrangler` when needed.
+
+The app GitHub Actions workflows run only when their app or workflow file
+changes. Pull requests changing `flake.nix`, `flake.lock`, or the Nix workflow
+run one evaluation-only Nix check. A Nix-only PR does not start app builds.
+Superseded runs for the same PR are canceled. The check evaluates all three
+development shells without building their tools, keeping CI time small. Run
+`nix flake check --no-build --all-systems` locally for Nix changes and
+`nix develop --command rumdl check CONTRIBUTING.md` for Markdown changes.
+For app changes, run the focused checks listed above.
