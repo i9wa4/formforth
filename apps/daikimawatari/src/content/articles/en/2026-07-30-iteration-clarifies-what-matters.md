@@ -6,6 +6,7 @@ draft: false
 categories:
   - "blog"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-07-30-iteration-clarifies-what-matters.html"
 sourcePath: "en/blog/2026-07-30-iteration-clarifies-what-matters.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

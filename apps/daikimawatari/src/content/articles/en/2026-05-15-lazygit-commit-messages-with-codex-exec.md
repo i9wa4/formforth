@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-05-15-lazygit-commit-messages-with-codex-exec.html"
 sourcePath: "en/blog/2026-05-15-lazygit-commit-messages-with-codex-exec.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

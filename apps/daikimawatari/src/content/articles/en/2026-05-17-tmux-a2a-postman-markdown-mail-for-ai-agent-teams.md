@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams.html"
 sourcePath: "en/blog/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -93,7 +94,7 @@ The value spine is simple: turn "I told that agent something" into "there is a M
 
 This is not internal agent memory. It does not make an agent remember everything. It makes pending work, delivered mail, unread/read state, reply obligations, and delivery evidence visible as local state.
 
-For larger investigation notes, I use a separate Markdown artifact workflow such as [`mkmd`](/articles/2026-03-22-mkmd-mktemp-wrapper-for-ai-agents/). The two fit well together, but they are not the same layer.
+For larger investigation notes, I use a separate Markdown artifact workflow such as [`mkmd`](/articles/en/2026-03-22-mkmd-mktemp-wrapper-for-ai-agents/). The two fit well together, but they are not the same layer.
 
 ## 4. postman.md as the Control Surface
 

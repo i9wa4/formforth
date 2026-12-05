@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-07-14-tmux-survives-visible-form-disappears.html"
 sourcePath: "en/blog/2026-07-14-tmux-survives-visible-form-disappears.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -37,10 +38,10 @@ That durable form is not disappearing. More of the work is moving onto it. The
 question is whether the human should keep sitting at that layer.
 
 The previous post explains
-[why multi-agent structure is useful](/articles/2026-07-14-why-multi-agent/). Here the
+[why multi-agent structure is useful](/articles/en/2026-07-14-why-multi-agent/). Here the
 focus moves down a layer, to the execution substrate. The next posts cover
-[the two state machines behind agent work](/articles/2026-07-14-two-state-machines-for-agent-work/)
-and [the organizational shape of a personal agent workstation](/articles/2026-07-14-company-inside-personal-computer/).
+[the two state machines behind agent work](/articles/en/2026-07-14-two-state-machines-for-agent-work/)
+and [the organizational shape of a personal agent workstation](/articles/en/2026-07-14-company-inside-personal-computer/).
 
 It also does not have to live on the laptop in front of me. tmux is valuable
 because it can run on a personal machine, a home server, or a remote host, and
@@ -211,7 +212,7 @@ More precisely: they should run against the individual's own operating
 environment, whether that is a laptop, desktop, home server, or personally
 controlled remote machine. The reason is not nostalgia for local machines. It
 is state. I expand this organizational angle in
-["A Company Inside the Personal Computer"](/articles/2026-07-14-company-inside-personal-computer/);
+["A Company Inside the Personal Computer"](/articles/en/2026-07-14-company-inside-personal-computer/);
 the short version here is that the workbench should stay close to the user's
 own files, credentials, project checkouts, and operating habits.
 

@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-07-14-why-multi-agent.html"
 sourcePath: "en/blog/2026-07-14-why-multi-agent.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -32,9 +33,9 @@ The short version:
 > responsibilities.
 
 This first post starts with that pressure. The next posts cover
-[tmux as the surviving execution substrate](/articles/2026-07-14-tmux-survives-visible-form-disappears/),
-[the two state machines behind agent work](/articles/2026-07-14-two-state-machines-for-agent-work/),
-and [the company-like shape of a personal agent workstation](/articles/2026-07-14-company-inside-personal-computer/).
+[tmux as the surviving execution substrate](/articles/en/2026-07-14-tmux-survives-visible-form-disappears/),
+[the two state machines behind agent work](/articles/en/2026-07-14-two-state-machines-for-agent-work/),
+and [the company-like shape of a personal agent workstation](/articles/en/2026-07-14-company-inside-personal-computer/).
 
 ## 2. One Agent Looks Too Capable
 
@@ -202,16 +203,16 @@ Putting this question first changes the rest of the series. The later pieces are
 not separate tool notes; they answer what has to exist once responsibilities are
 split.
 
-The next post, ["tmux Survives, But Its Visible Form Disappears"](/articles/2026-07-14-tmux-survives-visible-form-disappears/),
+The next post, ["tmux Survives, But Its Visible Form Disappears"](/articles/en/2026-07-14-tmux-survives-visible-form-disappears/),
 is about the execution substrate that can carry multiple agents. The terminal
 does not disappear, but it should stop being the object the human directly
 watches.
 
-The following post, ["Two State Machines for Agent Work"](/articles/2026-07-14-two-state-machines-for-agent-work/),
+The following post, ["Two State Machines for Agent Work"](/articles/en/2026-07-14-two-state-machines-for-agent-work/),
 is about separating operating state from task meaning. Message delivery and
 task acceptance are different events.
 
-The final post, ["A Company Inside the Personal Computer"](/articles/2026-07-14-company-inside-personal-computer/),
+The final post, ["A Company Inside the Personal Computer"](/articles/en/2026-07-14-company-inside-personal-computer/),
 is about why this structure starts to look like a small organization inside a
 personal workstation.
 

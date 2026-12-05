@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-07-14-company-inside-personal-computer.html"
 sourcePath: "en/blog/2026-07-14-company-inside-personal-computer.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -23,9 +24,9 @@ set of agents with roles, review, approval, routing, memory, and escalation
 starts to look like an organization.
 
 The earlier posts cover
-[why multi-agent structure is useful](/articles/2026-07-14-why-multi-agent/),
-[tmux as the surviving execution substrate](/articles/2026-07-14-tmux-survives-visible-form-disappears/),
-and [the two state machines behind agent work](/articles/2026-07-14-two-state-machines-for-agent-work/).
+[why multi-agent structure is useful](/articles/en/2026-07-14-why-multi-agent/),
+[tmux as the surviving execution substrate](/articles/en/2026-07-14-tmux-survives-visible-form-disappears/),
+and [the two state machines behind agent work](/articles/en/2026-07-14-two-state-machines-for-agent-work/).
 This final piece follows the consequence: once those responsibilities are split,
 the personal computer starts to contain an organization.
 

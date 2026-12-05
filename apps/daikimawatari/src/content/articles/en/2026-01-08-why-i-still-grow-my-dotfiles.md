@@ -1,34 +1,23 @@
 ---
 title: "Why I Still Grow My Dotfiles in the Age of AI Coding Agents"
-description: "I've switched terminal emulators 3 times this year. My dev experience didn't change at all.\n\nThat's the power of dotfiles."
+description: "I've switched terminal emulators 3 times this year. My dev experience didn't change at all.\n\nThat's the power of dotfiles.\n\nAI coding agents are evolving fast. Claude Code just shipped /teleport, background agents, subagent hooks --- features that used to be terminal-only are coming everywhere.\n\nSo why do I still invest in my terminal setup?\n\nBecause no one ships your workflow for you.\n\nEverything I configure is a text file, managed with Git: Terminal (tmux, zsh), Editor (Neovim), AI agents (Claude Code, Codex CLI), Scripts that glue them together.\n\nOne git clone and I have my full setup on any machine. When a tool dies, I swap it. The rest stays."
 publishedAt: "2026-01-08T01:24:41+09:00"
 draft: false
 categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-01-08-why-i-still-grow-my-dotfiles.html"
 sourcePath: "en/blog/2026-01-08-why-i-still-grow-my-dotfiles.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
----
-
- features that used to be terminal-only are coming everywhere.
-
-  So why do I still invest in my terminal setup?
-
-  Because no one ships your workflow for you.
-
-  Everything I configure is a text file, managed with Git: Terminal (tmux, zsh), Editor (Neovim), AI agents (Claude Code, Codex CLI), Scripts that glue them together.
-
-  One git clone and I have my full setup on any machine. When a tool dies, I swap it. The rest stays.
-image: "/assets/common/icon_hhkb3_large.jpg"
 ---
 
 ## 1. What Claude Code's Evolution Tells Us
 
 Boris Cherny, the creator of Claude Code, announced the 2.1.0 release with a massive list of shipped features.
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Claude Code 2.1.0 is officially out! claude update to get it We shipped: - Shift+enter for newlines, w/ zero setup - Add hooks directly to agents &amp; skills frontmatter - Skills: forked context, hot reload, custom agent support, invoke with / - Agents no longer stop when you deny <a href="https://t.co/p29WlcdwoR">https://t.co/p29WlcdwoR</a></p>&mdash; Boris Cherny (@bcherny) <a href="https://twitter.com/bcherny/status/2009072293826453669?ref_src=twsrc%5Etfw">January 2026</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="twitter-tweet"><p lang="en" dir="ltr">Claude Code 2.1.0 is officially out! claude update to get it We shipped: - Shift+enter for newlines, w/ zero setup - Add hooks directly to agents &amp; skills frontmatter - Skills: forked context, hot reload, custom agent support, invoke with / - Agents no longer stop when you deny <a href="https://t.co/p29WlcdwoR">https://t.co/p29WlcdwoR</a></p>&mdash; Boris Cherny (@bcherny) <a href="https://twitter.com/bcherny/status/2009072293826453669?ref_src=twsrc%5Etfw">January 2026</a></blockquote>
 
 Background agent execution, `/teleport` for handing off CLI sessions to web/mobile, subagent hooks, mobile notifications for long-running tasks --- the list goes on.
 
@@ -146,7 +135,7 @@ Since dotfiles are text files, you can feed them to an AI and ask "What does thi
 
 Here's a post from the Japanese developer community that captures this well. A developer recommends learning Claude Code configuration by reading another developer's dotfiles --- configuration knowledge that was common among dotfiles enthusiasts but hadn't spread to the wider community.
 
-<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">ryoppippiからclaude codeの設定を学ぶといいので、みんなryoppippiのdotfilesも見ような<a href="https://t.co/RduDuxgLml">https://t.co/RduDuxgLml</a> <a href="https://t.co/NJMD3hNyFP">https://t.co/NJMD3hNyFP</a></p>&mdash; yasunori🫖@loglass🐳 (@YKirin0418) <a href="https://twitter.com/YKirin0418/status/1977585870787301738?ref_src=twsrc%5Etfw">October 13, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="twitter-tweet"><p lang="ja" dir="ltr">ryoppippiからclaude codeの設定を学ぶといいので、みんなryoppippiのdotfilesも見ような<a href="https://t.co/RduDuxgLml">https://t.co/RduDuxgLml</a> <a href="https://t.co/NJMD3hNyFP">https://t.co/NJMD3hNyFP</a></p>&mdash; yasunori🫖@loglass🐳 (@YKirin0418) <a href="https://twitter.com/YKirin0418/status/1977585870787301738?ref_src=twsrc%5Etfw">October 13, 2025</a></blockquote>
 
 The information gap is real. Dotfiles users share and learn from each other, while everyone else misses out.
 

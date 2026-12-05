@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-06-02-claude-sonnet-200k-context-tmux-a2a-postman.html"
 sourcePath: "en/blog/2026-06-02-claude-sonnet-200k-context-tmux-a2a-postman.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -129,7 +130,7 @@ Any serious implementation has to answer those questions. Otherwise, the workflo
 
 ## 6. The Concrete Implementation: `tmux-a2a-postman`
 
-My local implementation is [`tmux-a2a-postman`](https://github.com/i9wa4/tmux-a2a-postman). I introduced the mailbox layer in [a previous `tmux-a2a-postman` post](/articles/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams/); this article is about using it as the coordination layer around Claude's large but fallible working memory.
+My local implementation is [`tmux-a2a-postman`](https://github.com/i9wa4/tmux-a2a-postman). I introduced the mailbox layer in [a previous `tmux-a2a-postman` post](/articles/en/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams/); this article is about using it as the coordination layer around Claude's large but fallible working memory.
 
 `tmux-a2a-postman` does not make Claude smarter. It does not increase the context window. It does not replace Claude Code, Codex CLI, tmux, or native subagents.
 

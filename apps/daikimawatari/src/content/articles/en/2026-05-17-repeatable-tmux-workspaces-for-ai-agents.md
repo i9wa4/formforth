@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-05-17-repeatable-tmux-workspaces-for-ai-agents.html"
 sourcePath: "en/blog/2026-05-17-repeatable-tmux-workspaces-for-ai-agents.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -30,7 +31,7 @@ The more useful the setup becomes, the more annoying it is to recreate.
 
 So I treat the terminal workspace as something that should be declared, versioned, and replayed. tmux is the workbench. `vde-layout` is the repeatable floor plan.
 
-This is also why I still care about dotfiles. I want the behavior of my environment to live in text files that Git can track. I wrote more about that in [Why I Still Grow My Dotfiles in the Age of AI Coding Agents](/articles/2026-01-08-why-i-still-grow-my-dotfiles/).
+This is also why I still care about dotfiles. I want the behavior of my environment to live in text files that Git can track. I wrote more about that in [Why I Still Grow My Dotfiles in the Age of AI Coding Agents](/articles/en/2026-01-08-why-i-still-grow-my-dotfiles/).
 
 ## 2. Why tmux
 
@@ -299,7 +300,7 @@ At this point tmux gives me stable places for agents to run, and `vde-layout` gi
 
 The remaining problem is handoffs.
 
-The next article is about the small mailbox layer I built on top of this setup: [`tmux-a2a-postman`](/articles/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams/).
+The next article is about the small mailbox layer I built on top of this setup: [`tmux-a2a-postman`](/articles/en/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams/).
 
 It does not replace tmux or `vde-layout`. It adds messages, reply obligations, readable routing rules, and archived delivery evidence between panes.
 

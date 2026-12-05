@@ -7,6 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "ai-generated"
+lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-07-14-two-state-machines-for-agent-work.html"
 sourcePath: "en/blog/2026-07-14-two-state-machines-for-agent-work.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -39,9 +40,9 @@ for agents, then a task-state machine above it. One keeps the work from getting
 lost. The other decides whether the work should count.
 
 This third post follows
-["Why Multi-Agent?"](/articles/2026-07-14-why-multi-agent/) and
-["tmux Survives, But Its Visible Form Disappears"](/articles/2026-07-14-tmux-survives-visible-form-disappears/),
-and it leads into ["A Company Inside the Personal Computer"](/articles/2026-07-14-company-inside-personal-computer/).
+["Why Multi-Agent?"](/articles/en/2026-07-14-why-multi-agent/) and
+["tmux Survives, But Its Visible Form Disappears"](/articles/en/2026-07-14-tmux-survives-visible-form-disappears/),
+and it leads into ["A Company Inside the Personal Computer"](/articles/en/2026-07-14-company-inside-personal-computer/).
 
 ## 2. The First State Machine: Agent Operations
 
@@ -139,7 +140,7 @@ request.
 
 This is where loop engineering starts to become real.
 
-In my earlier post, ["From Prompt Engineering to Loop Engineering"](/articles/2026-07-03-from-prompt-engineering-to-loop-engineering/),
+In my earlier post, ["From Prompt Engineering to Loop Engineering"](/articles/en/2026-07-03-from-prompt-engineering-to-loop-engineering/),
 I argued that prompt, context, harness, and loop engineering form a staircase.
 Prompting gets a message stated well. Context gets the reader the right facts.
 Harnessing gets the message to the right process. Loop engineering proves the
@@ -211,7 +212,7 @@ because the human can inspect everything manually. When the human is on a
 phone, that assumption collapses. The system has to know what to show.
 
 I covered the concrete Telegram and Tailscale evidence in
-["tmux Survives, But Its Visible Form Disappears"](/articles/2026-07-14-tmux-survives-visible-form-disappears/).
+["tmux Survives, But Its Visible Form Disappears"](/articles/en/2026-07-14-tmux-survives-visible-form-disappears/).
 The state-machine point is narrower: once approval and inspection happen over
 SSH, a phone, a browser, or a private network review surface, the system cannot
 lean on the human's memory of a pane. It has to carry the obligation state
