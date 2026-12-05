@@ -1,6 +1,6 @@
 ---
 title: "Python venv インストール・更新スクリプトの供養"
-description: ""
+description: "Python venv 仮想環境のインストール・更新スクリプトを供養します"
 publishedAt: "2025-05-06T22:57:36+09:00"
 draft: false
 categories:

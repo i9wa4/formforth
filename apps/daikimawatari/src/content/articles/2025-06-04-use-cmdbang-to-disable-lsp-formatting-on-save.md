@@ -1,6 +1,6 @@
 ---
 title: "Vim/Neovim の保存時の LSP フォーマットを :w! のときに無効化する方法"
-description: ""
+description: "Vim/Neovim の保存時の LSP フォーマットを :w! のときに無効化する方法"
 publishedAt: "2025-06-04T23:24:39+09:00"
 draft: false
 categories:

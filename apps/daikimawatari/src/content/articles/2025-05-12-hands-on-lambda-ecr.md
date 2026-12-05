@@ -1,6 +1,6 @@
 ---
 title: "AWS Lambda でコンテナイメージを実行する with Terraform & GitHub Actions"
-description: ""
+description: "AWS Lambda で ECR にあるコンテナイメージを実行するために必要な全てのリソースを Terraform で構築し GitHub Actions でデプロイできるようにします"
 publishedAt: "2025-05-12T00:13:12+09:00"
 draft: false
 categories:

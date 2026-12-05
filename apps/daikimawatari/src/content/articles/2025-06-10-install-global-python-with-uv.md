@@ -1,6 +1,6 @@
 ---
 title: "uv で Python のグローバルインストールを行う"
-description: ""
+description: "uv を使って Python のグローバルインストールを行う"
 publishedAt: "2025-06-10T14:37:57+09:00"
 draft: false
 categories:

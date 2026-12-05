@@ -1,6 +1,6 @@
 ---
 title: "BigQuery で dbt incremental モデルのパフォーマンス改善をしてみた"
-description: ""
+description: "BigQuery 上で dbt incremental モデルの dbt run 実行時間を40分短縮した手順を共有する"
 publishedAt: "2025-09-28T21:38:33+09:00"
 draft: false
 categories:

@@ -1,6 +1,6 @@
 ---
 title: "Poetry の pyproject.toml を使って uv で .venv を作成する"
-description: ""
+description: "Poetry の pyproject.toml を使って uv で .venv を作成する"
 publishedAt: "2025-06-08T00:58:37+09:00"
 draft: false
 categories:
