@@ -9,6 +9,6 @@ const entries = (await getCollection('slides', ({ data }) => !data.draft))
 <ContentPage title="Slides" description="Slides by Daiki Mawatari." canonicalPath="/slides/">
   <h1>Slides</h1>
   {entries.length === 0 ? <p>準備中です。</p> : <ul>
-    {entries.map((entry) => <li><a href={`/slides/${entry.id}/`}>{entry.data.title}</a></li>)}
+    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={`/slides/${entry.id}/`}>{entry.data.title}</a></li>)}
   </ul>}
 </ContentPage>

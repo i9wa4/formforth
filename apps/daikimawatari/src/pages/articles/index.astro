@@ -9,6 +9,6 @@ const entries = (await getCollection('articles', ({ data }) => !data.draft))
 <ContentPage title="Articles" description="Articles by Daiki Mawatari." canonicalPath="/articles/">
   <h1>Articles</h1>
   {entries.length === 0 ? <p>準備中です。</p> : <ul>
-    {entries.map((entry) => <li><a href={`/articles/${entry.id}/`}>{entry.data.title}</a></li>)}
+    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={`/articles/${entry.id}/`}>{entry.data.title}</a></li>)}
   </ul>}
 </ContentPage>
