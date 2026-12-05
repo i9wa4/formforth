@@ -26,6 +26,9 @@ uma-chan · 2026-09-15
 
 ## 1. はじめに
 
+
+---
+
 ### 1.1. 自己紹介
 
 
@@ -44,8 +47,11 @@ uma-chan · 2026-09-15
     - 趣味というより本業
 
 
-[![10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します](https://i9wa4.github.io/assets/2026-09-15-claude-code-databricks/terminal-night-3.png)](https://kichijojipm.connpass.com/event/404746/)
+[10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します](https://kichijojipm.connpass.com/event/404746/) ([元画像](https://i9wa4.github.io/assets/2026-09-15-claude-code-databricks/terminal-night-3.png))
 
+
+
+---
 
 ### 1.2. 本日話すこと
 
@@ -57,6 +63,9 @@ uma-chan · 2026-09-15
 
 ## 2. Databricksへの接続方法
 
+
+---
+
 ### 2.1. アナリストのPC環境の特徴
 
 あくまでも一例です
@@ -67,6 +76,9 @@ uma-chan · 2026-09-15
 - Windowsユーザーが多い
 
 普段の業務に順応するDatabricks活用環境があるととてもよい！
+
+
+---
 
 ### 2.2. Claudeコネクタ・MCPサーバー不採用理由
 
@@ -80,6 +92,9 @@ uma-chan · 2026-09-15
   - ユーザー権限でログインするための実装が難しい
   - MCPサーバーのインストールが難しい
   - 結局ワークスペース切り替え問題も残る
+
+
+---
 
 ### 2.3. 救世主Databricks CLI
 
@@ -101,6 +116,9 @@ uma-chan · 2026-09-15
 
 ## 3. 分析ノウハウ集積方法
 
+
+---
+
 ### 3.1. Agent Skills
 
 AIエージェントとの相性の良い **Agent Skills** を利用する
@@ -108,6 +126,9 @@ AIエージェントとの相性の良い **Agent Skills** を利用する
 GitHub管理でアナリストが積極的にPull Requestを出せるようになるまで見守る
 
 認証情報等のPushを阻止するガードレールは設定してあげましょう！
+
+
+---
 
 ### 3.2. Unity Gateway Skills (ベータ版)
 
@@ -123,6 +144,9 @@ GitHub管理でアナリストが積極的にPull Requestを出せるように�
 ---
 
 ## 4. まとめ
+
+
+---
 
 ### 4.1. まとめ
 

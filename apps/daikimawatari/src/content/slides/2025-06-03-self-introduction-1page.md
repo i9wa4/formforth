@@ -40,6 +40,10 @@ Daiki Mawatari / 馬渡大樹 / uma-chan
   - 音楽ゲーム (DanceDanceRevolution・beatmania IIDX)
   - テキストエディタ等のツール
 
-![Icon Mawatari 2025602 image](https://i9wa4.github.io/assets/2025-06-03-self-introduction/icon-mawatari-2025602.png){fig-align="left"}
+---
 
-![GitHub 等で利用しているアイコン](https://github.com/i9wa4.png){fig-align="left" width=80%}
+## プロフィールの画像
+
+[画像: Icon Mawatari 2025602 image](https://i9wa4.github.io/assets/2025-06-03-self-introduction/icon-mawatari-2025602.png)
+
+[画像: GitHub 等で利用しているアイコン](https://github.com/i9wa4.png)
