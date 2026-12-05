@@ -1,6 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import yaml from 'js-yaml';
 
 const html = readFileSync(join('dist', 'index.html'), 'utf8');
 const title = 'Daiki Mawatari';
@@ -88,3 +89,44 @@ assert.ok(
 	) >= 4.5,
 	`Light-mode text contrast must be at least 4.5:1; got ${contrastRatio(extractRootCustomProperty('--foreground'), extractRootCustomProperty('--background')).toFixed(3)}:1`,
 );
+
+// Draft article entries must not create public routes, links, or feed items.
+const articlesDirectory = join('src', 'content', 'articles');
+const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
+const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');
+const draftArticleSlugs = readdirSync(articlesDirectory, { recursive: true })
+	.filter((file) => file.endsWith('.md'))
+	.map((file) => {
+		const content = readFileSync(join(articlesDirectory, file), 'utf8');
+		const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content);
+		assert.notEqual(frontmatter, null, `Missing frontmatter: ${file}`);
+		const metadata = yaml.load(frontmatter[1]);
+		assert.ok(metadata && typeof metadata === 'object' && !Array.isArray(metadata), `Invalid article frontmatter: ${file}`);
+		assert.equal(Object.hasOwn(metadata, 'slug'), false, `Custom article slug is unsupported by draft guard: ${file}`);
+		const path = file.slice(0, -3).replaceAll('\\', '/');
+		assert.match(path, /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*(?:\/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)*$/, `Unsupported article filename for draft guard: ${file}`);
+		// Astro's glob loader lowercases each supported path segment and drops /index.
+		const slug = path.toLowerCase().replace(/\/index$/, '');
+		const published = metadata.draft === false;
+		return published ? null : slug;
+	})
+	.filter((slug) => slug !== null);
+
+for (const slug of draftArticleSlugs) {
+	const articleUrl = `/articles/${slug}/`;
+	assert.equal(
+		existsSync(join('dist', 'articles', ...slug.split('/'), 'index.html')),
+		false,
+		`Draft article has a detail page: ${articleUrl}`,
+	);
+	assert.equal(
+		articleIndexHtml.includes(`href="${articleUrl}"`),
+		false,
+		`Draft article is linked from the index: ${articleUrl}`,
+	);
+	assert.equal(
+		rssXml.includes(`https://daikimawatari.formforth.com${articleUrl}`),
+		false,
+		`Draft article appears in RSS: ${articleUrl}`,
+	);
+}

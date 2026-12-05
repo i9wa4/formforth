@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+}
+
+const { title, description, canonicalPath } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, 'https://daikimawatari.formforth.com').href;
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml" />
+    <title>{title} | Daiki Mawatari</title>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Breadcrumb"><a href="/">Daiki Mawatari</a></nav>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(body) { margin: 0; color: #1b1b1b; background: #fefefe; font: 1rem/1.7 system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) { :global(body) { color: #f5f5f5; background: #171717; } }
+  main { width: min(100% - 3rem, 44rem); margin: 0 auto; padding: 3rem 0; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
