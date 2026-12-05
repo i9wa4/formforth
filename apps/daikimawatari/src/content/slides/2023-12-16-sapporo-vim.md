@@ -3,6 +3,12 @@ title: "Sapporo.vim 自己紹介"
 description: "2023-12-16 Sapporo.vim 自己紹介"
 publishedAt: "2023-12-16"
 draft: false
+theme: default
+titleTemplate: '%s | Daiki Mawatari'
+colorSchema: light
+routerMode: hash
+htmlAttrs:
+  lang: ja
 ---
 
 ## 1. 自己紹介
@@ -14,6 +20,8 @@ draft: false
   - Linter 利用構成変更 "mason.nvim + null-ls.nvim" -> "makeprg"
   - Markdown Formatter (Denops プラグイン) 作成
 
+---
+
 ## 2. 本日のタスク
 
 1. dein.vim -> dpp.vim 移行
@@ -22,6 +30,8 @@ draft: false
 1. vital.vim の中身チェック
 1. ddu.vim 導入
 1. fish 導入
+
+---
 
 ## 3. 本日の成果
 

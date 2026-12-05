@@ -4,11 +4,11 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.22.0 || ^24.11.0"
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && slidev build src/content/slides/2023-12-16-sapporo-vim.md --base /slides/2023-12-16-sapporo-vim/ --out \"$PWD/dist/slides/2023-12-16-sapporo-vim\" --without-notes",
     "check:page": "node scripts/check-page-contract.mjs && node --test scripts/check-draft-exclusion.test.mjs && node scripts/check-slide-output.mjs",
     "preview": "astro preview",
     "dev:wrangler": "wrangler dev --local",
@@ -19,6 +19,8 @@
     "astro": "7.2.1"
   },
   "devDependencies": {
+    "@slidev/cli": "^53.2.1",
+    "@slidev/theme-default": "^0.25.0",
     "js-yaml": "4.3.2",
     "wrangler": "4.123.0"
   }

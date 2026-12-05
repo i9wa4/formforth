@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import ContentPage from '../../layouts/ContentPage.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('slides', ({ data }) => !data.draft);
+  const entries = await getCollection('slides', ({ data, id }) => !data.draft && id !== '2023-12-16-sapporo-vim');
   return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
