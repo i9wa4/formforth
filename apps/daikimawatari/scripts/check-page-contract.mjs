@@ -69,7 +69,7 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-assert.equal((html.match(/<a\b/g) ?? []).length, 3);
+assert.equal((html.match(/<a\b/g) ?? []).length, 4);
 expectMeta('name', 'description', description);
 assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
@@ -82,6 +82,7 @@ assert.equal(html.includes('FormForth'), false);
 assert.equal(html.includes('Zenn'), false);
 assert.equal(html.includes('href="/resume/'), false);
 assert.match(html, /<nav\b[^>]*aria-label="Content"/);
+assert.match(html, /<a\b[^>]*href="\/en\/resume\/"[^>]*>Resume<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/articles\/"[^>]*>Articles<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/slides\/"[^>]*>Slides<\/a>/);
 assert.equal(html.includes('href="/slides/2023-12-16-sapporo-vim/"'), false);
