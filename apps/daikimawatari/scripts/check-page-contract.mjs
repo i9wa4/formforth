@@ -86,7 +86,7 @@ assert.match(html, /<a\b[^>]*href="\/articles\/"[^>]*>Articles<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/slides\/"[^>]*>Slides<\/a>/);
 assert.equal(html.includes('href="/slides/2023-12-16-sapporo-vim/"'), false);
 assert.doesNotMatch(html, /<section\b[^>]*aria-labelledby="articles-title"/);
-assert.equal((html.match(/href="\/articles\/2024-[^"]+\/"/g) ?? []).length, 0);
+assert.equal((html.match(/href="\/articles\/2024-[^\"]+\/"/g) ?? []).length, 0);
 assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 0);
 assert.ok(
 	contrastRatio(
@@ -99,6 +99,7 @@ assert.ok(
 // Draft article entries must not create public routes, links, or feed items.
 const articlesDirectory = join('src', 'content', 'articles');
 const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
+assert.match(articleIndexHtml, />2024-06-28<\/time>\s*<a href="\/articles\/2024-06-28-systemd-user\/"/);
 assert.match(articleIndexHtml, />2024-01-01<\/time>\s*<a href="\/articles\/2024-01-01-init\/"/);
 const slideIndexPath = join('dist', 'slides', 'index.html');
 // Draft-exclusion fixtures omit the unrelated slide index.
