@@ -69,7 +69,7 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-assert.equal((html.match(/<a\b/g) ?? []).length, 3);
+assert.equal((html.match(/<a\b/g) ?? []).length, 13);
 expectMeta('name', 'description', description);
 assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
@@ -85,6 +85,9 @@ assert.match(html, /<nav\b[^>]*aria-label="Content"/);
 assert.match(html, /<a\b[^>]*href="\/articles\/"[^>]*>Articles<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/slides\/"[^>]*>Slides<\/a>/);
 assert.equal(html.includes('href="/slides/2023-12-16-sapporo-vim/"'), false);
+assert.match(html, /<section\b[^>]*aria-labelledby="articles-title"[^>]*lang="ja"/);
+assert.equal((html.match(/href="\/articles\/2024-[^"]+\/"/g) ?? []).length, 10);
+assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 10);
 assert.ok(
 	contrastRatio(
 		extractRootCustomProperty('--foreground'),
@@ -96,6 +99,11 @@ assert.ok(
 // Draft article entries must not create public routes, links, or feed items.
 const articlesDirectory = join('src', 'content', 'articles');
 const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
+const initialPostPath = join('dist', 'articles', '2024-01-01-init', 'index.html');
+// Draft-exclusion fixtures omit unrelated published detail pages.
+if (existsSync(initialPostPath)) {
+	assert.match(readFileSync(initialPostPath, 'utf8'), /Tags: blog, diary/);
+}
 const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');
 const draftArticleSlugs = readdirSync(articlesDirectory, { recursive: true })
 	.filter((file) => file.endsWith('.md'))

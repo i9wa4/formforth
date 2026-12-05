@@ -3,6 +3,9 @@ title: "購入したガジェットの紹介"
 description: "これまで購入したガジェットの一覧"
 publishedAt: "2024-06-17T12:42:17+09:00"
 draft: false
+categories:
+  - "blog"
+  - "diary"
 sourceUrl: "https://i9wa4.github.io/blog/2024-06-17-purchased-gadgets.html"
 sourcePath: "blog/2024-06-17-purchased-gadgets.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
