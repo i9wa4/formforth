@@ -50,7 +50,8 @@ footer were not copied. The legacy
 The deck keeps title, description, and canonical metadata without a custom OGP
 image or social card.
 
-Other migrated bodies remain unpublished. Review authorship, republication
-rights, canonical URL, editorial copy, and OGP treatment before publishing
-further entries. Keep legacy GitHub Pages and Zenn URLs serving; redirects and
-removal are separate decisions.
+Ten early blog posts from `i9wa4.github.io/blog/` are published in
+`src/content/articles`, with their original publication times and source URLs.
+Review authorship, canonical URL, editorial copy, and OGP treatment before
+publishing further entries. Keep legacy GitHub Pages and Zenn URLs serving;
+redirects and removal are separate decisions.
