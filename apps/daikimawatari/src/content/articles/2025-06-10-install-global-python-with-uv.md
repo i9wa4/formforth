@@ -6,7 +6,7 @@ draft: false
 categories:
   - "blog"
   - "tech-others"
-sourceUrl: "https://i9wa4.github.io/blog/2025-06-10-install-global-python-with-uv/"
+sourceUrl: "https://i9wa4.github.io/blog/2025-06-10-install-global-python-with-uv.html"
 sourcePath: "blog/2025-06-10-install-global-python-with-uv.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---

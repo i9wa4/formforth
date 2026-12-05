@@ -6,7 +6,7 @@ draft: false
 categories:
   - "blog"
   - "tech-others"
-sourceUrl: "https://i9wa4.github.io/blog/2025-05-06-python-venv/"
+sourceUrl: "https://i9wa4.github.io/blog/2025-05-06-python-venv.html"
 sourcePath: "blog/2025-05-06-python-venv.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
