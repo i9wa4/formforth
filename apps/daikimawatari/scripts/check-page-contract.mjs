@@ -86,7 +86,7 @@ assert.match(html, /<a\b[^>]*href="\/articles\/"[^>]*>Articles<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/slides\/"[^>]*>Slides<\/a>/);
 assert.equal(html.includes('href="/slides/2023-12-16-sapporo-vim/"'), false);
 assert.doesNotMatch(html, /<section\b[^>]*aria-labelledby="articles-title"/);
-assert.equal((html.match(/href="\/articles\/2024-[^"]+\/"/g) ?? []).length, 0);
+assert.equal((html.match(/href="\/articles\/2024-[^\"]+\/"/g) ?? []).length, 0);
 assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 0);
 assert.ok(
 	contrastRatio(
