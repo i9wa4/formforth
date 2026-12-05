@@ -101,6 +101,11 @@ assert.ok(
 const articlesDirectory = join('src', 'content', 'articles');
 const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
 assert.match(articleIndexHtml, />2024-01-01<\/time>\s*<a href="\/articles\/2024-01-01-init\/"/);
+const slideIndexPath = join('dist', 'slides', 'index.html');
+// Draft-exclusion fixtures omit the unrelated slide index.
+if (existsSync(slideIndexPath)) {
+	assert.match(readFileSync(slideIndexPath, 'utf8'), />2023-12-16<\/time>\s*<a href="\/slides\/2023-12-16-sapporo-vim\/"/);
+}
 const initialPostPath = join('dist', 'articles', '2024-01-01-init', 'index.html');
 // Draft-exclusion fixtures omit unrelated published detail pages.
 if (existsSync(initialPostPath)) {

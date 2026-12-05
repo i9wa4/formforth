@@ -18,6 +18,5 @@ const entryScript = slideHtml.match(/<script[^>]+src="(\/slides\/2023-12-16-sapp
 assert.ok(entryScript, 'Expected a Slidev entry script under the deck base path');
 assert.ok(existsSync(join('dist', entryScript[1].slice(1))), 'Expected emitted Slidev entry script');
 assert.ok(slideIndexHtml.includes(`href="${slidePath}"`));
-assert.ok(slideIndexHtml.includes('>2023-12-16</time>'));
 assert.ok(rssXml.includes(`<link>${slideUrl}</link>`));
 assert.equal(slideHtml.includes('og:image'), false);
