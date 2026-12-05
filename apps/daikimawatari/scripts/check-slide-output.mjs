@@ -10,7 +10,9 @@ const slideIndexHtml = readFileSync(join('dist', 'slides', 'index.html'), 'utf8'
 const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');
 
 assert.ok(slideHtml.includes('<title>Sapporo.vim 自己紹介 | Daiki Mawatari</title>'));
-assert.ok(slideHtml.includes(`<link rel="canonical" href="${slideUrl}"`));
+assert.ok(slideHtml.includes('<meta name="description" content="2023-12-16 Sapporo.vim 自己紹介">'));
+assert.ok(slideHtml.includes(`<link rel="canonical" href="${slideUrl}">`));
+assert.ok(slideHtml.includes('<link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml">'));
 assert.ok(slideHtml.includes('<meta property="slidev:version"'));
 assert.ok(slideHtml.includes('<div id="app"></div>'));
 assert.equal(slideHtml.includes('<article>'), false);
