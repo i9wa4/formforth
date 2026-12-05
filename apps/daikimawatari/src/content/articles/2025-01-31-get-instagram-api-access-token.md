@@ -1,6 +1,6 @@
 ---
 title: "Instagram API のアクセストークンを取得する"
-description: ""
+description: "失敗していますが Instagram API のアクセストークンを取得する手順を途中まで書いておきます"
 publishedAt: "2025-01-31T21:06:02+09:00"
 draft: false
 categories:

@@ -1,6 +1,6 @@
 ---
 title: "nektos/act を使ってみた"
-description: ""
+description: "GitHub Actions をローカルで実行できる便利な OSS nektos/act を使ってみました"
 publishedAt: "2024-11-12T23:54:57+09:00"
 draft: false
 categories:

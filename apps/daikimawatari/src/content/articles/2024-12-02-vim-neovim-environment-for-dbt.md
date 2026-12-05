@@ -1,6 +1,6 @@
 ---
 title: "Vim/Neovim の dbt 開発環境の現状と Vim を救う話"
-description: ""
+description: "私が業務でよく利用する dbt のローカル開発環境の話をしていきます"
 publishedAt: "2024-12-02T07:00+09:00"
 draft: false
 categories:

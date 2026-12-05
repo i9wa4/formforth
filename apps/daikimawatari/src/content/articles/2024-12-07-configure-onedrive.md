@@ -1,6 +1,6 @@
 ---
 title: "事故らない OneDrive 設定変更手順"
-description: ""
+description: "OneDrive の設定変更手順をまとめました。デスクトップやドキュメントの同期を避けたい場合に役立つ内容です。"
 publishedAt: "2024-12-07T15:30:24+09:00"
 draft: false
 categories:

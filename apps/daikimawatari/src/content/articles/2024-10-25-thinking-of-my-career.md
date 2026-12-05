@@ -1,6 +1,6 @@
 ---
 title: "キャリアについてぼんやり考えていたことを時系列順にまとめる"
-description: ""
+description: "自分のキャリアについてぼんやり考えていたことを時系列順にまとめてみました"
 publishedAt: "2024-10-25T23:17:19+09:00"
 draft: false
 categories:

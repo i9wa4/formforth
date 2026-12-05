@@ -1,6 +1,6 @@
 ---
 title: "データエンジニアが初めてダッシュボードを作成して気づいたこと"
-description: ""
+description: "データエンジニア3年目にして初めてダッシュボードを作成する機会を得たので時系列順に思ったことを書いていきます"
 publishedAt: "2024-12-23T07:00+09:00"
 draft: false
 categories:
