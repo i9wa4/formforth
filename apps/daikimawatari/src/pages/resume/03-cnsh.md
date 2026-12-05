@@ -1,6 +1,13 @@
 ---
 layout: ../../layouts/ResumePage.astro
 title: "株式会社シイエヌエス北海道"
+categories:
+  - "正社員"
+description: |
+  データエンジニア・MLOps エンジニアとして以下に従事<br>
+  - データパイプライン構築<br>
+  - データマート整備<br>
+  - 機械学習ワークフロー構築
 period: "2022/04 - 2024/03"
 ---
 **会社概要・雇用形態（2024年時点）**

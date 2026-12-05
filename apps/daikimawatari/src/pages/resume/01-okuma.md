@@ -1,6 +1,11 @@
 ---
 layout: ../../layouts/ResumePage.astro
 title: "オークマ株式会社"
+categories:
+  - "正社員"
+description: |
+  Windows アプリエンジニアとして以下に従事<br>
+  - Windows 用 CAD/CAM アプリ開発の要件定義・テスト
 period: "2016/04 - 2018/07"
 ---
 **会社概要・雇用形態（2018年時点）**

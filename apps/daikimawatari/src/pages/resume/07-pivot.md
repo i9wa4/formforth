@@ -1,6 +1,14 @@
 ---
 layout: ../../layouts/ResumePage.astro
 title: "PIVOT株式会社"
+categories:
+  - "業務委託"
+description: |
+  データエンジニアとして以下に従事<br>
+  - BigQuery x dbt Core によるデータマート構築・運用<br>
+  - KPI レポートの改善<br>
+  - リファラ分析モデルの新規構築<br>
+  - incremental モデル設計によるパフォーマンス最適化
 period: "2025/06 - 現在"
 ---
 **会社概要・雇用形態（2025年時点）**

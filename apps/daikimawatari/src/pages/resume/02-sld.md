@@ -1,6 +1,12 @@
 ---
 layout: ../../layouts/ResumePage.astro
 title: "新光商事LSIデザインセンター株式会社"
+categories:
+  - "正社員"
+description: |
+  組込エンジニアとして以下に従事<br>
+  - 車載マイコンの機能開発<br>
+  - インバータやモータの制御開発
 period: "2018/08 - 2022/03"
 ---
 **会社概要・雇用形態（2022年時点）**

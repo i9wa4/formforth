@@ -1,6 +1,12 @@
 ---
 layout: ../../layouts/ResumePage.astro
 title: "株式会社hacomono"
+categories:
+  - "正社員"
+description: |
+  データエンジニアとして以下に従事<br>
+  - 自社環境・顧客環境の DWH 構築・運用<br>
+  - 自社データ基盤の運用改善・機能追加
 period: "2024/04 - 2024/10"
 ---
 **会社概要・雇用形態（2024年時点）**
