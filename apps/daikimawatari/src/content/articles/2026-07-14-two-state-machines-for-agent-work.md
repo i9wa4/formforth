@@ -89,7 +89,7 @@ postman だけで言うべきではないこともある。
 
 ここでループ設計が実体を持ち始める。
 
-以前の英語記事 [From Prompt Engineering to Loop Engineering](https://i9wa4.github.io/en/blog/2026-07-03-from-prompt-engineering-to-loop-engineering.html) で、私はプロンプト、文脈、実行基盤、ループ設計が階段を作ると書いた。プロンプトはメッセージをうまく述べる。文脈は読み手に正しい事実を渡す。実行基盤はメッセージを正しい処理へ届ける。ループ設計は、作業が実際に起きたことを証明する。
+以前の英語記事 [From Prompt Engineering to Loop Engineering](https://daikimawatari.formforth.com/articles/en/2026-07-03-from-prompt-engineering-to-loop-engineering/) で、私はプロンプト、文脈、実行基盤、ループ設計が階段を作ると書いた。プロンプトはメッセージをうまく述べる。文脈は読み手に正しい事実を渡す。実行基盤はメッセージを正しい処理へ届ける。ループ設計は、作業が実際に起きたことを証明する。
 
 二つの状態機械という見方は、同じ考えの次の形である。ループはメッセージをエージェントに届けるだけでは足りない。引き継ぎを越えて作業の意味を保たなければならない。
 
