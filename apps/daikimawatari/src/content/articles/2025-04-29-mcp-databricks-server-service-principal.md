@@ -7,7 +7,7 @@ categories:
   - "blog"
   - "tech-ai"
   - "tech-data"
-sourceUrl: "https://i9wa4.github.io/blog/2025-04-29-mcp-databricks-server-service-principal/"
+sourceUrl: "https://i9wa4.github.io/blog/2025-04-29-mcp-databricks-server-service-principal.html"
 sourcePath: "blog/2025-04-29-mcp-databricks-server-service-principal.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---

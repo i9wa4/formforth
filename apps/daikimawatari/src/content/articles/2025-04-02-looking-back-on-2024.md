@@ -6,7 +6,7 @@ draft: false
 categories:
   - "blog"
   - "diary"
-sourceUrl: "https://i9wa4.github.io/blog/2025-04-02-looking-back-on-2024/"
+sourceUrl: "https://i9wa4.github.io/blog/2025-04-02-looking-back-on-2024.html"
 sourcePath: "blog/2025-04-02-looking-back-on-2024.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---

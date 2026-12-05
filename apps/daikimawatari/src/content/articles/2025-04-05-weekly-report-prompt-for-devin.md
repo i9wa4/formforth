@@ -6,7 +6,7 @@ draft: false
 categories:
   - "blog"
   - "tech-ai"
-sourceUrl: "https://i9wa4.github.io/blog/2025-04-05-weekly-report-prompt-for-devin/"
+sourceUrl: "https://i9wa4.github.io/blog/2025-04-05-weekly-report-prompt-for-devin.html"
 sourcePath: "blog/2025-04-05-weekly-report-prompt-for-devin.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
