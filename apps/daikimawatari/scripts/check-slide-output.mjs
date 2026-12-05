@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -11,8 +11,12 @@ const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');
 
 assert.ok(slideHtml.includes('<title>Sapporo.vim 自己紹介 | Daiki Mawatari</title>'));
 assert.ok(slideHtml.includes(`<link rel="canonical" href="${slideUrl}"`));
-assert.ok(slideHtml.includes('<h1>Sapporo.vim 自己紹介</h1>'));
-assert.ok(slideHtml.includes('自己紹介'));
+assert.ok(slideHtml.includes('<meta property="slidev:version"'));
+assert.ok(slideHtml.includes('<div id="app"></div>'));
+assert.equal(slideHtml.includes('<article>'), false);
+const entryScript = slideHtml.match(/<script[^>]+src="(\/slides\/2023-12-16-sapporo-vim\/assets\/[^"]+\.js)"/);
+assert.ok(entryScript, 'Expected a Slidev entry script under the deck base path');
+assert.ok(existsSync(join('dist', entryScript[1].slice(1))), 'Expected emitted Slidev entry script');
 assert.ok(slideIndexHtml.includes(`href="${slidePath}"`));
 assert.ok(rssXml.includes(`<link>${slideUrl}</link>`));
 assert.equal(slideHtml.includes('og:image'), false);
