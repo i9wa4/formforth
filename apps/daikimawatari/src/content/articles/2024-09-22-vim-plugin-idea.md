@@ -6,7 +6,7 @@ draft: false
 categories:
   - "blog"
   - "tech-vim"
-sourceUrl: "https://i9wa4.github.io/blog/2024-09-22-vim-plugin-idea/"
+sourceUrl: "https://i9wa4.github.io/blog/2024-09-22-vim-plugin-idea.html"
 sourcePath: "blog/2024-09-22-vim-plugin-idea.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---

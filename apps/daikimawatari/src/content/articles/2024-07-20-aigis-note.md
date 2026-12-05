@@ -6,7 +6,7 @@ draft: false
 categories:
   - "blog"
   - "memo"
-sourceUrl: "https://i9wa4.github.io/blog/2024-07-20-aigis-note/"
+sourceUrl: "https://i9wa4.github.io/blog/2024-07-20-aigis-note.html"
 sourcePath: "blog/2024-07-20-aigis-note.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
