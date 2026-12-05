@@ -1,6 +1,6 @@
 ---
 title: "Devin 週報作成用プロンプト"
-description: ""
+description: "Devin に週報を書いてもらうためのプロンプト"
 publishedAt: "2025-04-05T12:00:00+09:00"
 draft: false
 categories:
@@ -13,7 +13,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 親記事は以下です。
 
-[Devin に週報を書いてもらった](2025-04-05-weekly-report-by-devin.qmd)
+[Devin に週報を書いてもらった](https://i9wa4.github.io/blog/2025-04-05-weekly-report-by-devin.html)
 
 ## 1. 人間への補足
 

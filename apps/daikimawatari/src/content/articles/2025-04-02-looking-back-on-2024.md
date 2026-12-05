@@ -1,6 +1,6 @@
 ---
 title: "2024年度を振り返る"
-description: ""
+description: "2024年度に初めて経験したことを振り返ってみます"
 publishedAt: "2025-04-02T01:02:31+09:00"
 draft: false
 categories:

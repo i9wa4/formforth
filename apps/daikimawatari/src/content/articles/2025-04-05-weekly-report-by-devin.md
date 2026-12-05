@@ -1,6 +1,6 @@
 ---
 title: "Devin に週報を書いてもらった"
-description: ""
+description: "Devin に週報を書いてもらうためのプロンプトを用意して実際に週報を書いてもらったのでその内容を共有します"
 publishedAt: "2025-04-05T12:00:00+09:00"
 draft: false
 categories:
@@ -28,7 +28,7 @@ Devin では Playbook を利用すればよいですね。
 
 プロンプトは別記事に分けてます。
 
-[Devin 週報作成用プロンプト](2025-04-05-weekly-report-prompt-for-devin.qmd)
+[Devin 週報作成用プロンプト](https://i9wa4.github.io/blog/2025-04-05-weekly-report-prompt-for-devin.html)
 
 上に書いたような長文プロンプトを用意した上で以下のように Devin に指示を出します。
 
