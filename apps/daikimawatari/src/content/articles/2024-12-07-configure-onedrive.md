@@ -6,7 +6,7 @@ draft: false
 categories:
   - "blog"
   - "tech-others"
-sourceUrl: "https://i9wa4.github.io/blog/2024-12-07-configure-onedrive/"
+sourceUrl: "https://i9wa4.github.io/blog/2024-12-07-configure-onedrive.html"
 sourcePath: "blog/2024-12-07-configure-onedrive.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
