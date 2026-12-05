@@ -181,6 +181,8 @@ For compaction recovery, the important behavior is not the PING text. The import
 
 A minimal `postman.md` file can opt a skill catalog into ordinary PING mail, compaction PING mail, or both:
 
+**`postman.md`**
+
 ````markdown
 ---
 skill_path:

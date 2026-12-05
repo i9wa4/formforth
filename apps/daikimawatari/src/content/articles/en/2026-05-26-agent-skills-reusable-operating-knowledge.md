@@ -56,6 +56,8 @@ The frontmatter is routing metadata.
 
 A small skill can look like this:
 
+**`skills/scoped-code-change/SKILL.md`**
+
 ```yaml
 ---
 name: scoped-code-change
@@ -90,11 +92,15 @@ The Agent Skills specification requires `name` to follow strict naming rules and
 
 That means vague descriptions are costly:
 
+**`skills/code/SKILL.md`**
+
 ```yaml
 description: Helps with code.
 ```
 
 A better description gives the agent routing material:
+
+**`skills/scoped-code-change/SKILL.md`**
 
 ```yaml
 description: |
@@ -160,6 +166,8 @@ The concrete local package is named `skill-description-index`. Its job is narrow
 
 A minimal local version can be created by copy-pasting a small `SKILL.md` and adapting the paths to your own skill tree:
 
+**`skills/skill-description-index/SKILL.md`**
+
 ```markdown
 ---
 name: skill-description-index
@@ -189,6 +197,8 @@ descriptions are missing, truncated, compressed by autocompaction, or unclear.
 ```
 
 The preserved guidance is where the local, non-portable details belong. My version records that the index script scans installed user-level skill trees and prints a Markdown table:
+
+**`skills/skill-description-index/references/preserved-guidance.md`**
 
 ```markdown
 # Preserved Guidance
@@ -315,6 +325,8 @@ Agent Skills also do not need English-only bodies. For Japanese-heavy work, I pr
 That English-description preference is operational, not a spec rule. I keep `name` and `description` closer to English because they are the catalog surface. Tools read them early, compare them often, and use them for routing. The body and references can be much more local.
 
 If you expect Japanese prompts, test Japanese prompt cases. Here, an evaluation prompt case means a test input that should or should not trigger a skill. In Waza trigger tests, make those cases explicit:
+
+**`evals/markdown/trigger_tests.yaml`**
 
 ```yaml
 skill: markdown
@@ -534,6 +546,8 @@ A useful final report should include:
 - residual risks or unverified assumptions
 
 For example:
+
+**`skills/scoped-code-change/SKILL.md`**
 
 ```markdown
 ## Report

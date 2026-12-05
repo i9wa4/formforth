@@ -72,6 +72,8 @@ I try to reduce prefix-heavy operations because multi-pane work requires frequen
 
 For window and session movement:
 
+**`~/.config/tmux/tmux.conf`**
+
 ```conf
 bind-key -n M-Left previous-window
 bind-key -n M-Right next-window
@@ -80,6 +82,8 @@ bind-key -n M-Down switch-client -n
 ```
 
 For pane movement:
+
+**`~/.config/tmux/tmux.conf`**
 
 ```conf
 bind-key -n S-Left select-pane -L
@@ -92,6 +96,8 @@ On macOS, `M-` is usually Option. On Linux, it is usually Alt.
 
 I also inherit the current directory when opening new panes or windows:
 
+**`~/.config/tmux/tmux.conf`**
+
 ```conf
 bind-key % split-window -h -c "#{pane_current_path}"
 bind-key '"' split-window -v -c "#{pane_current_path}"
@@ -99,6 +105,8 @@ bind-key c new-window -c "#{pane_current_path}"
 ```
 
 And I use popup windows for quick checks:
+
+**`~/.config/tmux/tmux.conf`**
 
 ```conf
 bind-key u display-popup -d '#{pane_current_path}' -w 90% -h 90% -E
@@ -116,6 +124,8 @@ These settings are not the center of the workflow. They just make the workbench 
 Repository: <https://github.com/yuki-yano/vde-layout>
 
 This is the turning point. Instead of remembering tmux split commands, I define the workspace once:
+
+**`~/.config/vde/layout.yml`**
 
 ```yaml
 presets:
@@ -149,6 +159,8 @@ The exact command is replaceable. Use `codex`, `gemini`, `opencode`, a plain she
 Two panes are enough to show the idea, but the same model scales to a small local agent team.
 
 For example:
+
+**`~/.config/vde/layout.yml`**
 
 ```yaml
 presets:
@@ -215,6 +227,8 @@ Repository: <https://github.com/yuki-yano/zeno.zsh>
 
 For example:
 
+**`~/.config/zeno/config.yaml`**
+
 ```yaml
 snippets:
   - name: (vde-layout) agent workspace
@@ -233,6 +247,8 @@ When multiple projects are open, tmux session names become part of the operator 
 I like repository-based session names. If I move into `my-project`, the tmux session should be named `my-project`. If the repository name contains dots, I usually replace them with dashes so it is easier to target from shell commands.
 
 The managed version I would point readers to is `zeno.zsh`'s repository jump hook. If you use `zeno-ghq-cd` to choose a repository, register a post-hook that derives the tmux session name from the selected path:
+
+**`~/.zshrc`**
 
 ```zsh
 function zeno-ghq-cd-post-hook-impl() {

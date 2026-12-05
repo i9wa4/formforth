@@ -115,6 +115,8 @@ Place it in a directory on your PATH and make it executable.
 chmod +x mkmd
 ```
 
+**`mkmd`**
+
 ```bash
 #!/usr/bin/env bash
 set -o errexit

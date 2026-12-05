@@ -45,6 +45,8 @@ system.
 I use `skhd` for the global jump back to the two places I need most: the
 terminal and the browser. The hotkey layer itself is tiny:
 
+**`skhdrc`**
+
 ```conf
 # App switching: Alt + 1/2/3
 alt - 1 : open -a "kitty"
@@ -79,6 +81,8 @@ tmux changes the question. Instead of asking "how many windows can I see at
 once?", I ask "where does this work keep living?"
 
 My tmux config does a few boring things that matter all day:
+
+**`tmux.conf`**
 
 ```conf
 bind-key g display-popup -d '#{pane_current_path}' -w 90% -h 90% -E 'lazygit'
@@ -116,6 +120,8 @@ or a fuller local agent team.
 
 The smallest daily version looks like this:
 
+**`layout.yml`**
+
 ```yaml
 presets:
   dev:
@@ -151,6 +157,8 @@ moving text without noticing the boundary between local, remote, tmux, editor,
 and macOS.
 
 My Neovim config keeps the clipboard target simple:
+
+**`init.lua`**
 
 ```lua
 vim.opt.clipboard = ""
@@ -188,6 +196,8 @@ The shell layer follows the same pattern: reduce trips out of the terminal.
 search. `Ctrl-G` uses `zoxide` plus `fzf` to jump across known project
 directories. Changing directories can rename the tmux session based on the repo
 or linked checkout name, so the terminal itself keeps carrying context.
+
+**`zoxide.zsh`**
 
 ```zsh
 zle -N zoxide-zi-widget __zoxide_zi_widget

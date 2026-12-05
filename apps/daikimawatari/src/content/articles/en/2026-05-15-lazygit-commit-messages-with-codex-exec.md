@@ -41,6 +41,8 @@ The final commit still goes through the normal editor step. I can edit the messa
 
 I keep the lazygit custom command short and move the real logic into a shell script.
 
+**`~/.config/lazygit/config.yml`**
+
 ```yaml
 customCommands:
   - key: <c-g>
@@ -59,6 +61,8 @@ I checked this with Codex CLI v0.130.0.
 
 
 ### 4.1. `~/.config/lazygit/lazygit-ai-commit.sh`
+
+**`~/.config/lazygit/lazygit-ai-commit.sh`**
 
 ```bash
 #!/usr/bin/env bash

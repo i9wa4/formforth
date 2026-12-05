@@ -106,6 +106,8 @@ This is the part I usually want outside a native model feature. A runtime may pr
 
 A compact synthetic `postman.md` can show the moving parts without exposing private workflow details:
 
+**`postman.md`**
+
 ````markdown
 ---
 skill_path:
