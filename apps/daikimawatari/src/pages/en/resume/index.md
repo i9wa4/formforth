@@ -9,7 +9,7 @@ Manager in the Data Management Department (assigned to the Data Science Team) | 
 
 [Website](/) | [LinkedIn](https://www.linkedin.com/in/daikm) | [GitHub](https://github.com/i9wa4)
 
-Resume ([Website](/en/resume/), [PDF](https://i9wa4.github.io/en/resume/index.pdf)) | Resume (Japanese) ([Website](/resume/), [PDF](https://i9wa4.github.io/resume/index.pdf))
+Resume ([Website](/en/resume/)) | Resume (Japanese) ([Website](/resume/))
 
 ## 1. Professional Summary
 

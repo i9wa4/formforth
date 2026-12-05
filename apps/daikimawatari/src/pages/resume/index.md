@@ -8,7 +8,7 @@ Manager in the Data Management Department (assigned to the Data Science Team) | 
 
 [Website](/) | [LinkedIn](https://www.linkedin.com/in/daikm) | [GitHub](https://github.com/i9wa4)
 
-職務経歴書 ([Website](/resume/), [PDF](https://i9wa4.github.io/resume/index.pdf)) | Resume ([Website](/en/resume/), [PDF](https://i9wa4.github.io/en/resume/index.pdf))
+職務経歴書 ([Website](/resume/)) | Resume ([Website](/en/resume/))
 
 ## 1. 職務要約
 
