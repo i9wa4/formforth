@@ -1,0 +1,60 @@
+---
+interface Props {
+  frontmatter: {
+    title: string;
+    summary?: string;
+    period?: string;
+    lang?: 'ja' | 'en';
+  };
+}
+
+const { frontmatter } = Astro.props;
+const lang = frontmatter.lang ?? 'ja';
+const canonicalUrl = new URL(Astro.url.pathname, 'https://daikimawatari.formforth.com').toString();
+const description = frontmatter.summary ?? frontmatter.title;
+---
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={frontmatter.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <title>{frontmatter.title} | Daiki Mawatari</title>
+  </head>
+  <body>
+    <main>
+      <nav aria-label={lang === 'en' ? 'Site navigation' : 'サイト内ナビゲーション'}>
+        <a href="/">Daiki Mawatari</a>
+        <a href="/resume/">職務経歴書</a>
+        <a href="/en/resume/">Resume</a>
+      </nav>
+      <article>
+        <h1>{frontmatter.title}</h1>
+        {frontmatter.period && <p class="period">{lang === 'en' ? 'Period' : '期間'}: {frontmatter.period}</p>}
+        <slot />
+      </article>
+    </main>
+  </body>
+</html>
+<style>
+  :global(:root) { color-scheme: light dark; --background: #fefefe; --foreground: #1b1b1b; }
+  @media (prefers-color-scheme: dark) { :global(:root) { --background: #171717; --foreground: #f5f5f5; } }
+  :global(*) { box-sizing: border-box; }
+  :global(body) { margin: 0; min-width: 320px; background: var(--background); color: var(--foreground); font-family: system-ui, sans-serif; line-height: 1.7; }
+  main { width: min(100% - 2rem, 52rem); margin-inline: auto; padding-block: 2rem 5rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-bottom: 3rem; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.3; }
+  .period { color: #666; }
+  :global(a) { color: inherit; text-underline-offset: .2em; }
+  :global(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+  :global(article h2) { margin-top: 2.5rem; border-bottom: 1px solid #888; padding-bottom: .25rem; }
+  :global(article h3) { margin-top: 2rem; }
+  :global(article table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+  :global(article th), :global(article td) { padding: .45rem .7rem; border: 1px solid #999; vertical-align: top; }
+  :global(article blockquote) { margin-inline: 0; padding-inline: 1rem; border-left: 3px solid #999; }
+  :global(article :is(p, li)) { overflow-wrap: anywhere; }
+</style>
