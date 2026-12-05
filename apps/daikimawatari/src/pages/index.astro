@@ -24,7 +24,12 @@ const canonicalUrl = 'https://daikimawatari.formforth.com/';
 		<main aria-labelledby="profile-title">
 			<h1 id="profile-title">Daiki Mawatari</h1>
 			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a></p>
-			<p class="link"><a href="/slides/2023-12-16-sapporo-vim/">Sapporo.vim 自己紹介（スライド）</a></p>
+			<nav aria-label="Content">
+				<ul>
+					<li><a href="/articles/">Articles</a></li>
+					<li><a href="/slides/">Slides</a></li>
+				</ul>
+			</nav>
 		</main>
 	</body>
 </html>
@@ -67,6 +72,17 @@ const canonicalUrl = 'https://daikimawatari.formforth.com/';
 	}
 	.link {
 		margin: 2rem 0 0;
+	}
+	nav {
+		margin-top: 2rem;
+	}
+	nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 	a {
 		color: inherit;
