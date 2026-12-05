@@ -88,6 +88,7 @@ assert.equal(html.includes('href="/slides/2023-12-16-sapporo-vim/"'), false);
 assert.match(html, /<section\b[^>]*aria-labelledby="articles-title"[^>]*lang="ja"/);
 assert.equal((html.match(/href="\/articles\/2024-[^"]+\/"/g) ?? []).length, 10);
 assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 10);
+assert.match(html, />2024-01-01<\/time>\s*<a href="\/articles\/2024-01-01-init\/"/);
 assert.ok(
 	contrastRatio(
 		extractRootCustomProperty('--foreground'),
@@ -99,10 +100,17 @@ assert.ok(
 // Draft article entries must not create public routes, links, or feed items.
 const articlesDirectory = join('src', 'content', 'articles');
 const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
+assert.match(articleIndexHtml, />2024-01-01<\/time>\s*<a href="\/articles\/2024-01-01-init\/"/);
+const slideIndexPath = join('dist', 'slides', 'index.html');
+// Draft-exclusion fixtures omit the unrelated slide index.
+if (existsSync(slideIndexPath)) {
+	assert.match(readFileSync(slideIndexPath, 'utf8'), />2023-12-16<\/time>\s*<a href="\/slides\/2023-12-16-sapporo-vim\/"/);
+}
 const initialPostPath = join('dist', 'articles', '2024-01-01-init', 'index.html');
 // Draft-exclusion fixtures omit unrelated published detail pages.
 if (existsSync(initialPostPath)) {
 	assert.match(readFileSync(initialPostPath, 'utf8'), /Tags: blog, diary/);
+	assert.match(readFileSync(initialPostPath, 'utf8'), />2024-01-01<\/time>/);
 }
 const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');
 const draftArticleSlugs = readdirSync(articlesDirectory, { recursive: true })

@@ -39,8 +39,7 @@ const canonicalUrl = 'https://daikimawatari.formforth.com/';
 				<h2 id="articles-title">Articles</h2>
 				<ol>
 					{articles.map((entry) => <li>
-						<time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}</time>
-						<a href={`/articles/${entry.id}/`}>{entry.data.title}</a>
+						<time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={`/articles/${entry.id}/`}>{entry.data.title}</a>
 					</li>)}
 				</ol>
 			</section>
