@@ -35,9 +35,18 @@ Each entry needs `title`, `description`, and `publishedAt` frontmatter. `draft`
 defaults to `true`; only entries explicitly marked `draft: false` produce a
 page, appear on the section index, and enter `/rss.xml`.
 
-Keep entries in draft until authorship, republication rights, canonical URL,
-editorial copy, and first-release OGP treatment are reviewed. This scaffold
-contains no migrated bodies and adds no links from the profile landing page.
-Keep the legacy GitHub Pages and Zenn URLs serving; redirects and removal are
-separate decisions. The empty sections are preparatory routes, not a migration
-completion signal.
+The first published entry is the text-only sample slide
+`2023-12-16-sapporo-vim.md`, migrated from
+`i9wa4.github.io/slides/2023-12-16-sapporo.vim.qmd` at source revision
+`91cdbb721267b656bfbf28474713757c80010ad0`. Daiki confirmed authorship
+of the source text. Quarto presentation settings, CSS, images, and footer were
+not copied. The new page is
+`https://daikimawatari.formforth.com/slides/2023-12-16-sapporo-vim/`;
+the legacy `https://i9wa4.github.io/slides/2023-12-16-sapporo.vim.html`
+remains live. This first release uses the content page's title, description,
+and canonical metadata without a custom OGP image or social card.
+
+Other migrated bodies remain out of this PR. No link is added from the profile
+landing page. Review authorship, republication rights, canonical URL, editorial
+copy, and OGP treatment before publishing further entries. Keep legacy GitHub
+Pages and Zenn URLs serving; redirects and removal are separate decisions.
