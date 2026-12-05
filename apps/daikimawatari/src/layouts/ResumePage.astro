@@ -12,7 +12,8 @@ interface Props {
 const { frontmatter } = Astro.props;
 const lang = frontmatter.lang ?? 'ja';
 const canonicalUrl = new URL(Astro.url.pathname, 'https://daikimawatari.formforth.com').toString();
-const description = frontmatter.description?.split('<br>')[0].trim() ?? frontmatter.title;
+const descriptionLines = frontmatter.description?.split(/<br\s*\/?>|\r?\n/gi).map((line) => line.trim()).filter(Boolean) ?? [];
+const description = descriptionLines.join(' ') || frontmatter.title;
 ---
 <html lang={lang}>
   <head>
@@ -37,6 +38,7 @@ const description = frontmatter.description?.split('<br>')[0].trim() ?? frontmat
         <h1>{frontmatter.title}</h1>
         {frontmatter.period && <p class="period">{lang === 'en' ? 'Period' : '期間'}: {frontmatter.period}</p>}
         {frontmatter.categories?.length && <p class="category">{frontmatter.categories.join(' · ')}</p>}
+        {descriptionLines.length > 0 && <div class="description">{descriptionLines.map((line) => <p>{line}</p>)}</div>}
         <slot />
       </article>
     </main>
