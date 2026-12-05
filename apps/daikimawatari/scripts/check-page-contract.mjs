@@ -69,7 +69,7 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-assert.equal((html.match(/<a\b/g) ?? []).length, 13);
+assert.equal((html.match(/<a\b/g) ?? []).length, 3);
 expectMeta('name', 'description', description);
 assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
@@ -85,10 +85,9 @@ assert.match(html, /<nav\b[^>]*aria-label="Content"/);
 assert.match(html, /<a\b[^>]*href="\/articles\/"[^>]*>Articles<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/slides\/"[^>]*>Slides<\/a>/);
 assert.equal(html.includes('href="/slides/2023-12-16-sapporo-vim/"'), false);
-assert.match(html, /<section\b[^>]*aria-labelledby="articles-title"[^>]*lang="ja"/);
-assert.equal((html.match(/href="\/articles\/2024-[^"]+\/"/g) ?? []).length, 10);
-assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 10);
-assert.match(html, />2024-01-01<\/time>\s*<a href="\/articles\/2024-01-01-init\/"/);
+assert.doesNotMatch(html, /<section\b[^>]*aria-labelledby="articles-title"/);
+assert.equal((html.match(/href="\/articles\/2024-[^"]+\/"/g) ?? []).length, 0);
+assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 0);
 assert.ok(
 	contrastRatio(
 		extractRootCustomProperty('--foreground'),
