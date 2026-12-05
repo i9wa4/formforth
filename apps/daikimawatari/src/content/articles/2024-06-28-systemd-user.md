@@ -53,5 +53,3 @@ sudo loginctl enable-linger i9wa4
 
 - [systemd/ユーザー - ArchWiki](https://wiki.archlinux.jp/index.php/Systemd/ユーザー)
 - [サーバー起動時に非rootユーザーでsystemdを使ってサービスを立ち上げる #systemd - Qiita](https://qiita.com/k0kubun/items/3c94473506e0e370a227)
-
-原文: <https://i9wa4.github.io/blog/2024-06-28-systemd-user.html>

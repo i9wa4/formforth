@@ -99,6 +99,7 @@ assert.ok(
 // Draft article entries must not create public routes, links, or feed items.
 const articlesDirectory = join('src', 'content', 'articles');
 const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
+assert.match(articleIndexHtml, />2024-06-28<\/time>\s*<a href="\/articles\/2024-06-28-systemd-user\/"/);
 assert.match(articleIndexHtml, />2024-01-01<\/time>\s*<a href="\/articles\/2024-01-01-init\/"/);
 const slideIndexPath = join('dist', 'slides', 'index.html');
 // Draft-exclusion fixtures omit the unrelated slide index.
