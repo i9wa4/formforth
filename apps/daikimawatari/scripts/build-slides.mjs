@@ -24,6 +24,11 @@ for (const name of (await readdir(folder, { recursive: true })).filter((x) => x.
   if (Object.hasOwn(metadata, 'slug')) throw new Error(`Custom slide slug is unsupported: ${file}`);
   if (typeof metadata.description !== 'string') throw new Error(`Missing description: ${file}`);
 
+  const language = metadata.htmlAttrs?.lang ?? 'ja';
+  if (typeof language !== 'string' || !/^[a-z]{2}(?:-[A-Za-z0-9]+)*$/.test(language)) {
+    throw new Error(`Invalid slide language: ${file}`);
+  }
+
   const output = resolve('dist', 'slides', slug);
   const args = ['build', file, '--base', `/slides/${slug}/`, '--out', output];
   if (metadata.presenterNotes !== true) args.push('--without-notes');
@@ -45,5 +50,11 @@ for (const name of (await readdir(folder, { recursive: true })).filter((x) => x.
     `<link rel="canonical" href="https://daikimawatari.formforth.com/slides/${slug}/">`,
     '<link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml">',
   ].join('\n');
-  await writeFile(htmlFile, html.replace('</head>', `${head}\n</head>`));
+  const htmlTag = /<html\b[^>]*>/i;
+  if (!htmlTag.test(html)) throw new Error(`Missing html tag in built deck: ${htmlFile}`);
+  const localized = html.replace(htmlTag, (tag) => {
+    if (/\blang="[^"]*"/i.test(tag)) return tag.replace(/\blang="[^"]*"/i, `lang="${escapeAttribute(language)}"`);
+    return tag.replace('<html', `<html lang="${escapeAttribute(language)}"`);
+  });
+  await writeFile(htmlFile, localized.replace('</head>', `${head}\n</head>`));
 }
