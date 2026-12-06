@@ -35,7 +35,7 @@ assert.deepEqual([...pngSlugs].sort(), [...slugs].sort(), 'OG PNG set must equal
 
 for (const slug of slugs) {
 	const html = readFileSync(join('dist', 'articles', slug, 'index.html'), 'utf8');
-	const title = unescape(/<h1>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '');
+	const title = unescape(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '');
 	const description = meta(html, 'name', 'description');
 	assert.equal(meta(html, 'property', 'og:type'), 'article', slug);
 	assert.equal(meta(html, 'property', 'og:title'), title, slug);
