@@ -272,6 +272,74 @@ Cloudflare 設定の保存、build の再実行、デプロイには、対象 Wo
 Edge Certificates、ロールバック、旧 token の安全な退役は未確認。
 **3 Worker の本番公開確認は成功。#66 の運用チェックリスト全体は FAIL。**
 
+## マージ済みコミットから公開ルートまでの追跡（#122）
+
+通常の公開は GitHub だけで動く。`main` へのマージ後、次の 4 段階を順に
+たどると、どのコミットがどの公開ルートに届いたかを確認できる。
+check が緑でも、公開内容の確認までは終わっていない。
+
+```mermaid
+flowchart LR
+  sha["GitHub のマージ SHA"]
+  check["Workers Builds の check-run<br/>(build UUID)"]
+  version["Cloudflare の version ID"]
+  live["公開ルートの内容"]
+  sha --> check --> version --> live
+```
+
+| 段階 | 何を見るか | GitHub だけで確認できるか |
+| --- | --- | --- |
+| 1. マージ SHA | `gh pr view <PR> --json mergeCommit` | できる |
+| 2. build | その SHA の check-run `Workers Builds: formforth` / `workbench` / `daikimawatari` の `conclusion`、`started_at`、`completed_at`、`html_url` | できる。ただし待ち時間と実行時間は分けられない（#121） |
+| 3. version | Cloudflare の active deployment の version ID と、その version から引いた build の commit SHA | できない。Cloudflare の読み取り権限が必要 |
+| 4. 公開ルート | 変更した詳細ページ、一覧、`/rss.xml` を公開 HTTPS で取得し、ローカル `dist` と照合 | できる |
+
+### GitHub だけでできる確認の手順
+
+1. SHA の check-run を取得する。
+
+   ```sh
+   gh api repos/i9wa4/formforth/commits/<SHA>/check-runs \
+     --jq '.check_runs[] | {name, status, conclusion, url: .html_url}'
+   ```
+
+   3 つの `Workers Builds: <worker>` と GitHub Actions の `Build` が
+   すべて `completed` / `success` であることを確認する。
+2. 変更したルートを取得する。HTTP 200、`<html lang>`、`rel="canonical"`、
+   `<title>` を確認する。
+
+   ```sh
+   curl -sSL -w '%{http_code}\n' https://daikimawatari.formforth.com/<route>/
+   ```
+3. 一覧ページと `/rss.xml` に、新しい記事またはスライドの URL が含まれることを確認する。
+4. 確認時刻（UTC）と、反映が遅れた場合は遅れた時間を記録する。
+   キャッシュや伝播の遅れを、失敗した trigger と混同しない。
+
+実施例: PR #129 をマージした `main` の `d4ba68c`（2026-12-06 01:08 UTC）で、
+上の 1、2、3 を実施した。4 つの check がすべて success で、6 つの
+`/slides/<slug>/` が HTTP 200、`lang="ja"`、自己参照 canonical を返し、
+`/slides/` 一覧と `/rss.xml` に 6 件とも含まれた。
+version ID は未読で、段階 3 は未確認。
+
+### Cloudflare の version ID が必要なとき
+
+version ID の読み取りには Cloudflare 側の読み取り権限が必要になる。
+このリポジトリにはトークンを置かない。必要なときは、orchestrator 経由で
+利用者に 1 回限りの読み戻しを依頼する。依頼には対象の Worker、マージ SHA、
+check-run の URL を添える。
+
+手動の再公開やロールバックは、次の証跡がそろった後の例外手段とする。
+
+- 対象 SHA の Workers Builds が失敗または未開始で、再実行しても直らない。
+- 公開ルートが古い内容を返し続ける。時刻つきの取得記録がある。
+- 利用者がその操作を承認している。
+
+### 今後の候補
+
+ビルド時に環境変数 `WORKERS_CI_COMMIT_SHA` をページへ埋め込めば、Cloudflare
+の権限なしで公開内容から commit を確認できる。この変数が Workers Builds の
+ビルド環境に存在することは、まだ確認していない。確認できるまで採用しない。
+
 ## リポジトリ内の根拠
 
 - `.github/workflows/deploy.yml`、`.github/workflows/daikimawatari-build.yml`
