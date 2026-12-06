@@ -50,7 +50,8 @@ do that:
 
 Both shapes are listed as a decision for Daiki (decision 1 below). Without any
 language distinction all 5 pairs would collide, so a language distinction in the
-URL is required, but the symmetric `ja/` segment is not.
+URL is required unless the pairs are renamed, but the symmetric `ja/` segment is
+not required.
 
 The 10 local #105 drafts (not committed, under independent review) had no slug
 clash with `main` or the PRs at 4726104. Re-run that check against `f238cb3`
@@ -132,8 +133,9 @@ Notes:
   duplicates and kept guids; it affects subscribers, so it is Daiki's decision.
 - Legacy GitHub Pages URLs (`i9wa4.github.io/blog/<date>-<slug>.html`) are a
   different host and are handled by #104/#105, not here.
-- The 9 articles from PR #128 and the 12 slide decks from PRs #127/#129 are
-  already public with dated URLs, so they are inside the 88.
+- The 9 articles from PR #128 and the 12 slide decks from PRs #127 (six
+  published legacy decks) and #129 (the remaining six) are already public with
+  dated URLs, so they are inside the 88.
 
 ## 4. Slides
 
@@ -165,16 +167,34 @@ needs the same update.
    keeps the plain slug, and what the other is called.
 3. RSS `guid` policy when URLs change (one-time duplicates versus keeping old
    guids with `isPermaLink="false"`).
-4. Go or no-go on step 1 of section 5 (the duplicate-key build check).
+4. When to start the date-free change (step 1 of section 5 and the route
+   change): now (option A), or after the #105 migration (option B, FormForth's
+   recommendation).
 5. Confirm the language of the three ambiguous items listed in section 2.
-6. Whether slides get a language segment (today: none, `lang` defaults to `ja`).
-7. Redirect mechanism (`public/_redirects` with exact path pairs, as proposed in
-   section 3) and who owns the post-deploy redirect test.
-8. Final slug for the typo `teminal` in
-   `2025-07-14-optimize-your-teminal-for-claude-code`: keep `teminal` or use
-   `terminal` (the Zenn copy already uses `terminal`; see #106).
-9. Who owns redirects for the 23 Zenn-only slugs (#106) and for the three
-   `2025-07-28-article{1,2,3}-*` legacy blog URLs (see #106 rows 12-14).
+
+Items 1 and 4 are two of Daiki's four open questions; the other two (Zenn-only
+articles, GENDA and Advent Calendar) are in `docs/zenn-migration-inventory.md`.
+Slides language, redirect mechanism, the `teminal` slug and redirect ownership
+were decided; see the next section.
+
+## Decisions taken (FormForth, 2026-12-06 19:43 JST)
+
+Taken by the FormForth orchestrator under the rule "decide small things yourself
+and tell the human afterward". Daiki can overrule any of them.
+
+- **Slides**: no language segment for now (`/slides/<slug>/`; `lang` defaults to
+  `ja` and a deck can set `htmlAttrs.lang`).
+- **Redirects**: exact path pairs in one static `_redirects` file. The worker
+  adds a build check for it, and one live fetch of a redirected URL is done
+  after deploy (by worker-alt).
+- **`teminal` typo** in `2025-07-14-optimize-your-teminal-for-claude-code`: kept
+  until the date-free step, then fixed together with a redirect.
+- **Redirect owner**: the FormForth worker, in the migration PRs. Zenn uses a
+  "moved to the new URL" notice instead of a redirect, if Zenn allows it
+  (otherwise back to Daiki; this applies only to articles that actually move,
+  so it does not settle the GENDA and Advent Calendar rows in #106), and the three
+  `2025-07-28-article{1,2,3}-*` old-blog URLs are handled in the #105 cutover
+  (see #106 rows 12-14).
 
 ## Method
 
