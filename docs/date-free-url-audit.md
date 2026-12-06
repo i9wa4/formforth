@@ -48,14 +48,13 @@ Audit of the 59 `main` items by title and body script (Japanese characters):
   `2024-01-01-init` and `2024-10-25-s-i9wa4-umachan-g` have English titles and
   Japanese bodies; `2024-06-17-purchased-gadgets` has a Japanese title and a
   body that is mostly lists and links.
-- `2026-02-13-databricks-cfp-demo` (slide) has an English title; its body language
-  needs a manual check.
+- `2026-02-13-databricks-cfp-demo` (slide) is English in both title and body.
 
 Proposed rule: the language is **explicit** and comes from the filename token in
 `YYYY-MM-DD-<ja|en>-<slug>.md`, as #111 already says. A build check rejects a
 file without a valid token, and the URL is `/articles/<lang>/<slug>/`. A one-time
 manual assignment is needed for the 59 existing items plus the PR items; the
-heuristic above gives a first draft, and the four ambiguous items need Daiki or
+heuristic above gives a first draft, and the three ambiguous items need Daiki or
 a quick human read.
 
 PR #125 stores English files in `articles/en/`. To follow the #111 rule they
@@ -113,7 +112,7 @@ assume the dated pattern and need the same update.
    keeps the plain slug, and what the other is called.
 2. RSS `guid` policy when URLs change (one-time duplicates versus keeping old
    guids).
-3. Confirm the language of the four ambiguous items listed in section 2.
+3. Confirm the language of the three ambiguous items listed in section 2.
 
 ## Method
 
