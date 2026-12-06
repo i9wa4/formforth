@@ -77,9 +77,9 @@ decision: `apps/daikimawatari/README.md` lines 60-61).
 | 9 | `2025-05-04-tmux-zsh-git-status` | Duplicate | `articles/2025-05-04-tmux-zsh-git-status` (local draft in #105 ten (uncommitted)); keep it, compare bodies for additions | - | - | 4 cards, 2 Zenn images | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
 | 10 | `2025-05-06-quarto-slides` | Duplicate | `articles/2025-05-06-quarto-slides` (local draft in #105 ten (uncommitted)); keep it, compare bodies for additions | - | - | 11 cards, 1 message, 2 Zenn images | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
 | 11 | `2025-07-16-optimize-your-terminal-for-claude-code` | Duplicate | `articles/2025-07-14-optimize-your-teminal-for-claude-code` (on main); keep it, compare bodies for additions | - | - | 18 cards | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
-| 12 | `2025-08-06-databricks-connect-practice` | Zenn + old-blog copy (not on site) | new article; old blog copy `blog/2025-07-28-article3-databricks-connect.qmd` is dated 2025-07-28, Zenn 2025-08-06; date and slug open (see item g) | GENDA Publication | - | 2 details | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
-| 13 | `2025-08-06-devcontainer-claude-code` | Zenn + old-blog copy (not on site) | new article; old blog copy `blog/2025-07-28-article1-devcontainer.qmd` is dated 2025-07-28, Zenn 2025-08-06; date and slug open (see item g) | GENDA Publication | - | 4 cards, 2 details | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
-| 14 | `2025-08-06-python-env-optimization` | Zenn + old-blog copy (not on site) | new article; old blog copy `blog/2025-07-28-article2-python-env.qmd` is dated 2025-07-28, Zenn 2025-08-06; date and slug open (see item g) | GENDA Publication | - | 1 card, 1 detail | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
+| 12 | `2025-08-06-databricks-connect-practice` | Zenn + old-blog copy (not on site) | new article; old blog copy `blog/2025-07-28-article3-databricks-connect.qmd` is dated 2025-07-28, Zenn 2025-08-06; decided: first publication date 2025-07-28, with redirects (see Decisions taken) | GENDA Publication | - | 2 details | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
+| 13 | `2025-08-06-devcontainer-claude-code` | Zenn + old-blog copy (not on site) | new article; old blog copy `blog/2025-07-28-article1-devcontainer.qmd` is dated 2025-07-28, Zenn 2025-08-06; decided: first publication date 2025-07-28, with redirects (see Decisions taken) | GENDA Publication | - | 4 cards, 2 details | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
+| 14 | `2025-08-06-python-env-optimization` | Zenn + old-blog copy (not on site) | new article; old blog copy `blog/2025-07-28-article2-python-env.qmd` is dated 2025-07-28, Zenn 2025-08-06; decided: first publication date 2025-07-28, with redirects (see Decisions taken) | GENDA Publication | - | 1 card, 1 detail | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
 | 15 | `2025-12-01-shell-script-claude-code` | Zenn-only | new `articles/2025-12-01-shell-script-claude-code` | GENDA Publication | Advent Calendar 2025, series 1 day 1 | 2 cards, 1 message | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
 | 16 | `2025-12-04-magi-system-ai-review` | Zenn-only | new `articles/2025-12-04-magi-system-ai-review` | GENDA Publication | Advent Calendar 2025, series 3 day 4 | 7 cards, 1 message, 2 embeds | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
 | 17 | `2025-12-06-ai-guardrails-local-cloud` | Zenn-only | new `articles/2025-12-06-ai-guardrails-local-cloud` | GENDA Publication | Advent Calendar 2025, series 3 day 6 | 14 cards, 1 detail | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
@@ -95,40 +95,49 @@ decision: `apps/daikimawatari/README.md` lines 60-61).
 | 27 | `2026-01-01-zsh-startup-optimization-compinit` | Zenn-only | new `articles/2026-01-01-zsh-startup-optimization-compinit` | - | - | 1 card, 5 footnotes | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
 | 28 | `2026-01-01-zsh-startup-optimization-zinit` | Zenn-only | new `articles/2026-01-01-zsh-startup-optimization-zinit` | - | - | 4 cards, 6 footnotes | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
 | 29 | `2026-01-27-databricks-goose-starter` | Zenn-only | new `articles/2026-01-27-databricks-goose-starter` | GENDA Publication | - | 12 cards, 2 details | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
-| 30 | `2026-02-08-tmux-intro-ai-agent-orchestration` | Zenn-only | new `articles/2026-02-08-tmux-intro-ai-agent-orchestration` | - | - | 14 cards, 1 message, 3 Zenn images | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
+| 30 | `2026-02-08-tmux-intro-ai-agent-orchestration` | Zenn-only | new `articles/2026-02-08-tmux-intro-ai-agent-orchestration`; related, not a duplicate: English `articles/en/2026-05-17-repeatable-tmux-workspaces-for-ai-agents` (different topic and language; cross-link only if useful) | - | - | 14 cards, 1 message, 3 Zenn images | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
 | 31 | `2026-03-15-neovim-as-file-viewer` | Zenn-only | new `articles/2026-03-15-neovim-as-file-viewer` | - | - | 1 message | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
-| 32 | `2026-05-14-lazygit-ai-commit-codex-exec` | Zenn-only | new `articles/2026-05-14-lazygit-ai-commit-codex-exec`; possible English counterpart on main (from #125) `articles/en/2026-05-15-lazygit-commit-messages-with-codex-exec` (translation? confirm, not a duplicate) | - | - | 2 cards, 1 detail | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
-| 33 | `2026-05-18-tmux-a2a-postman` | Zenn-only | new `articles/2026-05-18-tmux-a2a-postman`; possible English counterpart on main (from #125) `articles/en/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams` (translation? confirm, not a duplicate) | GENDA Publication | - | 3 cards | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
-| 34 | `2026-05-28-agent-skills-ai-interaction` | Zenn-only | new `articles/2026-05-28-agent-skills-ai-interaction`; possible English counterpart on main (from #125) `articles/en/2026-05-26-agent-skills-reusable-operating-knowledge` and the slide `slides/2026-05-28-codex-cli-agent-skills` (from #126) (translation? confirm, not a duplicate) | GENDA Publication | - | 6 cards, 1 message | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
+| 32 | `2026-05-14-lazygit-ai-commit-codex-exec` | Zenn-only | new `articles/2026-05-14-lazygit-ai-commit-codex-exec`; related English article on main (from #125) `articles/en/2026-05-15-lazygit-commit-messages-with-codex-exec`: related, not a duplicate and not treated as a translation; cross-link | - | - | 2 cards, 1 detail | Stub: replace the body with a "moved to the new URL" notice after the replacement is public; never delete, no `published: false` |
+| 33 | `2026-05-18-tmux-a2a-postman` | Zenn-only | new `articles/2026-05-18-tmux-a2a-postman`; related English article on main (from #125) `articles/en/2026-05-17-tmux-a2a-postman-markdown-mail-for-ai-agent-teams`: related, not a duplicate and not treated as a translation; cross-link | GENDA Publication | - | 3 cards | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
+| 34 | `2026-05-28-agent-skills-ai-interaction` | Zenn-only | new `articles/2026-05-28-agent-skills-ai-interaction`; related English article on main (from #125) `articles/en/2026-05-26-agent-skills-reusable-operating-knowledge` and the slide `slides/2026-05-28-codex-cli-agent-skills` (from #126): related, not a duplicate and not treated as a translation; cross-link | GENDA Publication | - | 6 cards, 1 message | Hold: check the Publication or event terms before withdrawal; Zenn copy stays until replacement is public |
 | 35 | `pivot-incremental-friendly-dbt-model` | PIVOT, untouched | - (stays on Zenn) | PIVOT Publication | - | 1 message, 2 footnotes | **Untouched**: stay published, no edit, no link rewrite |
 
 ## Open decisions for Daiki
 
-- **(a)** Do all 23 Zenn-only articles move to the personal site, or only some
-  (for example not the GENDA Publication ones)?
-- **(b)** Who contacts the GENDA Publication editors and the Advent Calendar
-  organisers, and checks their terms? The Publication group is the largest (see
-  the Publication column). For Advent Calendar articles keep the event link and
-  attribution; two files have day numbers that do not match the file date
+Two questions stay open; the other items of the earlier list are now decided
+(next section).
+
+- **(a)** Do all 23 Zenn-only articles move to the personal site (option A), or
+  the non-GENDA, non-Advent ones first (option B, FormForth's recommendation)?
+- **(b)** For the GENDA Publication and Advent Calendar articles: contact the
+  Publication editors and event organisers and leave a notice (option A), or
+  leave them on Zenn and only link (option B, FormForth's recommendation)? The
+  Publication group is the largest (see the Publication column). For Advent
+  Calendar articles keep the event link and attribution; two files have day
+  numbers that do not match the file date
   (`2025-12-15-drawio-skills-claude-code`, `2025-12-24-mcp-databricks-server-v2`),
   so check the calendar page.
-- **(c)** On Zenn: replace the body with a "moved to the new URL" stub (proposed)
-  or set `published: false`? The proposal avoids `published: false` because it
-  most likely removes the page; confirm on Zenn whether a stub edit is allowed
-  and whether the old URL can carry a notice. Do not assume a redirect exists.
-- **(d)** Who judges whether Zenn-only text in a duplicate is a "substantive
-  addition" before the Zenn copy is retired (a diff review or Daiki)?
-- **(e)** Rows 32-34: are the English articles and the slide on `main` real
-  translations of these Zenn articles? Link only confirmed translations (#111).
-- **(f)** Row 11: which date, which slug? The site has
-  `2025-07-14-optimize-your-teminal-for-claude-code` (typo `teminal`, date
-  07-14), Zenn has `2025-07-16-optimize-your-terminal-for-claude-code`. Decide
-  together with #111 (date-free URLs); the old-blog URL needs a redirect too.
-- **(g)** Rows 12-14: they have an old-blog copy dated 2025-07-28 and a Zenn
-  copy dated 2025-08-06. Which date does the site use, what is the slug (the
-  old-blog names are `2025-07-28-article{1-devcontainer,2-python-env,3-databricks-connect}`),
-  and who owns the redirect from the legacy blog URL (#104/#105) and the Zenn
-  URL?
+
+Still to check (not a decision): whether Zenn allows replacing the body with a
+"moved to the new URL" notice, and whether the old Zenn URL can carry one. Do
+not assume a redirect exists.
+
+## Decisions taken (FormForth, 2026-12-06 19:43 JST)
+
+Taken by the FormForth orchestrator under the rule "decide small things yourself
+and tell the human afterward". Daiki can overrule any of them.
+
+- **Redirect owner**: the FormForth worker, in the migration PRs. Zenn uses the
+  "moved to the new URL" notice (no redirect). The `2025-07-28` old-blog URLs
+  (rows 12-14) are handled in the #105 cutover.
+- **"Substantive addition"** (duplicates, before a Zenn copy is retired): any
+  difference beyond typos and formatting. Unclear cases go to Daiki.
+- **Rows 32-34**: no translation claim; the English articles and the slide are
+  related, not duplicates, and are cross-linked.
+- **Rows 11-14**: the first publication date is used. Rows 12-14 use 2025-07-28
+  (the old-blog date), with redirects. Row 11 keeps its live date
+  (`2025-07-14`, site slug with the `teminal` typo until the date-free step in
+  #111, then fixed with a redirect).
 
 Order of work (not a decision): the five #105 drafts that overlap should land
 through #105; the Zenn-only conversion can start after the #111 slug rule is
@@ -146,7 +155,8 @@ state, Publication rules and topic lists were not checked.
 Method gap found in review: name-only matching missed rows 12-14, whose
 old-blog copies have different file names
 (`2025-07-28-article{1,2,3}-*.qmd` versus `2025-08-06-*`) but identical titles.
-The count of 14 comes from 10 same-name copies, row 11 (checked by hand) and
-rows 12-14 (checked by title). The other 20 Zenn-only articles have no same-name
+The count of 14 comes from 10 same-name copies, row 11 (matched by identical
+title, as in the first paragraph of this section; the file names differ) and
+rows 12-14 (also matched by title). The other 20 Zenn-only articles have no same-name
 `blog/` copy at the pinned revision, but a title comparison for them was not
 done, so the count of 14 could still be low.
