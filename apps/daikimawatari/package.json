@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/build-slides.mjs",
-    "check:page": "node scripts/check-page-contract.mjs && node scripts/check-article-og.mjs && node --test scripts/check-draft-exclusion.test.mjs scripts/check-slide-route.test.mjs && node scripts/check-slide-output.mjs",
+    "check:page": "node scripts/check-page-contract.mjs && node scripts/check-article-og.mjs && node --test scripts/check-draft-exclusion.test.mjs scripts/check-slide-route.test.mjs scripts/check-og-guards.test.mjs && node scripts/check-slide-output.mjs",
     "preview": "astro preview",
     "dev:wrangler": "wrangler dev --local",
     "deploy": "wrangler deploy",
