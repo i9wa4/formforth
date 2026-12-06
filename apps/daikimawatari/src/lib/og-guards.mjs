@@ -20,8 +20,9 @@ export function assertTitleCovered(slug, title, coverage) {
 
 /**
  * Read an optional background image from `public/` and return it as a data URI.
- * The path must be absolute-looking ("/dir/x.png"), have a supported extension (any case),
- * and, after resolving symlinks, stay inside `public/`.
+ * The leading "/" ("/dir/x.png") is enforced by the content schema (src/content.config.ts), not here;
+ * this function resolves the path against `publicDir`. It requires a supported extension (any case)
+ * and, after resolving symlinks, a file that stays inside `public/`.
  * Errors name the article and print the error code, not the system message (no absolute paths).
  * @param {string} slug
  * @param {string} imagePath

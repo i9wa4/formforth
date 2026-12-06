@@ -48,6 +48,18 @@ test('a path that leaves public/ lexically is rejected', () => {
 	assert.throws(() => readBackgroundDataUri('a', '/img/../../outside/secret.png', publicDir), /leaves public\//);
 });
 
+test('a symlink inside public/ that points to a sibling directory sharing the "public" prefix is rejected', () => {
+	mkdirSync(join(root, 'public-evil'));
+	writeFileSync(join(root, 'public-evil', 'x.png'), 'evil');
+	symlinkSync(join(root, 'public-evil', 'x.png'), join(publicDir, 'img', 'evil.png'));
+	assert.throws(() => readBackgroundDataUri('a', '/img/evil.png', publicDir), /resolves outside public\//);
+});
+
+test('a symlink inside public/ that points to another file inside public/ is accepted', () => {
+	symlinkSync(join(publicDir, 'img', 'ok.png'), join(publicDir, 'img', 'inside.png'));
+	assert.match(readBackgroundDataUri('a', '/img/inside.png', publicDir), /^data:image\/png;base64,/);
+});
+
 test('a symlink inside public/ that points outside is rejected', () => {
 	assert.throws(() => readBackgroundDataUri('a', '/img/link.png', publicDir), /resolves outside public\//);
 	assert.throws(() => readBackgroundDataUri('a', '/linkdir/secret.png', publicDir), /resolves outside public\//);
