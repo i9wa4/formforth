@@ -3,6 +3,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const host = '127.0.0.1';
 const port = Number(process.env.FORMFORTH_PREVIEW_PORT ?? 4321);
@@ -322,7 +323,7 @@ async function signalCleanupTarget() {
 async function assertSignalCleanupReleasesPort() {
 	await assertPortAvailable(host, port);
 
-	const child = spawn(process.execPath, [new URL(import.meta.url).pathname], {
+	const child = spawn(process.execPath, [fileURLToPath(import.meta.url)], {
 		cwd: process.cwd(),
 		env: { ...process.env, FORMFORTH_PREVIEW_CHECK_MODE: 'signal-target' },
 		stdio: ['ignore', 'pipe', 'pipe'],
