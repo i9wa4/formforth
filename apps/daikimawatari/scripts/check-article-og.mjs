@@ -23,9 +23,12 @@ const meta = (html, attribute, name) => {
 	return found[0].content;
 };
 
-const slugs = readdirSync(join('dist', 'articles'), { withFileTypes: true })
-	.filter((entry) => entry.isDirectory() && existsSync(join('dist', 'articles', entry.name, 'index.html')))
-	.map((entry) => entry.name);
+// Article ids can contain a slash (English articles live under `en/`), so walk the tree.
+const walk = (dir, prefix = '') => readdirSync(join(dir, prefix), { withFileTypes: true })
+	.flatMap((entry) => entry.isDirectory() ? walk(dir, `${prefix}${entry.name}/`) : [`${prefix}${entry.name}`]);
+const slugs = walk(join('dist', 'articles'))
+	.filter((file) => file.endsWith('/index.html'))
+	.map((file) => file.slice(0, -'/index.html'.length));
 assert.ok(slugs.length > 0, 'Expected built article pages');
 
 // The built article pages must equal the number of source articles with `draft: false`,
@@ -36,14 +39,14 @@ const publishedSources = readdirSync(join('src', 'content', 'articles'), { recur
 assert.equal(slugs.length, publishedSources.length, 'built article pages must equal draft:false source articles');
 
 // Exactly one PNG per built (non-draft) article page, no more and no fewer.
-const pngSlugs = readdirSync(join('dist', 'og', 'articles'))
+const pngSlugs = walk(join('dist', 'og', 'articles'))
 	.filter((name) => name.endsWith('.png'))
 	.map((name) => name.slice(0, -'.png'.length));
 assert.deepEqual([...pngSlugs].sort(), [...slugs].sort(), 'OG PNG set must equal the built article set');
 
 for (const slug of slugs) {
 	const html = readFileSync(join('dist', 'articles', slug, 'index.html'), 'utf8');
-	const title = unescape(/<h1>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '');
+	const title = unescape(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '');
 	const description = meta(html, 'name', 'description');
 	assert.equal(meta(html, 'property', 'og:type'), 'article', slug);
 	assert.equal(meta(html, 'property', 'og:title'), title, slug);
