@@ -8,6 +8,10 @@ const schema = z.object({
   publishedAt: z.coerce.date(),
   categories: z.array(z.string()).default([]),
   draft: z.boolean().default(true),
+  image: z.string()
+    .regex(/^\/[^?#\\]+\.(?:jpe?g|png)$/i)
+    .refine((path) => !path.split('/').includes('..'), 'image path must not contain ".."')
+    .optional(),
 });
 
 const articles = defineCollection({
