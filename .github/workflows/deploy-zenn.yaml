@@ -6,7 +6,7 @@ on:
   push:
     branches: main
     paths:
-      - "zenn/raw/**"
+      - "zenn/**"
 
 permissions: {}
 
@@ -37,9 +37,9 @@ jobs:
           mkdir -p /tmp/zenn-deploy
 
           # Copy articles, books, and images to root level
-          cp -r zenn/raw/articles /tmp/zenn-deploy/
-          cp -r zenn/raw/books /tmp/zenn-deploy/
-          cp -r zenn/raw/images /tmp/zenn-deploy/
+          cp -r zenn/articles /tmp/zenn-deploy/
+          cp -r zenn/books /tmp/zenn-deploy/
+          cp -r zenn/images /tmp/zenn-deploy/
 
           # Create README for zenn branch
           cat > /tmp/zenn-deploy/README.md << 'EOF'
@@ -47,7 +47,7 @@ jobs:
 
           This branch is automatically deployed from the `main` branch by GitHub Actions.
 
-          Source: `zenn/raw/` in the `main` branch
+          Source: `zenn/` in the `main` branch
 
           ## Preview
 
