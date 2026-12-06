@@ -7,5 +7,5 @@ export const getStaticPaths = (async () => {
   return entries.map((entry) => ({ params: { slug: entry.id }, props: { title: entry.data.title, image: entry.data.image } }));
 }) satisfies GetStaticPaths;
 
-export const GET: APIRoute = async ({ props }) =>
-  new Response(await renderOgCard(props.title, props.image), { headers: { 'Content-Type': 'image/png' } });
+export const GET: APIRoute = async ({ params, props }) =>
+  new Response(await renderOgCard(params.slug, props.title, props.image), { headers: { 'Content-Type': 'image/png' } });

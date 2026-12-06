@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 
@@ -14,27 +14,39 @@ const coverage = new Set(readFileSync(join(fontDir, 'NotoSansJP-Bold-subset.char
 
 const mime: Record<string, string> = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' };
 
-const backgroundDataUri = (imagePath: string) => {
+const publicDir = resolve(process.cwd(), 'public');
+
+const backgroundDataUri = (slug: string, imagePath: string) => {
   const extension = imagePath.slice(imagePath.lastIndexOf('.')).toLowerCase();
   const type = mime[extension];
-  if (!type) throw new Error(`Unsupported OGP background image type: ${imagePath}`);
-  const bytes = readFileSync(join(process.cwd(), 'public', imagePath));
+  if (!type) throw new Error(`OGP card for "${slug}": unsupported background image type: ${imagePath}`);
+  const file = resolve(publicDir, `.${imagePath}`);
+  if (!file.startsWith(publicDir + sep)) throw new Error(`OGP card for "${slug}": image path leaves public/: ${imagePath}`);
+  let bytes: Buffer;
+  try {
+    bytes = readFileSync(file);
+  } catch (error) {
+    throw new Error(`OGP card for "${slug}": cannot read background image public${imagePath}: ${(error as Error).message}`);
+  }
   return `data:${type};base64,${bytes.toString('base64')}`;
 };
 
 // Shrink long titles so they stay within about four lines on the 1040 px text column.
 const titleSize = (title: string) => (title.length > 60 ? 44 : title.length > 36 ? 52 : 64);
 
-export async function renderOgCard(title: string, imagePath?: string): Promise<Buffer> {
+export async function renderOgCard(slug: string, title: string, imagePath?: string): Promise<Buffer> {
   // Fail the build rather than render a missing-glyph box for a character outside the bundled subset.
   const missing = [...new Set(title)].filter((char) => !coverage.has(char));
-  if (missing.length > 0) throw new Error(`OGP title has characters outside the bundled font subset: ${missing.join('')}`);
+  if (missing.length > 0) {
+    const listed = missing.map((char) => `"${char}" (U+${char.codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')})`).join(', ');
+    throw new Error(`OGP card for "${slug}": title "${title}" has characters outside the bundled font subset: ${listed}`);
+  }
 
   const background = imagePath
     ? [{
         type: 'img',
         props: {
-          src: backgroundDataUri(imagePath),
+          src: backgroundDataUri(slug, imagePath),
           width: OG_WIDTH,
           height: OG_HEIGHT,
           style: { position: 'absolute', top: 0, left: 0, objectFit: 'cover' },
