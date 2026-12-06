@@ -16,7 +16,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "7.2.1"
+    "astro": "7.2.1",
+    "mermaid": "12.4.1"
   },
   "devDependencies": {
     "@slidev/cli": "^53.2.1",

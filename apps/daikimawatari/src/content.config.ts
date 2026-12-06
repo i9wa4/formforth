@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 
 const schema = z.object({
   title: z.string(),
+  lang: z.enum(['ja', 'en']).default('ja'),
   description: z.string(),
   publishedAt: z.coerce.date(),
   categories: z.array(z.string()).default([]),
