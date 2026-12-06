@@ -277,6 +277,8 @@ Edge Certificates、ロールバック、旧 token の安全な退役は未確�
 通常の公開は GitHub だけで動く。`main` へのマージ後、次の 4 段階を順に
 たどると、どのコミットがどの公開ルートに届いたかを確認できる。
 check が緑でも、公開内容の確認までは終わっていない。
+現時点では Cloudflare の認証情報を使わない。標準の確認方法は、GitHub の
+check-run と公開ページの取得を組み合わせる方法とする（2026-12-06 JST の決定）。
 
 ```mermaid
 flowchart LR
@@ -291,7 +293,7 @@ flowchart LR
 | --- | --- | --- |
 | 1. マージ SHA | `gh pr view <PR> --json mergeCommit` | できる |
 | 2. build | その SHA の check-run `Workers Builds: formforth` / `workbench` / `daikimawatari` の `conclusion`、`started_at`、`completed_at`、`html_url` | できる。ただし待ち時間と実行時間は分けられない（#121） |
-| 3. version | Cloudflare の active deployment の version ID と、その version から引いた build の commit SHA | できない。Cloudflare の読み取り権限が必要 |
+| 3. version | Cloudflare の active deployment の version ID と、その version から引いた build の commit SHA | できない。保留。利用者からの 1 回限りの読み取り専用の許可が必要 |
 | 4. 公開ルート | 変更した詳細ページ、一覧、`/rss.xml` を公開 HTTPS で取得し、ローカル `dist` と照合 | できる |
 
 ### GitHub だけでできる確認の手順
@@ -319,14 +321,16 @@ flowchart LR
 上の 1、2、3 を実施した。4 つの check がすべて success で、6 つの
 `/slides/<slug>/` が HTTP 200、`lang="ja"`、自己参照 canonical を返し、
 `/slides/` 一覧と `/rss.xml` に 6 件とも含まれた。
-version ID は未読で、段階 3 は未確認。
+段階 3（version ID）は保留のため未確認。
 
-### Cloudflare の version ID が必要なとき
+### Cloudflare の version ID（保留）
 
-version ID の読み取りには Cloudflare 側の読み取り権限が必要になる。
-このリポジトリにはトークンを置かない。必要なときは、orchestrator 経由で
-利用者に 1 回限りの読み戻しを依頼する。依頼には対象の Worker、マージ SHA、
-check-run の URL を添える。
+段階 3 は保留する。version ID の読み取りには Cloudflare 側の認証情報が必要で、
+現時点では発行しない。#105（旧記事の取り込み）が終わるまでは、GitHub の
+check-run と公開ページの取得で公開を確認する。
+将来、利用者が 1 回限りの読み取り専用の許可を出した場合に限り、orchestrator
+経由で読み戻しを依頼する。依頼には対象の Worker、マージ SHA、check-run の
+URL を添える。このリポジトリにはトークンを置かない。
 
 手動の再公開やロールバックは、次の証跡がそろった後の例外手段とする。
 
