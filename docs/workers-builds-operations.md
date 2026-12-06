@@ -2,9 +2,9 @@
 
 トークンの発行・切り替え・退役は [Workers Builds のトークン運用手順](cloudflare-builds-token-runbook.md) を参照する。2026-12-03 JST の再調査では、旧 token を参照する auto-build 有効の個別 Preview が 4 件残っていた。旧 token は削除していない。
 
-記録した観測日: 2026-10-04 16:08 JST、2026-12-01 09:43 JST、2026-12-03 00:55・01:31～01:38 JST
+記録した観測日: 2026-10-04 16:08 JST、2026-12-01 09:43 JST、2026-12-03 00:55・01:31～01:38 JST、2026-12-06 JST（#129 のマージ後の追跡例）
 
-この文書は、リポジトリの設定と、2026-10-04、2026-12-01、2026-12-03 に確認した本番状態を日付別に記録する。
+この文書は、リポジトリの設定と、2026-10-04、2026-12-01、2026-12-03、2026-12-06 に確認した本番状態を日付別に記録する。
 公開済みの状態と、Workers Builds への移行で残っている設定を分ける。
 本番先は利用者が確認した Cloudflare アカウントだが、アカウント識別子や
 認証情報はここに記載しない。
@@ -274,69 +274,120 @@ Edge Certificates、ロールバック、旧 token の安全な退役は未確�
 
 ## マージ済みコミットから公開ルートまでの追跡（#122）
 
-通常の公開は GitHub だけで動く。`main` へのマージ後、次の 4 段階を順に
-たどると、どのコミットがどの公開ルートに届いたかを確認できる。
-check が緑でも、公開内容の確認までは終わっていない。
-現時点では Cloudflare の認証情報を使わない。標準の確認方法は、GitHub の
-check-run と公開ページの取得を組み合わせる方法とする（2026-12-06 JST の決定）。
+この節は、`main` へのマージ後に、どのコミットがどの公開ルートに届いたかを
+たどる手順を記録する。2026-12-06 18:39 JST の決定 B（parent が、利用者の
+「大きな方針以外は聞かなくてよい」という 18:24 JST の方針に基づいて決めた）により、
+当面は Cloudflare の認証情報を使わず、GitHub の check-run と公開ページの取得で確認する。
+この方法で分かるのは「そのコミットの build が成功し、公開ルートに内容が届いた」
+ところまでである。active deployment の確認を含む受け入れ判定は
+[本番公開手順](production-release-procedure.md) の「公開後の受け入れ」に従い、
+この節の記録だけでは完了とみなさない。
 
 ```mermaid
 flowchart LR
   sha["GitHub のマージ SHA"]
-  check["Workers Builds の check-run<br/>(build UUID)"]
-  version["Cloudflare の version ID"]
+  check["Workers Builds の check-run<br/>(check-run の URL に build ID が含まれる)"]
+  version["Cloudflare の version ID<br/>(保留)"]
   live["公開ルートの内容"]
   sha --> check --> version --> live
 ```
 
 | 段階 | 何を見るか | GitHub だけで確認できるか |
 | --- | --- | --- |
-| 1. マージ SHA | `gh pr view <PR> --json mergeCommit` | できる |
+| 1. マージ SHA | `gh pr view <PR> --json mergeCommit --jq .mergeCommit.oid` | できる |
 | 2. build | その SHA の check-run `Workers Builds: formforth` / `workbench` / `daikimawatari` の `conclusion`、`started_at`、`completed_at`、`html_url` | できる。ただし待ち時間と実行時間は分けられない（#121） |
 | 3. version | Cloudflare の active deployment の version ID と、その version から引いた build の commit SHA | できない。保留。利用者からの 1 回限りの読み取り専用の許可が必要 |
 | 4. 公開ルート | 変更した詳細ページ、一覧、`/rss.xml` を公開 HTTPS で取得し、ローカル `dist` と照合 | できる |
 
 ### GitHub だけでできる確認の手順
 
-1. SHA の check-run を取得する。
+1. SHA の check-run を取得する。同じ名前の run が複数ある場合（再実行など）は、
+   名前ごとに最新の run だけを見る。
 
    ```sh
    gh api repos/i9wa4/formforth/commits/<SHA>/check-runs \
-     --jq '.check_runs[] | {name, status, conclusion, url: .html_url}'
+     --jq '[.check_runs[]] | group_by(.name) | map(max_by(.started_at))[]
+           | {name, app: .app.slug, status, conclusion, started_at, completed_at, url: .html_url}'
    ```
 
-   3 つの `Workers Builds: <worker>` と GitHub Actions の `Build` が
-   すべて `completed` / `success` であることを確認する。
-2. 変更したルートを取得する。HTTP 200、`<html lang>`、`rel="canonical"`、
-   `<title>` を確認する。
+   3 つの `Workers Builds: <worker>` が `completed` / `success` であることを確認する。
+   GitHub Actions の check は path フィルタ付きである。`Build`
+   （`.github/workflows/daikimawatari-build.yml`、`apps/daikimawatari/**`）と
+   `Build and validate`（`.github/workflows/deploy.yml`、`apps/formforth/**`）は、
+   変更がその path に及ばなければ出ない。path フィルタで Actions の check が
+   無いのは正常である。一方、`Workers Builds: <worker>` が無い場合は、
+   trigger が失敗した可能性として調べる。
+2. 変更したルートを取得する。リダイレクトの有無と最終 URL は本文を捨てて確認し、
+   `<html lang>`、`rel="canonical"`、`<title>` は本文を別に取得して確認する。
 
    ```sh
-   curl -sSL -w '%{http_code}\n' https://daikimawatari.formforth.com/<route>/
+   curl -sSL -o /dev/null -w '%{http_code} %{num_redirects} %{url_effective}\n' https://<host>/<route>/
+   curl -sSL https://<host>/<route>/ | grep -E '<html lang|rel="canonical"|<title>'
    ```
+
+   `<host>` は変更した Worker の公開ホスト名（`formforth.com`、
+   `workbench.formforth.com`、`daikimawatari.formforth.com`）。
+   HTTP 200、リダイレクト 0 回、`lang` と自己参照の canonical、期待する `<title>` を確認する。
 3. 一覧ページと `/rss.xml` に、新しい記事またはスライドの URL が含まれることを確認する。
 4. 確認時刻（UTC）と、反映が遅れた場合は遅れた時間を記録する。
    キャッシュや伝播の遅れを、失敗した trigger と混同しない。
 
-実施例: PR #129 をマージした `main` の `d4ba68c`（2026-12-06 01:08 UTC）で、
-上の 1、2、3 を実施した。4 つの check がすべて success で、6 つの
-`/slides/<slug>/` が HTTP 200、`lang="ja"`、自己参照 canonical を返し、
-`/slides/` 一覧と `/rss.xml` に 6 件とも含まれた。
-段階 3（version ID）は保留のため未確認。
+実施例: PR #129 をマージした `main` の `d4ba68cc9e8dface53d93cb92b5decccde37da68`
+（マージ時刻は 2026-12-06 01:08 UTC）で、上の手順 1〜3 を、約 09:35 UTC に実施した。
+
+- check-run: `Workers Builds: daikimawatari`（https://github.com/i9wa4/formforth/runs/145899650806）、
+  `Workers Builds: formforth`（https://github.com/i9wa4/formforth/runs/145899041482）、
+  `Workers Builds: workbench`（https://github.com/i9wa4/formforth/runs/145898881635）、
+  GitHub Actions `Build`（https://github.com/i9wa4/formforth/actions/runs/47591508029）。
+  4 つとも `completed` / `success`。この PR は `apps/daikimawatari/**` だけを
+  変えたので、`Build and validate` は出ていない。
+- 公開ルート: `https://daikimawatari.formforth.com/slides/<slug>/` の 6 本
+  （`2025-05-22-midas-cursor-tips`、`2025-11-07-tamesare-data-sapporo-opening`、
+  `2025-11-07-tamesare-data-sapporo-uma-chan`、`2026-03-05-multi-agent-orchestration`、
+  `2026-03-06-kenro-py`、`2026-10-15-terminal-night-3-tmux`）が HTTP 200、
+  `lang="ja"`、自己参照の canonical、期待する `<title>` を返した。
+  `/slides/` の一覧と `/rss.xml` に 6 件とも含まれた。
+- 未確認（open）: 段階 3 の version ID。マージから公開ルートに内容が届くまでの
+  時間（伝播の窓）。この例は約 8 時間半後の確認で、遅延の有無は測っていない。
+  手動の復旧手順の実地確認。
 
 ### Cloudflare の version ID（保留）
 
 段階 3 は保留する。version ID の読み取りには Cloudflare 側の認証情報が必要で、
-現時点では発行しない。#105（旧記事の取り込み）が終わるまでは、GitHub の
-check-run と公開ページの取得で公開を確認する。
-将来、利用者が 1 回限りの読み取り専用の許可を出した場合に限り、orchestrator
-経由で読み戻しを依頼する。依頼には対象の Worker、マージ SHA、check-run の
-URL を添える。このリポジトリにはトークンを置かない。
+決定 B（2026-12-06 18:39 JST）により、#105（旧記事の取り込み）が終わるまでは
+発行も使用もしない。
 
-手動の再公開やロールバックは、次の証跡がそろった後の例外手段とする。
+保存済みの運用トークンについて: 2026-12-02 15:54 UTC に公式 verification GET が
+active を返したのが最後の確認で（上の 2026-12-03 の記録を参照）、その後の状態は
+この節では確認していない。決定 B の間は、このトークンを version ID の読み取りに
+**使わない**。発行、切り替え、退役は
+[Workers Builds のトークン運用手順](cloudflare-builds-token-runbook.md) に従う。
 
-- 対象 SHA の Workers Builds が失敗または未開始で、再実行しても直らない。
-- 公開ルートが古い内容を返し続ける。時刻つきの取得記録がある。
-- 利用者がその操作を承認している。
+将来、利用者が 1 回限りの読み取り専用の許可を出した場合に限り、利用者へ読み戻しを
+依頼する。依頼には対象の Worker、マージ SHA、check-run の URL を添える。
+許可は最小権限にする（対象 Worker の deployments と versions の読み取りだけ。
+書き込み、build の再実行、設定変更は含めない）。有効期限は短く切り（その作業の当日中）、
+読み戻しが終わったら失効させる。このリポジトリにはトークンを置かない。
+
+手動の再公開やロールバックは例外手段である。次の (A) または (B) のどちらかに、
+(C) の承認が**常に**加わったときだけ行う。
+
+- (A) 対象 SHA の `Workers Builds: <worker>` が失敗または未開始で、再実行しても直らない。
+- (B) 公開ルートが古い内容を返し続ける。時刻つきの取得記録がある。
+- (C) 利用者がその操作を承認している。
+
+条件を満たしても、操作の前に、上の「Cloudflare 設定の保存、build の再実行、
+デプロイには、対象 Worker、完全な commit SHA、設定差分、本番への影響を
+実行前に確認し、…」という規則と、[本番公開手順](production-release-procedure.md)
+の確認事項に従う。
+
+### 未解決の項目
+
+- `code 10013`: 報告のあった Cloudflare エラー。発生した要求、対象 Worker、
+  build、応答の文脈はまだ特定できておらず、原因も未確認である（build log の
+  読み取りに Cloudflare の権限が必要）。#115 の遅延との関連も断定しない。
+- 反映の遅れ（伝播の窓）と手動の復旧手順は、実測と実地確認が済んでいない。
+- #122 はこの節だけでは閉じない。
 
 ### 今後の候補
 
