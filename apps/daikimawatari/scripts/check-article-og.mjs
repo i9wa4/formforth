@@ -35,6 +35,13 @@ for (const slug of slugs) {
 	assert.equal(meta(html, 'property', 'og:title'), title, slug);
 	assert.equal(meta(html, 'property', 'og:description'), description, slug);
 	assert.equal(meta(html, 'property', 'og:url'), `${origin}/articles/${slug}/`, slug);
+	const imageUrl = `${origin}/og/articles/${slug}.png`;
+	assert.equal(meta(html, 'property', 'og:image'), imageUrl, slug);
+	assert.equal(meta(html, 'name', 'twitter:image'), imageUrl, slug);
+	assert.equal(meta(html, 'name', 'twitter:card'), 'summary_large_image', slug);
+	const png = readFileSync(join('dist', 'og', 'articles', `${slug}.png`));
+	assert.equal(png.subarray(1, 4).toString(), 'PNG', `${slug} OG image is not a PNG`);
+	assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], `${slug} OG image size`);
 	assert.equal(meta(html, 'name', 'twitter:title'), title, slug);
 	assert.equal(meta(html, 'name', 'twitter:description'), description, slug);
 }
