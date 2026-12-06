@@ -190,7 +190,9 @@ and tell the human afterward". Daiki can overrule any of them.
 - **`teminal` typo** in `2025-07-14-optimize-your-teminal-for-claude-code`: kept
   until the date-free step, then fixed together with a redirect.
 - **Redirect owner**: the FormForth worker, in the migration PRs. Zenn uses a
-  "moved to the new URL" notice instead of a redirect, and the three
+  "moved to the new URL" notice instead of a redirect, if Zenn allows it
+  (otherwise back to Daiki; this applies only to articles that actually move,
+  so it does not settle the GENDA and Advent Calendar rows in #106), and the three
   `2025-07-28-article{1,2,3}-*` old-blog URLs are handled in the #105 cutover
   (see #106 rows 12-14).
 

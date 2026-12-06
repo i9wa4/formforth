@@ -128,8 +128,11 @@ Taken by the FormForth orchestrator under the rule "decide small things yourself
 and tell the human afterward". Daiki can overrule any of them.
 
 - **Redirect owner**: the FormForth worker, in the migration PRs. Zenn uses the
-  "moved to the new URL" notice (no redirect). The `2025-07-28` old-blog URLs
-  (rows 12-14) are handled in the #105 cutover.
+  "moved to the new URL" notice (no redirect), if Zenn allows it; otherwise the
+  question goes back to Daiki (see "Still to check" above). The notice decision
+  applies only to articles that actually move, so it does not settle the GENDA
+  Publication and Advent Calendar rows (open question (b)). The `2025-07-28`
+  old-blog URLs (rows 12-14) are handled in the #105 cutover.
 - **"Substantive addition"** (duplicates, before a Zenn copy is retired): any
   difference beyond typos and formatting. Unclear cases go to Daiki.
 - **Rows 32-34**: no translation claim; the English articles and the slide are
