@@ -5,15 +5,16 @@ interface Props {
   canonicalPath: string;
   ogType?: 'website' | 'article';
   ogImagePath?: string;
+  lang?: 'ja' | 'en';
 }
 
-const { title, description, canonicalPath, ogType = 'website', ogImagePath } = Astro.props;
+const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath } = Astro.props;
 const origin = 'https://daikimawatari.formforth.com';
 const canonicalUrl = new URL(canonicalPath, origin).href;
 const ogImageUrl = ogImagePath ? new URL(ogImagePath, origin).href : undefined;
 ---
 
-<html lang="ja">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />

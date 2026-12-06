@@ -11,7 +11,7 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<ContentPage title={entry.data.title} description={entry.data.description} canonicalPath={`/articles/${entry.id}/`} ogType="article">
+<ContentPage title={entry.data.title} description={entry.data.description} lang={entry.data.lang} canonicalPath={`/articles/${entry.id}/`} ogType="article">
   <article>
     <h1>{entry.data.title}</h1>
     <time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time>
@@ -19,3 +19,27 @@ const { Content } = await render(entry);
     <Content />
   </article>
 </ContentPage>
+
+<script>
+  const sourceBlocks = document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]');
+  if (sourceBlocks.length > 0) {
+    void (async () => {
+      const { default: mermaid } = await import('mermaid');
+      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+      for (const [index, block] of [...sourceBlocks].entries()) {
+        try {
+          const { svg } = await mermaid.render(`article-diagram-${index}`, block.textContent ?? '');
+          const diagram = document.createElement('div');
+          diagram.className = 'article-diagram';
+          diagram.innerHTML = svg;
+          block.replaceWith(diagram);
+        } catch (error) {
+          console.error('Could not render article diagram', error);
+        }
+      }
+    })();
+  }
+</script>
+<style>
+  :global(.article-diagram svg) { max-width: 100%; height: auto; }
+</style>
