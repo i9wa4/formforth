@@ -209,26 +209,24 @@ SKILL.md の例:
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 4.2. tmuxでのマルチエージェントオーケストレーション用のOSS
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 作ったもの
 
 [https://t.co/OwiZj72CNO](https://x.com/i9wa4_/status/2071747807002955999)
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 解説記事
 
 [Markdown を設定ファイルにして tmux 上の AIエージェント間リレーを管理する｜uma-chan https://t.co/5XBEvvmCbQ #zenn](https://x.com/i9wa4_/status/2071749142867808687)
-
-</div>
-</div>
-
 
 ---
 

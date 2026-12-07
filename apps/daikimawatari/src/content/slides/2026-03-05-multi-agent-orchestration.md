@@ -96,11 +96,14 @@ Multi-Agent LLM Orchestration Achieves Deterministic, High-Quality Decision Supp
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
+---
 
 ### 2.2. なぜコンテキストが足りないのか
 
-<div style="display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 AI コーディングエージェントを使い続けると必ずぶつかる壁
 
@@ -113,8 +116,7 @@ AI コーディングエージェントを使い続けると必ずぶつかる�
 - 一人の人間に長大な作業を一気にやらせるようなもの
 - 分割・委譲によって各エージェントのコンテキストを小さく保つことが鍵
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 ```mermaid
 graph LR
@@ -135,9 +137,6 @@ graph LR
   style SA fill:#f5f5f5,stroke:#ccc,color:#000
   style MA fill:#e8f4f8,stroke:#ccc,color:#000
 ```
-
-</div>
-</div>
 
 ---
 
@@ -324,11 +323,14 @@ Agent Teams で十分なケース:
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
+---
 
 ### 5.1. なぜ独立性が重要か
 
-<div style="display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 複数の独立したエージェントを並列に動かす考え方
 
@@ -343,8 +345,7 @@ Agent Teams で十分なケース:
 - → 提案の具体性（行動特異性）で **80 倍**、解決策の正確性で **140 倍** の改善
 - 348 件の対照実験で一貫した結果。プロンプトを専門化するほど、曖昧な提案が減る
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 ```mermaid
 graph TD
@@ -364,10 +365,6 @@ graph TD
   class POST postClass
   class W1,W2,WN workerClass
 ```
-
-</div>
-</div>
-
 
 ---
 
@@ -482,11 +479,14 @@ Anthropic は "Building Effective Agents" (2024) でシステム種別を 2 つ�
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 7.3. 設定例
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 **宣言的エッジ設定の例（postman.toml）**
 
@@ -503,8 +503,7 @@ edges = [
 ]
 ```
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 ```mermaid
 graph TD
@@ -534,11 +533,9 @@ graph TD
   class CRIT,GUARD reviewClass
 ```
 
-</div>
-</div>
+::bottom::
 
 この 6 エッジが「誰が誰に話せるか」をすべて定義する
-
 
 ---
 

@@ -26,11 +26,14 @@ htmlAttrs:
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 1.1. 自己紹介
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 |        |                                           |
 | ------ | ----------------------------------------- |
@@ -46,14 +49,9 @@ htmlAttrs:
 - 好きではない
   - Zero Configuration
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 [画像: IMG20240922183711 Trimmed image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg)
-
-</div>
-</div>
-
 
 ---
 
@@ -108,11 +106,14 @@ C4Context
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 2.1. Cursor 設定との向き合い方
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 **Cursor のテキストエディタとしての設定をしっかりやるべきか？**
 
@@ -121,8 +122,7 @@ C4Context
 - AI エージェントはプロジェクト設定を守ってくれるとは限らない
 - 多様性のある Pull Request を許容できるように CI を整備したほうがよい
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 **Cursor の用途の割り切り**
 
@@ -133,10 +133,6 @@ AI エージェント実行アプリとして使いやすくなるグローバ�
 Sad News😢
 
 [Microsoft が Cursor を含む VSCode フォークで C/C++ 拡張機能をブロック - BigGo ニュース](https://biggo.jp/news/202504050723_Microsoft_Blocks_CPP_Extension_VSCode_Forks)
-
-</div>
-</div>
-
 
 ---
 
@@ -154,11 +150,14 @@ VS Code に存在する左端のバーを表示させる
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[55fr_45fr]"
+class: min-w-0 break-words
+---
 
 ### 2.3. settings.json に反映される設定 (2)
 
-<div style="display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 F1 > Preferences: Open Settings
 
@@ -168,8 +167,7 @@ F1 > Preferences: Open Settings
 
 [画像: Cursor Settings Chat Msg Size image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size.png)
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 文字を大きくする決意をさせてくれたポスト
 
@@ -179,16 +177,15 @@ F1 > Preferences: Open Settings
 
 <https://x.com/tetsuro_b/status/1922679755863970196>
 
-</div>
-</div>
-
-
+---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
 ---
 
 ### 2.4. 右上歯車アイコンから行う設定
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 見ておくべき項目
 
@@ -203,21 +200,19 @@ F1 > Preferences: Open Settings
 
 auto-run mode は自分の用途や権限に合った範囲内で最大限許容すると効率アップ！
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 [画像: Cursor Settings Up Right Features image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-settings-up-right-features.png)
 
-</div>
-</div>
-
-
+---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
 ---
 
 ### 2.5. 外部設定
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 **グローバルな gitignore 設定**
 
@@ -231,8 +226,7 @@ auto-run mode は自分の用途や権限に合った範囲内で最大限許容
 
 [まだ .gitconfig に core.excludesfile を設定しているの？ #Git - Qiita](https://qiita.com/ueokande/items/e0409219e7c68e4277b9)
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 [画像: Gitignore X image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/gitignore-x.png)
 
@@ -240,16 +234,15 @@ auto-run mode は自分の用途や権限に合った範囲内で最大限許容
 
 <https://x.com/mizchi/status/1914543131888066561>
 
-</div>
-</div>
-
-
+---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
 ---
 
 ### 2.6. MCP 設定 (基本編)
 
-<div style="display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 DWH 向けの MCP Server を利用しクエリを実行できるようにする
 
@@ -274,16 +267,11 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 }
 ```
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 実行の様子
 
 [画像: Cursor Mcp Databricks Query image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-mcp-databricks-query.png)
-
-</div>
-</div>
-
 
 ---
 
@@ -316,11 +304,14 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 <https://github.com/griffithsbs/envmcp>
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 2.8. MCP 設定 (認証情報隠蔽)（続き）
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 **Before**
 
@@ -341,8 +332,7 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 }
 ```
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 **After**
 
@@ -366,18 +356,17 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 }
 ```
 
-</div>
-</div>
-
-
+---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
 ---
 
 ### 2.9. ルール設定
 
 ⚠️ いずれも未検証の内容です
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 プロジェクトに対してルールを設定できると便利
 
@@ -397,8 +386,7 @@ project/
 
 Devin 向けにも別途ルールを整備する必要があり躊躇していました😢
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 シンボリックリンクを張ればよいという発想
 
@@ -412,10 +400,6 @@ Devin 向けにも別途ルールを整備する必要があり躊躇してい�
 
 <https://github.com/airulefy/Airulefy>
 
-</div>
-</div>
-
-
 ---
 
 ## 3. まとめ
@@ -428,9 +412,6 @@ Devin 向けにも別途ルールを整備する必要があり躊躇してい�
 以下の整備をすることで Cursor が自律的に爆速でデータ分析を行えるようになります
 
 今後はルール設定を調整していきたいです！
-
-
-: {tbl-colwidths="[30,70]"}
 
 |              |                                            |
 | -----------: | :----------------------------------------- |

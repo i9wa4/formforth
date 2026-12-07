@@ -30,11 +30,14 @@ PC内のAIエージェントを束ねる社長になる
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 1.1. 自己紹介
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 - 名前：
   - uma-chan / Mawatari Daiki
@@ -51,18 +54,13 @@ PC内のAIエージェントを束ねる社長になる
   - Nix
     - Rustビルド重い😢
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 [画像: X: @i9wa4_ | GitHub: @i9wa4](https://i9wa4.github.io/assets/common/icon_hhkb3.png)
 
 [GitHub: @i9wa4](https://github.com/i9wa4)
 
 [X: @i9wa4_](https://x.com/i9wa4_)
-
-</div>
-</div>
-
 
 ---
 
@@ -99,11 +97,14 @@ flowchart TB
 **各プロジェクトには進捗管理・実装・レビューの担当がいる**
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
+---
 
 ### 1.4. tmuxならAIエージェント実行基盤を作れる
 
-<div style="display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 **プロジェクト毎にtmux sessionを置きpaneにエージェントを並べる**
 
@@ -115,16 +116,11 @@ flowchart TB
 | `capture-pane`                 | 作業状況の観測                                   |
 | `new-session` / `split-window` | プロジェクトのセッションと担当paneをまとめて起動 |
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 [tmuxの話をするときの土台 AI エージェント時代の波に乗るための tmux 入門 — マルチエージェントオーケストレーションの相棒｜uma-chan 記事を読む #zenn](https://t.co/mToD0i5XaC)
 
 [X の投稿](https://x.com/i9wa4_/status/2110237777833144516)
-
-</div>
-</div>
-
 
 ---
 
@@ -157,11 +153,14 @@ tmux send-keys -t %42 "このIssueを修正して" Enter
 - 後から経緯をたどれるか
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
+---
 
 ### 1.7. ファイルとCLIによる解決
 
-<div style="display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 **UNIX哲学をAIエージェント組織にも適用する**
 
@@ -172,14 +171,9 @@ tmux send-keys -t %42 "このIssueを修正して" Enter
 
 私は `tmux-a2a-postman` というOSSを作って実現させている
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 [https://t.co/OwiZj72CNO](https://x.com/i9wa4_/status/2110613906465186122)
-
-</div>
-</div>
-
 
 ---
 

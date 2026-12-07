@@ -30,25 +30,23 @@ htmlAttrs:
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 1.1. 試されDATA SAPPORO #1
 
-<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
+::left::
 
 [画像: Tamesare Data Logo image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png)
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+::right::
 
 北海道に縁のある人たちが
 データやAIを中心にワイワイする場所
 
 2025年11月7日(金) 19:00～20:30
-
-</div>
-</div>
-
 
 ---
 
@@ -76,8 +74,6 @@ htmlAttrs:
 
 ### 2.1. 本日のスケジュール
 
-: {tbl-colwidths="[20,80]"}
-
 | 時間         | 内容                                                                     |
 | ------------ | ------------------------------------------------------------------------ |
 | 18:00～      | 開場                                                                     |
@@ -87,12 +83,9 @@ htmlAttrs:
 | 19:30～20:15 | LT セッション (LakeHouse、Claude×Snowflake×dbt、他)                      |
 | 20:15～      | 閉会                                                                     |
 
-
 ---
 
 ### 2.2. LT セッション詳細
-
-: {tbl-colwidths="[15,65,20]"}
 
 | 時間         | タイトル                                                         | 発表者   |
 | ------------ | ---------------------------------------------------------------- | -------- |
@@ -143,8 +136,6 @@ AI構築コンサルティング専門
 
 ### 4.1. 注意事項
 
-: {tbl-colwidths="[30,70]"}
-
 |                          |                                                                            |
 | ------------------------ | -------------------------------------------------------------------------- |
 | 事前登録                 | 定員に限りがありますので、イベント前に必ず登録を完了してください           |
@@ -153,7 +144,6 @@ AI構築コンサルティング専門
 | プロフェッショナルな行動 | スピーカーや他の参加者に対して、敬意と礼儀を持って接してください           |
 | 個人情報の保護           | 参加者やスピーカーの個人情報を無断で共有しないでください                   |
 | キャンセルポリシー       | 参加できなくなった場合は、速やかにキャンセルしてください                   |
-
 
 ---
 
