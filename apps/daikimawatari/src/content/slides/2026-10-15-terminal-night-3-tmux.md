@@ -31,9 +31,14 @@ PC内のAIエージェントを束ねる社長になる
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
 
 ### 1.1. 自己紹介
 
+::left::
 
 - 名前：
   - uma-chan / Mawatari Daiki
@@ -50,18 +55,9 @@ PC内のAIエージェントを束ねる社長になる
   - Nix
     - Rustビルド重い😢
 
-
----
-
-### 1.1. プロフィールリンク
+::right::
 
 <figure style="margin:0"><img src="./assets/common/icon_hhkb3.png" alt="X: @i9wa4_ | GitHub: @i9wa4"><figcaption style="font-size:0.7em;text-align:left">X: <a href="https://x.com/i9wa4_">@i9wa4_</a> | GitHub: <a href="https://github.com/i9wa4">@i9wa4</a></figcaption></figure>
-
-[GitHub: @i9wa4](https://github.com/i9wa4)
-
-[X: @i9wa4_](https://x.com/i9wa4_)
-
-
 
 ---
 
@@ -98,13 +94,15 @@ flowchart TB
 **各プロジェクトには進捗管理・実装・レビューの担当がいる**
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
 zoom: 0.75
 ---
 
 ### 1.4. tmuxならAIエージェント実行基盤を作れる
 
-<div style="display:flex;gap:1rem;align-items:flex-start">
-<div style="flex:1.2;min-width:0">
+::left::
 
 **プロジェクト毎にtmux sessionを置きpaneにエージェントを並べる**
 
@@ -116,13 +114,10 @@ zoom: 0.75
 | `capture-pane`                 | 作業状況の観測                                   |
 | `new-session` / `split-window` | プロジェクトのセッションと担当paneをまとめて起動 |
 
-</div>
-<div style="flex:1;min-width:0">
+::right::
 
 <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110237777833144516&lang=en&dnt=true" title="X post (2026-10-14): AI エージェント時代の波に乗るための tmux 入門" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
-</div>
-</div>
 ---
 
 ### 1.5. AIエージェントはpaneごとに選べる
@@ -154,13 +149,15 @@ tmux send-keys -t %42 "このIssueを修正して" Enter
 - 後から経緯をたどれるか
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
 zoom: 0.75
 ---
 
 ### 1.7. ファイルとCLIによる解決
 
-<div style="display:flex;gap:1rem;align-items:flex-start">
-<div style="flex:1.2;min-width:0">
+::left::
 
 **UNIX哲学をAIエージェント組織にも適用する**
 
@@ -171,13 +168,10 @@ zoom: 0.75
 
 私は `tmux-a2a-postman` というOSSを作って実現させている
 
-</div>
-<div style="flex:1;min-width:0">
+::right::
 
 <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110613906465186122&lang=en&dnt=true" title="X post (2026-10-15): tmux-a2a-postman, the OSS for multi-agent work on tmux" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
-</div>
-</div>
 ---
 
 ### 1.8. 実装もレビューもコマンド承認も分担する

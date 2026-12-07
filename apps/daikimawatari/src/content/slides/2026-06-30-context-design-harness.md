@@ -212,28 +212,25 @@ zoom: 0.75
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
 zoom: 0.75
 ---
 
 ### 4.2. tmuxでのマルチエージェントオーケストレーション用のOSS
 
-<div style="display:flex;gap:1rem;justify-content:center">
-<div style="flex:1;min-width:0">
+::left::
 
 作ったもの
 
 <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071747807002955999&lang=en&dnt=true" title="X post (2026-06-30): tmux-a2a-postman, the OSS for multi-agent work on tmux" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
 
-</div>
-<div style="flex:1;min-width:0">
+::right::
 
 解説記事
 
 <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071749142867808687&lang=en&dnt=true" title="X post (2026-06-30): Markdown を設定ファイルにして tmux 上の AIエージェント間リレーを管理する" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
-
-</div>
-</div>
-
 
 
 ---

@@ -97,8 +97,15 @@ Multi-Agent LLM Orchestration Achieves Deterministic, High-Quality Decision Supp
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
+zoom: 0.9
+---
 
 ### 2.2. なぜコンテキストが足りないのか
+
+::left::
 
 AI コーディングエージェントを使い続けると必ずぶつかる壁
 
@@ -114,6 +121,8 @@ AI コーディングエージェントを使い続けると必ずぶつかる�
 **前述の研究によると** ([arXiv:2511.15755](https://arxiv.org/abs/2511.15755))
 
 - 50-100 トークンの短い専門プロンプト vs. 200+ トークンの複雑なプロンプト — 短い方が品質安定
+
+::right::
 
 ```mermaid
 graph LR
@@ -134,7 +143,6 @@ graph LR
   style SA fill:#f5f5f5,stroke:#ccc,color:#000
   style MA fill:#e8f4f8,stroke:#ccc,color:#000
 ```
-
 
 ---
 
@@ -312,8 +320,14 @@ Agent Teams で十分なケース:
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
+class: min-w-0 break-words
+---
 
 ### 5.1. なぜ独立性が重要か
+
+::left::
 
 複数の独立したエージェントを並列に動かす考え方
 
@@ -327,6 +341,8 @@ Agent Teams で十分なケース:
 - 単一エージェント: **1.7%** のアクション可能な推奨率
 - → 提案の具体性（行動特異性）で **80 倍**、解決策の正確性で **140 倍** の改善
 - 348 件の対照実験で一貫した結果。プロンプトを専門化するほど、曖昧な提案が減る
+
+::right::
 
 ```mermaid
 graph TD
@@ -346,7 +362,6 @@ graph TD
   class POST postClass
   class W1,W2,WN workerClass
 ```
-
 
 ---
 
@@ -461,10 +476,14 @@ Anthropic は "Building Effective Agents" (2024) でシステム種別を 2 つ�
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-rows-[auto_auto_auto] !content-start"
+class: min-w-0 break-words
+---
 
 ### 7.3. 設定例
 
-
+::left::
 
 **宣言的エッジ設定の例（postman.toml）**
 
@@ -481,9 +500,7 @@ edges = [
 ]
 ```
 
----
-
-### 7.3. 設定例（続き）
+::right::
 
 ```mermaid
 graph TD
@@ -513,10 +530,9 @@ graph TD
   class CRIT,GUARD reviewClass
 ```
 
-
+::bottom::
 
 この 6 エッジが「誰が誰に話せるか」をすべて定義する
-
 
 ---
 

@@ -31,22 +31,27 @@ htmlAttrs:
 
 
 ---
-zoom: 0.93
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
 ---
 
 ### 1.1. 試されDATA SAPPORO #1
 
+::left::
 
-<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png" alt="Tamesare Data Logo image" style="max-height:400px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Tamesare Data Logo image</figcaption></figure>
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png" alt="Tamesare Data Logo image" style="width:100%"><figcaption style="font-size:0.7em;text-align:left">Tamesare Data Logo image</figcaption></figure>
 
+::right::
 
+<div style="font-size:2em;margin-top:2em">
 北海道に縁のある人たちが
 データやAIを中心にワイワイする場所
+</div>
 
+<div style="font-size:1.5em;margin-top:2em">
 2025年11月7日(金) 19:00～20:30
-
-
-
+</div>
 
 ---
 
@@ -74,8 +79,6 @@ zoom: 0.93
 
 ### 2.1. 本日のスケジュール
 
-: {tbl-colwidths="[20,80]"}
-
 | 時間         | 内容                                                                     |
 | ------------ | ------------------------------------------------------------------------ |
 | 18:00～      | 開場                                                                     |
@@ -85,12 +88,9 @@ zoom: 0.93
 | 19:30～20:15 | LT セッション (LakeHouse、Claude×Snowflake×dbt、他)                      |
 | 20:15～      | 閉会                                                                     |
 
-
 ---
 
 ### 2.2. LT セッション詳細
-
-: {tbl-colwidths="[15,65,20]"}
 
 | 時間         | タイトル                                                         | 発表者   |
 | ------------ | ---------------------------------------------------------------- | -------- |
@@ -141,8 +141,6 @@ AI構築コンサルティング専門
 
 ### 4.1. 注意事項
 
-: {tbl-colwidths="[30,70]"}
-
 |                          |                                                                            |
 | ------------------------ | -------------------------------------------------------------------------- |
 | 事前登録                 | 定員に限りがありますので、イベント前に必ず登録を完了してください           |
@@ -151,7 +149,6 @@ AI構築コンサルティング専門
 | プロフェッショナルな行動 | スピーカーや他の参加者に対して、敬意と礼儀を持って接してください           |
 | 個人情報の保護           | 参加者やスピーカーの個人情報を無断で共有しないでください                   |
 | キャンセルポリシー       | 参加できなくなった場合は、速やかにキャンセルしてください                   |
-
 
 ---
 

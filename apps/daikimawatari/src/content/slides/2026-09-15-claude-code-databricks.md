@@ -29,11 +29,14 @@ uma-chan · 2026-09-15
 
 
 ---
-zoom: 0.78
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
 ---
 
 ### 1.1. 自己紹介
 
+::left::
 
 - 名前：
   - uma-chan / Mawatari Daiki
@@ -49,10 +52,9 @@ zoom: 0.78
   - ターミナルにすべてを集約してAIに仕事をさせる
     - 趣味というより本業
 
+::right::
 
 <figure style="margin:0"><a href="https://kichijojipm.connpass.com/event/404746/"><img src="./assets/2026-09-15-claude-code-databricks/terminal-night-3.png" alt="10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します" style="max-height:200px;width:auto"></a><figcaption style="font-size:0.7em;text-align:left">10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します</figcaption></figure>
-
-
 
 ---
 
