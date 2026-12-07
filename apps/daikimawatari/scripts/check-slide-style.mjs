@@ -24,18 +24,57 @@ const problems = (css, theme) => {
 	const rule = `html[data-link-theme=${theme}]{--deck-a:${values[0]};--deck-a-hover:${values[1]}}`;
 	if (!css.includes(rule)) found.push(`missing ${rule}`);
 	if (!/html\[data-link-theme\] \.slidev-layout a\{color:var\(--deck-a\)/.test(css)) found.push('missing the link colour rule');
+	if (!/html\[data-link-theme\] \.slidev-layout a:hover\{color:var\(--deck-a-hover\)/.test(css)) found.push('missing the link hover colour rule');
+	return found;
+};
+
+// The theme each deck must pick, from the original Quarto decks. A deck that points at another valid theme would
+// still find that theme's variables in its CSS (every built CSS holds all four blocks), so the choice is pinned here.
+// A new deck has to be added on purpose.
+const pinned = {
+	'ja/2023-12-16-sapporo-vim': 'white',
+	'ja/2024-02-04-sapporo-vim': 'white',
+	'ja/2025-05-22-midas-cursor-tips': 'genda',
+	'ja/2025-06-03-self-introduction-1page': 'beige',
+	'ja/2025-08-08-midas-ai': 'beige',
+	'ja/2025-11-07-tamesare-data-sapporo-opening': 'simple',
+	'ja/2025-11-07-tamesare-data-sapporo-uma-chan': 'simple',
+	'ja/2026-03-05-multi-agent-orchestration': 'simple',
+	'ja/2026-03-06-kenro-py': 'simple',
+	'ja/2026-05-28-codex-cli-agent-skills': 'simple',
+	'ja/2026-06-30-context-design-harness': 'simple',
+	'ja/2026-09-15-claude-code-databricks': 'simple',
+	'ja/2026-10-15-terminal-night-3-tmux': 'simple',
+	'ja/2026-11-04-entaar-meetup-postman': 'simple',
+	'en/2026-02-13-databricks-cfp-demo': 'simple',
+};
+// Pin problems of the published decks: `themes` maps slug to the theme the deck picks.
+const pinProblems = (themes) => {
+	const found = [];
+	for (const [slug, theme] of Object.entries(themes)) {
+		if (!Object.hasOwn(pinned, slug)) found.push(`${slug} is not pinned to a theme`);
+		else if (pinned[slug] !== theme) found.push(`${slug} picks "${theme}" but must pick "${pinned[slug]}"`);
+	}
+	for (const slug of Object.keys(pinned)) if (!Object.hasOwn(themes, slug)) found.push(`${slug} is pinned but not a published deck`);
 	return found;
 };
 
 // Self-test: the check must be able to FAIL.
-const good = Object.entries(expected).map(([t, v]) => `html[data-link-theme=${t}]{--deck-a:${v[0]};--deck-a-hover:${v[1]}}`).join('') + 'html[data-link-theme] .slidev-layout a{color:var(--deck-a);border:0}';
+const good = Object.entries(expected).map(([t, v]) => `html[data-link-theme=${t}]{--deck-a:${v[0]};--deck-a-hover:${v[1]}}`).join('') + 'html[data-link-theme] .slidev-layout a{color:var(--deck-a);border:0}html[data-link-theme] .slidev-layout a:hover{color:var(--deck-a-hover);border:0}';
 assert.deepEqual(problems(good, 'beige'), [], 'self-test: complete CSS must pass');
-assert.equal(problems('', 'beige').length, 2, 'self-test: CSS without the style must fail');
+assert.equal(problems('', 'beige').length, 3, 'self-test: CSS without the style must fail');
 assert.equal(problems(good.replace('#8b743d', '#000000'), 'beige').length, 1, 'self-test: a wrong colour must fail');
+assert.equal(problems(good.replace('.slidev-layout a:hover{color:var(--deck-a-hover);border:0}', ''), 'beige').length, 1, 'self-test: a deleted hover rule must fail');
+assert.equal(problems(good.replace('.slidev-layout a:hover{color:var(--deck-a-hover)', '.slidev-layout a:hover{color:red'), 'beige').length, 1, 'self-test: a hover rule that stops using the hover colour must fail');
+assert.deepEqual(pinProblems({ ...pinned }), [], 'self-test: the pinned themes must pass');
+assert.equal(pinProblems({ ...pinned, 'ja/2025-08-08-midas-ai': 'genda' }).length, 1, 'self-test: a valid but wrong theme must fail');
+assert.equal(pinProblems({ ...pinned, 'ja/2099-01-01-new-deck': 'simple' }).length, 1, 'self-test: an unpinned deck must fail');
+assert.equal(pinProblems(Object.fromEntries(Object.entries(pinned).slice(1))).length, 1, 'self-test: a pinned deck that is gone must fail');
 
 const sourceDir = join('src', 'content', 'slides');
 const decks = readdirSync(sourceDir, { recursive: true }).map(String).filter((name) => name.endsWith('.md')).sort();
 let checked = 0;
+const picked = {};
 for (const name of decks) {
 	const slug = name.slice(0, -3).replaceAll('\\', '/');
 	const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(sourceDir, name), 'utf8'));
@@ -44,6 +83,7 @@ for (const name of decks) {
 	assert.ok(Array.isArray(metadata.addons) && metadata.addons.includes('./_chrome'), `${name}: front matter must list the addon ./_chrome (the shared deck style)`);
 	const theme = metadata.htmlAttrs?.['data-link-theme'];
 	assert.ok(theme, `${name}: htmlAttrs needs data-link-theme`);
+	picked[slug] = theme;
 	const assets = join('dist', 'slides', slug, 'assets');
 	const css = readdirSync(assets).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(assets, f), 'utf8')).join('\n');
 	const found = problems(css, theme);
@@ -51,4 +91,6 @@ for (const name of decks) {
 	checked += 1;
 }
 assert.ok(checked > 0, 'Expected published decks to check');
+const pins = pinProblems(picked);
+assert.deepEqual(pins, [], `Deck themes differ from the original decks: ${pins.join('; ')}`);
 console.log(`Slide style check passed: ${checked} decks load the shared style with their theme's link colours.`);
