@@ -59,9 +59,6 @@ htmlAttrs:
 
 ### 1.2. 私の主なデータ系業務紹介
 
-<div style="display:grid;zoom:0.7;grid-template-columns:minmax(0,30fr) minmax(0,70fr);gap:1.5rem;align-items:start">
-<div style="min-width:0;overflow-wrap:anywhere">
-
 Cursor の用途を説明するために簡単に業務を紹介します
 
 まとめると **SQL を書くことが多い** です
@@ -81,10 +78,11 @@ Cursor の用途を説明するために簡単に業務を紹介します
 
 - データ基盤の改修
 
-</div>
-<div style="min-width:0;overflow-wrap:anywhere">
+---
 
-```mermaid {scale: 0.42}
+### 1.2. 私の主なデータ系業務紹介（続き）
+
+```mermaid {scale: 0.3}
 C4Context
   title データ整備の全体像
   Boundary(databricks_boundary, "Databricks") {
@@ -102,9 +100,6 @@ C4Context
   Rel(int, marts, "SELECT ... FROM int.sql")
   Rel(marts, dashboard, "可視化・分析")
 ```
-
-</div>
-</div>
 
 
 ---
@@ -320,7 +315,11 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 
 <https://github.com/griffithsbs/envmcp>
 
-<div style="display:grid;zoom:0.8;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
+---
+
+### 2.8. MCP 設定 (認証情報隠蔽)（続き）
+
+<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
 <div style="min-width:0;overflow-wrap:anywhere">
 
 **Before**

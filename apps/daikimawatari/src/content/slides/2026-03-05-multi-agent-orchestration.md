@@ -99,7 +99,7 @@ Multi-Agent LLM Orchestration Achieves Deterministic, High-Quality Decision Supp
 
 ### 2.2. なぜコンテキストが足りないのか
 
-<div style="display:grid;zoom:0.88;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
+<div style="display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
 <div style="min-width:0;overflow-wrap:anywhere">
 
 AI コーディングエージェントを使い続けると必ずぶつかる壁
@@ -112,10 +112,6 @@ AI コーディングエージェントを使い続けると必ずぶつかる�
 
 - 一人の人間に長大な作業を一気にやらせるようなもの
 - 分割・委譲によって各エージェントのコンテキストを小さく保つことが鍵
-
-**前述の研究によると** ([arXiv:2511.15755](https://arxiv.org/abs/2511.15755))
-
-- 50-100 トークンの短い専門プロンプト vs. 200+ トークンの複雑なプロンプト — 短い方が品質安定
 
 </div>
 <div style="min-width:0;overflow-wrap:anywhere">
@@ -142,6 +138,14 @@ graph LR
 
 </div>
 </div>
+
+---
+
+### 2.2. なぜコンテキストが足りないのか（続き）
+
+**前述の研究によると** ([arXiv:2511.15755](https://arxiv.org/abs/2511.15755))
+
+- 50-100 トークンの短い専門プロンプト vs. 200+ トークンの複雑なプロンプト — 短い方が品質安定
 
 
 ---
