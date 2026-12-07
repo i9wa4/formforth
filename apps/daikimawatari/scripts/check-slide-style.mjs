@@ -10,10 +10,11 @@ import yaml from 'js-yaml';
 // 2. every built deck CSS carries the link variables of the theme the deck picks with `data-link-theme`.
 
 const expected = {
-	simple: ['#00008b', '#0000be'],
-	white: ['#2a76dd', '#5692e4'],
-	beige: ['#8b743d', '#ae924d'],
-	genda: ['#c0a171', '#d8c4a6'],
+	// [link, link hover, footer and slide-number grey]. The grey is the value the built CSS holds (minified: rgb(151, 154, 155) is #979a9b).
+	simple: ['#00008b', '#0000be', '#4d4d4d'],
+	white: ['#2a76dd', '#5692e4', '#6f6f6f'],
+	beige: ['#8b743d', '#ae924d', 'gray'],
+	genda: ['#c0a171', '#d8c4a6', '#979a9b'],
 };
 
 // Problems of one built deck: its CSS must define the theme variables and the link rule that uses them.
@@ -21,8 +22,8 @@ const problems = (css, theme) => {
 	const found = [];
 	const values = expected[theme];
 	if (!values) return [`unknown data-link-theme "${theme}"`];
-	// The theme block may carry more variables after the two link colours (for example the footer grey).
-	const rule = `html[data-link-theme=${theme}]{--deck-a:${values[0]};--deck-a-hover:${values[1]}`;
+	// The theme block holds the two link colours and the footer grey; more variables may follow.
+	const rule = `html[data-link-theme=${theme}]{--deck-a:${values[0]};--deck-a-hover:${values[1]};--deck-muted:${values[2]}`;
 	if (!css.includes(`${rule};`) && !css.includes(`${rule}}`)) found.push(`missing ${rule}}`);
 	if (!/html\[data-link-theme\] \.slidev-layout a\{color:var\(--deck-a\)/.test(css)) found.push('missing the link colour rule');
 	if (!/html\[data-link-theme\] \.slidev-layout a:hover\{color:var\(--deck-a-hover\)/.test(css)) found.push('missing the link hover colour rule');
@@ -61,12 +62,15 @@ const pinProblems = (themes) => {
 };
 
 // Self-test: the check must be able to FAIL.
-const good = Object.entries(expected).map(([t, v]) => `html[data-link-theme=${t}]{--deck-a:${v[0]};--deck-a-hover:${v[1]}}`).join('') + 'html[data-link-theme] .slidev-layout a{color:var(--deck-a);border:0}html[data-link-theme] .slidev-layout a:hover{color:var(--deck-a-hover);border:0}';
+const good = Object.entries(expected).map(([t, v]) => `html[data-link-theme=${t}]{--deck-a:${v[0]};--deck-a-hover:${v[1]};--deck-muted:${v[2]}}`).join('') + 'html[data-link-theme] .slidev-layout a{color:var(--deck-a);border:0}html[data-link-theme] .slidev-layout a:hover{color:var(--deck-a-hover);border:0}';
 assert.deepEqual(problems(good, 'beige'), [], 'self-test: complete CSS must pass');
 assert.equal(problems('', 'beige').length, 3, 'self-test: CSS without the style must fail');
 assert.equal(problems(good.replace('#8b743d', '#000000'), 'beige').length, 1, 'self-test: a wrong colour must fail');
-assert.deepEqual(problems(good.replace('--deck-a-hover:#ae924d}', '--deck-a-hover:#ae924d;--deck-muted:#808080}'), 'beige'), [], 'self-test: more variables after the link colours must pass');
-assert.equal(problems(good.replace('--deck-a-hover:#ae924d}', '--deck-a-hover:#000000;--deck-muted:#808080}'), 'beige').length, 1, 'self-test: a wrong hover colour with more variables must still fail');
+assert.deepEqual(problems(good.replace('--deck-muted:gray}', '--deck-muted:gray;--extra:1}'), 'beige'), [], 'self-test: more variables after the footer grey must pass');
+assert.equal(problems(good.replace('--deck-a-hover:#ae924d;', '--deck-a-hover:#000000;'), 'beige').length, 1, 'self-test: a wrong hover colour must fail');
+assert.equal(problems(good.replace(';--deck-muted:gray}', '}'), 'beige').length, 1, 'self-test: a deleted --deck-muted variable must fail');
+assert.equal(problems(good.replace('--deck-muted:gray}', '--deck-muted:#000000}'), 'beige').length, 1, 'self-test: a wrong footer grey must fail');
+for (const [theme, values] of Object.entries(expected)) assert.equal(problems(good.replace(`--deck-muted:${values[2]}`, '--deck-muted:#123456'), theme).length, 1, `self-test: a wrong footer grey in the ${theme} theme must fail`);
 assert.equal(problems(good.replace('.slidev-layout a:hover{color:var(--deck-a-hover);border:0}', ''), 'beige').length, 1, 'self-test: a deleted hover rule must fail');
 assert.equal(problems(good.replace('.slidev-layout a:hover{color:var(--deck-a-hover)', '.slidev-layout a:hover{color:red'), 'beige').length, 1, 'self-test: a hover rule that stops using the hover colour must fail');
 assert.deepEqual(pinProblems({ ...pinned }), [], 'self-test: the pinned themes must pass');

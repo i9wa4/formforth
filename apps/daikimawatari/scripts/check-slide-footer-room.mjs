@@ -69,7 +69,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const measure = (n) => `(() => {
 	const footer = document.querySelector('.deck-footer');
 	const layout = document.querySelector('[data-slidev-no="${n}"] .slidev-layout') ?? document.querySelector('.slidev-layout');
-	if (!footer || !layout) return JSON.stringify({ missing: true });
+	if (!footer || !layout || layout.getBoundingClientRect().height === 0) return JSON.stringify({ missing: true });
 	const replaced = new Set(['IMG', 'SVG', 'IFRAME', 'VIDEO', 'CANVAS', 'PICTURE']);
 	let bottom = 0;
 	for (const el of layout.querySelectorAll('*')) {
@@ -85,6 +85,34 @@ const measure = (n) => `(() => {
 })()`;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Chrome, the deck script and the fit run at their own pace, and four Chromes share the machine, so nothing here
+// sleeps for a fixed time. Every step polls for the thing it needs and fails with a message that names it.
+const WAIT_MS = 15000;
+const waitFor = async (evaluate, expression, what, slug) => {
+	const deadline = Date.now() + WAIT_MS;
+	for (;;) {
+		const value = await evaluate(expression);
+		if (value) return value;
+		assert.ok(Date.now() < deadline, `${slug}: timed out after ${WAIT_MS / 1000} s waiting for ${what}`);
+		await sleep(100);
+	}
+};
+// The same measurement four times in a row (150 ms apart) means the fit and any late image have settled.
+const settle = async (evaluate, expression, slug, n) => {
+	const deadline = Date.now() + WAIT_MS;
+	let previous;
+	let same = 0;
+	for (;;) {
+		const m = JSON.parse(await evaluate(expression));
+		const key = m.missing ? 'missing' : `${m.bottom.toFixed(2)}|${m.footerTop.toFixed(2)}|${m.fit}`;
+		same = key === previous ? same + 1 : 0;
+		previous = key;
+		if (same >= 4 && !m.missing) return m;
+		assert.ok(Date.now() < deadline, `${slug} #${n}: the measurement did not settle within ${WAIT_MS / 1000} s (last: ${key})`);
+		await sleep(150);
+	}
+};
 
 const scanDeck = async (slug, port) => {
 	const profile = mkdtempSync(join(tmpdir(), 'footer-room-'));
@@ -106,15 +134,14 @@ const scanDeck = async (slug, port) => {
 		await send('Page.enable');
 		await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
 		await send('Page.navigate', { url: `${base}/slides/${slug}/#/1` });
-		await sleep(2500);
-		const first = JSON.parse(await evaluate(measure(1)));
-		const total = Number(/\/\s*(\d+)/.exec(first.number ?? '')?.[1]);
-		assert.ok(total > 0, `${slug}: could not read the slide count (${first.number})`);
+		const numberText = await waitFor(evaluate, `(() => { const t = document.querySelector('.deck-number')?.textContent ?? ''; return document.querySelector('.deck-footer') && document.querySelector('.slidev-layout') && /\\d+\\s*\\/\\s*\\d+/.test(t) ? t : ''; })()`, 'the footer, a slide layout and the slide count', slug);
+		const total = Number(/\/\s*(\d+)/.exec(numberText)?.[1]);
+		assert.ok(total > 0, `${slug}: could not read the slide count from "${numberText}"`);
 		const rows = [];
 		for (let n = 1; n <= total; n += 1) {
 			await evaluate(`location.hash = '#/${n}'`);
-			await sleep(900);
-			const m = JSON.parse(await evaluate(measure(n)));
+			await waitFor(evaluate, `(document.querySelector('.deck-number')?.textContent ?? '').trim().startsWith('${n} /')`, `slide ${n} of ${total} to be shown`, slug);
+			const m = await settle(evaluate, measure(n), slug, n);
 			rows.push({ slug, n, total, ...m });
 		}
 		socket.close();

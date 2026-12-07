@@ -66,15 +66,21 @@ const fitLayout = (layout: HTMLElement, footerTop: number) => {
   }
   layout.setAttribute('data-fit', zoom.toFixed(3))
 }
+// Each layout is fitted against the footer of ITS OWN slide container (`.slidev-slide-content`, the box that
+// holds both the slide pages and this footer). The presenter's thumbnails and the overview's cards are separate
+// containers without a footer, so they are skipped; so is a layout with no size (a slide that is not shown).
 const fitAll = () => {
-  const footer = document.querySelector<HTMLElement>('.deck-footer')
-  if (!footer) return
-  const footerTop = footer.getBoundingClientRect().top
-  for (const layout of document.querySelectorAll<HTMLElement>('.slidev-layout')) fitLayout(layout, footerTop)
+  for (const layout of document.querySelectorAll<HTMLElement>('.slidev-layout')) {
+    const footer = layout.closest('.slidev-slide-content')?.querySelector<HTMLElement>('.deck-footer')
+    const box = layout.getBoundingClientRect()
+    if (!footer || box.width === 0 || box.height === 0) continue
+    fitLayout(layout, footer.getBoundingClientRect().top)
+  }
 }
-const timers: number[] = []
+let timers: number[] = []
 const scheduleFit = () => {
-  for (const ms of [0, 100, 400]) timers.push(window.setTimeout(fitAll, ms))
+  for (const id of timers) window.clearTimeout(id)
+  timers = [0, 100, 400].map((ms) => window.setTimeout(fitAll, ms))
 }
 onMounted(() => {
   scheduleFit()
