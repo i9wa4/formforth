@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useNav, useSlideContext } from '@slidev/client'
 
 // Footer, slide number and progress bar of the original reveal.js decks, on every slide
@@ -27,6 +27,64 @@ const parts = computed(() => {
   return tokens
 })
 const progress = computed(() => (total.value > 1 ? (currentPage.value - 1) / (total.value - 1) : 0))
+
+// Room for the footer. The original reserved the bottom of every slide for its footer; a slide whose content
+// runs down to the footer is shrunk (a uniform scale of its layout, from the top centre) by exactly the amount needed to end above it, and
+// a slide that fits is left alone. `data-fit` on the layout holds the zoom that was applied. scripts/check-slide-footer-room.mjs
+// measures the rendered slides and fails when anything still reaches the footer.
+const GAP = 4
+const MIN_ZOOM = 0.5
+const REPLACED = new Set(['IMG', 'SVG', 'IFRAME', 'VIDEO', 'CANVAS', 'PICTURE'])
+const contentBottom = (layout: HTMLElement) => {
+  let bottom = 0
+  for (const el of layout.querySelectorAll<HTMLElement>('*')) {
+    const own = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim() !== '')
+    if (!own && !REPLACED.has(el.tagName.toUpperCase()) && !(el as HTMLElement).shadowRoot) continue
+    const style = getComputedStyle(el)
+    if (style.display === 'none' || style.visibility === 'hidden') continue
+    const rect = el.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) continue
+    bottom = Math.max(bottom, rect.bottom)
+  }
+  return bottom
+}
+const fitLayout = (layout: HTMLElement, footerTop: number) => {
+  layout.style.transform = ''
+  layout.style.transformOrigin = ''
+  layout.removeAttribute('data-fit')
+  const top = layout.getBoundingClientRect().top
+  const room = footerTop - GAP - top
+  let need = contentBottom(layout) - top
+  if (need <= 0 || need <= room) return
+  // Measure again after scaling and tighten if anything did not scale (a late image, a frame).
+  let zoom = 1
+  for (let pass = 0; pass < 6 && need > room && zoom > MIN_ZOOM; pass += 1) {
+    zoom = Math.max(MIN_ZOOM, zoom * (room / need))
+    layout.style.transformOrigin = 'top center'
+    layout.style.transform = `scale(${zoom})`
+    need = contentBottom(layout) - top
+  }
+  layout.setAttribute('data-fit', zoom.toFixed(3))
+}
+const fitAll = () => {
+  const footer = document.querySelector<HTMLElement>('.deck-footer')
+  if (!footer) return
+  const footerTop = footer.getBoundingClientRect().top
+  for (const layout of document.querySelectorAll<HTMLElement>('.slidev-layout')) fitLayout(layout, footerTop)
+}
+const timers: number[] = []
+const scheduleFit = () => {
+  for (const ms of [0, 100, 400]) timers.push(window.setTimeout(fitAll, ms))
+}
+onMounted(() => {
+  scheduleFit()
+  document.addEventListener('load', fitAll, true)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('load', fitAll, true)
+  for (const id of timers) window.clearTimeout(id)
+})
+watch(currentPage, () => void nextTick(scheduleFit))
 </script>
 
 <template>
