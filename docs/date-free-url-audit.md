@@ -186,12 +186,14 @@ and tell the human afterward". Daiki can overrule any of them.
   `ja` and a deck can set `htmlAttrs.lang`).
 - **Redirects**: exact path pairs in one static `_redirects` file. The worker
   adds a build check for it, and one live fetch of a redirected URL is done
-  after deploy (by worker-alt). The build check runs after `build`, as part of
-  `check:page` next to `check-slide-output.mjs`: it reads `dist/_redirects`
-  (copied from `public/` by `astro build`), and some targets are deck paths
-  that `build-slides.mjs` writes into `dist/slides/` as the last step of
-  `build`. A check that ran before the build, on `public/_redirects` alone,
-  could only confirm the pair format, not that each target exists.
+  after deploy (by worker-alt). Planned design, since neither the `_redirects`
+  file nor the check exists yet: the build check will run after `build`, as
+  part of `check:page` next to `check-slide-output.mjs`, and should read
+  `dist/_redirects` (copied from `public/` by `astro build`), because some
+  targets are deck paths that `build-slides.mjs` writes into `dist/slides/` as
+  the last step of `build`. A check that ran before the build, on
+  `public/_redirects` alone, could only confirm the pair format, not that each
+  target exists.
 - **`teminal` typo** in `2025-07-14-optimize-your-teminal-for-claude-code`: kept
   until the date-free step, then fixed together with a redirect.
 - **Redirect owner**: the FormForth worker, in the migration PRs. Zenn uses a

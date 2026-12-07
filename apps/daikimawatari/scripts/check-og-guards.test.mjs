@@ -39,7 +39,7 @@ test('a missing image names the article and prints the error code, not the syste
 	);
 });
 
-test('a missing public/ directory reports the error code through the same error path, not a raw throw', () => {
+test('missing public/ yields the coded error (regression guard)', () => {
 	assert.throws(
 		() => readBackgroundDataUri('my-article', '/img/ok.png', join(root, 'no-such-public')),
 		(error) => error.message.includes('"my-article"') && error.message.includes('public/img/ok.png') && error.message.includes('(ENOENT)')
