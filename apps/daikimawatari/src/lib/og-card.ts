@@ -4,6 +4,7 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { OG_COLORS } from './og-colors.mjs';
 import { assertTitleCovered, readBackgroundDataUri } from './og-guards.mjs';
+import { fitTitle } from './og-title.mjs';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -16,12 +17,12 @@ const coverage = new Set(readFileSync(join(fontDir, 'NotoSansJP-Bold-subset.char
 
 const publicDir = join(process.cwd(), 'public');
 
-// Shrink long titles so they stay within about four lines on the 1040 px text column.
-const titleSize = (title: string) => (title.length > 60 ? 44 : title.length > 36 ? 52 : 64);
-
-export async function renderOgCard(slug: string, title: string, imagePath?: string): Promise<Buffer> {
+export async function buildOgSvg(slug: string, title: string, imagePath?: string): Promise<string> {
   // Fail the build rather than render a missing-glyph box for a character outside the bundled subset.
   assertTitleCovered(slug, title, coverage);
+  // Long titles step down in size and, as a last resort, end in an ellipsis (see og-title.mjs); the ellipsis needs a glyph too.
+  const fitted = fitTitle(title);
+  if (fitted.text !== title) assertTitleCovered(slug, fitted.text, coverage);
 
   const background = imagePath
     ? [{
@@ -62,8 +63,8 @@ export async function renderOgCard(slug: string, title: string, imagePath?: stri
               {
                 type: 'div',
                 props: {
-                  style: { display: 'flex', width: OG_WIDTH - 160, fontSize: titleSize(title), lineHeight: 1.35, wordBreak: 'break-word', whiteSpace: 'pre-wrap' },
-                  children: title,
+                  style: { display: 'flex', width: OG_WIDTH - 160, fontSize: fitted.size, lineHeight: 1.35, wordBreak: 'break-word', whiteSpace: 'pre-wrap' },
+                  children: fitted.text,
                 },
               },
               {
@@ -77,10 +78,14 @@ export async function renderOgCard(slug: string, title: string, imagePath?: stri
     },
   };
 
-  const svg = await satori(tree as Parameters<typeof satori>[0], {
+  return satori(tree as Parameters<typeof satori>[0], {
     width: OG_WIDTH,
     height: OG_HEIGHT,
     fonts: [{ name: 'Noto Sans JP', data: font, weight: 700, style: 'normal' }],
   });
+}
+
+export async function renderOgCard(slug: string, title: string, imagePath?: string): Promise<Buffer> {
+  const svg = await buildOgSvg(slug, title, imagePath);
   return Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } }).render().asPng());
 }
