@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "[2026-06-30 コーディングエージェント ハーネスエンジニアリング LT大会！！](https://mlops.connpass.com/event/395882/)"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,9 +22,9 @@ htmlAttrs:
 
 # コンテキスト設計から考えるハーネスエンジニアリング
 
-uma-chan · 2026-06-30
+uma-chan
 
-[イベント情報](https://mlops.connpass.com/event/395882/)
+2026-06-30
 
 ---
 

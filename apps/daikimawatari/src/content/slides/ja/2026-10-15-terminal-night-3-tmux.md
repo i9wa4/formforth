@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "[2026-10-15 Terminal Night 3 - connpass](https://kichijojipm.connpass.com/event/404746/)"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,11 +22,11 @@ htmlAttrs:
 
 # AIとtmuxと私、2026年の現在地
 
-uma-chan · 2026-10-15
-
 PC内のAIエージェントを束ねる社長になる
 
-[2026-10-15 Terminal Night 3 - connpass](https://kichijojipm.connpass.com/event/404746/)
+uma-chan
+
+2026-10-15
 
 ---
 

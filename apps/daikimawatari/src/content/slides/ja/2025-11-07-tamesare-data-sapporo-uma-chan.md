@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "[2025-11-07 試されDATA SAPPORO #1](https://tamesaredatahokkaido.connpass.com/event/369741/)"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,11 +22,11 @@ htmlAttrs:
 
 # GENDA の機械学習環境を AWS から Databricks に移行してみた
 
-uma-chan · 2025-11-07
-
 Databricks on AWS はいいぞ
 
-[2025-11-07 試されDATA SAPPORO #1](https://tamesaredatahokkaido.connpass.com/event/369741/)
+uma-chan
+
+2025-11-07
 
 ---
 

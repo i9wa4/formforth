@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "2025-05-22 AIネイティブ開発 Tips 1000本ノック"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,7 +22,11 @@ htmlAttrs:
 
 # Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法
 
-馬渡 大樹 · 2025-05-22
+馬渡 大樹
+
+株式会社GENDA
+
+2025-05-22
 
 ---
 

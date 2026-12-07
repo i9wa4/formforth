@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "2026-11-04 EntaarエンジニアMeetup"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,7 +22,9 @@ htmlAttrs:
 
 # AIと働く環境を育て続ける
 
-Mawatari Daiki · 2026-11-04
+Mawatari Daiki
+
+2026-11-04
 
 ---
 

@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "GENDA 社内勉強会 2026-03-05"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,7 +22,9 @@ htmlAttrs:
 
 # マルチエージェントオーケストレーション入門
 
-uma-chan · 2026-03-05
+uma-chan
+
+2026-03-05
 
 ---
 

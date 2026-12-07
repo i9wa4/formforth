@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "[2026-09-15 データ界隈LT祭【第1回】～熱量や面白さを3分間に凝縮するLT祭～ - connpass](https://datayokocho.connpass.com/event/393250/)"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,9 +22,9 @@ htmlAttrs:
 
 # アナリストのClaude Code x Databricks活用について
 
-uma-chan · 2026-09-15
+uma-chan
 
-[イベント情報](https://datayokocho.connpass.com/event/393250/)
+2026-09-15
 
 ---
 
