@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "GENDA 社内勉強会 2026-03-05"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,7 +22,9 @@ htmlAttrs:
 
 # マルチエージェントオーケストレーション入門
 
-uma-chan · 2026-03-05
+uma-chan
+
+2026-03-05
 
 ---
 
@@ -380,7 +383,7 @@ graph TD
 
 **研究による裏付け**: [FrugalGPT](https://arxiv.org/abs/2305.05176), [RouterBench](https://arxiv.org/abs/2403.12031) などが示すとおり、タスクの難易度に応じた異種モデルルーティングがコスト最適解
 
-```mermaid
+```mermaid {scale: 0.40, class: 'deck-figure'}
 graph TD
   BOSS["boss<br/>Claude Opus 4.6<br/>最終承認・タスク権限"]
   ORC["orchestrator<br/>Claude Sonnet 4.6<br/>タスク分解・委譲"]

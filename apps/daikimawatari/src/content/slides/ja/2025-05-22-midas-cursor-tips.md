@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "2025-05-22 AIネイティブ開発 Tips 1000本ノック"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,7 +22,11 @@ htmlAttrs:
 
 # Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法
 
-馬渡 大樹 · 2025-05-22
+馬渡 大樹
+
+株式会社GENDA
+
+2025-05-22
 
 ---
 
@@ -88,7 +93,7 @@ Cursor の用途を説明するために簡単に業務を紹介します
 
 ::right::
 
-```mermaid {scale: 0.7}
+```mermaid {scale: 0.56, class: 'deck-figure'}
 C4Context
   title データ整備の全体像
   Boundary(databricks_boundary, "Databricks") {

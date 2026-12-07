@@ -9,6 +9,8 @@ categories:
 theme: default
 addons:
   - ./_chrome
+footer: "https://connpass.com/event/307552/"
+logo: hhkb3
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -22,9 +24,9 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 # Sapporo.vim 自己紹介
 
-i9wa4 · 2024-02-04
+i9wa4
 
-[イベントページ](https://connpass.com/event/307552/)
+2024-02-04
 
 ---
 

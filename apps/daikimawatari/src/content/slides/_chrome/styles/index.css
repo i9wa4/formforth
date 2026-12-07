@@ -1,8 +1,33 @@
 /* Link style of the original reveal.js decks: per-theme colour and hover colour, no underline.
    The deck's front matter picks a theme with `htmlAttrs: data-link-theme`. */
-html[data-link-theme=simple] { --deck-a: #00008b; --deck-a-hover: #0000be; }
-html[data-link-theme=white] { --deck-a: #2a76dd; --deck-a-hover: #5692e4; }
-html[data-link-theme=beige] { --deck-a: #8b743d; --deck-a-hover: #ae924d; }
-html[data-link-theme=genda] { --deck-a: #c0a171; --deck-a-hover: #d8c4a6; }
+html[data-link-theme=simple] { --deck-a: #00008b; --deck-a-hover: #0000be; --deck-muted: #4d4d4d; }
+html[data-link-theme=white] { --deck-a: #2a76dd; --deck-a-hover: #5692e4; --deck-muted: #6f6f6f; }
+html[data-link-theme=beige] { --deck-a: #8b743d; --deck-a-hover: #ae924d; --deck-muted: #808080; }
+html[data-link-theme=genda] { --deck-a: #c0a171; --deck-a-hover: #d8c4a6; --deck-muted: rgb(151, 154, 155); }
 html[data-link-theme] .slidev-layout a { color: var(--deck-a); border: 0; }
 html[data-link-theme] .slidev-layout a:hover { color: var(--deck-a-hover); border: 0; }
+
+/* Footer, slide number and progress bar (reveal.js: footer 18px centred grey, number 16px
+   bottom right, 3px bar in the link colour on a dark 20% track). Sizes are for a 1280px
+   wide slide; Slidev's canvas is 980px, so they are scaled by 980/1280. */
+.deck-footer { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 13.8px; line-height: 1.2; color: var(--deck-muted); z-index: 2; }
+.deck-footer a { color: var(--deck-a); text-decoration: none; }
+.deck-number { position: absolute; right: 8px; bottom: 8px; font-size: 12.3px; color: var(--deck-muted); z-index: 2; }
+.deck-number-top { bottom: auto; top: 10px; }
+/* The original logo: 35 px high, its bottom 12 px above the edge of a 1280 x 720 view (26.8 px and 9.2 px here). */
+.deck-logo { position: absolute; right: 9px; bottom: 9.2px; height: 26.8px; width: auto; z-index: 2; }
+.deck-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(0, 0, 0, 0.2); z-index: 2; }
+.deck-progress > div { height: 100%; background: var(--deck-a); }
+
+/* Typography of the original decks: bold headings (600; 700 in the genda theme), the
+   disc / square / circle bullet sequence, bold table headers and the system monospace code font. */
+html[data-link-theme] .slidev-layout :is(h1, h2, h3, h4, h5, h6) { font-weight: 600; }
+html[data-link-theme=genda] .slidev-layout :is(h1, h2, h3, h4, h5, h6) { font-weight: 700; }
+html[data-link-theme] .slidev-layout ul { list-style-type: disc; }
+html[data-link-theme] .slidev-layout ul ul { list-style-type: square; }
+html[data-link-theme] .slidev-layout ul ul ul { list-style-type: circle; }
+html[data-link-theme] .slidev-layout th { font-weight: 700; }
+html[data-link-theme] .slidev-layout :is(code, pre, .slidev-code) { font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+/* A diagram sized to the free height (a mermaid block with `class: 'deck-figure'`) is centred, as the original centred its figures. */
+html[data-link-theme] .slidev-layout .deck-figure { text-align: center; }

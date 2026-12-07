@@ -11,6 +11,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
   - ./_chrome
+footer: "From `jupyter execute` to Production"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -21,7 +22,9 @@ htmlAttrs:
 
 # From `jupyter execute` to Production
 
-Mawatari Daiki · 2026-02-13
+Mawatari Daiki
+
+2026-02-13
 
 ---
 

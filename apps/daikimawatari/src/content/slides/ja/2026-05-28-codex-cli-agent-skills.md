@@ -9,6 +9,7 @@ categories:
 theme: default
 addons:
   - ./_chrome
+footer: "GENDA 社内勉強会 2026-05-28"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
@@ -24,9 +25,9 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 Codex CLI は作業場所と安全境界を支える
 
-uma-chan · 2026-05-28
+uma-chan
 
-GENDA 社内勉強会 2026-05-28
+2026-05-28
 
 ---
 
