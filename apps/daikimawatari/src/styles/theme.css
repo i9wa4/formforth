@@ -1,0 +1,31 @@
+/*
+ * Site colours, shared by every Astro page (home, articles, resume).
+ * The browser picks light or dark through prefers-color-scheme; there is no manual toggle.
+ * Slides are separate Slidev documents (dist/slides/<slug>/) and never load this file.
+ * check-theme-contrast.test.mjs reads the values below, so keep the "--name: value;" form.
+ */
+:root {
+  color-scheme: light dark;
+  --background: #fefefe;
+  --foreground: #1b1b1b;
+  --muted: #666;
+  --rule: #888;
+  /* No light --link: light mode keeps the browser link colours, so only dark defines it. */
+  --image-backing: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171717;
+    --foreground: #f5f5f5;
+    --muted: #a3a3a3;
+    --link: #8ab4ff;
+    /* Transparent PNGs (for example drawio exports) have dark strokes; give them a light backing. */
+    --image-backing: #fefefe;
+  }
+}
+
+/* Only images inside article content; partial transparency elsewhere stays as authored. */
+article img {
+  background: var(--image-backing);
+}

@@ -23,20 +23,36 @@ const { Content } = await render(entry);
 <script>
   const sourceBlocks = document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]');
   if (sourceBlocks.length > 0) {
+    // The diagram theme follows the browser setting, also when it changes while the page is open.
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const items = [...sourceBlocks].map((block) => ({ source: block.textContent ?? '', block, diagram: null as HTMLElement | null }));
+    let generation = 0;
     void (async () => {
       const { default: mermaid } = await import('mermaid');
-      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
-      for (const [index, block] of [...sourceBlocks].entries()) {
-        try {
-          const { svg } = await mermaid.render(`article-diagram-${index}`, block.textContent ?? '');
-          const diagram = document.createElement('div');
-          diagram.className = 'article-diagram';
-          diagram.innerHTML = svg;
-          block.replaceWith(diagram);
-        } catch (error) {
-          console.error('Could not render article diagram', error);
+      const renderAll = async () => {
+        generation += 1;
+        // A newer run (the browser setting flipped mid-render) makes this one stale: it must not write last.
+        const mine = generation;
+        // Light mode keeps Mermaid's own default look (no theme given, and initialize resets to it every time);
+        // dark mode uses the dark counterpart of that look.
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', ...(prefersDark.matches ? { theme: 'neo-dark' as const } : {}) });
+        for (const [index, item] of items.entries()) {
+          try {
+            const { svg } = await mermaid.render(`article-diagram-${index}-${mine}`, item.source);
+            if (mine !== generation) return;
+            if (!item.diagram) {
+              item.diagram = document.createElement('div');
+              item.diagram.className = 'article-diagram';
+              item.block.replaceWith(item.diagram);
+            }
+            item.diagram.innerHTML = svg;
+          } catch (error) {
+            console.error('Could not render article diagram', error);
+          }
         }
-      }
+      };
+      await renderAll();
+      prefersDark.addEventListener('change', () => void renderAll());
     })();
   }
 </script>
