@@ -7,6 +7,8 @@ categories:
   - "slides"
   - "vim-jp"
 theme: default
+addons:
+  - ./_chrome
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash

@@ -7,6 +7,8 @@ categories:
   - "slides"
   - "genda"
 theme: default
+addons:
+  - ./_chrome
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash

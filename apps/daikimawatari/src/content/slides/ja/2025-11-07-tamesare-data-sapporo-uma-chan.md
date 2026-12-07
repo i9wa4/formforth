@@ -9,6 +9,8 @@ sourceUrl: "https://i9wa4.github.io/slides/2025-11-07-tamesare-data-sapporo-uma-
 sourcePath: "slides/2025-11-07-tamesare-data-sapporo-uma-chan.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
+addons:
+  - ./_chrome
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash

@@ -9,6 +9,8 @@ sourceUrl: "https://i9wa4.github.io/slides/2025-06-03-self-introduction-1page.ht
 sourcePath: "slides/2025-06-03-self-introduction-1page.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
+addons:
+  - ./_chrome
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash
