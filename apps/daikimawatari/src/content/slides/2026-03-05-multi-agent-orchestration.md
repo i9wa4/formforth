@@ -100,6 +100,7 @@ Multi-Agent LLM Orchestration Achieves Deterministic, High-Quality Decision Supp
 layout: two-cols-header
 layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
 class: min-w-0 break-words
+zoom: 0.9
 ---
 
 ### 2.2. なぜコンテキストが足りないのか
@@ -116,6 +117,10 @@ AI コーディングエージェントを使い続けると必ずぶつかる�
 
 - 一人の人間に長大な作業を一気にやらせるようなもの
 - 分割・委譲によって各エージェントのコンテキストを小さく保つことが鍵
+
+**前述の研究によると** ([arXiv:2511.15755](https://arxiv.org/abs/2511.15755))
+
+- 50-100 トークンの短い専門プロンプト vs. 200+ トークンの複雑なプロンプト — 短い方が品質安定
 
 ::right::
 
@@ -138,15 +143,6 @@ graph LR
   style SA fill:#f5f5f5,stroke:#ccc,color:#000
   style MA fill:#e8f4f8,stroke:#ccc,color:#000
 ```
-
----
-
-### 2.2. なぜコンテキストが足りないのか（続き）
-
-**前述の研究によると** ([arXiv:2511.15755](https://arxiv.org/abs/2511.15755))
-
-- 50-100 トークンの短い専門プロンプト vs. 200+ トークンの複雑なプロンプト — 短い方が品質安定
-
 
 ---
 
@@ -481,7 +477,7 @@ Anthropic は "Building Effective Agents" (2024) でシステム種別を 2 つ�
 
 ---
 layout: two-cols-header
-layoutClass: "gap-x-8"
+layoutClass: "gap-x-8 !grid-rows-[auto_auto_auto] !content-start"
 class: min-w-0 break-words
 ---
 

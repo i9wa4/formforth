@@ -128,11 +128,13 @@ class: min-w-0 break-words
 - AI エージェントはプロジェクト設定を守ってくれるとは限らない
 - 多様性のある Pull Request を許容できるように CI を整備したほうがよい
 
-::right::
+<hr>
 
 **Cursor の用途の割り切り**
 
 AI エージェント実行アプリとして使いやすくなるグローバル設定を紹介していきます
+
+::right::
 
 <figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/extensions-blocked.png" alt="Extensions Blocked image" style="max-height:353px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Extensions Blocked image</figcaption></figure>
 
@@ -300,6 +302,11 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+zoom: 0.85
+---
 
 ### 2.8. MCP 設定 (認証情報隠蔽)
 
@@ -308,14 +315,6 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 プロジェクト共通設定として `.cursor/mcp.json` を置きたい場合に備えて MCP 設定から認証情報を隠蔽するために **envmcp** が利用できます
 
 <https://github.com/griffithsbs/envmcp>
-
----
-layout: two-cols-header
-layoutClass: "gap-x-8"
-class: min-w-0 break-words
----
-
-### 2.8. MCP 設定 (認証情報隠蔽)（続き）
 
 ::left::
 

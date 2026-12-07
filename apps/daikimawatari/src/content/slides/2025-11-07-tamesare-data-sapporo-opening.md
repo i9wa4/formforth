@@ -40,14 +40,18 @@ class: min-w-0 break-words
 
 ::left::
 
-<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png" alt="Tamesare Data Logo image" style="max-height:400px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Tamesare Data Logo image</figcaption></figure>
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png" alt="Tamesare Data Logo image" style="width:100%"><figcaption style="font-size:0.7em;text-align:left">Tamesare Data Logo image</figcaption></figure>
 
 ::right::
 
+<div style="font-size:2em;margin-top:2em">
 北海道に縁のある人たちが
 データやAIを中心にワイワイする場所
+</div>
 
+<div style="font-size:1.5em;margin-top:2em">
 2025年11月7日(金) 19:00～20:30
+</div>
 
 ---
 
