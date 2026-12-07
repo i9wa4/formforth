@@ -130,16 +130,16 @@ Apr 2016 - Jul 2018 | Full-time
 
 ### 6.1. Talks
 
-- October 15, 2026: [AI, tmux, and Me: Where We Stand in 2026](https://i9wa4.github.io/slides/2026-10-15-terminal-night-3-tmux.html)
-- September 15, 2026: [How Analysts Use Claude Code with Databricks](https://i9wa4.github.io/slides/2026-09-15-claude-code-databricks.html)
+- October 15, 2026: [AI, tmux, and Me: Where We Stand in 2026](/slides/2026-10-15-terminal-night-3-tmux/)
+- September 15, 2026: [How Analysts Use Claude Code with Databricks](/slides/2026-09-15-claude-code-databricks/)
   - [Speaker Profile: uma-chan | Data Community LT Festival](https://ltfes.datayokocho.info/todanvol1_uma-chan/)
-- June 30, 2026: [Harness Engineering Through the Lens of Context Design](https://i9wa4.github.io/slides/2026-06-30-context-design-harness.html)
-- March 6, 2026: [Challenges and Solutions for Writing Robust Code with Databricks](https://i9wa4.github.io/slides/2026-03-06-kenro-py.html)
+- June 30, 2026: [Harness Engineering Through the Lens of Context Design](/slides/2026-06-30-context-design-harness/)
+- March 6, 2026: [Challenges and Solutions for Writing Robust Code with Databricks](/slides/2026-03-06-kenro-py/)
 - January 27, 2026: [Operational Tips for Distributing Coding Agents with Mosaic AI Gateway](https://speakerdeck.com/genda/jedai-2026-meetup-ai-coding-mawatari)
 - December 22, 2025: [Databricks Permission Management for Enabling Data Use at GENDA as M&A Expands](https://speakerdeck.com/genda/aeon-tech-hub-22-mawatari)
 - December 12, 2025: [Making Data Scientists' Development Environments AI-Ready with a Jupyter Kernel for Databricks](https://speakerdeck.com/genda/data-ai-world-tour-tokyo-after-party-mawatari)
-- November 7, 2025: [Migrating GENDA's Machine Learning Environment from AWS to Databricks](https://i9wa4.github.io/slides/2025-11-07-tamesare-data-sapporo-uma-chan.html)
-- May 22, 2025: [Recommended Cursor Settings and How to Let Cursor Handle Data Analysis](https://i9wa4.github.io/slides/2025-05-22-midas-cursor-tips.html)
+- November 7, 2025: [Migrating GENDA's Machine Learning Environment from AWS to Databricks](/slides/2025-11-07-tamesare-data-sapporo-uma-chan/)
+- May 22, 2025: [Recommended Cursor Settings and How to Let Cursor Handle Data Analysis](/slides/2025-05-22-midas-cursor-tips/)
 
 ### 6.2. Writing
 

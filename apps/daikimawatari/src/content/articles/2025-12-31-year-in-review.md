@@ -15,7 +15,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 2025年が終わろうとしています。
 
-[2024年度を振り返る](https://i9wa4.github.io/blog/2025-04-02-looking-back-on-2024.html)
+[2024年度を振り返る](/articles/2025-04-02-looking-back-on-2024/)
 
 これ、去年の振り返りです。
 めちゃめちゃ内容が薄くて笑っちゃうくらい今年は濃い1年でした。
@@ -41,7 +41,7 @@ dotfilesへのコミットが1,307回 (yabai)。
 
 外部OSSへのコントリビューションとして vim/vim (Vim本体) へのPRがマージされて Vim Contributor になれました。
 
-記事はこちら [Vimへの初コントリビューションの経緯と学び](https://i9wa4.github.io/blog/2025-07-14-my-first-vim-contribution.html)
+記事はこちら [Vimへの初コントリビューションの経緯と学び](/articles/2025-07-14-my-first-vim-contribution/)
 
 ### 2.2. アウトプット
 
@@ -62,8 +62,8 @@ dotfilesへのコミットが1,307回 (yabai)。
 | :--------- | :----------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 2025/12/23 | [モダンデータ基盤の最前線：現場から学ぶ実践と挑戦 - connpass](https://aeon.connpass.com/event/375097/)                         | [M&Aで拡大し続けるGENDAのデータ活用を促すためのDatabricks権限管理 / AEON TECH HUB #22 - Speaker Deck](https://speakerdeck.com/genda/aeon-tech-hub-22-mawatari)                                                      |
 | 2025/12/12 | [Databricks Data + AI World Tour Tokyo After Party](https://events.databricks.com/daiwt-tokyo-after-party/registration-closed) | [Databricks向けJupyter Kernelでデータサイエンティストの開発環境をAI-Readyにする / Data+AI World Tour Tokyo After Party - Speaker Deck](https://speakerdeck.com/genda/data-ai-world-tour-tokyo-after-party-mawatari) |
-| 2025/11/07 | [試されDATA SAPPORO #1 - connpass](https://tamesaredatahokkaido.connpass.com/event/369741/)                                    | [GENDA の機械学習環境を AWS から Databricks に移行してみた](https://i9wa4.github.io/slides/2025-11-07-tamesare-data-sapporo-uma-chan.html)                                                                                                  |
-| 2025/05/22 | AIネイティブ開発 Tips 1000本ノック (ミダスキャピタル投資先企業勉強会)                                                          | [Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法](https://i9wa4.github.io/slides/2025-05-22-midas-cursor-tips.html)                                                                                                                   |
+| 2025/11/07 | [試されDATA SAPPORO #1 - connpass](https://tamesaredatahokkaido.connpass.com/event/369741/)                                    | [GENDA の機械学習環境を AWS から Databricks に移行してみた](/slides/2025-11-07-tamesare-data-sapporo-uma-chan/)                                                                                                  |
+| 2025/05/22 | AIネイティブ開発 Tips 1000本ノック (ミダスキャピタル投資先企業勉強会)                                                          | [Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法](/slides/2025-05-22-midas-cursor-tips/)                                                                                                                   |
 
 これまでの人生では登壇したことがなかったのですが今年シレッと4回も登壇してます。
 
