@@ -28,7 +28,9 @@ const walk = (dir, prefix = '') => readdirSync(join(dir, prefix), { withFileType
 	.flatMap((entry) => entry.isDirectory() ? walk(dir, `${prefix}${entry.name}/`) : [`${prefix}${entry.name}`]);
 const slugs = walk(join('dist', 'articles'))
 	.filter((file) => file.endsWith('/index.html'))
-	.map((file) => file.slice(0, -'/index.html'.length));
+	.map((file) => file.slice(0, -'/index.html'.length))
+	// Article ids are <lang>/<slug>; the per-language list pages (articles/ja/, articles/en/) are not articles.
+	.filter((slug) => slug.includes('/'));
 assert.ok(slugs.length > 0, 'Expected built article pages');
 
 // The built article pages must equal the number of source articles with `draft: false`,

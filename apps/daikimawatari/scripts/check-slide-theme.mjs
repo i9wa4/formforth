@@ -44,7 +44,8 @@ try {
 }
 
 const sourceDir = join('src', 'content', 'slides');
-const decks = readdirSync(sourceDir).filter((name) => name.endsWith('.md'));
+// Decks live under a language folder (ja/ or en/), so walk the tree; `assets/` holds images only.
+const decks = readdirSync(sourceDir, { recursive: true }).map(String).filter((name) => name.endsWith('.md')).sort();
 assert.ok(decks.length > 0, 'Expected slide decks under src/content/slides');
 for (const name of decks) {
 	const text = readFileSync(join(sourceDir, name), 'utf8');
@@ -60,10 +61,13 @@ for (const variable of themeVariables) {
 	assert.ok(siteCss.includes(variable) || siteHtml.includes(variable), `Expected the site build to define ${variable}`);
 }
 
-const deckDirs = readdirSync(join('dist', 'slides'), { withFileTypes: true }).filter((entry) => entry.isDirectory());
-assert.ok(deckDirs.length > 0, 'Expected built decks under dist/slides');
-for (const deck of deckDirs) {
-	assert.ok(existsSync(join('dist', 'slides', deck.name, 'index.html')), `Expected dist/slides/${deck.name}/index.html`);
-	assert.deepEqual(findLeaks(join('dist', 'slides', deck.name)), [], `dist/slides/${deck.name} must not contain the site theme`);
+// Every source deck must have a built deck at the same path, and no other deck folder may exist.
+const builtDecks = decks.map((name) => name.slice(0, -'.md'.length));
+const deckDirs = readdirSync(join('dist', 'slides'), { recursive: true }).map(String)
+	.filter((name) => name.endsWith('/index.html') && name.split('/').length === 3)
+	.map((name) => name.slice(0, -'/index.html'.length)).sort();
+assert.deepEqual(deckDirs, builtDecks, 'Built decks under dist/slides must equal the deck sources');
+for (const deck of builtDecks) {
+	assert.deepEqual(findLeaks(join('dist', 'slides', deck)), [], `dist/slides/${deck} must not contain the site theme`);
 }
-console.log(`Slide theme check passed: self-test ok, ${decks.length} decks pin light, ${deckDirs.length} built decks (css, html, js) are free of site theme styles.`);
+console.log(`Slide theme check passed: self-test ok, ${decks.length} decks pin light, ${builtDecks.length} built decks (css, html, js) are free of site theme styles.`);

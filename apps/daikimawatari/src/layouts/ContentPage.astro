@@ -1,5 +1,7 @@
 ---
 import '../styles/theme.css';
+import LangBar from './LangBar.astro';
+import { getLangSwitch } from '../lib/lang-switch.ts';
 
 interface Props {
   title: string;
@@ -14,6 +16,7 @@ const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogIm
 const origin = 'https://daikimawatari.formforth.com';
 const canonicalUrl = new URL(canonicalPath, origin).href;
 const ogImageUrl = ogImagePath ? new URL(ogImagePath, origin).href : undefined;
+const sw = await getLangSwitch(canonicalPath, lang);
 ---
 
 <html lang={lang}>
@@ -22,6 +25,7 @@ const ogImageUrl = ogImagePath ? new URL(ogImagePath, origin).href : undefined;
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {sw.alternates && Object.entries(sw.alternates).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml" />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
@@ -38,8 +42,8 @@ const ogImageUrl = ogImagePath ? new URL(ogImagePath, origin).href : undefined;
     <title>{title} | Daiki Mawatari</title>
   </head>
   <body>
+    <LangBar sw={sw} />
     <main>
-      <nav aria-label="Breadcrumb"><a href="/">Daiki Mawatari</a></nav>
       <slot />
     </main>
   </body>
@@ -47,7 +51,7 @@ const ogImageUrl = ogImagePath ? new URL(ogImagePath, origin).href : undefined;
 
 <style>
   :global(body) { margin: 0; color: var(--foreground); background: var(--background); font: 1rem/1.7 system-ui, sans-serif; }
-  main { width: min(100% - 3rem, 44rem); margin: 0 auto; padding: 3rem 0; overflow-wrap: break-word; }
+  main { width: min(100% - 3rem, 44rem); margin: 0 auto; padding: 2rem 0 3rem; overflow-wrap: break-word; }
   :global(img) { max-width: 100%; height: auto; }
   a { color: inherit; text-underline-offset: 0.2em; }
   /* Light mode keeps the browser link colours; the default blue is unreadable on the dark background. */

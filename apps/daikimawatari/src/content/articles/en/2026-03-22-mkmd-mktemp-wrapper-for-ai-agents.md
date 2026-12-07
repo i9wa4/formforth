@@ -3,6 +3,7 @@ title: "Stop AI from Scattering Docs: Introducing mkmd"
 description: "Your AI agent just created 12 temp files. Where did they go?\n\nI wrote a ~100-line bash script that solved this for good.\n\nInvestigation notes. Plans. Review results. Every Claude Code / Codex CLI session leaves behind temporary markdown that clutters your repo or vanishes on reboot.\n\nmkmd is a mktemp wrapper. One command. File lands in ~/.local/state/mkmd/, auto-organized by project, date, and branch. Repo stays clean. Agent picks it up autonomously.\n\nThe trick: add one line to CLAUDE.md / AGENTS.md. The agent starts creating files in the right place on its own.\n\nFull script included in the post.\n\n#ClaudeCode #CodexCLI #DevTools #DeveloperProductivity #AIAgents #bash #dotfiles"
 publishedAt: "2026-03-22T23:55:00+09:00"
 draft: false
+pair: "mkmd-mktemp-wrapper"
 categories:
   - "blog"
   - "tech-ai"

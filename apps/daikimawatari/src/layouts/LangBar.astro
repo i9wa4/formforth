@@ -1,0 +1,48 @@
+---
+// The one line at the very top of every page: home on the left, the language on the right.
+// Nothing else belongs here (no menu).
+interface Props {
+  sw: {
+    current: 'ja' | 'en';
+    other: { lang: 'ja' | 'en'; href: string; label: string; kind: 'twin' | 'list' | 'neutral' };
+  };
+  home?: boolean;
+  wide?: boolean;
+}
+
+const { sw, home = false, wide = false } = Astro.props;
+const { current, other } = sw;
+// A list fallback label such as "English（記事一覧へ）" is Japanese text, so mark it as such.
+const otherLang = other.kind === 'list' ? 'ja' : other.lang;
+---
+
+<div class:list={['bar', { wide }]}>
+  <nav class="langbar" aria-label="Home and language">
+    {home ? <span class="home" aria-current="page">Daiki Mawatari</span> : <a class="home" href="/">Daiki Mawatari</a>}
+    <span class="langs">
+      {current === 'ja' ? <b lang="ja" aria-current="true">日本語</b> : <a href={other.href} lang={otherLang} hreflang={other.kind === 'twin' ? 'ja' : undefined}>{other.label}</a>}
+      <span class="sep" aria-hidden="true">/</span>
+      {current === 'en' ? <b lang="en" aria-current="true">English</b> : <a href={other.href} lang={otherLang} hreflang={other.kind === 'twin' ? 'en' : undefined}>{other.label}</a>}
+    </span>
+  </nav>
+</div>
+
+<style>
+  .bar { width: min(100% - 2rem, 44rem); margin: 0 auto; }
+  .bar.wide { width: min(100% - 2rem, 52rem); }
+  .langbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; font-size: .875rem; line-height: 1.2; border-bottom: 1px solid var(--rule); }
+  .langbar a, .langbar .home { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .2em; }
+  /* A tap area of at least 44 x 44 px: the short 日本語 link is padded to 44 px wide. */
+  .langbar a { min-width: 44px; justify-content: center; }
+  .langbar a, .langbar b, .langbar .home { white-space: nowrap; }
+  .langs { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; justify-content: flex-end; text-align: right; }
+  .langs b { font-weight: 700; }
+  .sep { color: var(--muted); }
+  /* The longest fallback label must still fit on the line at 320px. */
+  @media (max-width: 23.75rem) {
+    .bar, .bar.wide { width: min(100% - 1.5rem, 44rem); }
+    .langbar { font-size: .75rem; gap: .4rem; }
+    .langs { gap: .25rem; }
+  }
+  .langbar a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
