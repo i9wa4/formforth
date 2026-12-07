@@ -58,11 +58,16 @@ The site used to serve Japanese articles at `/articles/<slug>/`, decks at
 `/slides/<deck>/` and the résumé at `/en/resume/` and `/resume/0N-*/`.
 `scripts/old-urls.txt` lists every URL that was live before the restructure.
 `pnpm build` runs `scripts/build-redirects.mjs`, which writes `dist/_redirects`
-with a 301 for each old URL that no longer exists, and `pnpm check:page` runs
-`scripts/check-redirects.mjs`: every old URL must still exist or redirect to a page
-that exists, or the check fails. (`/resume/` still exists but is now the chooser,
-so it has no redirect.) Do not add new entries to `old-urls.txt`; to regenerate
-the list from a build, run `node scripts/list-live-urls.mjs dist`.
+with a 301 for each old URL that no longer exists. A moved page gets two rules,
+with and without the trailing slash, because the host looks at `_redirects` before
+it looks for a file, and its own slash redirect only works for pages that still
+exist. `pnpm check:page` runs `scripts/check-redirects.mjs`, which follows every old
+URL in both forms through a model of the host: it must end on a page that exists
+after no hop (still exists), only the host slash hop (a slash-less request for a page
+that still exists), or exactly one 301 (moved). Anything else fails the build.
+(`/resume/` still exists but is now the chooser, so it has no redirect.) Do not add
+new entries to `old-urls.txt`; to regenerate the list from a build, run
+`node scripts/list-live-urls.mjs dist`.
 
 ## Article and Slide Scaffold
 

@@ -1,6 +1,11 @@
 // Write dist/_redirects: one 301 per old URL that no longer exists after the URL restructure.
 // `scripts/old-urls.txt` lists every URL the site served before it. Run after the build.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+//
+// A moved PAGE gets two rules, one for the slash form (/articles/x/) and one for the slash-less
+// form (/articles/x). Workers static assets evaluate `_redirects` before looking for an asset, and
+// the host's own slash redirect only fires when `<path>/index.html` exists. The old page is gone,
+// so without the slash-less rule a request for /articles/x would be a 404.
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const englishDeck = '2026-02-13-databricks-cfp-demo';
@@ -16,7 +21,18 @@ export const mapOldUrl = (path) => {
   return null;
 };
 
-export const urlExists = (dist, path) => existsSync(path.endsWith('/') ? join(dist, path, 'index.html') : join(dist, path));
+// A page URL ends with a slash (the root `/` has no slash-less form).
+export const isPageUrl = (path) => path.endsWith('/') && path !== '/';
+export const slashlessTwin = (path) => (isPageUrl(path) ? path.slice(0, -1) : null);
+
+// A URL exists when a page folder has an index.html (slash form) or the file itself exists.
+export const urlExists = (dist, path) => {
+  try {
+    return statSync(path.endsWith('/') ? join(dist, path, 'index.html') : join(dist, path)).isFile();
+  } catch {
+    return false;
+  }
+};
 
 export const readOldUrls = (file = join(import.meta.dirname, 'old-urls.txt')) =>
   readFileSync(file, 'utf8').split('\n').filter(Boolean);
@@ -28,6 +44,7 @@ export const buildRedirects = (dist, oldUrls) => {
     const target = mapOldUrl(path);
     if (target === null) throw new Error(`Old URL is gone and has no redirect rule: ${path}`);
     rules.push([path, target]);
+    if (isPageUrl(path)) rules.push([slashlessTwin(path), target]);
   }
   return rules;
 };
