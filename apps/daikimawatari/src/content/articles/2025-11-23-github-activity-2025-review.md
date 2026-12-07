@@ -118,11 +118,11 @@ Vim + tmux + Alacritty + Zsh + AI CLI を組み合わせた統合環境を構築
 
 2025年は42本の記事を書きました（ブログ37本、スライド5本）。主な記事をいくつか挙げます。
 
-- [Vim と tmux で複数の AI エージェントを操作する](https://i9wa4.github.io/blog/2025-11-19-vim-tmux-orchestrating-ai-coding-agents.html)
-- [個人的ターミナル最適化 for Claude Code](https://i9wa4.github.io/blog/2025-07-14-optimize-your-teminal-for-claude-code.html)
-- [Codex CLI の設定ファイルを dotfiles で管理する](https://i9wa4.github.io/blog/2025-09-14-codex-cli-config-management.html)
-- [BigQuery で dbt incremental モデルのパフォーマンス改善をしてみた](https://i9wa4.github.io/blog/2025-09-28-bigquery-dbt-incremental-intro.html)
-- [Vimへの初コントリビューションの経緯と学び](https://i9wa4.github.io/blog/2025-07-14-my-first-vim-contribution.html)
+- [Vim と tmux で複数の AI エージェントを操作する](/articles/2025-11-19-vim-tmux-orchestrating-ai-coding-agents/)
+- [個人的ターミナル最適化 for Claude Code](/articles/2025-07-14-optimize-your-teminal-for-claude-code/)
+- [Codex CLI の設定ファイルを dotfiles で管理する](/articles/2025-09-14-codex-cli-config-management/)
+- [BigQuery で dbt incremental モデルのパフォーマンス改善をしてみた](/articles/2025-09-28-bigquery-dbt-incremental-intro/)
+- [Vimへの初コントリビューションの経緯と学び](/articles/2025-07-14-my-first-vim-contribution/)
 
 ### 3.5. Vimエコシステムへの貢献
 
