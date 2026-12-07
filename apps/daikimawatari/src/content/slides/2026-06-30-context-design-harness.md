@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: simple
 ---
 
 # コンテキスト設計から考えるハーネスエンジニアリング

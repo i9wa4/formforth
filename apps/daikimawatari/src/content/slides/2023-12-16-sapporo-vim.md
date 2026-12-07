@@ -9,6 +9,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: white
 ---
 
 # Sapporo.vim 自己紹介
