@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import { OG_COLORS } from './og-colors.mjs';
 import { assertTitleCovered, readBackgroundDataUri } from './og-guards.mjs';
 
 export const OG_WIDTH = 1200;
@@ -33,7 +34,7 @@ export async function renderOgCard(slug: string, title: string, imagePath?: stri
         },
       }, {
         type: 'div',
-        props: { style: { position: 'absolute', top: 0, left: 0, width: OG_WIDTH, height: OG_HEIGHT, background: 'rgba(23,23,23,0.72)' } },
+        props: { style: { position: 'absolute', top: 0, left: 0, width: OG_WIDTH, height: OG_HEIGHT, background: OG_COLORS.overlay } },
       }]
     : [];
 
@@ -41,7 +42,7 @@ export async function renderOgCard(slug: string, title: string, imagePath?: stri
   const tree = {
     type: 'div',
     props: {
-      style: { position: 'relative', display: 'flex', width: OG_WIDTH, height: OG_HEIGHT, background: '#171717', color: '#f5f5f5', fontFamily: 'Noto Sans JP' },
+      style: { position: 'relative', display: 'flex', width: OG_WIDTH, height: OG_HEIGHT, background: OG_COLORS.background, color: OG_COLORS.title, fontFamily: 'Noto Sans JP' },
       children: [
         ...background,
         {
@@ -67,7 +68,7 @@ export async function renderOgCard(slug: string, title: string, imagePath?: stri
               },
               {
                 type: 'div',
-                props: { style: { display: 'flex', fontSize: 32, color: '#c9c9c9' }, children: 'Daiki Mawatari' },
+                props: { style: { display: 'flex', fontSize: 32, color: OG_COLORS.siteName }, children: 'Daiki Mawatari' },
               },
             ],
           },
