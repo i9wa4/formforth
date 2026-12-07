@@ -43,7 +43,7 @@ class: min-w-0 break-words
 
 ::left::
 
-<figure style="margin:0"><img src="../assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png" alt="Tamesare Data Logo image" style="width:100%"><figcaption style="font-size:0.7em;text-align:left">Tamesare Data Logo image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png" alt="画像" style="width:100%"></figure>
 
 ::right::
 

@@ -59,7 +59,7 @@ class: min-w-0 break-words
 
 ::right::
 
-<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg" alt="IMG20240922183711 Trimmed image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;text-align:left">IMG20240922183711 Trimmed image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg" alt="画像" style="max-height:200px;width:auto"></figure>
 
 ---
 layout: two-cols-header
@@ -143,7 +143,7 @@ AI エージェント実行アプリとして使いやすくなるグローバ�
 
 ::right::
 
-<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/extensions-blocked.png" alt="Extensions Blocked image" style="max-height:353px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Extensions Blocked image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/extensions-blocked.png" alt="スクリーンショット" style="max-height:353px;width:auto"></figure>
 
 Sad News😢
 
@@ -161,7 +161,7 @@ VS Code に存在する左端のバーを表示させる
 
 使いやすくなりますが自己責任で
 
-<img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-activitybar.png" alt="Cursor Settings Activitybar image" style="max-height:233px;width:auto">
+<img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-activitybar.png" alt="スクリーンショット" style="max-height:233px;width:auto">
 
 
 ---
@@ -180,7 +180,7 @@ F1 > Preferences: Open Settings
 
 チャット欄が Cursor の本体なのでデカくしましょう
 
-<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size.png" alt="Cursor Settings Chat Msg Size image" style="max-height:281px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Cursor Settings Chat Msg Size image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size.png" alt="スクリーンショット" style="max-height:281px;width:auto"></figure>
 
 ::right::
 
@@ -188,7 +188,7 @@ F1 > Preferences: Open Settings
 
 ポストの内容通り右上歯車からも設定できる
 
-<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size-x.png" alt="Cursor Settings Chat Msg Size X image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Cursor Settings Chat Msg Size X image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size-x.png" alt="スクリーンショット" style="max-height:200px;width:auto"></figure>
 
 <https://x.com/tetsuro_b/status/1922679755863970196>
 
@@ -217,7 +217,7 @@ auto-run mode は自分の用途や権限に合った範囲内で最大限許容
 
 ::right::
 
-<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-up-right-features.png" alt="Cursor Settings Up Right Features image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Cursor Settings Up Right Features image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-settings-up-right-features.png" alt="スクリーンショット" style="max-height:200px;width:auto"></figure>
 
 ---
 layout: two-cols-header
@@ -243,7 +243,7 @@ class: min-w-0 break-words
 
 ::right::
 
-<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/gitignore-x.png" alt="Gitignore X image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Gitignore X image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/gitignore-x.png" alt="スクリーンショット" style="max-height:200px;width:auto"></figure>
 
 ポスト内容と用途が違うが Cursor に文脈を与えたりアウトプットさせるのに便利であった
 
@@ -286,7 +286,7 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 
 実行の様子
 
-<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-mcp-databricks-query.png" alt="Cursor Mcp Databricks Query image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Cursor Mcp Databricks Query image</figcaption></figure>
+<figure style="margin:0"><img src="../assets/2025-05-22-midas-cursor-tips/cursor-mcp-databricks-query.png" alt="スクリーンショット" style="max-height:200px;width:auto"></figure>
 
 ---
 
