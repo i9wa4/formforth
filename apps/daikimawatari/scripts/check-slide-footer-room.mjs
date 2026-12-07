@@ -114,22 +114,44 @@ const settle = async (evaluate, expression, slug, n) => {
 	}
 };
 
-const scanDeck = async (slug, port) => {
+// Nothing below may wait for ever: every Chrome command, the start of Chrome and each deck have a deadline, and a
+// deck that runs out of time kills its Chrome and fails with a message that names the deck.
+const CDP_MS = 20000;
+const DECK_MS = 180000;
+const browsers = new Set();
+const withTimeout = (promise, ms, what) => {
+	let timer;
+	const limit = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(`timed out after ${ms / 1000} s: ${what}`)), ms); });
+	return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
+};
+
+const scanDeck = async (slug) => {
 	const profile = mkdtempSync(join(tmpdir(), 'footer-room-'));
-	const browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
-	try {
+	// Port 0: Chrome picks a free port and writes it to DevToolsActivePort, so two Chromes (or any other program) never share one.
+	const browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+	browsers.add(browser);
+	let deckTimer;
+	const watchdog = new Promise((_, reject) => { deckTimer = setTimeout(() => { browser.kill(); reject(new Error(`${slug}: the deck was not finished within ${DECK_MS / 1000} s`)); }, DECK_MS); });
+	const work = async () => {
+		let port;
+		for (let i = 0; i < 100 && !port; i += 1) {
+			try { port = Number(readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0]); } catch { /* not written yet */ }
+			if (!port) await sleep(200);
+		}
+		assert.ok(port, `${slug}: Chrome did not report its debugging port`);
 		let targets;
 		for (let i = 0; i < 100; i += 1) {
-			try { targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (targets.length > 0) break; } catch { /* not up yet */ }
+			try { targets = await (await fetch(`http://127.0.0.1:${port}/json`, { signal: AbortSignal.timeout(2000) })).json(); if (targets.some((t) => t.type === 'page')) break; } catch { /* not up yet */ }
 			await sleep(200);
 		}
-		assert.ok(targets, `Chrome did not start for ${slug}`);
+		assert.ok(targets?.some((t) => t.type === 'page'), `${slug}: Chrome did not start`);
 		const socket = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl);
-		await new Promise((resolve) => (socket.onopen = resolve));
+		await withTimeout(new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = () => reject(new Error('the debugging socket failed to open')); }), CDP_MS, `${slug}: opening the debugging socket`);
 		let counter = 0;
 		const pending = new Map();
 		socket.onmessage = (event) => { const m = JSON.parse(event.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
-		const send = (method, params = {}) => new Promise((resolve) => { counter += 1; pending.set(counter, resolve); socket.send(JSON.stringify({ id: counter, method, params })); });
+		socket.onclose = () => { for (const resolve of pending.values()) resolve({ error: 'socket closed' }); pending.clear(); };
+		const send = (method, params = {}) => withTimeout(new Promise((resolve) => { counter += 1; pending.set(counter, resolve); socket.send(JSON.stringify({ id: counter, method, params })); }), CDP_MS, `${slug}: Chrome command ${method}`);
 		const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true })).result?.result?.value;
 		await send('Page.enable');
 		await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
@@ -146,24 +168,32 @@ const scanDeck = async (slug, port) => {
 		}
 		socket.close();
 		return rows;
+	};
+	try {
+		return await Promise.race([work(), watchdog]);
 	} finally {
+		clearTimeout(deckTimer);
 		const exited = new Promise((resolve) => browser.once('exit', resolve));
 		browser.kill();
 		await Promise.race([exited, sleep(3000)]);
+		browsers.delete(browser);
 		// Chrome may still be flushing its profile for a moment; the folder is only a temp profile.
 		try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* left in the OS temp folder */ }
 	}
 };
 
-// Four decks at a time, each in its own Chrome.
+// Four decks at a time, each in its own Chrome. The first failure stops the others.
 const results = [];
 const queue = [...slugs];
-const workers = Array.from({ length: Math.min(4, queue.length) }, (_, index) => (async () => {
-	const port = 9400 + Math.floor(Math.random() * 300) + index * 300;
-	while (queue.length > 0) results.push(...await scanDeck(queue.shift(), port));
+const workers = Array.from({ length: Math.min(4, queue.length) }, () => (async () => {
+	while (queue.length > 0) results.push(...await scanDeck(queue.shift()));
 })());
 try {
 	await Promise.all(workers);
+} catch (error) {
+	queue.length = 0;
+	for (const open of browsers) open.kill();
+	throw error;
 } finally {
 	server.close();
 }
