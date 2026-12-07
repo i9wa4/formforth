@@ -5,6 +5,7 @@ const BAD = [
   [/\b(?:IMG|DSC|PXL)_?\d{6,}|CleanShot|Screen ?shot[ _-]?\d|スクリーンショット\s*\d{4}/i, 'a camera or screenshot tool file name'],
   [/\b[0-9a-f]{12,}\b/i, 'a hash'],
   [/^[A-Z][A-Za-z0-9]*(?: [A-Za-z0-9]+)+ image$/, 'a file name turned into "<Title Case Name> image"'],
+  [/\b(?:Trimmed|Cropped|Resized|Compressed|Edited)[ _-]+image\b/i, 'the left-over of an image-processing file name such as "Trimmed image"'],
 ];
 
 const decode = (text) => text.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'");

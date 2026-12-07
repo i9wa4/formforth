@@ -5,7 +5,7 @@ import { badImageTexts } from '../src/lib/slide-captions.mjs';
 const figure = (alt, caption = alt) => `<figure><img src="x.png" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
 
 test('planted failures: each file-name-like form is caught in alt, caption, title and Markdown images', () => {
-	for (const bad of ['IMG20240922183711 Trimmed image', 'photo.jpg', 'CleanShot 2025-01-01 at 10.00.00', 'スクリーンショット 2025-05-22 10.00.00', 'a3f9c1d4e5b6a7c8', 'Cursor Settings Chat Msg Size image', 'Gitignore X image']) {
+	for (const bad of ['IMG20240922183711 Trimmed image', 'photo.jpg', 'CleanShot 2025-01-01 at 10.00.00', 'スクリーンショット 2025-05-22 10.00.00', 'a3f9c1d4e5b6a7c8', 'Cursor Settings Chat Msg Size image', 'Gitignore X image', 'Trimmed image', 'my cropped image', 'Resized-image']) {
 		assert.ok(badImageTexts(figure(bad)).length > 0, `figure ${bad}`);
 		assert.ok(badImageTexts(`![${bad}](a/b.png)`).length > 0, `markdown alt ${bad}`);
 		assert.ok(badImageTexts(`![ok](a/b.png "${bad}")`).length > 0, `markdown title ${bad}`);
