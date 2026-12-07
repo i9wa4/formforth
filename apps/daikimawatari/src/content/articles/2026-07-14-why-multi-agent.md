@@ -2,7 +2,7 @@
 title: "なぜ複数エージェントなのか"
 description: "一つの強いエージェントに全部任せればよい、という考え方がどこで壊れるのか。文脈、役割、レビュー、承認、記録を手がかりに、複数エージェント構成が必要になる理由を整理する。"
 publishedAt: "2026-07-14T19:44:00+09:00"
-draft: false
+draft: true
 categories:
   - "blog"
   - "tech-ai"

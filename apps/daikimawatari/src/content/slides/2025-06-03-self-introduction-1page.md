@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: beige
 ---
 
 # 自己紹介
@@ -41,9 +42,11 @@ Daiki Mawatari / 馬渡大樹 / uma-chan
   - テキストエディタ等のツール
 
 ---
+zoom: 0.68
+---
 
 ## プロフィールの画像
 
-[画像: Icon Mawatari 2025602 image](https://i9wa4.github.io/assets/2025-06-03-self-introduction/icon-mawatari-2025602.png)
+<figure style="margin:0"><img src="./assets/2025-06-03-self-introduction/icon-mawatari-2025602.png" alt="Icon Mawatari 2025602 image" style="max-height:413px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Icon Mawatari 2025602 image</figcaption></figure>
 
-[画像: GitHub 等で利用しているアイコン](https://github.com/i9wa4.png)
+<figure style="margin:0"><img src="https://github.com/i9wa4.png" alt="GitHub 等で利用しているアイコン"><figcaption style="font-size:0.7em;text-align:left">GitHub 等で利用しているアイコン</figcaption></figure>

@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: en
+  data-link-theme: simple
 ---
 
 # From `jupyter execute` to Production

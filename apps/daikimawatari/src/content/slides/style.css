@@ -1,0 +1,8 @@
+/* Link style of the original reveal.js decks: per-theme colour and hover colour, no underline.
+   The deck's front matter picks a theme with `htmlAttrs: data-link-theme`. */
+html[data-link-theme=simple] { --deck-a: #00008b; --deck-a-hover: #0000be; }
+html[data-link-theme=white] { --deck-a: #2a76dd; --deck-a-hover: #5692e4; }
+html[data-link-theme=beige] { --deck-a: #8b743d; --deck-a-hover: #ae924d; }
+html[data-link-theme=genda] { --deck-a: #c0a171; --deck-a-hover: #d8c4a6; }
+html[data-link-theme] .slidev-layout a { color: var(--deck-a); border: 0; }
+html[data-link-theme] .slidev-layout a:hover { color: var(--deck-a-hover); border: 0; }

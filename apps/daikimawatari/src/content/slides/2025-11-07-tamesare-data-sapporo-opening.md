@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: simple
 ---
 
 # 試されDATA SAPPORO #1
@@ -39,7 +40,7 @@ class: min-w-0 break-words
 
 ::left::
 
-[画像: Tamesare Data Logo image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png" alt="Tamesare Data Logo image" style="max-height:400px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Tamesare Data Logo image</figcaption></figure>
 
 ::right::
 

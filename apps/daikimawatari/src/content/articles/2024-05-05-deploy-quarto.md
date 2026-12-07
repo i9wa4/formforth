@@ -15,7 +15,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 >
 > この記事の内容は古くなっています。最新の情報は以下の記事を参照してください。
 >
-> [uv + Quarto でブログやスライドを作成して GitHub Pages で公開する (HTML エクスポートにも対応)](https://i9wa4.github.io/blog/2025-12-15-uv-quarto-intro.html)
+> [uv + Quarto でブログやスライドを作成して GitHub Pages で公開する (HTML エクスポートにも対応)](/articles/2025-12-15-uv-quarto-intro/)
 
 ## 1. 前提
 

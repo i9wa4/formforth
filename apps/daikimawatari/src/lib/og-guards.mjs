@@ -36,12 +36,14 @@ export function readBackgroundDataUri(slug, imagePath, publicDir) {
 	const lexical = resolve(root, `.${imagePath}`);
 	if (!lexical.startsWith(root + sep)) throw new Error(`OGP card for "${slug}": image path leaves public/: ${imagePath}`);
 	let real;
+	let realRoot;
 	try {
 		real = realpathSync(lexical);
+		realRoot = realpathSync(root);
 	} catch (error) {
 		throw new Error(`OGP card for "${slug}": cannot read background image public${imagePath} (${error.code ?? 'unknown error'})`);
 	}
-	if (!real.startsWith(realpathSync(root) + sep)) {
+	if (!real.startsWith(realRoot + sep)) {
 		throw new Error(`OGP card for "${slug}": image path resolves outside public/ (symlink): ${imagePath}`);
 	}
 	let bytes;

@@ -11,7 +11,7 @@ sourcePath: "blog/2025-02-20-vim-plugin-idea.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
 
-[少し前の Vim プラグイン開発のアイデア記事](https://i9wa4.github.io/blog/2024-09-22-vim-plugin-idea.html) で7個のアイデアを書いてました。
+[少し前の Vim プラグイン開発のアイデア記事](/articles/2024-09-22-vim-plugin-idea/) で7個のアイデアを書いてました。
 
 ## 1. ローカル設定の読み込み
 

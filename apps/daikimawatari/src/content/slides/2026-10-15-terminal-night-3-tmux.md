@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: simple
 ---
 
 # AIとtmuxと私、2026年の現在地
@@ -56,7 +57,7 @@ class: min-w-0 break-words
 
 ::right::
 
-[画像: X: @i9wa4_ | GitHub: @i9wa4](https://i9wa4.github.io/assets/common/icon_hhkb3.png)
+<figure style="margin:0"><img src="./assets/common/icon_hhkb3.png" alt="X: @i9wa4_ | GitHub: @i9wa4"><figcaption style="font-size:0.7em;text-align:left">X: <a href="https://x.com/i9wa4_">@i9wa4_</a> | GitHub: <a href="https://github.com/i9wa4">@i9wa4</a></figcaption></figure>
 
 [GitHub: @i9wa4](https://github.com/i9wa4)
 
@@ -100,6 +101,7 @@ flowchart TB
 layout: two-cols-header
 layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
 class: min-w-0 break-words
+zoom: 0.75
 ---
 
 ### 1.4. tmuxならAIエージェント実行基盤を作れる
@@ -118,9 +120,7 @@ class: min-w-0 break-words
 
 ::right::
 
-[tmuxの話をするときの土台 AI エージェント時代の波に乗るための tmux 入門 — マルチエージェントオーケストレーションの相棒｜uma-chan 記事を読む #zenn](https://t.co/mToD0i5XaC)
-
-[X の投稿](https://x.com/i9wa4_/status/2110237777833144516)
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110237777833144516&lang=en&dnt=true" title="X post (2026-10-14): AI エージェント時代の波に乗るための tmux 入門" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
 ---
 
@@ -156,6 +156,7 @@ tmux send-keys -t %42 "このIssueを修正して" Enter
 layout: two-cols-header
 layoutClass: "gap-x-8 !grid-cols-[60fr_40fr]"
 class: min-w-0 break-words
+zoom: 0.75
 ---
 
 ### 1.7. ファイルとCLIによる解決
@@ -173,7 +174,7 @@ class: min-w-0 break-words
 
 ::right::
 
-[https://t.co/OwiZj72CNO](https://x.com/i9wa4_/status/2110613906465186122)
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110613906465186122&lang=en&dnt=true" title="X post (2026-10-15): tmux-a2a-postman, the OSS for multi-agent work on tmux" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
 ---
 

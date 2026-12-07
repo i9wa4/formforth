@@ -1,4 +1,6 @@
 ---
+import '../styles/theme.css';
+
 interface Props {
   title: string;
   description: string;
@@ -44,10 +46,11 @@ const ogImageUrl = ogImagePath ? new URL(ogImagePath, origin).href : undefined;
 </html>
 
 <style>
-  :global(body) { margin: 0; color: #1b1b1b; background: #fefefe; font: 1rem/1.7 system-ui, sans-serif; }
-  @media (prefers-color-scheme: dark) { :global(body) { color: #f5f5f5; background: #171717; } }
-  main { width: min(100% - 3rem, 44rem); margin: 0 auto; padding: 3rem 0; }
+  :global(body) { margin: 0; color: var(--foreground); background: var(--background); font: 1rem/1.7 system-ui, sans-serif; }
+  main { width: min(100% - 3rem, 44rem); margin: 0 auto; padding: 3rem 0; overflow-wrap: break-word; }
   :global(img) { max-width: 100%; height: auto; }
   a { color: inherit; text-underline-offset: 0.2em; }
+  /* Light mode keeps the browser link colours; the default blue is unreadable on the dark background. */
+  @media (prefers-color-scheme: dark) { :global(article a) { color: var(--link); } }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 </style>

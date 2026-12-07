@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: simple
 ---
 
 # アナリストのClaude Code x Databricks活用について
@@ -53,7 +54,7 @@ class: min-w-0 break-words
 
 ::right::
 
-[10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します](https://kichijojipm.connpass.com/event/404746/) ([元画像](https://i9wa4.github.io/assets/2026-09-15-claude-code-databricks/terminal-night-3.png))
+<figure style="margin:0"><a href="https://kichijojipm.connpass.com/event/404746/"><img src="./assets/2026-09-15-claude-code-databricks/terminal-night-3.png" alt="10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します" style="max-height:200px;width:auto"></a><figcaption style="font-size:0.7em;text-align:left">10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します</figcaption></figure>
 
 ---
 
