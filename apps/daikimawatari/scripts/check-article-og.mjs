@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import yaml from 'js-yaml';
+import { ogCardVersion } from '../src/lib/og-version.mjs';
 
 const origin = 'https://daikimawatari.formforth.com';
 const unescape = (value) =>
@@ -46,6 +47,9 @@ const pngSlugs = walk(join('dist', 'og', 'articles'))
 	.map((name) => name.slice(0, -'.png'.length));
 assert.deepEqual([...pngSlugs].sort(), [...slugs].sort(), 'OG PNG set must equal the built article set');
 
+const version = ogCardVersion();
+assert.match(version, /^[0-9a-f]{8}$/, 'og:image cache-busting version');
+
 for (const slug of slugs) {
 	const html = readFileSync(join('dist', 'articles', slug, 'index.html'), 'utf8');
 	const title = unescape(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '');
@@ -54,7 +58,7 @@ for (const slug of slugs) {
 	assert.equal(meta(html, 'property', 'og:title'), title, slug);
 	assert.equal(meta(html, 'property', 'og:description'), description, slug);
 	assert.equal(meta(html, 'property', 'og:url'), `${origin}/articles/${slug}/`, slug);
-	const imageUrl = `${origin}/og/articles/${slug}.png`;
+	const imageUrl = `${origin}/og/articles/${slug}.png?v=${version}`;
 	assert.equal(meta(html, 'property', 'og:image'), imageUrl, slug);
 	assert.equal(meta(html, 'name', 'twitter:image'), imageUrl, slug);
 	assert.equal(meta(html, 'property', 'og:site_name'), 'Daiki Mawatari', slug);

@@ -2,6 +2,7 @@
 import '../styles/theme.css';
 import LangBar from './LangBar.astro';
 import { getLangSwitch } from '../lib/lang-switch.ts';
+import { ogCardVersion } from '../lib/og-version.mjs';
 
 interface Props {
   title: string;
@@ -15,7 +16,8 @@ interface Props {
 const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath } = Astro.props;
 const origin = 'https://daikimawatari.formforth.com';
 const canonicalUrl = new URL(canonicalPath, origin).href;
-const ogImageUrl = ogImagePath ? new URL(ogImagePath, origin).href : undefined;
+// ?v= changes when the card template changes, so platforms that cache og:image by URL refetch it; the PNG path stays the same.
+const ogImageUrl = ogImagePath ? `${new URL(ogImagePath, origin).href}?v=${ogCardVersion()}` : undefined;
 const sw = await getLangSwitch(canonicalPath, lang);
 ---
 
