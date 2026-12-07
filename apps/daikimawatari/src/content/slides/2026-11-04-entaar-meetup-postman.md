@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: simple
 ---
 
 # AIと働く環境を育て続ける

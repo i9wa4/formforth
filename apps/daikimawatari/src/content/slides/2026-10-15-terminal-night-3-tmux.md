@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: simple
 ---
 
 # AIとtmuxと私、2026年の現在地

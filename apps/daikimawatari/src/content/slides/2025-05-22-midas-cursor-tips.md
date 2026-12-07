@@ -14,6 +14,7 @@ colorSchema: light
 routerMode: hash
 htmlAttrs:
   lang: ja
+  data-link-theme: genda
 ---
 
 # Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法
