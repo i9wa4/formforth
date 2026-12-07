@@ -2,9 +2,10 @@
 import '../styles/theme.css';
 import LangBar from '../layouts/LangBar.astro';
 import { getLangSwitch } from '../lib/lang-switch.ts';
+import { topDescription } from '../lib/site-description.mjs';
 
 const title = 'Daiki Mawatari';
-const description = 'Daiki Mawatari on GitHub.';
+const description = topDescription;
 const canonicalUrl = 'https://daikimawatari.formforth.com/';
 const sw = await getLangSwitch('/', 'en');
 ---
