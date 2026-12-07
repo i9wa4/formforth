@@ -44,6 +44,6 @@ Daiki Mawatari / 馬渡大樹 / uma-chan
 
 ## プロフィールの画像
 
-[画像: Icon Mawatari 2025602 image](https://i9wa4.github.io/assets/2025-06-03-self-introduction/icon-mawatari-2025602.png)
+<img src="./assets/2025-06-03-self-introduction/icon-mawatari-2025602.png" alt="Icon Mawatari 2025602 image" style="max-height:413px;width:auto">
 
-[画像: GitHub 等で利用しているアイコン](https://github.com/i9wa4.png)
+![GitHub 等で利用しているアイコン](https://github.com/i9wa4.png)

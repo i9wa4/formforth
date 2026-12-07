@@ -47,7 +47,7 @@ uma-chan · 2026-09-15
     - 趣味というより本業
 
 
-[10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します](https://kichijojipm.connpass.com/event/404746/) ([元画像](https://i9wa4.github.io/assets/2026-09-15-claude-code-databricks/terminal-night-3.png))
+[<img src="./assets/2026-09-15-claude-code-databricks/terminal-night-3.png" alt="10/15 Terminal Night 3 登壇！2026年のtmuxにできることを話します" style="max-height:200px;width:auto">](https://kichijojipm.connpass.com/event/404746/)
 
 
 

@@ -49,11 +49,11 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 好きなものたち
 
-[画像: Vim](https://www.vim.org/) ([元画像](https://img.shields.io/badge/Vim-019733.svg?logo=vim&logoColor=white)) [画像: Neovim](https://neovim.io/) ([元画像](https://img.shields.io/badge/Neovim-57A143.svg?logo=neovim&logoColor=white)) [画像: tmux](https://github.com/tmux/tmux) ([元画像](https://img.shields.io/badge/tmux-1BB91F.svg?logo=tmux&logoColor=white)) [画像: Alacritty](https://alacritty.org/) ([元画像](https://img.shields.io/badge/Alacritty-F46D01.svg?logo=alacritty&logoColor=white))
+[<img src="https://img.shields.io/badge/Vim-019733.svg?logo=vim&logoColor=white" alt="Vim" style="height:1.5em;vertical-align:middle;display:inline">](https://www.vim.org/) [<img src="https://img.shields.io/badge/Neovim-57A143.svg?logo=neovim&logoColor=white" alt="Neovim" style="height:1.5em;vertical-align:middle;display:inline">](https://neovim.io/) [<img src="https://img.shields.io/badge/tmux-1BB91F.svg?logo=tmux&logoColor=white" alt="tmux" style="height:1.5em;vertical-align:middle;display:inline">](https://github.com/tmux/tmux) [<img src="https://img.shields.io/badge/Alacritty-F46D01.svg?logo=alacritty&logoColor=white" alt="Alacritty" style="height:1.5em;vertical-align:middle;display:inline">](https://alacritty.org/)
 
 
 
-[画像: GitHub](https://github.com/i9wa4) ([元画像](https://img.shields.io/badge/@i9wa4-181717.svg?logo=github&logoColor=white)) [画像: X](https://x.com/i9wa4_) ([元画像](https://img.shields.io/badge/@i9wa4__-000000.svg?logo=x&logoColor=white)) [画像: Website](https://i9wa4.github.io) ([元画像](https://img.shields.io/badge/🔗_i9wa4.github.io-4285F4.svg?logoColor=white))
+[<img src="https://img.shields.io/badge/@i9wa4-181717.svg?logo=github&logoColor=white" alt="GitHub" style="height:1.5em;vertical-align:middle;display:inline">](https://github.com/i9wa4) [<img src="https://img.shields.io/badge/@i9wa4__-000000.svg?logo=x&logoColor=white" alt="X" style="height:1.5em;vertical-align:middle;display:inline">](https://x.com/i9wa4_) [<img src="https://img.shields.io/badge/🔗_i9wa4.github.io-4285F4.svg?logoColor=white" alt="Website" style="height:1.5em;vertical-align:middle;display:inline">](https://i9wa4.github.io)
 
 
 
@@ -69,7 +69,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Aws Ml Architecture image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-architecture.drawio.png)
+![Aws Ml Architecture image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-architecture.drawio.png)
 
 
 ---
@@ -78,7 +78,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Aws Ml Challenges image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-challenges.drawio.png)
+![Aws Ml Challenges image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-challenges.drawio.png)
 
 
 ---
@@ -92,7 +92,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Databricks Architecture image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/databricks-architecture.drawio.png)
+![Databricks Architecture image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/databricks-architecture.drawio.png)
 
 
 ---
@@ -101,7 +101,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Aws Databricks Mapping image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-databricks-mapping.drawio.png)
+![Aws Databricks Mapping image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-databricks-mapping.drawio.png)
 
 
 ---
@@ -115,7 +115,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Development Cycle Comparison image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/development-cycle-comparison.drawio.png)
+![Development Cycle Comparison image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/development-cycle-comparison.drawio.png)
 
 
 ---
@@ -124,7 +124,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Intern Productivity image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/intern-productivity.drawio.png)
+![Intern Productivity image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/intern-productivity.drawio.png)
 
 
 ---
@@ -133,7 +133,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Quantitative Improvement image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/quantitative-improvement.drawio.png)
+![Quantitative Improvement image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/quantitative-improvement.drawio.png)
 
 
 ---
@@ -142,7 +142,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-[画像: Job Migration image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/job-migration.drawio.png)
+![Job Migration image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/job-migration.drawio.png)
 
 
 ---
@@ -165,7 +165,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 ### 5.2. 併せてこちらもご確認ください
 
 
-[画像: Zenn Twitter Card image](https://zenn.dev/genda_jp/articles/724a597e8f18ff) ([元画像](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-uma-chan/zenn-twitter-card.jpeg))
+[<img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/zenn-twitter-card.jpeg" alt="Zenn Twitter Card image" style="max-height:400px;width:auto">](https://zenn.dev/genda_jp/articles/724a597e8f18ff)
 
 
 **GENDAのデータサイエンティスト開発体験向上の取り組み紹介**

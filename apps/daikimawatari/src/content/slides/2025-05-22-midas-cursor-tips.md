@@ -45,7 +45,7 @@ htmlAttrs:
 - 好きではない
   - Zero Configuration
 
-[画像: IMG20240922183711 Trimmed image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg)
+<img src="./assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg" alt="IMG20240922183711 Trimmed image" style="max-height:200px;width:auto">
 
 
 
@@ -119,7 +119,7 @@ C4Context
 
 AI エージェント実行アプリとして使いやすくなるグローバル設定を紹介していきます
 
-[画像: Extensions Blocked image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/extensions-blocked.png)
+<img src="./assets/2025-05-22-midas-cursor-tips/extensions-blocked.png" alt="Extensions Blocked image" style="max-height:353px;width:auto">
 
 Sad News😢
 
@@ -139,7 +139,7 @@ VS Code に存在する左端のバーを表示させる
 
 使いやすくなりますが自己責任で
 
-[画像: Cursor Settings Activitybar image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-settings-activitybar.png)
+<img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-activitybar.png" alt="Cursor Settings Activitybar image" style="max-height:233px;width:auto">
 
 
 ---
@@ -153,13 +153,13 @@ F1 > Preferences: Open Settings
 
 チャット欄が Cursor の本体なのでデカくしましょう
 
-[画像: Cursor Settings Chat Msg Size image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size.png)
+<img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size.png" alt="Cursor Settings Chat Msg Size image" style="max-height:281px;width:auto">
 
 文字を大きくする決意をさせてくれたポスト
 
 ポストの内容通り右上歯車からも設定できる
 
-[画像: Cursor Settings Chat Msg Size X image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size-x.png)
+<img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size-x.png" alt="Cursor Settings Chat Msg Size X image" style="max-height:200px;width:auto">
 
 <https://x.com/tetsuro_b/status/1922679755863970196>
 
@@ -183,7 +183,7 @@ F1 > Preferences: Open Settings
 
 auto-run mode は自分の用途や権限に合った範囲内で最大限許容すると効率アップ！
 
-[画像: Cursor Settings Up Right Features image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-settings-up-right-features.png)
+<img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-up-right-features.png" alt="Cursor Settings Up Right Features image" style="max-height:200px;width:auto">
 
 
 
@@ -204,7 +204,7 @@ auto-run mode は自分の用途や権限に合った範囲内で最大限許容
 
 [まだ .gitconfig に core.excludesfile を設定しているの？ #Git - Qiita](https://qiita.com/ueokande/items/e0409219e7c68e4277b9)
 
-[画像: Gitignore X image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/gitignore-x.png)
+<img src="./assets/2025-05-22-midas-cursor-tips/gitignore-x.png" alt="Gitignore X image" style="max-height:200px;width:auto">
 
 ポスト内容と用途が違うが Cursor に文脈を与えたりアウトプットさせるのに便利であった
 
@@ -244,7 +244,7 @@ DWH 向けの MCP Server を利用しクエリを実行できるようにする
 
 実行の様子
 
-[画像: Cursor Mcp Databricks Query image](https://i9wa4.github.io/assets/2025-05-22-midas-cursor-tips/cursor-mcp-databricks-query.png)
+<img src="./assets/2025-05-22-midas-cursor-tips/cursor-mcp-databricks-query.png" alt="Cursor Mcp Databricks Query image" style="max-height:200px;width:auto">
 
 
 
