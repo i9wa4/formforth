@@ -1,0 +1,73 @@
+name: Deploy to Zenn branch
+run-name: ${{ github.event_name }} on ${{ github.ref_name }} by @${{ github.actor }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches: main
+    paths:
+      - "zenn/**"
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Prepare zenn branch content
+        run: |
+          # Create temporary directory for zenn branch content
+          mkdir -p /tmp/zenn-deploy
+
+          # Copy articles, books, and images to root level
+          cp -r zenn/articles /tmp/zenn-deploy/
+          cp -r zenn/books /tmp/zenn-deploy/
+          cp -r zenn/images /tmp/zenn-deploy/
+
+          # Create README for zenn branch
+          cat > /tmp/zenn-deploy/README.md << 'EOF'
+          # Zenn Content
+
+          This branch is automatically deployed from the `main` branch by GitHub Actions.
+
+          Source: `zenn/` in the `main` branch
+
+          ## Preview
+
+          ```bash
+          npx zenn-cli preview
+          ```
+
+          ## Links
+
+          - [Repository](https://github.com/i9wa4/formforth)
+          - [Zenn Profile](https://zenn.dev/i9wa4)
+          EOF
+
+      - name: Deploy to zenn branch
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: zenn
+          publish_dir: /tmp/zenn-deploy
+          force_orphan: true
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"

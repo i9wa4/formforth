@@ -39,6 +39,27 @@ Each entry needs `title`, `description`, and `publishedAt` frontmatter. `draft`
 defaults to `true`; only entries explicitly marked `draft: false` produce a
 page, appear on the section index, and enter `/rss.xml`.
 
+Articles may also set an optional `image`. It becomes a dimmed background of the
+article's generated OGP card; without it the card has a plain background.
+Rules for the value (checked by the content schema and again at render time):
+
+- It starts with `/` and names a file under `public/`, for example
+  `/articles/assets/2024-03-25-setup-wsl2/setup-wsl2-01.png`.
+- The extension is `.jpg`, `.jpeg` or `.png`; case does not matter (`.PNG` is fine).
+- No `?`, `#` or backslash, and no `..` segment.
+- After symlinks are resolved, the file must still be inside `public/`.
+
+Every published article gets a 1200x630 OGP card at `/og/articles/<slug>.png`,
+rendered at build time with satori and `@resvg/resvg-js` from the title and a
+bundled Noto Sans JP Bold subset (`src/assets/fonts/`, see its README and
+`OFL.txt`). Article pages emit `og:` and `twitter:` tags that point to it.
+A title with a character outside the bundled subset, or an unreadable `image`,
+fails the build and names the article and the offending value (for a file
+problem, the error code such as `ENOENT`, not the absolute path). The guards
+live in `src/lib/og-guards.mjs` and are covered by
+`scripts/check-og-guards.test.mjs`. Slide pages (Slidev output) have no OGP card.
+Open follow-ups: #135, #136, #137 (see `src/assets/fonts/README.md`).
+
 Slide filenames and directory segments must use lowercase kebab-case.
 `index.md` is unsupported. Their paths become `/slides/<path>/` URLs.
 
@@ -56,6 +77,6 @@ image or social card.
 
 Ten early blog posts from `i9wa4.github.io/blog/` are published in
 `src/content/articles`, with their original publication times and source URLs.
-Review authorship, canonical URL, editorial copy, and OGP treatment before
-publishing further entries. Keep legacy GitHub Pages and Zenn URLs serving;
+Review authorship, canonical URL, and editorial copy before publishing further
+entries; the OGP card is generated from the title (see above). Keep legacy GitHub Pages and Zenn URLs serving;
 redirects and removal are separate decisions.
