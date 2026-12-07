@@ -66,27 +66,43 @@ const fitLayout = (layout: HTMLElement, footerTop: number) => {
   }
   layout.setAttribute('data-fit', zoom.toFixed(3))
 }
-// Each layout is fitted against the footer of ITS OWN slide container (`.slidev-slide-content`, the box that
-// holds both the slide pages and this footer). The presenter's thumbnails and the overview's cards are separate
-// containers without a footer, so they are skipped; so is a layout with no size (a slide that is not shown).
+// Each layout is fitted against the footer of ITS OWN slide container: `.slidev-slide-content` holds the slide
+// pages and this footer in the normal and presenter views, `.print-slide-container` does in the export. The
+// presenter's thumbnails and the overview's cards are containers without a footer, so they are skipped; so is a
+// layout with no size (a slide that is not shown).
+const footerOf = (layout: HTMLElement) => {
+  for (const selector of ['.slidev-slide-content', '.print-slide-container']) {
+    const footer = layout.closest(selector)?.querySelector<HTMLElement>('.deck-footer')
+    if (footer) return footer
+  }
+  return null
+}
 const fitAll = () => {
   for (const layout of document.querySelectorAll<HTMLElement>('.slidev-layout')) {
-    const footer = layout.closest('.slidev-slide-content')?.querySelector<HTMLElement>('.deck-footer')
+    const footer = footerOf(layout)
     const box = layout.getBoundingClientRect()
     if (!footer || box.width === 0 || box.height === 0) continue
     fitLayout(layout, footer.getBoundingClientRect().top)
   }
 }
+// A diagram is drawn after its slide is mounted, and the PNG/PDF export takes its picture a moment after the page
+// loads, so a few timers are not enough: for the first 6 s after a mount or a slide change the layouts are checked
+// every 250 ms. A layout that still fits is left alone; one that grew (a diagram that just finished drawing) is fitted.
 let timers: number[] = []
+let poll = 0
 const scheduleFit = () => {
   for (const id of timers) window.clearTimeout(id)
+  window.clearInterval(poll)
   timers = [0, 100, 400].map((ms) => window.setTimeout(fitAll, ms))
+  poll = window.setInterval(fitAll, 250)
+  timers.push(window.setTimeout(() => window.clearInterval(poll), 6000))
 }
 onMounted(() => {
   scheduleFit()
   document.addEventListener('load', fitAll, true)
 })
 onBeforeUnmount(() => {
+  window.clearInterval(poll)
   document.removeEventListener('load', fitAll, true)
   for (const id of timers) window.clearTimeout(id)
 })
