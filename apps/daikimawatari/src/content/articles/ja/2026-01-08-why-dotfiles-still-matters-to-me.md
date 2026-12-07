@@ -3,6 +3,7 @@ title: "AIコーディングエージェント時代になぜ私は dotfiles を
 description: "Claude Code の進化を見るに機能はいずれ収斂して全員の手元に渡る。残るのは「自分の開発環境を構築できる力」。"
 publishedAt: "2026-01-08T01:24:41+09:00"
 draft: false
+pair: "dotfiles-in-the-ai-agent-era"
 categories:
   - "blog"
   - "tech-ai"

@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/build-slides.mjs && node scripts/build-redirects.mjs",
-    "check:page": "node scripts/check-page-contract.mjs && node scripts/check-article-og.mjs && node scripts/check-redirects.mjs && node scripts/check-rss-guids.mjs && node --test scripts/check-redirects.test.mjs scripts/check-rss-guids.test.mjs scripts/check-draft-exclusion.test.mjs scripts/check-slide-route.test.mjs scripts/check-og-guards.test.mjs scripts/check-theme-contrast.test.mjs scripts/check-slide-notes.test.mjs scripts/check-slide-notes-rules.test.mjs && node scripts/check-slide-output.mjs && node scripts/check-slide-notes.mjs && node scripts/check-slide-theme.mjs",
+    "check:page": "node scripts/check-page-contract.mjs && node scripts/check-article-og.mjs && node scripts/check-switcher.mjs && node scripts/check-redirects.mjs && node scripts/check-rss-guids.mjs && node --test scripts/lang-pairs.test.mjs scripts/check-redirects.test.mjs scripts/check-rss-guids.test.mjs scripts/check-draft-exclusion.test.mjs scripts/check-slide-route.test.mjs scripts/check-og-guards.test.mjs scripts/check-theme-contrast.test.mjs scripts/check-slide-notes.test.mjs scripts/check-slide-notes-rules.test.mjs && node scripts/check-slide-output.mjs && node scripts/check-slide-notes.mjs && node scripts/check-slide-theme.mjs",
     "preview": "astro preview",
     "dev:wrangler": "wrangler dev --local",
     "deploy": "wrangler deploy",

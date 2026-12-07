@@ -3,6 +3,7 @@ title: "Why I Still Grow My Dotfiles in the Age of AI Coding Agents"
 description: "I've switched terminal emulators 3 times this year. My dev experience didn't change at all.\n\nThat's the power of dotfiles.\n\nAI coding agents are evolving fast. Claude Code just shipped /teleport, background agents, subagent hooks --- features that used to be terminal-only are coming everywhere.\n\nSo why do I still invest in my terminal setup?\n\nBecause no one ships your workflow for you.\n\nEverything I configure is a text file, managed with Git: Terminal (tmux, zsh), Editor (Neovim), AI agents (Claude Code, Codex CLI), Scripts that glue them together.\n\nOne git clone and I have my full setup on any machine. When a tool dies, I swap it. The rest stays."
 publishedAt: "2026-01-08T01:24:41+09:00"
 draft: false
+pair: "dotfiles-in-the-ai-agent-era"
 categories:
   - "blog"
   - "tech-ai"

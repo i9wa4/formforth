@@ -52,6 +52,20 @@ is a short English page that links to `/resume/ja/` and `/resume/en/`, and
 language-neutral pages carry `lang="en"`. Slide Markdown reaches the shared
 images with `../assets/` because the deck sits one folder below `slides/`.
 
+### Language line
+
+Every page except the Slidev decks starts with one slim line (`src/layouts/LangBar.astro`):
+"Daiki Mawatari" (home) on the left, "日本語 / English" on the right, with the current language
+in bold text and the other as a link. Two language versions of one page share a frontmatter key
+(`pair: <key>`; the résumé index pages use `pair: resume`). The key drives the link and the
+`hreflang` alternates. A page that declares a key needs exactly one published page with the same
+key in the other language; a missing twin, a draft twin, a third page with the key, or two pages
+in the same language fail the build (`src/lib/lang-pairs.mjs`). A page without a key links to the
+other language's list page, for example "English（記事一覧へ）", and has no `hreflang`. The English
+neutral pages (`/`, `/articles/`, `/slides/`, `/resume/`) show "日本語" as a link; the targets are
+the one-line map `NEUTRAL_JA` in `src/lib/lang-pairs.mjs`. `/articles/ja/`, `/articles/en/`,
+`/slides/ja/` and `/slides/en/` list one language each.
+
 ### Old URLs
 
 The site used to serve Japanese articles at `/articles/<slug>/`, decks at

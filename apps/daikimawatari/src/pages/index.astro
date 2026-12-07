@@ -1,9 +1,12 @@
 ---
 import '../styles/theme.css';
+import LangBar from '../layouts/LangBar.astro';
+import { getLangSwitch } from '../lib/lang-switch.ts';
 
 const title = 'Daiki Mawatari';
 const description = 'Daiki Mawatari on GitHub.';
 const canonicalUrl = 'https://daikimawatari.formforth.com/';
+const sw = await getLangSwitch('/', 'en');
 ---
 
 <html lang="en">
@@ -23,6 +26,7 @@ const canonicalUrl = 'https://daikimawatari.formforth.com/';
 		<title>{title}</title>
 	</head>
 	<body>
+		<LangBar sw={sw} home />
 		<main aria-labelledby="profile-title">
 			<h1 id="profile-title">Daiki Mawatari</h1>
 			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a></p>
@@ -51,7 +55,7 @@ const canonicalUrl = 'https://daikimawatari.formforth.com/';
 	}
 	main {
 		display: grid;
-		min-height: 100svh;
+		min-height: calc(100svh - 45px);
 		align-content: center;
 		width: min(100% - 3rem, 44rem);
 		margin-inline: auto;

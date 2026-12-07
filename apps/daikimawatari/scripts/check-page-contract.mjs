@@ -69,7 +69,8 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-assert.equal((html.match(/<a\b/g) ?? []).length, 4);
+// GitHub, the three content links and the language link (the home link on the home page is plain text).
+assert.equal((html.match(/<a\b/g) ?? []).length, 5);
 expectMeta('name', 'description', description);
 assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
@@ -80,8 +81,9 @@ expectMeta('property', 'og:url', canonicalUrl);
 expectProfileLink({ href: 'https://github.com/i9wa4', text: 'GitHub' });
 assert.equal(html.includes('FormForth'), false);
 assert.equal(html.includes('Zenn'), false);
-assert.equal(html.includes('href="/resume/ja/'), false);
-assert.equal(html.includes('href="/resume/en/'), false);
+assert.match(html, /<a\b[^>]*href="\/resume\/ja\/"[^>]*>日本語<\/a>/);
+assert.match(html, /<b\b[^>]*aria-current="true"[^>]*>English<\/b>/);
+assert.equal(html.includes('hreflang'), false);
 assert.match(html, /<nav\b[^>]*aria-label="Content"/);
 assert.match(html, /<a\b[^>]*href="\/resume\/"[^>]*>Resume<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/articles\/"[^>]*>Articles<\/a>/);

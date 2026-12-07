@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/ResumePage.astro
 title: "職務経歴書 ― 馬渡 大樹"
+pair: resume
 ---
 馬渡 大樹
 

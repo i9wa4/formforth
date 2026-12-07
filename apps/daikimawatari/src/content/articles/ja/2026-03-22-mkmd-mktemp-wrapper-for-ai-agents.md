@@ -3,6 +3,7 @@ title: "AIがドキュメントを書き散らかさないための mkmd スク�
 description: "mkmd スクリプトの紹介。Claude Code や Codex CLI が生成する作業ファイルの散らかりを mktemp wrapper で解決する。スクリプト全文付き。"
 publishedAt: "2026-03-22T23:55:00+09:00"
 draft: false
+pair: "mkmd-mktemp-wrapper"
 categories:
   - "blog"
   - "tech-ai"

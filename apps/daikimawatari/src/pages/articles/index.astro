@@ -1,14 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
-import ContentPage from '../../layouts/ContentPage.astro';
-
-const entries = (await getCollection('articles', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+import ContentIndex from '../../layouts/ContentIndex.astro';
 ---
 
-<ContentPage title="Articles" description="Articles by Daiki Mawatari." canonicalPath="/articles/" lang="en">
-  <h1>Articles</h1>
-  {entries.length === 0 ? <p>Coming soon.</p> : <ul>
-    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={`/articles/${entry.id}/`} lang={entry.data.lang}>{entry.data.title}</a></li>)}
-  </ul>}
-</ContentPage>
+<ContentIndex section="articles" title="Articles" description="Articles by Daiki Mawatari." canonicalPath="/articles/" lang="en" empty="Coming soon." />
