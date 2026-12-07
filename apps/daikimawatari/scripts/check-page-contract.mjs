@@ -73,6 +73,9 @@ assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
 // GitHub, X, LinkedIn, the three content links and the language link (the home link on the home page is plain text).
 assert.equal((html.match(/<a\b/g) ?? []).length, 7);
 expectMeta('name', 'description', description);
+// The RSS autodiscovery link the other pages have: exactly one, with the feed's title and path.
+assert.equal((html.match(/<link\b[^>]*\btype="application\/rss\+xml"[^>]*>/g) ?? []).length, 1);
+assert.match(html, /<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btitle="Daiki Mawatari RSS")(?=[^>]*\bhref="\/rss\.xml")[^>]*>/);
 assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
 expectMeta('property', 'og:type', 'website');

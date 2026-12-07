@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-hatena-tag.mjs",
     "preview": "astro preview",
     "dev:wrangler": "wrangler dev --local",
     "deploy": "wrangler deploy",
