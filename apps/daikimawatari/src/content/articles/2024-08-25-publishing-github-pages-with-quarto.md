@@ -52,7 +52,7 @@ pip install quarto-cli
 
 私は GitHub リポジトリ <https://github.com/i9wa4/i9wa4.github.io> を作成していて公開 URL は <https://i9wa4.github.io> になります。
 
-ここではデモ用に <https://github.com/i9wa4/quarto-page> というリポジトリを作成してみます。こちらの公開 URL は <https://i9wa4.github.io/quarto-page> になります。
+ここではデモ用に <https://github.com/i9wa4/quarto-page> というリポジトリを作成してみます。こちらの公開 URL は `https://i9wa4.github.io/quarto-page` になります。
 
 特にこだわりがなければリポジトリ名は `username.github.io` でよいでしょう。
 
@@ -148,7 +148,7 @@ jobs:
 
 ## 6. ブログ記事とスライドのための構造を整える
 
-以下の内容を push すると <https://i9wa4.github.io/quarto-page> が完成します。
+以下の内容を push すると `https://i9wa4.github.io/quarto-page` が完成します。
 
 - `index.qmd`
 
