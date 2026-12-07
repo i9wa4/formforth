@@ -65,7 +65,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 | Date | Website |
 | --- | --- |
-| 2025-08-31 | [Claude CodeでBigQueryのクエリを実行する際のガードレールを設計する - yasuhisa's blog](https://yasuhisay.info/entry/2025/08/31/144559) |
+| 2025-08-31 | [Claude CodeでBigQueryのクエリを実行する際のガードレールを設計する - yasuhisa's blog](https://www.yasuhisay.info/entry/2025/08/31/144559) |
 | 2025-04-14 | [半年で社内BigQueryの月間利用者数を+300%にした話｜Yuto Shinahara](https://note.com/snhryt/n/nfaa4acab7db2) |
 | 2024-12-08 | [データ分析で用いるSQLクエリの設計方法 - 風音屋TechBlog](https://techblog.kazaneya.com/20241208-design-of-analytical-sql-queries/) |
 
