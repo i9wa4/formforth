@@ -46,6 +46,6 @@ zoom: 0.68
 
 ## プロフィールの画像
 
-<figure style="margin:0"><img src="./assets/2025-06-03-self-introduction/icon-mawatari-2025602.png" alt="Icon Mawatari 2025602 image" style="max-height:413px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">Icon Mawatari 2025602 image</figcaption></figure>
+<figure style="margin:0"><img src="./assets/2025-06-03-self-introduction/icon-mawatari-2025602.png" alt="Icon Mawatari 2025602 image" style="max-height:413px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Icon Mawatari 2025602 image</figcaption></figure>
 
-<figure style="margin:0"><img src="https://github.com/i9wa4.png" alt="GitHub 等で利用しているアイコン"><figcaption style="font-size:0.7em;color:#666;text-align:left">GitHub 等で利用しているアイコン</figcaption></figure>
+<figure style="margin:0"><img src="https://github.com/i9wa4.png" alt="GitHub 等で利用しているアイコン"><figcaption style="font-size:0.7em;text-align:left">GitHub 等で利用しているアイコン</figcaption></figure>
