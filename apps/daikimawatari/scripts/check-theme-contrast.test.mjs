@@ -24,9 +24,10 @@ const contrast = (a, b) => {
 	return (hi + 0.05) / (lo + 0.05);
 };
 
-for (const [mode, colours] of [['light', light], ['dark', dark]]) {
-	test(`${mode}: text, muted text and link meet WCAG AA against the background`, () => {
-		for (const name of ['foreground', 'muted', 'link']) {
+// Light mode keeps the browser link colours, so --link exists (and is checked) only for dark.
+for (const [mode, colours, textColours] of [['light', light, ['foreground', 'muted']], ['dark', dark, ['foreground', 'muted', 'link']]]) {
+	test(`${mode}: ${textColours.join(', ')} meet WCAG AA against the background`, () => {
+		for (const name of textColours) {
 			assert.ok(colours[name], `--${name} is defined for ${mode}`);
 			const ratio = contrast(colours[name], colours.background);
 			assert.ok(ratio >= 4.5, `${mode} --${name} ${colours[name]} on ${colours.background} is ${ratio.toFixed(2)}:1, needs 4.5:1`);

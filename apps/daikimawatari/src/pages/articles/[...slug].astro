@@ -31,12 +31,15 @@ const { Content } = await render(entry);
       const { default: mermaid } = await import('mermaid');
       const renderAll = async () => {
         generation += 1;
+        // A newer run (the browser setting flipped mid-render) makes this one stale: it must not write last.
+        const mine = generation;
         // Light mode keeps Mermaid's own default look (no theme given, and initialize resets to it every time);
         // dark mode uses the dark counterpart of that look.
         mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', ...(prefersDark.matches ? { theme: 'neo-dark' as const } : {}) });
         for (const [index, item] of items.entries()) {
           try {
-            const { svg } = await mermaid.render(`article-diagram-${index}-${generation}`, item.source);
+            const { svg } = await mermaid.render(`article-diagram-${index}-${mine}`, item.source);
+            if (mine !== generation) return;
             if (!item.diagram) {
               item.diagram = document.createElement('div');
               item.diagram.className = 'article-diagram';

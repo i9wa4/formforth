@@ -10,7 +10,7 @@
   --foreground: #1b1b1b;
   --muted: #666;
   --rule: #888;
-  --link: #0000ee;
+  /* No light --link: light mode keeps the browser link colours, so only dark defines it. */
   --image-backing: transparent;
 }
 
@@ -25,6 +25,7 @@
   }
 }
 
-main img {
+/* Only images inside article content; partial transparency elsewhere stays as authored. */
+article img {
   background: var(--image-backing);
 }
