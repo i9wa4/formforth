@@ -26,7 +26,7 @@ htmlAttrs:
 
 
 ---
-zoom: 0.78
+zoom: 0.75
 ---
 
 ### 1.1. 自己紹介
@@ -47,7 +47,7 @@ zoom: 0.78
 - 好きではない
   - Zero Configuration
 
-<img src="./assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg" alt="IMG20240922183711 Trimmed image" style="max-height:200px;width:auto">
+<figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg" alt="IMG20240922183711 Trimmed image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">IMG20240922183711 Trimmed image</figcaption></figure>
 
 
 
@@ -116,14 +116,14 @@ C4Context
 - 多様性のある Pull Request を許容できるように CI を整備したほうがよい
 
 ---
-zoom: 0.95
+zoom: 0.9
 ---
 
 **Cursor の用途の割り切り**
 
 AI エージェント実行アプリとして使いやすくなるグローバル設定を紹介していきます
 
-<img src="./assets/2025-05-22-midas-cursor-tips/extensions-blocked.png" alt="Extensions Blocked image" style="max-height:353px;width:auto">
+<figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/extensions-blocked.png" alt="Extensions Blocked image" style="max-height:353px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">Extensions Blocked image</figcaption></figure>
 
 Sad News😢
 
@@ -147,7 +147,7 @@ VS Code に存在する左端のバーを表示させる
 
 
 ---
-zoom: 0.66
+zoom: 0.61
 ---
 
 ### 2.3. settings.json に反映される設定 (2)
@@ -159,20 +159,20 @@ F1 > Preferences: Open Settings
 
 チャット欄が Cursor の本体なのでデカくしましょう
 
-<img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size.png" alt="Cursor Settings Chat Msg Size image" style="max-height:281px;width:auto">
+<figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size.png" alt="Cursor Settings Chat Msg Size image" style="max-height:281px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">Cursor Settings Chat Msg Size image</figcaption></figure>
 
 文字を大きくする決意をさせてくれたポスト
 
 ポストの内容通り右上歯車からも設定できる
 
-<img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size-x.png" alt="Cursor Settings Chat Msg Size X image" style="max-height:200px;width:auto">
+<figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-chat-msg-size-x.png" alt="Cursor Settings Chat Msg Size X image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">Cursor Settings Chat Msg Size X image</figcaption></figure>
 
 <https://x.com/tetsuro_b/status/1922679755863970196>
 
 
 
 ---
-zoom: 0.85
+zoom: 0.82
 ---
 
 ### 2.4. 右上歯車アイコンから行う設定
@@ -191,12 +191,12 @@ zoom: 0.85
 
 auto-run mode は自分の用途や権限に合った範囲内で最大限許容すると効率アップ！
 
-<img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-up-right-features.png" alt="Cursor Settings Up Right Features image" style="max-height:200px;width:auto">
+<figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/cursor-settings-up-right-features.png" alt="Cursor Settings Up Right Features image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">Cursor Settings Up Right Features image</figcaption></figure>
 
 
 
 ---
-zoom: 0.94
+zoom: 0.89
 ---
 
 ### 2.5. 外部設定
@@ -214,7 +214,7 @@ zoom: 0.94
 
 [まだ .gitconfig に core.excludesfile を設定しているの？ #Git - Qiita](https://qiita.com/ueokande/items/e0409219e7c68e4277b9)
 
-<img src="./assets/2025-05-22-midas-cursor-tips/gitignore-x.png" alt="Gitignore X image" style="max-height:200px;width:auto">
+<figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/gitignore-x.png" alt="Gitignore X image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">Gitignore X image</figcaption></figure>
 
 ポスト内容と用途が違うが Cursor に文脈を与えたりアウトプットさせるのに便利であった
 
@@ -230,7 +230,7 @@ zoom: 0.94
 DWH 向けの MCP Server を利用しクエリを実行できるようにする
 
 ---
-zoom: 0.85
+zoom: 0.81
 ---
 
 参考
@@ -256,7 +256,7 @@ zoom: 0.85
 
 実行の様子
 
-<img src="./assets/2025-05-22-midas-cursor-tips/cursor-mcp-databricks-query.png" alt="Cursor Mcp Databricks Query image" style="max-height:200px;width:auto">
+<figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/cursor-mcp-databricks-query.png" alt="Cursor Mcp Databricks Query image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;color:#666;text-align:left">Cursor Mcp Databricks Query image</figcaption></figure>
 
 
 

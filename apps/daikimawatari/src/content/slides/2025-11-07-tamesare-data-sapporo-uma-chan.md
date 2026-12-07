@@ -69,7 +69,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Aws Ml Architecture image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-architecture.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-architecture.drawio.png" alt="Aws Ml Architecture image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Aws Ml Architecture image</figcaption></figure>
 
 
 ---
@@ -78,7 +78,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Aws Ml Challenges image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-challenges.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-ml-challenges.drawio.png" alt="Aws Ml Challenges image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Aws Ml Challenges image</figcaption></figure>
 
 
 ---
@@ -92,7 +92,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Databricks Architecture image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/databricks-architecture.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/databricks-architecture.drawio.png" alt="Databricks Architecture image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Databricks Architecture image</figcaption></figure>
 
 
 ---
@@ -101,7 +101,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Aws Databricks Mapping image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-databricks-mapping.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/aws-databricks-mapping.drawio.png" alt="Aws Databricks Mapping image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Aws Databricks Mapping image</figcaption></figure>
 
 
 ---
@@ -115,7 +115,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Development Cycle Comparison image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/development-cycle-comparison.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/development-cycle-comparison.drawio.png" alt="Development Cycle Comparison image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Development Cycle Comparison image</figcaption></figure>
 
 
 ---
@@ -124,7 +124,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Intern Productivity image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/intern-productivity.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/intern-productivity.drawio.png" alt="Intern Productivity image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Intern Productivity image</figcaption></figure>
 
 
 ---
@@ -133,7 +133,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Quantitative Improvement image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/quantitative-improvement.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/quantitative-improvement.drawio.png" alt="Quantitative Improvement image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Quantitative Improvement image</figcaption></figure>
 
 
 ---
@@ -142,7 +142,7 @@ uma-chan (馬渡 大樹 / Mawatari Daiki)
 
 
 
-![Job Migration image](./assets/2025-11-07-tamesare-data-sapporo-uma-chan/job-migration.drawio.png)
+<figure style="margin:0"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/job-migration.drawio.png" alt="Job Migration image"><figcaption style="font-size:0.7em;color:#666;text-align:left">Job Migration image</figcaption></figure>
 
 
 ---
@@ -167,7 +167,7 @@ zoom: 0.89
 ### 5.2. 併せてこちらもご確認ください
 
 
-[<img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/zenn-twitter-card.jpeg" alt="Zenn Twitter Card image" style="max-height:400px;width:auto">](https://zenn.dev/genda_jp/articles/724a597e8f18ff)
+<figure style="margin:0"><a href="https://zenn.dev/genda_jp/articles/724a597e8f18ff"><img src="./assets/2025-11-07-tamesare-data-sapporo-uma-chan/zenn-twitter-card.jpeg" alt="Zenn Twitter Card image" style="max-height:400px;width:auto"></a><figcaption style="font-size:0.7em;color:#666;text-align:left">Zenn Twitter Card image</figcaption></figure>
 
 
 **GENDAのデータサイエンティスト開発体験向上の取り組み紹介**
