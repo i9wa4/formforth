@@ -55,8 +55,15 @@ class: min-w-0 break-words
 <figure style="margin:0"><img src="./assets/2025-05-22-midas-cursor-tips/IMG20240922183711-trimmed.jpg" alt="IMG20240922183711 Trimmed image" style="max-height:200px;width:auto"><figcaption style="font-size:0.7em;text-align:left">IMG20240922183711 Trimmed image</figcaption></figure>
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[30fr_70fr]"
+class: min-w-0 break-words
+zoom: 0.74
+---
 
 ### 1.2. 私の主なデータ系業務紹介
+
+::left::
 
 Cursor の用途を説明するために簡単に業務を紹介します
 
@@ -77,11 +84,9 @@ Cursor の用途を説明するために簡単に業務を紹介します
 
 - データ基盤の改修
 
----
+::right::
 
-### 1.2. 私の主なデータ系業務紹介（続き）
-
-```mermaid {scale: 0.3}
+```mermaid {scale: 0.7}
 C4Context
   title データ整備の全体像
   Boundary(databricks_boundary, "Databricks") {
@@ -406,6 +411,8 @@ Devin 向けにも別途ルールを整備する必要があり躊躇してい�
 ## 3. まとめ
 
 
+---
+class: "[&_table]:w-[70%]"
 ---
 
 ### 3.1. Cursor の設定まとめとデータ分析向け構築

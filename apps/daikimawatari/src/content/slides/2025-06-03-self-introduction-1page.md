@@ -22,9 +22,14 @@ htmlAttrs:
 馬渡 大樹 · 2025-06-03
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8 !grid-cols-[80fr_20fr]"
+class: min-w-0 break-words
+---
 
 ## 1. プロフィール
 
+::left::
 
 Daiki Mawatari / 馬渡大樹 / uma-chan
 
@@ -41,11 +46,7 @@ Daiki Mawatari / 馬渡大樹 / uma-chan
   - 音楽ゲーム (DanceDanceRevolution・beatmania IIDX)
   - テキストエディタ等のツール
 
----
-zoom: 0.68
----
-
-## プロフィールの画像
+::right::
 
 <figure style="margin:0"><img src="./assets/2025-06-03-self-introduction/icon-mawatari-2025602.png" alt="Icon Mawatari 2025602 image" style="max-height:413px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Icon Mawatari 2025602 image</figcaption></figure>
 
