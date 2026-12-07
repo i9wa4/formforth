@@ -39,6 +39,14 @@ test('a missing image names the article and prints the error code, not the syste
 	);
 });
 
+test('missing public/ yields the coded error (regression guard)', () => {
+	assert.throws(
+		() => readBackgroundDataUri('my-article', '/img/ok.png', join(root, 'no-such-public')),
+		(error) => error.message.includes('"my-article"') && error.message.includes('public/img/ok.png') && error.message.includes('(ENOENT)')
+			&& !error.message.includes(root),
+	);
+});
+
 test('an unsupported extension is rejected', () => {
 	assert.throws(() => readBackgroundDataUri('a', '/img/ok.gif', publicDir), /unsupported background image type/);
 });
