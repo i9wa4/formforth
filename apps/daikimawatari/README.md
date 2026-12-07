@@ -28,13 +28,45 @@ pnpm --dir apps/daikimawatari check:page
 
 ## Deferred Scope
 
-Resume pages, Quarto build wrappers, PDF generation, legacy GitHub Pages
+Quarto build wrappers, PDF generation, legacy GitHub Pages
 redirects, deployment, and DNS changes are intentionally outside this initial
 landing/profile slice.
 
 ## Article and Slide Scaffold
 
-Markdown entries belong in `src/content/articles` or `src/content/slides`.
+## URL Layout
+
+The folder is the URL, one to one, and every content page sits under its language:
+
+| Source | URL |
+| --- | --- |
+| `src/content/articles/ja/<YYYY-MM-DD-slug>.md` | `/articles/ja/<YYYY-MM-DD-slug>/` |
+| `src/content/articles/en/<YYYY-MM-DD-slug>.md` | `/articles/en/<YYYY-MM-DD-slug>/` |
+| `src/content/slides/ja/<deck>.md` | `/slides/ja/<deck>/` |
+| `src/content/slides/en/<deck>.md` | `/slides/en/<deck>/` |
+| `src/pages/resume/ja/` (index and `0N-*.md`) | `/resume/ja/` and `/resume/ja/0N-*/` |
+| `src/pages/resume/en/index.md` | `/resume/en/` |
+
+`/articles/` and `/slides/` list Japanese and English entries together, `/resume/`
+is a short English page that links to `/resume/ja/` and `/resume/en/`, and
+language-neutral pages carry `lang="en"`. Slide Markdown reaches the shared
+images with `../assets/` because the deck sits one folder below `slides/`.
+
+### Old URLs
+
+The site used to serve Japanese articles at `/articles/<slug>/`, decks at
+`/slides/<deck>/` and the résumé at `/en/resume/` and `/resume/0N-*/`.
+`scripts/old-urls.txt` lists every URL that was live before the restructure.
+`pnpm build` runs `scripts/build-redirects.mjs`, which writes `dist/_redirects`
+with a 301 for each old URL that no longer exists, and `pnpm check:page` runs
+`scripts/check-redirects.mjs`: every old URL must still exist or redirect to a page
+that exists, or the check fails. (`/resume/` still exists but is now the chooser,
+so it has no redirect.) Do not add new entries to `old-urls.txt`; to regenerate
+the list from a build, run `node scripts/list-live-urls.mjs dist`.
+
+## Article and Slide Scaffold
+
+Markdown entries belong in `src/content/articles/<lang>` or `src/content/slides/<lang>`.
 Each entry needs `title`, `description`, and `publishedAt` frontmatter. `draft`
 defaults to `true`; only entries explicitly marked `draft: false` produce a
 page, appear on the section index, and enter `/rss.xml`.
@@ -49,7 +81,7 @@ Rules for the value (checked by the content schema and again at render time):
 - No `?`, `#` or backslash, and no `..` segment.
 - After symlinks are resolved, the file must still be inside `public/`.
 
-Every published article gets a 1200x630 OGP card at `/og/articles/<slug>.png`,
+Every published article gets a 1200x630 OGP card at `/og/articles/<lang>/<slug>.png`,
 rendered at build time with satori and `@resvg/resvg-js` from the title and a
 bundled Noto Sans JP Bold subset (`src/assets/fonts/`, see its README and
 `OFL.txt`). Article pages emit `og:` and `twitter:` tags that point to it.
@@ -61,14 +93,15 @@ live in `src/lib/og-guards.mjs` and are covered by
 Open follow-ups: #135, #136, #137 (see `src/assets/fonts/README.md`).
 
 Slide filenames and directory segments must use lowercase kebab-case.
-`index.md` is unsupported. Their paths become `/slides/<path>/` URLs.
+`index.md` is unsupported. Their paths become `/slides/<path>/` URLs, for example
+`/slides/ja/<deck>/`.
 
 The first published entry is `2023-12-16-sapporo-vim.md`, migrated from
 `i9wa4.github.io/slides/2023-12-16-sapporo.vim.qmd` at source revision
 `91cdbb721267b656bfbf28474713757c80010ad0`. Daiki confirmed authorship
 of the source text. A title slide precedes the three original sections in a
 Slidev deck with the default theme at
-`https://daikimawatari.formforth.com/slides/2023-12-16-sapporo-vim/`. The build generates the slides index from published Markdown and builds each
+`https://daikimawatari.formforth.com/slides/ja/2023-12-16-sapporo-vim/`. The build generates the slides index from published Markdown and builds each
 published deck; no source index.html is maintained. Quarto presentation settings, CSS, images, and
 footer were not copied. The legacy
 `https://i9wa4.github.io/slides/2023-12-16-sapporo.vim.html` remains live.
