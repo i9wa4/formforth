@@ -7,13 +7,15 @@ import { join, relative, resolve } from 'node:path';
 // that hold a script. All of them are rejected here.
 
 const NOTE_WORDS = '発表者ノート|スピーカーノート|speaker\\s*notes?|presenter\\s*notes?';
-const SCRIPT_WORDS = '台本|トークスクリプト|スクリプト|talk\\s*scripts?';
-const NOTE_HEADING = new RegExp(`^\\s{0,3}#{1,6}\\s.*(?:${NOTE_WORDS}|${SCRIPT_WORDS})`, 'i');
+// Script words count only at the START of a heading ("## スクリプト", "## トークスクリプト（5分）",
+// "## 台本: ..."); "## シェルスクリプト" and "## Pythonスクリプト集" are ordinary slides.
+const SCRIPT_WORDS = '台本|(?:トーク)?スクリプト|talk\\s*scripts?';
+const NOTE_HEADING = new RegExp(`^\\s{0,3}#{1,6}\\s.*(?:${NOTE_WORDS})|^\\s{0,3}#{1,6}\\s*(?:${SCRIPT_WORDS})`, 'i');
 const BOLD_NOTE_LINE = new RegExp(`^\\s*(?:\\*\\*|__)\\s*(?:${NOTE_WORDS}|${SCRIPT_WORDS})\\s*[:：]?\\s*(?:\\*\\*|__)\\s*[:：]?\\s*$`, 'i');
-// "Note:", "> Note:", "- Note:", "**Note:**", "**Note**:"
-const NOTE_LABEL = /^\s*(?:(?:>|[-*+])\s+)*(?:\*\*|__)?\s*notes?\s*(?:\*\*|__)?\s*[:：]/i;
-// <aside class="notes">, <div class="notes">, also with the attribute on the next line; ::: notes
-const NOTE_ELEMENT = /<(?:aside|div|section)\b[^>]*\bclass\s*=\s*["'][^"']*\bnotes?\b/i;
+// "Note:", "> Note:", "- Note:", "1. Note:", "**Note:**", "**Note**:"
+const NOTE_LABEL = /^\s*(?:(?:>|[-*+]|\d+[.)])\s+)*(?:\*\*|__)?\s*notes?\s*(?:\*\*|__)?\s*[:：]/i;
+// <aside class="notes">, <div class="notes">, <p class=notes>, also with the attribute on the next line; ::: notes
+const NOTE_ELEMENT = /<(?:aside|div|section|p)\b[^>]*\bclass\s*=\s*(?:["'][^"']*\bnotes?\b|notes?\b)/i;
 const NOTE_FENCE = /^\s*:{3,}\s*\{?\.?notes?\b/i;
 
 function files(dir, accept) {

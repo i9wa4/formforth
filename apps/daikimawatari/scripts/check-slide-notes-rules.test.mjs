@@ -39,6 +39,41 @@ for (const [name, body] of [
   });
 }
 
+for (const [name, body] of [
+  ['"## トークスクリプト（5分）" heading', '## トークスクリプト（5分）\n'],
+  ['"## 台本: 導入" heading', '## 台本: 導入\n'],
+  ['"## スクリプトの書き方" heading (script word at the start)', '## スクリプトの書き方\n'],
+  ['"##台本" heading without a space', '##台本\n'],
+  ['"### Talk scripts" heading', '### Talk scripts\n'],
+  ['"1. Note:" numbered label', '1. Note: say this slowly\n'],
+  ['"2) Note:" numbered label', '2) **Note:** say this slowly\n'],
+  ['<p> element with class notes', '<p class="notes">say this</p>\n'],
+  ['unquoted class=notes', '<div class=notes>say this</div>\n'],
+  ['bold-only スクリプト line', '**スクリプト**\n'],
+]) {
+  test(`${name} is rejected`, () => {
+    assert.equal(problems(body).length, 1, `${name}: ${JSON.stringify(problems(body))}`);
+  });
+}
+
+for (const [name, body] of [
+  ['"## シェルスクリプト" heading', '## シェルスクリプト\n'],
+  ['"## Pythonスクリプト集" heading', '## Pythonスクリプト集\n'],
+  ['"## Shell script tips" heading', '## Shell script tips\n'],
+  ['"## 台本" inside a longer word is not at the start', '## 脚本と台本\n'],
+  ['<div class="notebook">', '<div class="notebook">x</div>\n'],
+  ['"1. Notes about the plan" without a colon', '1. Notes about the plan\n'],
+]) {
+  test(`${name} passes`, () => {
+    assert.deepEqual(problems(body), [], name);
+  });
+}
+
+test('a note word is still caught anywhere in a heading', () => {
+  assert.equal(problems('## 資料: 発表者ノート\n').length, 1);
+  assert.equal(problems('## About the speaker notes\n').length, 1);
+});
+
 test('ordinary prose near the rules is not rejected', () => {
   assert.deepEqual(problems('Notes are not allowed here.\n\nA note about the slide, not a label.\n\nThis **bold** text mentions a note: nothing else.\n\n- the shell scripts live in `scripts/`\n'), []);
 });
