@@ -128,8 +128,6 @@ df.show()
 
 **5.2.1. `databricks_spark.py`**
 
-**`databricks_spark.py`**
-
 ```python
 """
 Databricks Spark セッション管理

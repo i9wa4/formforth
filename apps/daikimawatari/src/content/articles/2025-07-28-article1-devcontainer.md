@@ -98,8 +98,6 @@ Anthropic のリファレンス実装をベースにして以下のような Doc
 
 **4.2.1. `.devcontainer/Dockerfile`**
 
-**`.devcontainer/Dockerfile`**
-
 ```Dockerfile
 FROM node:20
 
@@ -213,8 +211,6 @@ $ diff -u ../../anthropics/claude-code/.devcontainer/Dockerfile .devcontainer/Do
 こちらは Anthropic のリファレンス実装に比べると割と変更点が多いです。
 
 **4.3.1. `.devcontainer/devcontainer.json`**
-
-**`.devcontainer/devcontainer.json`**
 
 ```json
 {

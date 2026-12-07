@@ -253,8 +253,6 @@ VS Code ユーザーは不要ですが一応 JupyterLab を起動するスクリ
 
 **5.2.1. `.devcontainer/start-jupyter.sh`**
 
-**`.devcontainer/start-jupyter.sh`**
-
 ```bash
 #!/usr/bin/env bash
 set -o errexit

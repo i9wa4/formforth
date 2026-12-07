@@ -72,7 +72,9 @@ graph LR
 
 `postman.md` では、同じ内容を普通の Markdown として書く。
 
-````{.markdown filename="postman.md"}
+**`postman.md`**
+
+````markdown
 ## `edges`
 
 ```mermaid

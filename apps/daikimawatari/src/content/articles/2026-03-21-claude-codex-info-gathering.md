@@ -201,7 +201,9 @@ Claude Code のスキルは `~/.claude/skills/<name>/SKILL.md` に置くこと�
 mkdir -p ~/.claude/skills/claude-config-optimizer/references
 ```
 
-````{.markdown filename="~/.claude/skills/claude-config-optimizer/SKILL.md"}
+**`~/.claude/skills/claude-config-optimizer/SKILL.md`**
+
+````markdown
 ---
 name: claude-config-optimizer
 description: |
@@ -278,7 +280,9 @@ grep -i "deprecated\|removed\|breaking\|changed" "$FILE"
 mkdir -p ~/.claude/skills/codex-config-optimizer/references
 ```
 
-````{.markdown filename="~/.claude/skills/codex-config-optimizer/SKILL.md"}
+**`~/.claude/skills/codex-config-optimizer/SKILL.md`**
+
+````markdown
 ---
 name: codex-config-optimizer
 description: |
