@@ -62,4 +62,4 @@ Tool result: [TextContent(type='text', text='Hello, MCP!', annotations=None)]
 
 MCPサーバ設定をこのように記載して Cursor の Agent でサイトのインデックス取得を命令していくことで内容に関する質問ができるようになりました。
 
-![Cursor Sitemcp image](https://i9wa4.github.io/assets/2025-04-11-mcp-hands-on/cursor-sitemcp.png)
+![Cursor Sitemcp image](/articles/assets/2025-04-11-mcp-hands-on/cursor-sitemcp.png)

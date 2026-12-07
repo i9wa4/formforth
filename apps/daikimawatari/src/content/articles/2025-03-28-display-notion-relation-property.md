@@ -15,7 +15,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 下図のように Notion データベースでリレーションプロパティ (列) にはリレーション元のプロパティも併せて表示させると便利ですよね。
 
-![リレーションプロパティの表示設定成功例](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/goal.png)
+![リレーションプロパティの表示設定成功例](/articles/assets/2025-03-28-display-notion-relation-property/goal.png)
 
 タイトル記載日時点で公式ドキュメントに記載された通りに設定ができなかったので手順を共有します。
 
@@ -33,13 +33,13 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 リレーション元として利用します。
 
-![Item Master image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/item_master.png)
+![Item Master image](/articles/assets/2025-03-28-display-notion-relation-property/item_master.png)
 
 #### 2.1.2. transaction_a
 
 item_master をプロパティに追加させたいデータベースです。
 
-![Transaction A image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/transaction_a.png)
+![Transaction A image](/articles/assets/2025-03-28-display-notion-relation-property/transaction_a.png)
 
 ### 2.2. リレーションプロパティの追加
 
@@ -47,18 +47,18 @@ item_master をプロパティに追加させたいデータベースです。
 
 1. transaction_a の1アイテムをサイドピークで開く
 1. 右上の「…」→「レイアウトをカスタマイズ」とクリックする
-    ![01 Customize Layout image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/01-customize-layout.png)
+    ![01 Customize Layout image](/articles/assets/2025-03-28-display-notion-relation-property/01-customize-layout.png)
 1. 「＋」をクリックする
-    ![02 Click Plus image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/02-click-plus.png)
+    ![02 Click Plus image](/articles/assets/2025-03-28-display-notion-relation-property/02-click-plus.png)
 1. リレーションプロパティを選択する
-    ![03 Add Relation image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/03-add-relation.png)
+    ![03 Add Relation image](/articles/assets/2025-03-28-display-notion-relation-property/03-add-relation.png)
 1. リレーション元として item_master を選択する
-    ![04 Add Item Master image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/04-add-item-master.png)
+    ![04 Add Item Master image](/articles/assets/2025-03-28-display-notion-relation-property/04-add-item-master.png)
 1. リレーションを追加する
-    ![05 Add Relation image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/05-add-relation.png)
+    ![05 Add Relation image](/articles/assets/2025-03-28-display-notion-relation-property/05-add-relation.png)
 1. すべてのページに適用する
-    ![06 Apply image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/06-apply.png)
+    ![06 Apply image](/articles/assets/2025-03-28-display-notion-relation-property/06-apply.png)
 1. リレーションプロパティの「…」から表示させたいプロパティを選択する
-    ![07 Set Property image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/07-set-property.png)
+    ![07 Set Property image](/articles/assets/2025-03-28-display-notion-relation-property/07-set-property.png)
 1. 完了
-    ![Goal image](https://i9wa4.github.io/assets/2025-03-28-display-notion-relation-property-as-section/goal.png)
+    ![Goal image](/articles/assets/2025-03-28-display-notion-relation-property/goal.png)

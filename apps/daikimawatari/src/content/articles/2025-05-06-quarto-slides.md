@@ -387,11 +387,11 @@ reveal.js 形式の HTML ファイルとなります。
 
 HTML ファイルを Web ブラウザで開くと以下のような表示になります。左下のハンバーガーメニューをクリックします。
 
-![01 Quarto image](https://i9wa4.github.io/assets/2025-05-06-quarto-slides/01-quarto.png)
+![01 Quarto image](/articles/assets/2025-05-06-quarto-slides/01-quarto.png)
 
 複数のモードが選択できます。PDF Export Mode を選択すると PDF 印刷できる状態になります。
 
-![02 Quarto image](https://i9wa4.github.io/assets/2025-05-06-quarto-slides/02-quarto.png)
+![02 Quarto image](/articles/assets/2025-05-06-quarto-slides/02-quarto.png)
 
 その他詳細は下記ページを参照してください。
 
