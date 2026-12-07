@@ -54,7 +54,7 @@ PC内のAIエージェントを束ねる社長になる
 
 ### 1.1. プロフィールリンク
 
-<figure style="margin:0"><img src="./assets/common/icon_hhkb3.png" alt="X: @i9wa4_ | GitHub: @i9wa4"><figcaption style="font-size:0.7em;color:#666;text-align:left">X: @i9wa4_ | GitHub: @i9wa4</figcaption></figure>
+<figure style="margin:0"><img src="./assets/common/icon_hhkb3.png" alt="X: @i9wa4_ | GitHub: @i9wa4"><figcaption style="font-size:0.7em;text-align:left">X: <a href="https://x.com/i9wa4_">@i9wa4_</a> | GitHub: <a href="https://github.com/i9wa4">@i9wa4</a></figcaption></figure>
 
 [GitHub: @i9wa4](https://github.com/i9wa4)
 
