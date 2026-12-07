@@ -2,10 +2,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import yaml from 'js-yaml';
+import { topDescription } from '../src/lib/site-description.mjs';
 
 const html = readFileSync(join('dist', 'index.html'), 'utf8');
 const title = 'Daiki Mawatari';
-const description = 'Daiki Mawatari on GitHub.';
+const description = topDescription;
 const canonicalUrl = 'https://daikimawatari.formforth.com/';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -77,6 +78,7 @@ assert.equal(html.includes('aria-labelledby="profile-title"'), true);
 expectMeta('property', 'og:type', 'website');
 expectMeta('property', 'og:title', title);
 expectMeta('property', 'og:description', description);
+expectMeta('name', 'twitter:description', description);
 expectMeta('property', 'og:url', canonicalUrl);
 expectProfileLink({ href: 'https://github.com/i9wa4', text: 'GitHub' });
 expectProfileLink({ href: 'https://x.com/i9wa4_', text: 'X' });
