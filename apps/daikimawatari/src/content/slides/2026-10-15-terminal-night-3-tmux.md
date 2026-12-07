@@ -97,9 +97,13 @@ flowchart TB
 **各プロジェクトには進捗管理・実装・レビューの担当がいる**
 
 ---
+zoom: 0.75
+---
 
 ### 1.4. tmuxならAIエージェント実行基盤を作れる
 
+<div style="display:flex;gap:1rem;align-items:flex-start">
+<div style="flex:1.2;min-width:0">
 
 **プロジェクト毎にtmux sessionを置きpaneにエージェントを並べる**
 
@@ -111,11 +115,13 @@ flowchart TB
 | `capture-pane`                 | 作業状況の観測                                   |
 | `new-session` / `split-window` | プロジェクトのセッションと担当paneをまとめて起動 |
 
+</div>
+<div style="flex:1;min-width:0">
 
-[tmuxの話をするときの土台 AI エージェント時代の波に乗るための tmux 入門 — マルチエージェントオーケストレーションの相棒｜uma-chan 記事を読む #zenn](https://t.co/mToD0i5XaC)
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110237777833144516&lang=ja&dnt=true" title="tmuxの話をするときの土台 AI エージェント時代の波に乗るための tmux 入門 — マルチエージェントオーケストレーションの相棒｜uma-chan" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
-[X の投稿](https://x.com/i9wa4_/status/2110237777833144516)
-
+</div>
+</div>
 ---
 
 ### 1.5. AIエージェントはpaneごとに選べる
@@ -147,9 +153,13 @@ tmux send-keys -t %42 "このIssueを修正して" Enter
 - 後から経緯をたどれるか
 
 ---
+zoom: 0.75
+---
 
 ### 1.7. ファイルとCLIによる解決
 
+<div style="display:flex;gap:1rem;align-items:flex-start">
+<div style="flex:1.2;min-width:0">
 
 **UNIX哲学をAIエージェント組織にも適用する**
 
@@ -160,9 +170,13 @@ tmux send-keys -t %42 "このIssueを修正して" Enter
 
 私は `tmux-a2a-postman` というOSSを作って実現させている
 
+</div>
+<div style="flex:1;min-width:0">
 
-[https://t.co/OwiZj72CNO](https://x.com/i9wa4_/status/2110613906465186122)
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110613906465186122&lang=ja&dnt=true" title="https://t.co/OwiZj72CNO" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
+</div>
+</div>
 ---
 
 ### 1.8. 実装もレビューもコマンド承認も分担する
