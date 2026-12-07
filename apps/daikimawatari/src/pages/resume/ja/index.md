@@ -7,7 +7,7 @@ pair: resume
 
 Manager in the Data Management Department (assigned to the Data Science Team) | Data Engineer | MLOps Engineer | Databricks MVP 2026
 
-[Website](/) | [LinkedIn](https://www.linkedin.com/in/daikm) | [GitHub](https://github.com/i9wa4)
+[Website](/) | [LinkedIn](https://www.linkedin.com/in/daikimawatari/) | [GitHub](https://github.com/i9wa4)
 
 ## 1. 職務要約
 

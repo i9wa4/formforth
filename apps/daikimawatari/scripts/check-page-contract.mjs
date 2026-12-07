@@ -69,8 +69,8 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-// GitHub, the three content links and the language link (the home link on the home page is plain text).
-assert.equal((html.match(/<a\b/g) ?? []).length, 5);
+// GitHub, X, LinkedIn, the three content links and the language link (the home link on the home page is plain text).
+assert.equal((html.match(/<a\b/g) ?? []).length, 7);
 expectMeta('name', 'description', description);
 assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
@@ -79,6 +79,8 @@ expectMeta('property', 'og:title', title);
 expectMeta('property', 'og:description', description);
 expectMeta('property', 'og:url', canonicalUrl);
 expectProfileLink({ href: 'https://github.com/i9wa4', text: 'GitHub' });
+expectProfileLink({ href: 'https://x.com/i9wa4_', text: 'X' });
+expectProfileLink({ href: 'https://www.linkedin.com/in/daikimawatari/', text: 'LinkedIn' });
 assert.equal(html.includes('FormForth'), false);
 assert.equal(html.includes('Zenn'), false);
 assert.match(html, /<a\b[^>]*href="\/resume\/ja\/"[^>]*>日本語<\/a>/);
