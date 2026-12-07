@@ -33,16 +33,21 @@ htmlAttrs:
 
 ### 1.1. 試されDATA SAPPORO #1
 
+<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
+<div style="min-width:0;overflow-wrap:anywhere">
 
 [画像: Tamesare Data Logo image](https://i9wa4.github.io/assets/2025-11-07-tamesare-data-sapporo-opening/tamesare-data-logo.png)
 
+</div>
+<div style="min-width:0;overflow-wrap:anywhere">
 
 北海道に縁のある人たちが
 データやAIを中心にワイワイする場所
 
 2025年11月7日(金) 19:00～20:30
 
-
+</div>
+</div>
 
 
 ---

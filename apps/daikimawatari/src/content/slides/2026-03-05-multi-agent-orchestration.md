@@ -99,6 +99,9 @@ Multi-Agent LLM Orchestration Achieves Deterministic, High-Quality Decision Supp
 
 ### 2.2. なぜコンテキストが足りないのか
 
+<div style="display:grid;zoom:0.88;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
+<div style="min-width:0;overflow-wrap:anywhere">
+
 AI コーディングエージェントを使い続けると必ずぶつかる壁
 
 - コンテキストウインドウには上限がある（例: Claude Sonnet で 200K トークン）
@@ -113,6 +116,9 @@ AI コーディングエージェントを使い続けると必ずぶつかる�
 **前述の研究によると** ([arXiv:2511.15755](https://arxiv.org/abs/2511.15755))
 
 - 50-100 トークンの短い専門プロンプト vs. 200+ トークンの複雑なプロンプト — 短い方が品質安定
+
+</div>
+<div style="min-width:0;overflow-wrap:anywhere">
 
 ```mermaid
 graph LR
@@ -133,6 +139,9 @@ graph LR
   style SA fill:#f5f5f5,stroke:#ccc,color:#000
   style MA fill:#e8f4f8,stroke:#ccc,color:#000
 ```
+
+</div>
+</div>
 
 
 ---
@@ -314,6 +323,9 @@ Agent Teams で十分なケース:
 
 ### 5.1. なぜ独立性が重要か
 
+<div style="display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:1.5rem;align-items:start">
+<div style="min-width:0;overflow-wrap:anywhere">
+
 複数の独立したエージェントを並列に動かす考え方
 
 - 各エージェントは自分のコンテキストだけを持つ
@@ -326,6 +338,9 @@ Agent Teams で十分なケース:
 - 単一エージェント: **1.7%** のアクション可能な推奨率
 - → 提案の具体性（行動特異性）で **80 倍**、解決策の正確性で **140 倍** の改善
 - 348 件の対照実験で一貫した結果。プロンプトを専門化するほど、曖昧な提案が減る
+
+</div>
+<div style="min-width:0;overflow-wrap:anywhere">
 
 ```mermaid
 graph TD
@@ -345,6 +360,9 @@ graph TD
   class POST postClass
   class W1,W2,WN workerClass
 ```
+
+</div>
+</div>
 
 
 ---
@@ -463,7 +481,8 @@ Anthropic は "Building Effective Agents" (2024) でシステム種別を 2 つ�
 
 ### 7.3. 設定例
 
-
+<div style="display:grid;grid-template-columns:minmax(0,50fr) minmax(0,50fr);gap:1.5rem;align-items:start">
+<div style="min-width:0;overflow-wrap:anywhere">
 
 **宣言的エッジ設定の例（postman.toml）**
 
@@ -480,9 +499,8 @@ edges = [
 ]
 ```
 
----
-
-### 7.3. 設定例（続き）
+</div>
+<div style="min-width:0;overflow-wrap:anywhere">
 
 ```mermaid
 graph TD
@@ -512,7 +530,8 @@ graph TD
   class CRIT,GUARD reviewClass
 ```
 
-
+</div>
+</div>
 
 この 6 エッジが「誰が誰に話せるか」をすべて定義する
 
