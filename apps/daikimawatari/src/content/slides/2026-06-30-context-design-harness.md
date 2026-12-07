@@ -207,7 +207,7 @@ zoom: 0.75
 
 1つのタスクにマルチエージェントで取り組みつつ基本思想を全て実装できる基盤として **tmux** を利用する
 
-<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071742945120948422&lang=ja&dnt=true" title="AI エージェント時代の波に乗るための tmux 入門 — マルチエージェントオーケストレーションの相棒｜uma-chan https://t.co/mToD0i5XaC #zenn" style="width:100%;max-width:380px;display:block;margin:0 auto;height:600px;border:0" loading="lazy"></iframe>
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071742945120948422&lang=en&dnt=true" title="X post (2026-06-30): AI エージェント時代の波に乗るための tmux 入門" style="width:100%;max-width:380px;display:block;margin:0 auto;height:600px;border:0" loading="lazy"></iframe>
 
 
 ---
@@ -221,14 +221,14 @@ zoom: 0.75
 
 作ったもの
 
-<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071747807002955999&lang=ja&dnt=true" title="https://t.co/OwiZj72CNO" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071747807002955999&lang=en&dnt=true" title="X post (2026-06-30): tmux-a2a-postman, the OSS for multi-agent work on tmux" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
 
 </div>
 <div style="flex:1;min-width:0">
 
 解説記事
 
-<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071749142867808687&lang=ja&dnt=true" title="Markdown を設定ファイルにして tmux 上の AIエージェント間リレーを管理する｜uma-chan https://t.co/5XBEvvmCbQ #zenn" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071749142867808687&lang=en&dnt=true" title="X post (2026-06-30): Markdown を設定ファイルにして tmux 上の AIエージェント間リレーを管理する" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
 
 </div>
 </div>

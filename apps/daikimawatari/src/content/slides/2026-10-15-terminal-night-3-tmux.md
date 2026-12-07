@@ -118,7 +118,7 @@ zoom: 0.75
 </div>
 <div style="flex:1;min-width:0">
 
-<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110237777833144516&lang=ja&dnt=true" title="tmuxの話をするときの土台 AI エージェント時代の波に乗るための tmux 入門 — マルチエージェントオーケストレーションの相棒｜uma-chan" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110237777833144516&lang=en&dnt=true" title="X post (2026-10-14): AI エージェント時代の波に乗るための tmux 入門" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
 </div>
 </div>
@@ -173,7 +173,7 @@ zoom: 0.75
 </div>
 <div style="flex:1;min-width:0">
 
-<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110613906465186122&lang=ja&dnt=true" title="https://t.co/OwiZj72CNO" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2110613906465186122&lang=en&dnt=true" title="X post (2026-10-15): tmux-a2a-postman, the OSS for multi-agent work on tmux" style="width:100%;max-width:380px;height:640px;border:0" loading="lazy"></iframe>
 
 </div>
 </div>
