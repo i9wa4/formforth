@@ -25,3 +25,11 @@ test('a non-permalink guid that is not an old item fails', () => {
   const xml = feed(item(`${site}/articles/a/`), item(`${site}/articles/en/b/`, true), item(`${site}/slides/d/`), item(`${site}/articles/ja/new/`));
   assert.match(findGuidProblems(xml, old).problems.join('\n'), /not an old item URL/);
 });
+
+test('an old item that is no longer published is not required to keep its guid', () => {
+  const xml = feed(item(`${site}/articles/en/b/`, true), item(`${site}/slides/d/`));
+  const published = (path) => path !== '/articles/a/';
+  assert.deepEqual(findGuidProblems(xml, old, published).problems, []);
+  // The same feed fails while that item is still published.
+  assert.match(findGuidProblems(xml, old, () => true).problems.join('\n'), /Existing item lost its guid: .*\/articles\/a\//);
+});

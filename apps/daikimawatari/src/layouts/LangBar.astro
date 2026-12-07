@@ -32,6 +32,8 @@ const otherLang = other.kind === 'list' ? 'ja' : other.lang;
   .bar.wide { width: min(100% - 2rem, 52rem); }
   .langbar { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; font-size: .875rem; line-height: 1.2; border-bottom: 1px solid var(--rule); }
   .langbar a, .langbar .home { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: .2em; }
+  /* A tap area of at least 44 x 44 px: the short 日本語 link is padded to 44 px wide. */
+  .langbar a { min-width: 44px; justify-content: center; }
   .langbar a, .langbar b, .langbar .home { white-space: nowrap; }
   .langs { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; justify-content: flex-end; text-align: right; }
   .langs b { font-weight: 700; }

@@ -66,6 +66,7 @@ test('a page without a twin falls back to the other language list, with no hrefl
   assert.equal(switchFor('/slides/ja/deck/', 'ja', none).other.label, 'English（スライド一覧へ）');
   assert.equal(switchFor('/slides/en/deck/', 'en', none).other.label, '日本語（スライド一覧へ）');
   assert.equal(switchFor('/resume/ja/05-genda/', 'ja', none).other.href, '/resume/en/');
+  assert.equal(switchFor('/resume/ja/05-genda/', 'ja', none).other.label, 'English（職務経歴書へ）');
 });
 
 test('the four fallback strings for articles and slides use full-width parentheses', () => {

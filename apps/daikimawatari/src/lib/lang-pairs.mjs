@@ -33,7 +33,7 @@ const LIST_TWINS = {
 const FALLBACK = {
   articles: { ja: ['/articles/en/', 'English（記事一覧へ）'], en: ['/articles/ja/', '日本語（記事一覧へ）'] },
   slides: { ja: ['/slides/en/', 'English（スライド一覧へ）'], en: ['/slides/ja/', '日本語（スライド一覧へ）'] },
-  resume: { ja: ['/resume/en/', 'English（Resume へ）'], en: ['/resume/ja/', '日本語（職務経歴書へ）'] },
+  resume: { ja: ['/resume/en/', 'English（職務経歴書へ）'], en: ['/resume/ja/', '日本語（職務経歴書へ）'] },
 };
 
 export const fallbackStrings = () => Object.values(FALLBACK).flatMap((byLang) => Object.values(byLang).map(([, label]) => label));
