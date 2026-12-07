@@ -21,7 +21,7 @@ assert.ok(entryScript, 'Expected a Slidev entry script under the deck base path'
 assert.ok(existsSync(join('dist', entryScript[1].slice(1))), 'Expected emitted Slidev entry script');
 assert.ok(slideIndexHtml.includes(`href="${slidePath}"`));
 assert.ok(rssXml.includes(`<link>${slideUrl}</link>`));
-assert.equal(slideHtml.includes('og:image'), false);
+assert.ok(slideHtml.includes('<meta property="og:image"'), 'Slide pages carry og:image (details: check-slide-og.mjs)');
 
 for (const [slug, lang] of [
   ['ja/2025-06-03-self-introduction-1page', 'ja'],

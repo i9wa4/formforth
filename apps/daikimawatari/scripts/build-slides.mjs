@@ -2,6 +2,10 @@ import { execFileSync } from 'node:child_process';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import yaml from 'js-yaml';
+import { ogPngPath } from '../src/lib/og-paths.mjs';
+import { ogCardVersion } from '../src/lib/og-version.mjs';
+
+const origin = 'https://daikimawatari.formforth.com';
 
 const folder = 'src/content/slides';
 const escapeAttribute = (value) => value
@@ -23,6 +27,7 @@ for (const name of (await readdir(folder, { recursive: true })).filter((x) => x.
   if (metadata.draft !== false) continue;
   if (Object.hasOwn(metadata, 'slug')) throw new Error(`Custom slide slug is unsupported: ${file}`);
   if (typeof metadata.description !== 'string') throw new Error(`Missing description: ${file}`);
+  if (typeof metadata.title !== 'string') throw new Error(`Missing title: ${file}`);
 
   const language = metadata.htmlAttrs?.lang ?? 'ja';
   if (typeof language !== 'string' || !/^[a-z]{2}(?:-[A-Za-z0-9]+)*$/.test(language)) {
@@ -45,10 +50,26 @@ for (const name of (await readdir(folder, { recursive: true })).filter((x) => x.
     if (!/<html lang="[^"]+">/.test(html)) throw new Error(`Missing HTML language in built deck: ${htmlFile}`);
     html = html.replace(/<html lang="[^"]+">/, `<html lang="${lang}">`);
   }
+  // Slidev writes its own og:title (the title with the '| Daiki Mawatari' suffix); the cards use the plain deck title like the articles, so drop it before adding ours.
+  html = html.replace(/<meta\s+property="og:title"[^>]*>/g, '');
+  const ogImageUrl = `${origin}${ogPngPath('slides', slug)}?v=${ogCardVersion()}`;
   const head = [
     `<meta name="description" content="${escapeAttribute(metadata.description)}">`,
-    `<link rel="canonical" href="https://daikimawatari.formforth.com/slides/${slug}/">`,
+    `<link rel="canonical" href="${origin}/slides/${slug}/">`,
     '<link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml">',
+    // Same title card and tags as the articles; the image URL comes from the content id (the deck's path under src/content/slides).
+    '<meta property="og:type" content="article">',
+    `<meta property="og:title" content="${escapeAttribute(metadata.title)}">`,
+    `<meta property="og:description" content="${escapeAttribute(metadata.description)}">`,
+    `<meta property="og:url" content="${origin}/slides/${slug}/">`,
+    '<meta property="og:site_name" content="Daiki Mawatari">',
+    `<meta property="og:image" content="${ogImageUrl}">`,
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${escapeAttribute(metadata.title)}">`,
+    `<meta name="twitter:description" content="${escapeAttribute(metadata.description)}">`,
+    `<meta name="twitter:image" content="${ogImageUrl}">`,
   ].join('\n');
   const htmlTag = /<html\b[^>]*>/i;
   if (!htmlTag.test(html)) throw new Error(`Missing html tag in built deck: ${htmlFile}`);
