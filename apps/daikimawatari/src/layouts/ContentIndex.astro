@@ -23,6 +23,10 @@ const entries = (await getCollection(section, ({ data }) => !data.draft))
 <ContentPage title={title} description={description} canonicalPath={canonicalPath} lang={lang}>
   <h1>{title}</h1>
   {entries.length === 0 ? <p>{empty}</p> : <ul>
-    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={`/${section}/${entry.id}/`} lang={entry.data.lang}>{entry.data.title}</a></li>)}
+    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={`/${section}/${entry.id}/`} lang={entry.data.lang}>{entry.data.title}</a><span class="desc" lang={entry.data.lang}>{entry.data.description}</span></li>)}
   </ul>}
 </ContentPage>
+
+<style>
+  .desc { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
