@@ -200,28 +200,38 @@ SKILL.md の例:
 
 
 ---
+zoom: 0.75
+---
 
 ### 4.1. マルチエージェント向け基盤の選定
 
 1つのタスクにマルチエージェントで取り組みつつ基本思想を全て実装できる基盤として **tmux** を利用する
 
-[AI エージェント時代の波に乗るための tmux 入門 — マルチエージェントオーケストレーションの相棒｜uma-chan https://t.co/mToD0i5XaC #zenn](https://x.com/i9wa4_/status/2071742945120948422)
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071742945120948422&lang=en&dnt=true" title="X post (2026-06-30): AI エージェント時代の波に乗るための tmux 入門" style="width:100%;max-width:380px;display:block;margin:0 auto;height:600px;border:0" loading="lazy"></iframe>
 
 
+---
+zoom: 0.75
 ---
 
 ### 4.2. tmuxでのマルチエージェントオーケストレーション用のOSS
 
+<div style="display:flex;gap:1rem;justify-content:center">
+<div style="flex:1;min-width:0">
 
 作ったもの
 
-[https://t.co/OwiZj72CNO](https://x.com/i9wa4_/status/2071747807002955999)
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071747807002955999&lang=en&dnt=true" title="X post (2026-06-30): tmux-a2a-postman, the OSS for multi-agent work on tmux" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
 
-
+</div>
+<div style="flex:1;min-width:0">
 
 解説記事
 
-[Markdown を設定ファイルにして tmux 上の AIエージェント間リレーを管理する｜uma-chan https://t.co/5XBEvvmCbQ #zenn](https://x.com/i9wa4_/status/2071749142867808687)
+<iframe src="https://platform.twitter.com/embed/Tweet.html?id=2071749142867808687&lang=en&dnt=true" title="X post (2026-06-30): Markdown を設定ファイルにして tmux 上の AIエージェント間リレーを管理する" style="width:100%;max-width:420px;height:600px;border:0" loading="lazy"></iframe>
+
+</div>
+</div>
 
 
 
