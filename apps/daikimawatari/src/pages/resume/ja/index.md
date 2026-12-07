@@ -9,8 +9,6 @@ Manager in the Data Management Department (assigned to the Data Science Team) | 
 
 [Website](/) | [LinkedIn](https://www.linkedin.com/in/daikm) | [GitHub](https://github.com/i9wa4)
 
-職務経歴書 ([Website](/resume/ja/)) | Resume ([Website](/resume/en/))
-
 ## 1. 職務要約
 
 2024年11月にGENDAに入社しました。データマネジメント部では、2026年4月から9月はデータエンジニアリングチームのマネージャーを務め、10月からはデータサイエンスチームのマネージャーを担当しています。

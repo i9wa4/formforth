@@ -10,8 +10,6 @@ Manager in the Data Management Department (assigned to the Data Science Team) | 
 
 [Website](/) | [LinkedIn](https://www.linkedin.com/in/daikm) | [GitHub](https://github.com/i9wa4)
 
-Resume ([Website](/resume/en/)) | Resume (Japanese) ([Website](/resume/ja/))
-
 ## 1. Professional Summary
 
 I joined GENDA in November 2024. In the Data Management Department, I managed the Data Engineering Team from April through September 2026 and have managed the Data Science Team since October 2026.
