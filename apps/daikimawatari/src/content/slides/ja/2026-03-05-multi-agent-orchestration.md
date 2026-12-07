@@ -383,7 +383,7 @@ graph TD
 
 **研究による裏付け**: [FrugalGPT](https://arxiv.org/abs/2305.05176), [RouterBench](https://arxiv.org/abs/2403.12031) などが示すとおり、タスクの難易度に応じた異種モデルルーティングがコスト最適解
 
-```mermaid {scale: 0.40}
+```mermaid {scale: 0.40, class: 'deck-figure'}
 graph TD
   BOSS["boss<br/>Claude Opus 4.6<br/>最終承認・タスク権限"]
   ORC["orchestrator<br/>Claude Sonnet 4.6<br/>タスク分解・委譲"]

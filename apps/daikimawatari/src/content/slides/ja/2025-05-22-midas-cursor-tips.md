@@ -93,7 +93,7 @@ Cursor の用途を説明するために簡単に業務を紹介します
 
 ::right::
 
-```mermaid {scale: 0.56}
+```mermaid {scale: 0.56, class: 'deck-figure'}
 C4Context
   title データ整備の全体像
   Boundary(databricks_boundary, "Databricks") {

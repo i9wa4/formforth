@@ -28,3 +28,6 @@ html[data-link-theme] .slidev-layout ul ul { list-style-type: square; }
 html[data-link-theme] .slidev-layout ul ul ul { list-style-type: circle; }
 html[data-link-theme] .slidev-layout th { font-weight: 700; }
 html[data-link-theme] .slidev-layout :is(code, pre, .slidev-code) { font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+/* A diagram sized to the free height (a mermaid block with `class: 'deck-figure'`) is centred, as the original centred its figures. */
+html[data-link-theme] .slidev-layout .deck-figure { text-align: center; }
