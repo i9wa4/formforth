@@ -1,0 +1,16 @@
+// One place that maps a content id to its OG image path, so the page that points at the PNG and the route that
+// writes it cannot drift apart. Content ids can contain a slash (they are <lang>/<name>), which is why both routes
+// use a rest parameter ([...slug]); check-og-paths.test.mjs keeps it that way.
+const KINDS = new Set(['articles']);
+
+export function assertOgId(id) {
+  // '%', '?' and '#' are refused because new URL() would decode or cut them (%2e%2e becomes '..'); control characters because no real id has one.
+  const bad = typeof id !== 'string' || id === '' || id.includes('\\') || /[%?#\u0000-\u001f\u007f]/.test(id) || id.split('/').some((part) => part === '' || part === '.' || part === '..');
+  if (bad) throw new Error(`Invalid content id for an OG image path: ${JSON.stringify(id)}`);
+  return id;
+}
+
+export function ogPngPath(kind, id) {
+  if (!KINDS.has(kind)) throw new Error(`Unknown OG image kind: ${JSON.stringify(kind)}`);
+  return `/og/${kind}/${assertOgId(id)}.png`;
+}

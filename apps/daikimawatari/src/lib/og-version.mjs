@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Cache-busting value for og:image: the first 8 hex digits of a SHA-256 over everything that decides how a card looks
-// (the renderer, the colours and the bundled font). The PNG path itself stays /og/<kind>/<content id>.png; only the
+// (the renderer, the title fitting, the colours and the bundled font). The PNG path itself stays /og/<kind>/<content id>.png; only the
 // query string changes when the template changes, so platforms that cache by URL fetch the new card once.
 // File-system only (no satori import), so pages can use it. Paths are relative to the app root, the build's cwd.
-const inputs = ['src/lib/og-card.ts', 'src/lib/og-colors.mjs', 'src/assets/fonts/NotoSansJP-Bold-subset.woff'];
+const inputs = ['src/lib/og-card.ts', 'src/lib/og-title.mjs', 'src/lib/og-colors.mjs', 'src/assets/fonts/NotoSansJP-Bold-subset.woff'];
 const cache = new Map();
 
 export function ogCardVersion(root = process.cwd()) {

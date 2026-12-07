@@ -16,8 +16,10 @@ present in the source font are listed; all of the above are present.
 Known gap: `≒` U+2252 (JIS X 0208) is not in the source font, so a title with it
 fails the build.
 
-Open follow-ups: #136 (commit the subsetting script and check the woff against
-the chars list), #135 (page and PNG routes for nested article ids), #137 (title
-font size steps by UTF-16 length).
+`scripts/subset-og-font.sh <NotoSansJP[wght].ttf>` runs the steps above (it needs
+fonttools, for example `uv run --with fonttools bash scripts/subset-og-font.sh ...`)
+and rewrites the woff and the chars list. `scripts/check-og-font.mjs`, part of
+`check:page`, fails when a character in the chars list has no glyph in the woff.
+The script sets `SOURCE_DATE_EPOCH` (default 315532800, 1980-01-01 UTC) so the woff it writes is byte-identical on every run.
 `NotoSansJP-Bold-subset.chars.txt` lists the covered characters. A title that
 uses a character outside it fails the build in `og-card.ts`.
