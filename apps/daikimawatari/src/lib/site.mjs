@@ -23,13 +23,13 @@ export const parseSite = (text) => {
 	requireString(data.description, 'description');
 	if (!Array.isArray(data.links) || data.links.length === 0) throw new Error('src/site.yaml: links must be a non-empty list');
 	for (const [i, link] of data.links.entries()) for (const key of ['id', 'label', 'url']) requireString(link?.[key], `links[${i}].${key}`);
-	for (const key of ['articles', 'slides']) requireString(data.descriptions?.[key], `descriptions.${key}`);
+	for (const key of ['articles', 'slides', 'tags']) requireString(data.descriptions?.[key], `descriptions.${key}`);
 	if (!requireString(data.descriptions?.tag, 'descriptions.tag').includes('{tag}')) throw new Error('src/site.yaml: descriptions.tag must contain {tag}');
 	for (const lang of LANGS) {
 		requireString(data.language?.[lang]?.short, `language.${lang}.short`);
 		requireString(data.language?.[lang]?.name, `language.${lang}.name`);
 		const ui = data.ui?.[lang];
-		for (const section of ['articles', 'slides']) {
+		for (const section of ['articles', 'slides', 'tags']) {
 			requireString(ui?.sections?.[section]?.title, `ui.${lang}.sections.${section}.title`);
 		}
 		requireString(ui?.empty, `ui.${lang}.empty`);

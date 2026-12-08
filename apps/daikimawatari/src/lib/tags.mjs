@@ -1,6 +1,6 @@
 // Tags, in one place: which tags a language has, and where a tag page lives. Pure, so node --test can import it.
 // A tag page exists for every tag used by at least one published article or deck of that language (no threshold).
-// There is no all-tags page: a reader reaches a tag from the "Tags:" line of a page.
+// The tag list page (/<lang>/tags/) shows every tag of a language with its item count; a tag is also reachable from the "Tags:" line of a page.
 export const TAG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const tagUrl = (lang, tag) => {
@@ -22,6 +22,11 @@ export const groupByTag = (items) => {
   }
   return byLang;
 };
+
+// The tags of one language with their item counts (articles and slides together), most used first, ties in alphabetical order.
+export const tagCounts = (items, lang) => [...(groupByTag(items).get(lang) ?? [])]
+  .map(([tag, members]) => ({ tag, count: members.length }))
+  .sort((a, b) => b.count - a.count || (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0));
 
 // Every tag page URL, sorted.
 export const tagPageUrls = (items) => [...groupByTag(items)].flatMap(([lang, tags]) => [...tags.keys()].map((tag) => tagUrl(lang, tag))).sort();

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { groupByTag, tagDescription, tagPageUrls, tagTwins, tagUrl } from '../src/lib/tags.mjs';
+import { groupByTag, tagCounts, tagDescription, tagPageUrls, tagTwins, tagUrl } from '../src/lib/tags.mjs';
 
 const item = (lang, tags, draft = false) => ({ lang, tags, draft });
 const items = [item('ja', ['ai', 'genda']), item('ja', ['ai']), item('en', ['ai']), item('en', ['only-en']), item('ja', ['secret'], true)];
@@ -33,4 +33,10 @@ test('a tag that cannot be a URL fails', () => {
 
 test('the description is one English template', () => {
   assert.equal(tagDescription('vim'), 'Articles and slides tagged vim.');
+});
+
+test('the tag list shows each tag of a language with its count, most used first and ties in alphabetical order, drafts left out', () => {
+  assert.deepEqual(tagCounts(items, 'ja'), [{ tag: 'ai', count: 2 }, { tag: 'genda', count: 1 }]);
+  assert.deepEqual(tagCounts(items, 'en'), [{ tag: 'ai', count: 1 }, { tag: 'only-en' , count: 1 }]);
+  assert.deepEqual(tagCounts(items, 'fr'), []);
 });
