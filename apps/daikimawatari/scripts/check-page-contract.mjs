@@ -198,3 +198,23 @@ if (existsSync(join('dist', 'ja', 'resume', 'index.html'))) {
 	assert.equal(companies.length, 6, `Expected 6 company pages, found ${companies.length}`);
 	for (const name of companies) assert.equal(robotsOf(`ja/resume/${name}`), 'noindex', `Company page must carry noindex: /ja/resume/${name}/`);
 }
+
+// Every page that is not content (the entry, the tops, the lists) has an English description, also on the Japanese pages (the titles
+// and labels stay Japanese); the text comes from src/site.yaml. The two resume indexes are the exception: their description is the first
+// sentence of their own summary (Daiki's choice), so it is Japanese on /ja/resume/. Draft-exclusion fixtures omit most of these pages.
+const metaOf = (file, attribute, name) => new RegExp(`<meta\\b(?=[^>]*\\b${attribute}="${name}")[^>]*\\bcontent="([^"]*)"`).exec(readFileSync(file, 'utf8'))?.[1];
+const expectedDescriptions = [
+	['index.html', topDescription], ['ja/index.html', topDescription], ['en/index.html', topDescription],
+	['ja/articles/index.html', 'Articles by Daiki Mawatari.'], ['en/articles/index.html', 'Articles by Daiki Mawatari.'],
+	['ja/slides/index.html', 'Slides by Daiki Mawatari.'], ['en/slides/index.html', 'Slides by Daiki Mawatari.'],
+	['ja/resume/index.html', '2024年11月にGENDAに入社しました。'], ['en/resume/index.html', 'I joined GENDA in November 2024.'],
+];
+for (const [file, expected] of expectedDescriptions) {
+	if (!existsSync(join('dist', file))) continue;
+	for (const [attribute, name] of [['name', 'description'], ['property', 'og:description']]) {
+		const found = metaOf(join('dist', file), attribute, name);
+		assert.equal(found, expected, `${file}: ${name} of a non-content page`);
+		// Read from the built page, not from the expectation: no Japanese outside the Japanese resume index.
+		if (file !== 'ja/resume/index.html') assert.doesNotMatch(found, /[\u3000-\u9fff]/, `${file}: no Japanese in a non-content description`);
+	}
+}

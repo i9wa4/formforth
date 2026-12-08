@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/ResumePage.astro
 title: "職務経歴書 ― 馬渡 大樹"
+description: "2024年11月にGENDAに入社しました。"
 pair: resume
 ---
 馬渡 大樹

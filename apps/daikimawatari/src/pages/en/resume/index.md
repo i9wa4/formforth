@@ -1,6 +1,7 @@
 ---
 layout: ../../../layouts/ResumePage.astro
 title: "Resume - Daiki Mawatari"
+description: "I joined GENDA in November 2024."
 lang: en
 pair: resume
 ---

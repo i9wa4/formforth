@@ -15,18 +15,26 @@ language:
   ja: { short: ja, name: 日本語 }
   en: { short: en, name: English }
 
+# The description of the pages that are not content, in English (decided: tops, lists and tag pages carry English descriptions, also on
+# the Japanese pages). The two resume indexes write their own in their front matter (the first sentence of the summary, Daiki's choice).
+# Article, deck and company-page descriptions are content and stay as written.
+descriptions:
+  articles: Articles by Daiki Mawatari.
+  slides: Slides by Daiki Mawatari.
+  tag: Articles and slides tagged {tag}.
+
 # Text of the pages that are not content (tops and lists), per language. Titles and labels follow the page language.
 ui:
   ja:
     sections:
-      articles: { title: 記事一覧, description: Daiki Mawatari の記事の一覧です。 }
-      slides: { title: スライド一覧, description: Daiki Mawatari のスライドの一覧です。 }
+      articles: { title: 記事一覧 }
+      slides: { title: スライド一覧 }
     empty: 準備中です。
     nav: [{ label: 職務経歴書, path: /ja/resume/ }, { label: 記事, path: /ja/articles/ }, { label: スライド, path: /ja/slides/ }]
   en:
     sections:
-      articles: { title: Articles, description: Articles by Daiki Mawatari. }
-      slides: { title: Slides, description: Slides by Daiki Mawatari. }
+      articles: { title: Articles }
+      slides: { title: Slides }
     empty: Coming soon.
     nav: [{ label: Resume, path: /en/resume/ }, { label: Articles, path: /en/articles/ }, { label: Slides, path: /en/slides/ }]
 
