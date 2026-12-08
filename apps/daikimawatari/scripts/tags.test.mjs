@@ -35,8 +35,18 @@ test('the description is one English template', () => {
   assert.equal(tagDescription('vim'), 'Articles and slides tagged vim.');
 });
 
-test('the tag list shows each tag of a language with its count, most used first and ties in alphabetical order, drafts left out', () => {
+test('the tag list shows each tag of a language with its count, A to Z by tag name, drafts left out', () => {
   assert.deepEqual(tagCounts(items, 'ja'), [{ tag: 'ai', count: 2 }, { tag: 'genda', count: 1 }]);
-  assert.deepEqual(tagCounts(items, 'en'), [{ tag: 'ai', count: 1 }, { tag: 'only-en' , count: 1 }]);
+  assert.deepEqual(tagCounts(items, 'en'), [{ tag: 'ai', count: 1 }, { tag: 'only-en', count: 1 }]);
   assert.deepEqual(tagCounts(items, 'fr'), []);
+});
+
+test('the tag order is by name, not by count: a rarer tag comes first when its name sorts first', () => {
+  const many = [item('ja', ['zeta']), item('ja', ['zeta']), item('ja', ['alpha']), item('ja', ['2024'])];
+  assert.deepEqual(tagCounts(many, 'ja').map((row) => row.tag), ['2024', 'alpha', 'zeta']);
+});
+
+test('the tag order is plain code-point order: digits before letters, and a hyphen before a letter', () => {
+  const tags = ['vim', 'git-hooks', 'github', '3d', 'ai'];
+  assert.deepEqual(tagCounts(tags.map((tag) => item('ja', [tag])), 'ja').map((row) => row.tag), ['3d', 'ai', 'git-hooks', 'github', 'vim']);
 });

@@ -23,10 +23,15 @@ export const groupByTag = (items) => {
   return byLang;
 };
 
-// The tags of one language with their item counts (articles and slides together), most used first, ties in alphabetical order.
+// The tags of one language with their item counts (articles and slides together), A to Z by tag name: case-insensitive, plain code-point
+// order (digits before letters), the same for every language.
+const byName = (a, b) => {
+  const [x, y] = [a.tag.toLowerCase(), b.tag.toLowerCase()];
+  return x < y ? -1 : x > y ? 1 : 0;
+};
 export const tagCounts = (items, lang) => [...(groupByTag(items).get(lang) ?? [])]
   .map(([tag, members]) => ({ tag, count: members.length }))
-  .sort((a, b) => b.count - a.count || (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0));
+  .sort(byName);
 
 // Every tag page URL, sorted.
 export const tagPageUrls = (items) => [...groupByTag(items)].flatMap(([lang, tags]) => [...tags.keys()].map((tag) => tagUrl(lang, tag))).sort();

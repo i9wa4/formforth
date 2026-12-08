@@ -5,8 +5,7 @@ import { parseId } from '../../../lib/pages.mjs';
 import { LANGS, countLabel, sectionText } from '../../../lib/site-text.mjs';
 import { tagCounts, tagUrl } from '../../../lib/tags.mjs';
 
-// Every tag of one language, linked to its tag page, with its item count (articles and slides together): the most used tag first, ties in
-// alphabetical order.
+// Every tag of one language, linked to its tag page, with its item count (articles and slides together), A to Z by tag name.
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 
 const { lang } = Astro.params as { lang: 'ja' | 'en' };

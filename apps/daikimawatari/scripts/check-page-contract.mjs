@@ -254,7 +254,7 @@ for (const [file, expected] of expectedDescriptions) {
 }
 
 // The tag lists, /ja/tags/ and /en/tags/ (the parent of the tag pages): every tag of the language, linked to its tag page, with its item count
-// (articles and slides together), the most used first and ties in alphabetical order; the two lists are twins; there is no card; the
+// (articles and slides together), A to Z by tag name (case-insensitive, code-point order); the two lists are twins; there is no card; the
 // two list pages carry an "All tags" link above their rows. Draft-exclusion fixtures omit most pages.
 for (const lang of ['ja', 'en']) {
 	const file = join('dist', lang, 'tags', 'index.html');
@@ -277,7 +277,7 @@ for (const lang of ['ja', 'en']) {
 	const counts = rows.map((row) => (readFileSync(join('dist', lang, 'tags', row.tag, 'index.html'), 'utf8').match(/<li\b[^>]*><time\b/g) ?? []).length);
 	assert.deepEqual(rows.map((row) => row.label), counts.map((count) => (lang === 'ja' ? `${count}件` : `${count} ${count === 1 ? 'item' : 'items'}`)), `/${lang}/tags/: the item counts`);
 	const order = rows.map((row, i) => ({ tag: row.tag, count: counts[i] }));
-	assert.deepEqual(order, [...order].sort((a, b) => b.count - a.count || (a.tag < b.tag ? -1 : 1)), `/${lang}/tags/: most used first, ties alphabetical`);
+	assert.deepEqual(order.map((row) => row.tag), [...order.map((row) => row.tag)].sort((a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0)), `/${lang}/tags/: A to Z by tag name`);
 	// The two list pages offer the tag list above their rows.
 	for (const section of ['articles', 'slides']) {
 		const listFile = join('dist', lang, section, 'index.html');
