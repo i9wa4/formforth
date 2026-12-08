@@ -4,7 +4,6 @@ description: "Poetry の pyproject.toml を使って uv で .venv を作成す�
 publishedAt: "2025-06-08T00:58:37+09:00"
 draft: false
 tags:
-  - "others"
   - "python"
 sourceUrl: "https://i9wa4.github.io/blog/2025-06-08-create-uv-venv-with-poetry-pyproject-toml.html"
 sourcePath: "blog/2025-06-08-create-uv-venv-with-poetry-pyproject-toml.qmd"
