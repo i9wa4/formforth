@@ -72,8 +72,9 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-// GitHub, X, LinkedIn, the three content links and the language link (the home link on the home page is plain text).
-assert.equal((html.match(/<a\b/g) ?? []).length, 7);
+// GitHub, X, LinkedIn, RSS, the three content links and the language link (the home link on the home page is plain text).
+assert.equal((html.match(/<a\b/g) ?? []).length, 8);
+assert.match(html, /<a\b[^>]*href="\/en\/rss\.xml"[^>]*>RSS<\/a>/);
 expectMeta('name', 'description', description);
 // The RSS autodiscovery link the other pages have: exactly one, with the feed's title and path.
 assert.equal((html.match(/<link\b[^>]*\btype="application\/rss\+xml"[^>]*>/g) ?? []).length, 1);

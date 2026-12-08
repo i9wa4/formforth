@@ -38,7 +38,7 @@ const sw = await getLangSwitch(canonicalPath, lang);
 		<main aria-labelledby="profile-title">
 			<h1 id="profile-title">Daiki Mawatari</h1>
 			<p class="description">{description}</p>
-			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a><a href="https://x.com/i9wa4_" rel="me">X</a><a href="https://www.linkedin.com/in/daikimawatari/" rel="me">LinkedIn</a></p>
+			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a><a href="https://x.com/i9wa4_" rel="me">X</a><a href="https://www.linkedin.com/in/daikimawatari/" rel="me">LinkedIn</a><a href={`/${lang}/rss.xml`}>RSS</a></p>
 			<nav aria-label="Content">
 				<ul>
 					{topNav[lang].map(([label, href]) => <li><a href={href}>{label}</a></li>)}

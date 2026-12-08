@@ -11,9 +11,11 @@ interface Props {
   ogType?: 'website' | 'article';
   ogImagePath?: string;
   lang?: 'ja' | 'en';
+  // A second feed this page offers (a tag with a feed of its own): its title and path.
+  extraFeed?: { title: string; href: string };
 }
 
-const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath } = Astro.props;
+const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath, extraFeed } = Astro.props;
 const origin = 'https://daikimawatari.formforth.com';
 const canonicalUrl = new URL(canonicalPath, origin).href;
 // ?v= changes when the card template changes, so platforms that cache og:image by URL refetch it; the PNG path stays the same.
@@ -29,6 +31,7 @@ const sw = await getLangSwitch(canonicalPath, lang);
     <link rel="canonical" href={canonicalUrl} />
     {sw.alternates && Object.entries(sw.alternates).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href={`/${lang}/rss.xml`} />
+    {extraFeed && <link rel="alternate" type="application/rss+xml" title={extraFeed.title} href={extraFeed.href} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
