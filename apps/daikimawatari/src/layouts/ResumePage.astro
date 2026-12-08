@@ -45,7 +45,7 @@ const isIndex = /^\/(ja|en)\/resume\/$/.test(Astro.url.pathname);
         <h1>{frontmatter.title}</h1>
         {frontmatter.period && <p class="period">{lang === 'en' ? 'Period' : '期間'}: {frontmatter.period}</p>}
         {frontmatter.categories?.length && <p class="category">{frontmatter.categories.join(' · ')}</p>}
-        {descriptionLines.length > 0 && <div class="description">{descriptionLines.map((line) => <p>{line}</p>)}</div>}
+        {descriptionLines.length > 0 && !isIndex && <div class="description">{descriptionLines.map((line) => <p>{line}</p>)}</div>}
         <slot />
       </article>
     </main>

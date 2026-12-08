@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { parseSite, site } from '../src/lib/site.mjs';
+import { parseSite, site, tagDescription } from '../src/lib/site.mjs';
 
 const text = readFileSync('src/site.yaml', 'utf8');
 
@@ -12,6 +12,8 @@ test('the real file loads, with the values the pages show today', () => {
 	assert.deepEqual([site.language.ja.name, site.language.en.name], ['日本語', 'English']);
 	assert.deepEqual(site.feeds.feedTags, ['genda']);
 	assert.equal(site.ui.en.sections.articles.title, 'Articles');
+	assert.equal(site.descriptions.articles, 'Articles by Daiki Mawatari.');
+	assert.equal(tagDescription('genda'), 'Articles and slides tagged genda.');
 });
 
 test('a missing or empty required value fails with the key named', () => {
@@ -20,5 +22,7 @@ test('a missing or empty required value fails with the key named', () => {
 	assert.throws(() => parseSite(text.replace('short: en,', 'short: "",')), /language\.en\.short/);
 	assert.throws(() => parseSite(text.replace('empty: 準備中です。', 'empty: ""')), /ui\.ja\.empty/);
 	assert.throws(() => parseSite(text.replace('feedTags: [genda]', 'feedTags: genda')), /feeds\.feedTags/);
+	assert.throws(() => parseSite(text.replace('tag: Articles and slides tagged {tag}.', 'tag: Tagged')), /must contain \{tag\}/);
+	assert.throws(() => parseSite(text.replace('slides: Slides by Daiki Mawatari.', 'slides: ""')), /descriptions\.slides/);
 	assert.throws(() => parseSite('- a\n- b'), /top level must be a mapping/);
 });
