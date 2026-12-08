@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { ogCardVersion } from '../src/lib/og-version.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 

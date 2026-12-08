@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 import { deadlineError, NotSettled, retryOnce } from './retry-once.mjs';
 
