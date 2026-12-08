@@ -51,7 +51,7 @@ npx zenn new:article
 - スラッグを指定して記事作成コマンドを実行する
 
     ```sh
-    $ npx zenn new:article --slug 2024-11-20-manage-zenn-with-github
+    npx zenn new:article --slug 2024-11-20-manage-zenn-with-github
     ```
 
 - **公開前に** ファイル名を変更する

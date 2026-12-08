@@ -6,10 +6,10 @@ The scope is the three Workers that serve `formforth.com`, `workbench.formforth.
 
 ## 1. Keep two kinds of token apart
 
-| Purpose | Issuer and permissions | Where it is used |
-| --- | --- | --- |
-| Operations API token that reads and writes settings | Owned by the user. Workers Builds Configuration Edit and Workers Scripts Read on the target account. To check DNS and the like, add the matching read permission as needed. | Reading, writing and verifying settings through the settings API. It is not the credential Builds uses to deploy. |
-| Workers Builds build token | Owned by the user. Start from the Worker-level Editor permission that deploying the existing Worker needs, then decide the permissions that are really needed by checking the actual deploy command and bindings. If you change Domains & Routes, also check Workers Routes Write on the target zone. | Each Worker's production settings, Preview base settings and individual Preview settings in Cloudflare. |
+| Purpose                                             | Issuer and permissions                                                                                                                                                                                                                                                                                | Where it is used                                                                                                  |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Operations API token that reads and writes settings | Owned by the user. Workers Builds Configuration Edit and Workers Scripts Read on the target account. To check DNS and the like, add the matching read permission as needed.                                                                                                                           | Reading, writing and verifying settings through the settings API. It is not the credential Builds uses to deploy. |
+| Workers Builds build token                          | Owned by the user. Start from the Worker-level Editor permission that deploying the existing Worker needs, then decide the permissions that are really needed by checking the actual deploy command and bindings. If you change Domains & Routes, also check Workers Routes Write on the target zone. | Each Worker's production settings, Preview base settings and individual Preview settings in Cloudflare.           |
 
 The build token that Cloudflare generates automatically has broad permissions: Workers Scripts, KV, R2, Workers Routes on all zones, and more. Check what it is for, and choose a custom token with only the scope you need. Creating or adding a target Worker needs other permissions. Do not paste token values, account IDs, Worker tags or full API responses into the repository, pull requests or logs.
 
@@ -43,7 +43,7 @@ Do not infer an individual Preview's override from the base settings. Keep the o
 
 A change to `previews_base_config` normally applies to Previews created after the change. Existing Previews each hold their own copy of the settings, so read their details one by one and update only the ones that need it. The API option `?patch_existing_previews=true` also applies the change to all existing Previews. Treat it as an independent change. In section 2, record each Preview's old token-record UUID and override first, and check the targets, the diff and the settings to keep.
 
-To plan settings with the CLI, follow the [settings steps](workers-builds-repo-config.md) of the Workers Builds settings issue (https://github.com/i9wa4/formforth/issues/72). If the mapping of the existing triggers is not settled, do not run `apply`.
+To plan settings with the CLI, follow the [settings steps](workers-builds-repo-config.md) of the Workers Builds settings issue (<https://github.com/i9wa4/formforth/issues/72>). If the mapping of the existing triggers is not settled, do not run `apply`.
 
 ## 4. Check after issuing
 
@@ -66,11 +66,11 @@ If the build, deploy or public check fails after the switch, stop later changes 
 
 If the Worker version itself is also bad, choose the good version you recorded beforehand in the Cloudflare Dashboard at **Workers & Pages > Worker > Deployments**, press **Rollback**, and run the same public checks. Rolling back only the version leaves the wrong token binding in Builds, and the next build fails again. Also check the compatibility of bindings and static assets. The next `main` build may publish the change again, so record the conditions to resume builds and who is responsible. Check separately that a real rollback succeeds.
 
-## Retirement decision of 2026-12-03 JST
+## 7. Retirement decision of 2026-12-03 JST
 
 The operations API credentials we used saw 2 saved build-token records. We could not check the count for the whole account. The production and Preview base settings of the three Workers and 9 individual Previews refer to the current shared token. But 4 individual Previews refer to the old token, and all of them had auto-build enabled. They are: `issue-70-unify-minimal-site-design` of `formforth` and `workbench`, and the same branch and `issue-72-manage-cloudflare-worker-builds` of `daikimawatari`. `GET /user/tokens` with the operations token returned HTTP 403, code 9109, so the original user token's owner, permissions and usage are also unchecked. **We have not deleted the old token.** The Preview references above and the missing permissions block the retirement.
 
-## Cloudflare primary sources
+## 8. Cloudflare primary sources
 
 - [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
 - [Workers Builds API and required permissions](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/)

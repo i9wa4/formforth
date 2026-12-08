@@ -198,12 +198,12 @@ $
 ```
 >
 
-### 3.2. エラー原因追跡
+### 3.1. エラー原因追跡
 
 執筆時点では Pandas の最新バージョンは 2.2.3 なのですが dbt-databricks のバージョンを固定したことで 2.2.0 未満をインストールするようになっています。
 そして 2.1.4 をインストールすることになります。
 
-> ```{.bash}
+> ```text {.bash}
 > Collecting pandas<2.2.0 (from dbt-databricks==1.7.17)
 > ```
 
@@ -211,7 +211,7 @@ Pandas 2.2.3 では Python 3.13 用の wheel が用意されているのです�
 
 しかし Pandas 2.1.4 のビルドに利用している関数が Python 3.13.0 では削除されてしまったためビルドに失敗します。
 
-> ```{.bash}
+> ```text {.bash}
 >       pandas/_libs/tslibs/base.cpython-313-darwin.so.p/pandas/_libs/tslibs/base.pyx.c:5399:70: error: too few arguments to function call, expected 6, have 5
 >        5397 |                 int ret = _PyLong_AsByteArray((PyLongObject *)v,
 >             |                           ~~~~~~~~~~~~~~~~~~~
@@ -472,13 +472,13 @@ Successfully installed Babel-2.17.0 Jinja2-3.1.6 Mako-1.3.10 MarkupSafe-3.0.2 ag
 ```
 >
 
-### 4.2. Python 3.12.10 でのインストール結果
+### 4.1. Python 3.12.10 でのインストール結果
 
 dbt-databricks==1.7.17 のインストールに成功しました。
 
 ただし以下のようにプロンプト部分の括弧が2重になってしまうのがとても気になりますね。
 
-> ```{.bash}
+> ```text {.bash}
 > $ source my-venv-3.12.10/bin/activate
 > ((my-venv-3.12.10) )
 > $ pip install dbt-databricks==1.7.17
