@@ -14,6 +14,9 @@ export const sectionText = {
   },
 };
 
+// The section name on a row of a tag page (articles and slides are listed together).
+export const rowLabel = { ja: { articles: '記事', slides: 'スライド' }, en: { articles: 'Article', slides: 'Slide' } };
+
 // The links on a language top, in order: label and path.
 export const topNav = {
   ja: [['職務経歴書', '/ja/resume/'], ['記事', '/ja/articles/'], ['スライド', '/ja/slides/']],
