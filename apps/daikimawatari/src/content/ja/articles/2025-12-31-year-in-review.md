@@ -106,7 +106,7 @@ Command Execution API に興味があるの世界で自分だけなのではと�
 2025年はDatabricks開発環境のAI-Ready化に注力しました。
 Claude CodeやCursorなどのAIコーディングアシスタントをDatabricks開発で活用するための環境整備です。
 
-[Databricks Notebook 開発環境を AI-Ready にする](https://zenn.dev/genda_jp/articles/2025-12-19-databricks-notebook-ai-ready)
+[Databricks Notebook 開発環境を AI-Ready にする](/ja/articles/2025-12-19-databricks-notebook-ai-ready/)
 
 もしくは
 
