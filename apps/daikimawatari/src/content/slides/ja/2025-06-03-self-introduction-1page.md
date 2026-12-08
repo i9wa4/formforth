@@ -55,6 +55,6 @@ Daiki Mawatari / 馬渡大樹 / uma-chan
 
 ::right::
 
-<figure style="margin:0"><img src="../assets/2025-06-03-self-introduction/icon-mawatari-2025602.png" alt="Icon Mawatari 2025602 image" style="max-height:413px;width:auto"><figcaption style="font-size:0.7em;text-align:left">Icon Mawatari 2025602 image</figcaption></figure>
+<figure style="margin:0 0 37px"><img src="../assets/2025-06-03-self-introduction/icon-mawatari-2025602.png" alt="画像" style="max-height:413px;width:auto"></figure>
 
 <figure style="margin:0"><img src="https://github.com/i9wa4.png" alt="GitHub 等で利用しているアイコン"><figcaption style="font-size:0.7em;text-align:left">GitHub 等で利用しているアイコン</figcaption></figure>
