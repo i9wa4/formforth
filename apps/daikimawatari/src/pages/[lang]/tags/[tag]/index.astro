@@ -24,7 +24,7 @@ const { items } = Astro.props;
 const feed = feedTags.includes(tag) ? { title: `Daiki Mawatari: ${tag} RSS`, href: tagFeedPath(lang, tag) } : undefined;
 ---
 
-<ContentPage title={tag} description={tagDescription(tag)} canonicalPath={tagUrl(lang, tag)} lang={lang} extraFeed={feed}>
+<ContentPage title={tag} description={tagDescription(tag)} canonicalPath={tagUrl(lang, tag)} lang={lang} ogImagePath={false} extraFeed={feed}>
   <h1>{tag}</h1>
   <p class="lead">{tagDescription(tag)}</p>
   {feed && <p class="rss"><a href={feed.href}>RSS</a></p>}

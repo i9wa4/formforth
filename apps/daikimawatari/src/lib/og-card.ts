@@ -4,7 +4,8 @@ import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { OG_COLORS } from './og-colors.mjs';
 import { assertTitleCovered, readBackgroundDataUri } from './og-guards.mjs';
-import { fitTitle } from './og-title.mjs';
+import { fitTitle, visibleText } from './og-title.mjs';
+import { site } from './site.mjs';
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
@@ -17,12 +18,24 @@ const coverage = new Set(readFileSync(join(fontDir, 'NotoSansJP-Bold-subset.char
 
 const publicDir = join(process.cwd(), 'public');
 
-export async function buildOgSvg(slug: string, title: string, imagePath?: string): Promise<string> {
+// The small description: 28 px, at most two lines (the clamp cuts by line, so a long English description can end mid-word).
+const DESCRIPTION_SIZE = 28;
+const DESCRIPTION_LINES = 2;
+
+// Markdown code marks in a front matter title or description are not shown on the card.
+const plain = (text: string) => text.replaceAll('`', '');
+
+export async function buildOgSvg(slug: string, rawTitle: string, rawDescription?: string, imagePath?: string): Promise<string> {
+  const title = plain(rawTitle);
+  const description = rawDescription ? plain(rawDescription) : undefined;
   // Fail the build rather than render a missing-glyph box for a character outside the bundled subset.
   assertTitleCovered(slug, title, coverage);
   // Long titles step down in size and, as a last resort, end in an ellipsis (see og-title.mjs); the ellipsis needs a glyph too.
   const fitted = fitTitle(title);
   if (fitted.text !== title) assertTitleCovered(slug, fitted.text, coverage);
+  // The same for the description, but only for the part the card shows.
+  const shownDescription = description ? visibleText(description.replace(/\s+/g, ' ').trim(), DESCRIPTION_SIZE, DESCRIPTION_LINES) : '';
+  if (shownDescription) assertTitleCovered(slug, shownDescription, coverage);
 
   const background = imagePath
     ? [{
@@ -63,13 +76,29 @@ export async function buildOgSvg(slug: string, title: string, imagePath?: string
               {
                 type: 'div',
                 props: {
-                  style: { display: 'flex', width: OG_WIDTH - 160, fontSize: fitted.size, lineHeight: 1.35, wordBreak: 'break-word', whiteSpace: 'pre-wrap' },
-                  children: fitted.text,
+                  style: { display: 'flex', flexDirection: 'column', width: OG_WIDTH - 160 },
+                  children: [
+                    {
+                      type: 'div',
+                      props: {
+                        style: { display: 'flex', width: OG_WIDTH - 160, fontSize: fitted.size, lineHeight: 1.35, wordBreak: 'break-word', whiteSpace: 'pre-wrap' },
+                        children: fitted.text,
+                      },
+                    },
+                    ...(shownDescription ? [{
+                      type: 'div',
+                      props: {
+                        style: { display: 'block', width: OG_WIDTH - 160, marginTop: 24, fontSize: DESCRIPTION_SIZE, lineHeight: 1.5, color: OG_COLORS.description, lineClamp: DESCRIPTION_LINES, wordBreak: 'break-word' },
+                        children: shownDescription,
+                      },
+                    }] : []),
+                  ],
                 },
               },
               {
+                // The site address, bottom-left, derived from the origin in src/site.yaml.
                 type: 'div',
-                props: { style: { display: 'flex', fontSize: 32, color: OG_COLORS.siteName }, children: 'Daiki Mawatari' },
+                props: { style: { display: 'flex', fontSize: 32, color: OG_COLORS.siteName }, children: new URL(site.origin).host },
               },
             ],
           },
@@ -85,7 +114,7 @@ export async function buildOgSvg(slug: string, title: string, imagePath?: string
   });
 }
 
-export async function renderOgCard(slug: string, title: string, imagePath?: string): Promise<Buffer> {
-  const svg = await buildOgSvg(slug, title, imagePath);
+export async function renderOgCard(slug: string, title: string, description?: string, imagePath?: string): Promise<Buffer> {
+  const svg = await buildOgSvg(slug, title, description, imagePath);
   return Buffer.from(new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } }).render().asPng());
 }
