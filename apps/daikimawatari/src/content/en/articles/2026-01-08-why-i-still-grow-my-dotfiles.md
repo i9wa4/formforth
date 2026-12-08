@@ -7,7 +7,6 @@ pair: "dotfiles-in-the-ai-agent-era"
 tags:
   - "ai"
   - "ai-generated"
-lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-01-08-why-i-still-grow-my-dotfiles.html"
 sourcePath: "en/blog/2026-01-08-why-i-still-grow-my-dotfiles.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

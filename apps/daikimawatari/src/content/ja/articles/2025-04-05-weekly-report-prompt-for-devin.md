@@ -12,7 +12,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 親記事は以下です。
 
-[Devin に週報を書いてもらった](/articles/ja/2025-04-05-weekly-report-by-devin/)
+[Devin に週報を書いてもらった](/ja/articles/2025-04-05-weekly-report-by-devin/)
 
 ## 1. 人間への補足
 

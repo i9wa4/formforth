@@ -7,7 +7,7 @@ pair: resume
 
 Databricks MVP 2026 | Data Science Team Manager | Data Engineer | MLOps Engineer
 
-[Website](/) | [LinkedIn](https://www.linkedin.com/in/daikimawatari/) | [GitHub](https://github.com/i9wa4)
+[Website](/ja/) | [LinkedIn](https://www.linkedin.com/in/daikimawatari/) | [GitHub](https://github.com/i9wa4)
 
 ## 1. 職務要約
 
@@ -109,16 +109,16 @@ GENDAでは、データマートとダッシュボード、事業システム・
 
 ### 6.1. 登壇
 
-- 2026/10/15: [AIとtmuxと私、2026年の現在地](/slides/ja/2026-10-15-terminal-night-3-tmux/)
-- 2026/09/15: [アナリストのClaude Code x Databricks活用について](/slides/ja/2026-09-15-claude-code-databricks/)
+- 2026/10/15: [AIとtmuxと私、2026年の現在地](/ja/slides/2026-10-15-terminal-night-3-tmux/)
+- 2026/09/15: [アナリストのClaude Code x Databricks活用について](/ja/slides/2026-09-15-claude-code-databricks/)
   - [【第１回登壇者】uma-chan | データ界隈 LT祭](https://ltfes.datayokocho.info/todanvol1_uma-chan/)
-- 2026/06/30: [コンテキスト設計から考えるハーネスエンジニアリング](/slides/ja/2026-06-30-context-design-harness/)
-- 2026/03/06: [Databricksで堅牢なコードを書く上での課題とその解決](/slides/ja/2026-03-06-kenro-py/)
+- 2026/06/30: [コンテキスト設計から考えるハーネスエンジニアリング](/ja/slides/2026-06-30-context-design-harness/)
+- 2026/03/06: [Databricksで堅牢なコードを書く上での課題とその解決](/ja/slides/2026-03-06-kenro-py/)
 - 2026/01/27: [Mosaic AI Gatewayでコーディングエージェントを配るための運用Tips](https://speakerdeck.com/genda/jedai-2026-meetup-ai-coding-mawatari)
 - 2025/12/22: [M&Aで拡大し続けるGENDAのデータ活用を促すためのDatabricks権限管理](https://speakerdeck.com/genda/aeon-tech-hub-22-mawatari)
 - 2025/12/12: [Databricks向けJupyter Kernelでデータサイエンティストの開発環境をAI-Readyにする](https://speakerdeck.com/genda/data-ai-world-tour-tokyo-after-party-mawatari)
-- 2025/11/07: [GENDA の機械学習環境を AWS から Databricks に移行してみた](/slides/ja/2025-11-07-tamesare-data-sapporo-uma-chan/)
-- 2025/05/22: [Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法](/slides/ja/2025-05-22-midas-cursor-tips/)
+- 2025/11/07: [GENDA の機械学習環境を AWS から Databricks に移行してみた](/ja/slides/2025-11-07-tamesare-data-sapporo-uma-chan/)
+- 2025/05/22: [Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法](/ja/slides/2025-05-22-midas-cursor-tips/)
 
 ### 6.2. 執筆
 

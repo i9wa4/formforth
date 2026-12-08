@@ -94,7 +94,8 @@ for (const name of decks) {
 	const theme = metadata.htmlAttrs?.['data-link-theme'];
 	assert.ok(theme, `${name}: htmlAttrs needs data-link-theme`);
 	picked[slug] = theme;
-	const assets = join('dist', 'slides', slug, 'assets');
+	const [deckLang, ...deckName] = slug.split('/');
+	const assets = join('dist', deckLang, 'slides', ...deckName, 'assets');
 	const css = readdirSync(assets).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(assets, f), 'utf8')).join('\n');
 	const found = problems(css, theme);
 	assert.deepEqual(found, [], `${name}: built CSS lacks the deck style (${found.join('; ')})`);

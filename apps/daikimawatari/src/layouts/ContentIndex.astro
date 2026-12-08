@@ -3,11 +3,11 @@ import ContentPage from './ContentPage.astro';
 import { getPages } from '../lib/get-pages';
 import { parseId, urlOf } from '../lib/pages.mjs';
 
-// A list of published articles or slides. `only` keeps one language folder (ja or en); without it the list
-// shows both. The folder is the language, so the filter is the language of the entry id.
+// A list of the published articles or slides of one language folder (ja or en). The folder is the language, so the
+// filter is the language of the entry id.
 interface Props {
   section: 'articles' | 'slides';
-  only?: 'ja' | 'en';
+  only: 'ja' | 'en';
   title: string;
   description: string;
   canonicalPath: string;
@@ -17,14 +17,14 @@ interface Props {
 
 const { section, only, title, description, canonicalPath, lang, empty } = Astro.props;
 const entries = (await getPages(section))
-  .filter((entry) => only === undefined || parseId(entry.id).lang === only)
+  .filter((entry) => parseId(entry.id).lang === only)
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 ---
 
 <ContentPage title={title} description={description} canonicalPath={canonicalPath} lang={lang}>
   <h1>{title}</h1>
   {entries.length === 0 ? <p>{empty}</p> : <ul>
-    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={urlOf(entry.id)} lang={entry.data.lang}>{entry.data.title}</a><span class="desc" lang={entry.data.lang}>{entry.data.description}</span></li>)}
+    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={urlOf(entry.id)} lang={only}>{entry.data.title}</a><span class="desc" lang={only}>{entry.data.description}</span></li>)}
   </ul>}
 </ContentPage>
 

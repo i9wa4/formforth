@@ -4,7 +4,7 @@
 interface Props {
   sw: {
     current: 'ja' | 'en';
-    other: { lang: 'ja' | 'en'; href: string; label: string; kind: 'twin' | 'list' | 'neutral' };
+    other: { lang: 'ja' | 'en'; href: string; label: string; kind: 'twin' | 'list' };
   };
   home?: boolean;
   wide?: boolean;
@@ -18,7 +18,7 @@ const otherLang = other.kind === 'list' ? 'ja' : other.lang;
 
 <div class:list={['bar', { wide }]}>
   <nav class="langbar" aria-label="Home and language">
-    {home ? <span class="home" aria-current="page">Daiki Mawatari</span> : <a class="home" href="/">Daiki Mawatari</a>}
+    {home ? <span class="home" aria-current="page">Daiki Mawatari</span> : <a class="home" href={`/${current}/`}>Daiki Mawatari</a>}
     <span class="langs">
       {current === 'ja' ? <b lang="ja" aria-current="true">日本語</b> : <a href={other.href} lang={otherLang} hreflang={other.kind === 'twin' ? 'ja' : undefined}>{other.label}</a>}
       <span class="sep" aria-hidden="true">/</span>

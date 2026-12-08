@@ -6,7 +6,6 @@ draft: false
 tags:
   - "ai"
   - "ai-generated"
-lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-05-15-lazygit-commit-messages-with-codex-exec.html"
 sourcePath: "en/blog/2026-05-15-lazygit-commit-messages-with-codex-exec.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
@@ -16,7 +15,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 I previously wrote about calling Claude Code from a lazygit custom command with `claude -p` to generate a commit message from the staged diff.
 
-[Previous article](https://daikimawatari.formforth.com/articles/ja/2026-03-14-lazygit-commit-message/)
+[Previous article](https://daikimawatari.formforth.com/ja/articles/2026-03-14-lazygit-commit-message/)
 
 This version replaces that helper with Codex CLI's `codex exec` and changes the surrounding flow so commit-message generation runs alongside pre-commit hooks.
 

@@ -3,7 +3,8 @@ import { glob } from 'astro/loaders';
 
 const schema = z.object({
   title: z.string(),
-  lang: z.enum(['ja', 'en']).default('ja'),
+  // The language is the first folder (src/content/<lang>/...), never a field: a leftover `lang` fails the build.
+  lang: z.never({ message: 'lang is not a field; the first folder of the file is its language' }).optional(),
   description: z.string(),
   publishedAt: z.coerce.date(),
   tags: z.array(z.string()).default([]),

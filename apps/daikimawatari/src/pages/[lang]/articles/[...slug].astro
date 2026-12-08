@@ -1,20 +1,20 @@
 ---
 import { render } from 'astro:content';
-import ContentPage from '../../layouts/ContentPage.astro';
-import { ogPngPath } from '../../lib/og-paths.mjs';
-import { getPages } from '../../lib/get-pages';
-import { routeId, urlOf } from '../../lib/pages.mjs';
+import ContentPage from '../../../layouts/ContentPage.astro';
+import { ogPngPath } from '../../../lib/og-paths.mjs';
+import { getPages } from '../../../lib/get-pages';
+import { parseId, routeId, urlOf } from '../../../lib/pages.mjs';
 
 export async function getStaticPaths() {
   const entries = await getPages('articles');
-  return entries.map((entry) => ({ params: { slug: routeId(entry.id) }, props: { entry } }));
+  return entries.map((entry) => ({ params: { lang: parseId(entry.id).lang, slug: parseId(entry.id).name }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<ContentPage title={entry.data.title} description={entry.data.description} lang={entry.data.lang} canonicalPath={urlOf(entry.id)} ogType="article" ogImagePath={ogPngPath('articles', routeId(entry.id))}>
+<ContentPage title={entry.data.title} description={entry.data.description} lang={parseId(entry.id).lang} canonicalPath={urlOf(entry.id)} ogType="article" ogImagePath={ogPngPath('articles', routeId(entry.id))}>
   <article>
     <h1>{entry.data.title}</h1>
     <p class="lead">{entry.data.description}</p>

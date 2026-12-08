@@ -9,14 +9,14 @@ const app = resolve(import.meta.dirname, '..');
 const guard = join(app, 'scripts', 'check-page-contract.mjs');
 const fixture = mkdtempSync(join(tmpdir(), 'daiki-draft-guard-'));
 const article = join(fixture, 'src', 'content', 'ja', 'articles', 'My-Draft.md');
-const detail = join(fixture, 'dist', 'articles', 'ja', 'my-draft', 'index.html');
-const index = join(fixture, 'dist', 'articles', 'index.html');
-const rss = join(fixture, 'dist', 'rss.xml');
+const detail = join(fixture, 'dist', 'ja', 'articles', 'my-draft', 'index.html');
+const index = join(fixture, 'dist', 'ja', 'articles', 'index.html');
+const rss = join(fixture, 'dist', 'ja', 'rss.xml');
 let originalIndex;
 let originalRss;
 
 before(() => {
-  for (const relative of ['dist/index.html', 'dist/articles/index.html', 'dist/rss.xml']) {
+  for (const relative of ['dist/index.html', 'dist/ja/index.html', 'dist/en/index.html', 'dist/ja/articles/index.html', 'dist/ja/rss.xml', 'dist/en/rss.xml']) {
     const target = join(fixture, relative);
     mkdirSync(dirname(target), { recursive: true });
     copyFileSync(join(app, relative), target);
@@ -33,8 +33,8 @@ const runGuard = () => spawnSync(process.execPath, [guard], { cwd: fixture, enco
 
 for (const [surface, inject, expected] of [
   ['detail', () => { mkdirSync(dirname(detail), { recursive: true }); writeFileSync(detail, 'leaked'); }, 'Draft article has a detail page'],
-  ['index', () => writeFileSync(index, `${originalIndex}<a href="/articles/ja/my-draft/">Leaked</a>`), 'Draft article is linked from the index'],
-  ['RSS', () => writeFileSync(rss, `${originalRss}<link>https://daikimawatari.formforth.com/articles/ja/my-draft/</link>`), 'Draft article appears in RSS'],
+  ['index', () => writeFileSync(index, `${originalIndex}<a href="/ja/articles/my-draft/">Leaked</a>`), 'Draft article is linked from the index'],
+  ['RSS', () => writeFileSync(rss, `${originalRss}<link>https://daikimawatari.formforth.com/ja/articles/my-draft/</link>`), 'Draft article appears in RSS'],
 ]) {
   test(`mixed-case draft filename: ${surface} leak fails`, () => {
     rmSync(detail, { force: true });
