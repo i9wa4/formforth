@@ -3,10 +3,10 @@ title: "Databricks MCP Server を Service Principal 認証対応させた"
 description: "Databricks MCP Server を Service Principal 認証対応させたものを公開しました"
 publishedAt: "2025-04-29T12:00:00+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-ai"
-  - "tech-data"
+tags:
+  - "ai"
+  - "data"
+  - "databricks"
 sourceUrl: "https://i9wa4.github.io/blog/2025-04-29-mcp-databricks-server-service-principal.html"
 sourcePath: "blog/2025-04-29-mcp-databricks-server-service-principal.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

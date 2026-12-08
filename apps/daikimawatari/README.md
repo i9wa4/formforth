@@ -13,7 +13,7 @@ pnpm --dir apps/daikimawatari exec astro preview --host 127.0.0.1 --port 4323
 ```
 
 The homepage is `http://127.0.0.1:4323/`. It links to `/articles/`, where
-the article list shows publication dates. Each migrated article retains its source categories as tags.
+the article list shows publication dates. Each migrated article retains its source categories as tags, except `blog` and `slides`, which only repeated the section.
 Follow the Slides link to the slides index, then open the
 Sapporo.vim deck. The Articles link opens the full article index. For Astro-only edits, `pnpm --dir apps/daikimawatari exec astro dev --host
 127.0.0.1 --port 4323` still serves the homepage and content indexes. Published slide Markdown (draft: false) automatically appears in the generated

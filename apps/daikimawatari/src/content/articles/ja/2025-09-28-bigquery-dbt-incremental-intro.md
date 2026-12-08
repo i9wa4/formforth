@@ -3,9 +3,8 @@ title: "BigQuery で dbt incremental モデルのパフォーマンス改善を�
 description: "BigQuery 上で dbt incremental モデルの dbt run 実行時間を40分短縮した手順を共有する"
 publishedAt: "2025-09-28T21:38:33+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-data"
+tags:
+  - "data"
 sourceUrl: "https://i9wa4.github.io/blog/2025-09-28-bigquery-dbt-incremental-intro.html"
 sourcePath: "blog/2025-09-28-bigquery-dbt-incremental-intro.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

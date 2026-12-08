@@ -3,7 +3,7 @@ title: "自己紹介"
 description: "2025-06-03 自己紹介 @PIVOT"
 publishedAt: "2025-06-03"
 draft: false
-categories: ["slides", "pivot"]
+tags: ["pivot"]
 author: "馬渡 大樹"
 sourceUrl: "https://i9wa4.github.io/slides/2025-06-03-self-introduction-1page.html"
 sourcePath: "slides/2025-06-03-self-introduction-1page.qmd"

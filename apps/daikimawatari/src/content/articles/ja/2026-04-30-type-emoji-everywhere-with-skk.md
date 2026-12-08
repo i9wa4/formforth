@@ -3,9 +3,8 @@ title: "SKK + 絵文字辞書でどこからでも絵文字を打つ"
 description: "SKK の abbrev モードで絵文字の英語名を打つと変換できる。skk-emoji-jisyo を辞書に追加しておけば macSKK でも skkeleton でも同じ操作でどこからでも絵文字が打てる。"
 publishedAt: "2026-04-30T13:49:52+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech"
+tags:
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2026-04-30-type-emoji-everywhere-with-skk.html"
 sourcePath: "blog/2026-04-30-type-emoji-everywhere-with-skk.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

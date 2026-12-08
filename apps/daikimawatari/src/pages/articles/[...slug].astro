@@ -17,7 +17,7 @@ const { Content } = await render(entry);
     <h1>{entry.data.title}</h1>
     <p class="lead">{entry.data.description}</p>
     <time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time>
-    {entry.data.categories.length > 0 && <p>Tags: {entry.data.categories.join(', ')}</p>}
+    {entry.data.tags.length > 0 && <p>Tags: {entry.data.tags.join(', ')}</p>}
     <Content />
   </article>
 </ContentPage>

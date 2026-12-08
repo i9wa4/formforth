@@ -3,9 +3,9 @@ title: "Databricks Connect 実践編 ― ローカルから Databricks コンピ
 description: "Databricks Connect でローカル開発環境から Databricks の Spark セッションを制御します"
 publishedAt: "2025-07-28T01:54:03+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-data"
+tags:
+  - "data"
+  - "databricks"
 sourceUrl: "https://i9wa4.github.io/blog/2025-07-28-article3-databricks-connect.html"
 sourcePath: "blog/2025-07-28-article3-databricks-connect.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

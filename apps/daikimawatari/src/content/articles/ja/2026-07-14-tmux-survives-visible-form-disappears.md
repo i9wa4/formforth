@@ -3,9 +3,8 @@ title: "tmux は生き残るが、見える形は消える"
 description: "tmux は消えない。ただし、人間がペインを直接見て操作する形は後景に退く。Claude Code と Codex が、共通の tmux や herdr 基盤上で差し替え可能な実行エンジンになる未来を考える。"
 publishedAt: "2026-07-14T19:45:00+09:00"
 draft: true
-categories:
-  - "blog"
-  - "tech-ai"
+tags:
+  - "ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-14-tmux-survives-visible-form-disappears.html"
 sourcePath: "blog/2026-07-14-tmux-survives-visible-form-disappears.qmd"

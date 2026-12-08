@@ -3,9 +3,8 @@ title: "Claude Code と Codex CLI の設定を Nix で SSOT 化する"
 description: "拒否コマンドリスト・MCPサーバー・Agent Skills・サブエージェント の4つを Nix home-manager で一元管理する方法。"
 publishedAt: "2026-03-15T16:21:50+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-ai"
+tags:
+  - "ai"
 sourceUrl: "https://i9wa4.github.io/blog/2026-03-15-agent-config-ssot-nix.html"
 sourcePath: "blog/2026-03-15-agent-config-ssot-nix.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

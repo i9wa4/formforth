@@ -3,8 +3,7 @@ title: "2024年度を振り返る"
 description: "2024年度に初めて経験したことを振り返ってみます"
 publishedAt: "2025-04-02T01:02:31+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "diary"
 sourceUrl: "https://i9wa4.github.io/blog/2025-04-02-looking-back-on-2024.html"
 sourcePath: "blog/2025-04-02-looking-back-on-2024.qmd"

@@ -3,9 +3,8 @@ title: "Vim の window resize を連打しやすくする"
 description: "Vim の標準キーバインドを崩さずに <C-w>---- のような連打で window resize できる mapping のメモです"
 publishedAt: "2026-05-10T19:00:00+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-vim"
+tags:
+  - "vim"
 sourceUrl: "https://i9wa4.github.io/blog/2026-05-10-vim-window-resize-repeat.html"
 sourcePath: "blog/2026-05-10-vim-window-resize-repeat.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

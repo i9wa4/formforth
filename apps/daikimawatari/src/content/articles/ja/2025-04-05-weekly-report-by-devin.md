@@ -3,9 +3,8 @@ title: "Devin に週報を書いてもらった"
 description: "Devin に週報を書いてもらうためのプロンプトを用意して実際に週報を書いてもらったのでその内容を共有します"
 publishedAt: "2025-04-05T12:00:00+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-ai"
+tags:
+  - "ai"
 sourceUrl: "https://i9wa4.github.io/blog/2025-04-05-weekly-report-by-devin.html"
 sourcePath: "blog/2025-04-05-weekly-report-by-devin.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

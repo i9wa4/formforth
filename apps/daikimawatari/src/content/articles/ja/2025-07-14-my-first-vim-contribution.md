@@ -3,9 +3,8 @@ title: "Vimへの初コントリビューションの経緯と学び"
 description: "Vim 本体への初コントリビューションの経緯と学びを共有します"
 publishedAt: "2025-07-14T00:06:04+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-vim"
+tags:
+  - "vim"
   - "vim-jp"
 sourceUrl: "https://i9wa4.github.io/blog/2025-07-14-my-first-vim-contribution.html"
 sourcePath: "blog/2025-07-14-my-first-vim-contribution.qmd"

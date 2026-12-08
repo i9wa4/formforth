@@ -3,8 +3,7 @@ title: "2025年の総括：AI駆動人生"
 description: "AIなしには語れない2025年を振り返ります"
 publishedAt: "2025-12-31T23:20:09+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "diary"
 sourceUrl: "https://i9wa4.github.io/blog/2025-12-31-year-in-review.html"
 sourcePath: "blog/2025-12-31-year-in-review.qmd"

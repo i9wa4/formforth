@@ -3,9 +3,8 @@ title: "SnowSQL セットアップ (Mac)"
 description: "Mac で SnowSQL をセットアップする手順をまとめました"
 publishedAt: "2024-12-05T09:48:09+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-data"
+tags:
+  - "data"
 sourceUrl: "https://i9wa4.github.io/blog/2024-12-05-setup-snowsql-mac.html"
 sourcePath: "blog/2024-12-05-setup-snowsql-mac.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

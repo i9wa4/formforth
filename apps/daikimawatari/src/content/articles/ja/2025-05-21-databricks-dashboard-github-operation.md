@@ -3,9 +3,9 @@ title: "Databricks AI/BI ダッシュボードの Git 連携の運用方法"
 description: "Databricks AI/BI ダッシュボードを Git flow で運用することにした経緯と実際の運用について"
 publishedAt: "2025-05-21T21:45:51+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-data"
+tags:
+  - "data"
+  - "databricks"
 sourceUrl: "https://i9wa4.github.io/blog/2025-05-21-databricks-dashboard-github-operation.html"
 sourcePath: "blog/2025-05-21-databricks-dashboard-github-operation.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

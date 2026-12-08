@@ -3,9 +3,8 @@ title: "Bash/Zsh でコマンドをエディタで編集する"
 description: "Bash/Zsh で入力中のコマンドをエディタで編集して実行する方法について書いています"
 publishedAt: "2025-05-10T14:51:17+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-others"
+tags:
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-05-10-bash-zsh-edit-and-execute-command.html"
 sourcePath: "blog/2025-05-10-bash-zsh-edit-and-execute-command.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

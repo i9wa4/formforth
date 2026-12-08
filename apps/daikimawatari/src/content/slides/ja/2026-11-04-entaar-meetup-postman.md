@@ -3,7 +3,6 @@ title: "AIと働く環境を育て続ける"
 description: "[登壇資料] EntaarエンジニアMeetup"
 publishedAt: "2026-11-04"
 draft: false
-categories: ["slides"]
 author: "Mawatari Daiki"
 sourceUrl: "https://i9wa4.github.io/slides/2026-11-04-entaar-meetup-postman.html"
 sourcePath: "slides/2026-11-04-entaar-meetup-postman.qmd"

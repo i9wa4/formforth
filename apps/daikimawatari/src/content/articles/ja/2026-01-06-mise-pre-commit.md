@@ -3,9 +3,8 @@ title: "mise + pre-commit 設定の供養"
 description: "dotfiles リポジトリで mise と pre-commit を活用していましたが、Nix 移行完了に伴い削除するのでここに知見を残します"
 publishedAt: "2026-01-06T04:36:32+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-others"
+tags:
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2026-01-06-mise-pre-commit.html"
 sourcePath: "blog/2026-01-06-mise-pre-commit.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

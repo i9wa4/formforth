@@ -3,9 +3,8 @@ title: "事故らない OneDrive 設定変更手順"
 description: "OneDrive の設定変更手順をまとめました。デスクトップやドキュメントの同期を避けたい場合に役立つ内容です。"
 publishedAt: "2024-12-07T15:30:24+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-others"
+tags:
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-12-07-configure-onedrive.html"
 sourcePath: "blog/2024-12-07-configure-onedrive.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

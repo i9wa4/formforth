@@ -3,7 +3,6 @@ title: "コンテキスト設計から考えるハーネスエンジニアリン
 description: "[登壇資料] コーディングエージェント ハーネスエンジニアリング LT大会！！ (MLOps/LLMOps/AgentOps 勉強会)"
 publishedAt: "2026-06-30"
 draft: false
-categories: ["slides"]
 author: "uma-chan"
 sourceUrl: "https://i9wa4.github.io/slides/2026-06-30-context-design-harness.html"
 sourcePath: "slides/2026-06-30-context-design-harness.qmd"

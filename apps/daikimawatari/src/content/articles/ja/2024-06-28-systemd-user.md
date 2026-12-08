@@ -3,9 +3,8 @@ title: "systemd がユーザー権限でも使える"
 description: "systemd がユーザー権限でも設定できる"
 publishedAt: "2024-06-28T01:56:32+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-others"
+tags:
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-06-28-systemd-user.html"
 sourcePath: "blog/2024-06-28-systemd-user.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

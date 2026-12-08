@@ -4,9 +4,8 @@ description: "I've switched terminal emulators 3 times this year. My dev experie
 publishedAt: "2026-01-08T01:24:41+09:00"
 draft: false
 pair: "dotfiles-in-the-ai-agent-era"
-categories:
-  - "blog"
-  - "tech-ai"
+tags:
+  - "ai"
   - "ai-generated"
 lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-01-08-why-i-still-grow-my-dotfiles.html"

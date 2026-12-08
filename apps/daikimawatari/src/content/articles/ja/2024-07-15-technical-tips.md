@@ -3,9 +3,8 @@ title: "技術系 Tips まとめ"
 description: "たまに使うけど忘れてしまうような技術系の小ネタ (コマンド・設定) まとめ記事です"
 publishedAt: "2024-07-15T16:15:11+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-others"
+tags:
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-07-15-technical-tips.html"
 sourcePath: "blog/2024-07-15-technical-tips.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

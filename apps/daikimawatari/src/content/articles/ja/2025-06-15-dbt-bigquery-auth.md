@@ -3,9 +3,8 @@ title: "ローカル dbt で BigQuery への認証を行う"
 description: "ローカル dbt で BigQuery への認証を行う"
 publishedAt: "2025-06-15T22:35:51+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-data"
+tags:
+  - "data"
 sourceUrl: "https://i9wa4.github.io/blog/2025-06-15-dbt-bigquery-auth.html"
 sourcePath: "blog/2025-06-15-dbt-bigquery-auth.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

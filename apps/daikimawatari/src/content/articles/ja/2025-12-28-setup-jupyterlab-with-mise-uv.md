@@ -3,9 +3,8 @@ title: "mise + uv で JupyterLab 環境をセットアップする"
 description: "mise + uv で JupyterLab 環境をセットアップする手順を解説します。"
 publishedAt: "2025-12-28T12:51:20+09:00"
 draft: false
-categories:
-  - "blog"
-  - "tech-others"
+tags:
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-12-28-setup-jupyterlab-with-mise-uv.html"
 sourcePath: "blog/2025-12-28-setup-jupyterlab-with-mise-uv.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

@@ -3,7 +3,6 @@ title: "AIとtmuxと私、2026年の現在地"
 description: "[登壇資料] Terminal Night 3"
 publishedAt: "2026-10-15"
 draft: false
-categories: ["slides"]
 author: "uma-chan"
 sourceUrl: "https://i9wa4.github.io/slides/2026-10-15-terminal-night-3-tmux.html"
 sourcePath: "slides/2026-10-15-terminal-night-3-tmux.qmd"
