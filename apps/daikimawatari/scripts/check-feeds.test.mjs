@@ -48,6 +48,7 @@ test('a listed tag gets a feed in each language where it has items', () => {
 
 test('the guard fails when a listed tag has no items in either language, and passes when one language has it', () => {
   assert.match(feedTagProblems(['gone'], groups).join('\n'), /feed tag "gone" has no published item in any language/);
+  assert.match(feedTagProblems(['gone'], groups).join('\n'), /feeds\.feedTags in src\/site\.yaml/, 'the message names the one place the list lives');
   assert.deepEqual(feedTagProblems(['genda', 'ai'], groups), []);
 });
 

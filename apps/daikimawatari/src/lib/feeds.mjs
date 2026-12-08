@@ -33,4 +33,4 @@ export const tagFeeds = (feedTags, groups) => [...groups].flatMap(([lang, tags])
 // A tag empty in one language only just has no feed there.
 export const feedTagProblems = (feedTags, groups) => feedTags
   .filter((tag) => ![...groups.values()].some((tags) => tags.has(tag)))
-  .map((tag) => `The feed tag "${tag}" has no published item in any language: rename or remove it in the feed tag list (src/lib/feed-tags.mjs), or restore the tag`);
+  .map((tag) => `The feed tag "${tag}" has no published item in any language: rename or remove it in the feed tag list (feeds.feedTags in src/site.yaml), or restore the tag`);
