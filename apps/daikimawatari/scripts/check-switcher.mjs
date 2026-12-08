@@ -25,14 +25,15 @@ for (const file of pages) {
   assert.ok(lang === 'ja' || lang === 'en', `${path}: unexpected html lang ${lang}`);
   stats.pages += 1;
 
-  // The bar: exactly one, before <main>: the name (home), the three profile links, and the language group.
+  // The bar: exactly one, before <main>: the name (home), Articles, Slides and Resume, and the language group.
   const bars = [...html.matchAll(/<nav class="langbar[^"]*"[^>]*>([\s\S]*?)<\/nav>/g)];
   assert.equal(bars.length, 1, `${path}: expected exactly one bar`);
   assert.ok(html.indexOf('class="langbar') < html.indexOf('<main'), `${path}: the bar must come before <main>`);
   const bar = bars[0][1];
   assert.ok(new RegExp(`<a class="home"[^>]*href="/${lang}/"[^>]*>Daiki Mawatari</a>|<span class="home"[^>]*aria-current="page"[^>]*>Daiki Mawatari</span>`).test(bar), `${path}: home link goes to /${lang}/`);
-  const sns = [...bar.matchAll(/<li[^>]*><a href="([^"]+)" rel="me"[^>]*>([^<]*)<\/a><\/li>/g)].map((m) => `${m[2]} ${m[1]}`);
-  assert.deepEqual(sns, ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_'], `${path}: profile links, in the order GitHub, LinkedIn, X`);
+  // English labels on both languages, each link to the current language's page.
+  const sections = [...bar.matchAll(/<li[^>]*><a href="([^"]+)" lang="en"[^>]*>([^<]*)<\/a><\/li>/g)].map((m) => `${m[2]} ${m[1]}`);
+  assert.deepEqual(sections, [`Articles /${lang}/articles/`, `Slides /${lang}/slides/`, `Resume /${lang}/resume/`], `${path}: section links, in the order Articles, Slides, Resume`);
 
   // The language group: visible "ja / en", the current language bold with aria-current, the hidden text carries the name.
   const start = bar.indexOf('<span class="nb-lang" role="group" aria-label="Language"');

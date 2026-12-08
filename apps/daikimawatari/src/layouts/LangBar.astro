@@ -1,7 +1,9 @@
 ---
 import { site } from '../lib/site.mjs';
-// The one bar at the very top of every page except the slide decks: the name (home) on the left, the profile links,
-// and the language switch on the right. No menu. One line from 360 px up, two rows below (name and language, then the links).
+import { topNav } from '../lib/site-text.mjs';
+// The one bar at the very top of every page except the slide decks: the name (home) on the left, then Articles, Slides and Resume
+// (English labels on both languages, each link to the current language's page), and the language switch on the right. No menu.
+// One line from 480 px up, two rows below (name and language, then the links). The profile links are on the tops.
 interface Props {
   sw: {
     current: 'ja' | 'en';
@@ -19,13 +21,16 @@ const language = site.language;
 const otherHidden = other.kind === 'list' ? other.label : language[other.lang].name;
 const otherHiddenLang = other.kind === 'list' ? 'ja' : other.lang;
 const order = ['ja', 'en'] as const;
+const path = Astro.url.pathname;
+// The page's own section is marked: the section list or anything under it.
+const here = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
 
 <div class:list={['bar', { wide }]}>
   <nav class="langbar" aria-label="Site">
     {home ? <span class="home" aria-current="page">{site.name}</span> : <a class="home" href={`/${current}/`}>{site.name}</a>}
-    <ul class="sns">
-      {site.links.map((link) => <li><a href={link.url} rel="me">{link.label}</a></li>)}
+    <ul class="sections">
+      {topNav[current].map(([label, href]) => <li><a href={href} lang="en" aria-current={here(href)}>{label}</a></li>)}
     </ul>
     <span class="nb-lang" role="group" aria-label="Language">
       {order.map((code, index) => (
@@ -43,25 +48,25 @@ const order = ['ja', 'en'] as const;
 <style>
   .bar { width: min(100% - 2rem, 44rem); margin: 0 auto; }
   .bar.wide { width: min(100% - 2rem, 52rem); }
-  .langbar { display: flex; align-items: center; gap: 0; min-height: 44px; font-size: .75rem; line-height: 1.2; border-bottom: 1px solid var(--rule); }
+  .langbar { display: flex; align-items: center; gap: 0; min-height: 44px; font-size: 1rem; line-height: 1.2; border-bottom: 1px solid var(--rule); }
   .langbar a, .langbar .home { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; color: inherit; text-underline-offset: .2em; white-space: nowrap; }
   .langbar .home { justify-content: flex-start; padding-right: .5rem; }
-  /* A gap between the profile links: GitHub and LinkedIn are as wide as their 44 px targets, so without it they read as one word. */
-  .sns a { padding-inline: .3rem; }
-  .sns { display: flex; margin: 0 0 0 .25rem; padding: 0; list-style: none; }
+  /* A gap between the section links, so Articles, Slides and Resume do not read as one word. */
+  .sections a { padding-inline: .5rem; }
+  .sections { display: flex; margin: 0 0 0 .25rem; padding: 0; list-style: none; }
   .nb-lang { display: inline-flex; align-items: center; gap: .1rem; margin-left: auto; }
   .nb-lang b { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-weight: 700; }
   .sep { color: var(--muted); }
   .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  /* The measured margin at 360 px is thin: the bar gets its page margin down to 1.5 rem from 380 px, and wraps below 360 px. */
+  /* At body size the bar needs about 440 px in one row, so it takes two rows below 480 px; the page margin goes down to 1.5 rem from 380 px. */
   @media (max-width: 23.75rem) {
     .bar, .bar.wide { width: min(100% - 1.5rem, 44rem); }
   }
-  @media (max-width: 359px) {
+  @media (max-width: 479px) {
     .langbar { flex-wrap: wrap; }
     .home { order: 1; }
     .nb-lang { order: 2; }
-    .sns { order: 3; flex-basis: 100%; margin-left: 0; }
+    .sections { order: 3; flex-basis: 100%; margin-left: 0; }
   }
   .langbar a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 </style>

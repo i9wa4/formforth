@@ -30,13 +30,13 @@ ui:
       articles: { title: 記事一覧 }
       slides: { title: スライド一覧 }
     empty: 準備中です。
-    nav: [{ label: 職務経歴書, path: /ja/resume/ }, { label: 記事, path: /ja/articles/ }, { label: スライド, path: /ja/slides/ }]
+    nav: [{ label: Articles, path: /ja/articles/ }, { label: Slides, path: /ja/slides/ }, { label: Resume, path: /ja/resume/ }]
   en:
     sections:
       articles: { title: Articles }
       slides: { title: Slides }
     empty: Coming soon.
-    nav: [{ label: Resume, path: /en/resume/ }, { label: Articles, path: /en/articles/ }, { label: Slides, path: /en/slides/ }]
+    nav: [{ label: Articles, path: /en/articles/ }, { label: Slides, path: /en/slides/ }, { label: Resume, path: /en/resume/ }]
 
 # Tags that get a feed (PR 7 reads this; today nothing does).
 feeds:
