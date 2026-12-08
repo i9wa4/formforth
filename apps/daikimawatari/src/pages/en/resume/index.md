@@ -1,6 +1,6 @@
 ---
 layout: ../../../layouts/ResumePage.astro
-title: "Resume - Daiki Mawatari"
+title: "Resume"
 description: "Resume of Daiki Mawatari."
 lang: en
 pair: resume

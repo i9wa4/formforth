@@ -137,12 +137,15 @@ assert.equal(entry.includes('rel="alternate"'), false, 'The entry page has no fe
 
 // Draft article entries must not create public routes, links, or feed items.
 const articleIndexHtml = readFileSync(join('dist', 'ja', 'articles', 'index.html'), 'utf8');
-assert.match(articleIndexHtml, />2024-06-28<\/time>\s*<a href="\/ja\/articles\/2024-06-28-systemd-user\/"/);
-assert.match(articleIndexHtml, />2024-01-01<\/time>\s*<a href="\/ja\/articles\/2024-01-01-init\/"/);
+// A list row: the title link, then a muted line with the date (and the tags, each a link to its tag page).
+const rowOf = (path, date) => new RegExp(`<a\\b[^>]*href="${path.replaceAll('/', '\\/')}"[^>]*>[^<]*<\\/a>\\s*<p class="meta"[^>]*>\\s*<time[^>]*>${date}<\\/time>`);
+assert.match(articleIndexHtml, rowOf('/ja/articles/2024-06-28-systemd-user/', '2024-06-28'));
+assert.match(articleIndexHtml, rowOf('/ja/articles/2024-01-01-init/', '2024-01-01'));
+assert.match(articleIndexHtml, /Tags: <a\b[^>]*href="\/ja\/tags\/diary\/"[^>]*>diary<\/a>/, 'the list shows the tags of a row as links');
 const slideIndexPath = join('dist', 'ja', 'slides', 'index.html');
 // Draft-exclusion fixtures omit the unrelated slide index.
 if (existsSync(slideIndexPath)) {
-	assert.match(readFileSync(slideIndexPath, 'utf8'), />2023-12-16<\/time>\s*<a href="\/ja\/slides\/2023-12-16-sapporo-vim\/"/);
+	assert.match(readFileSync(slideIndexPath, 'utf8'), rowOf('/ja/slides/2023-12-16-sapporo-vim/', '2023-12-16'));
 }
 const initialPostPath = join('dist', 'ja', 'articles', '2024-01-01-init', 'index.html');
 // Draft-exclusion fixtures omit unrelated published detail pages.

@@ -2,9 +2,11 @@
 import ContentPage from './ContentPage.astro';
 import { getPages } from '../lib/get-pages';
 import { parseId, urlOf } from '../lib/pages.mjs';
+import { tagUrl } from '../lib/tags.mjs';
 
-// A list of the published articles or slides of one language folder (ja or en). The folder is the language, so the
-// filter is the language of the entry id.
+// A list of the published articles or slides of one language folder (ja or en), like an ordinary blog index: the title as the
+// link, a muted line with the date and the tags (each a link to its tag page), the page's own description if it has one. The folder is
+// the language, so the filter is the language of the entry id.
 interface Props {
   section: 'articles' | 'slides';
   only: 'ja' | 'en';
@@ -19,15 +21,43 @@ const { section, only, title, description, canonicalPath, lang, empty } = Astro.
 const entries = (await getPages(section))
   .filter((entry) => parseId(entry.id).lang === only)
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+const dateOf = (entry: (typeof entries)[number]) => entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+// Optional: rows grouped under a year heading, newest year first. Set to false for one plain list.
+const GROUP_BY_YEAR = true;
+const groups = GROUP_BY_YEAR
+  ? [...Map.groupBy(entries, (entry) => dateOf(entry).slice(0, 4))].map(([year, items]) => ({ year, items }))
+  : [{ year: '', items: entries }];
 ---
 
 <ContentPage title={title} description={description} canonicalPath={canonicalPath} lang={lang}>
   <h1>{title}</h1>
-  {entries.length === 0 ? <p>{empty}</p> : <ul>
-    {entries.map((entry) => <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <a href={urlOf(entry.id)} lang={only}>{entry.data.title}</a><span class="desc" lang={only}>{entry.data.description}</span></li>)}
-  </ul>}
+  {entries.length === 0 ? <p>{empty}</p> : groups.map(({ year, items }) => (
+    <section class="group">
+      {year && <h2>{year}</h2>}
+      <ul>
+        {items.map((entry) => (
+          <li>
+            <a class="title" href={urlOf(entry.id)} lang={only}>{entry.data.title}</a>
+            <p class="meta">
+              <time datetime={entry.data.publishedAt.toISOString()}>{dateOf(entry)}</time>
+              {entry.data.tags.length > 0 && <span class="tags">Tags: {entry.data.tags.map((tag, i) => <>{i > 0 && ', '}<a href={tagUrl(only, tag)}>{tag}</a></>)}</span>}
+            </p>
+            {entry.data.description && <span class="desc" lang={only}>{entry.data.description}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </ContentPage>
 
 <style>
-  .desc { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .group h2 { margin: 2rem 0 0.25rem; font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+  .group:first-of-type li:first-child { border-top: 0; }
+  .title { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+  .meta { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+  .meta .tags::before { content: '\00b7'; margin: 0 0.5em; }
+  .meta a { color: inherit; }
+  .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
 </style>
