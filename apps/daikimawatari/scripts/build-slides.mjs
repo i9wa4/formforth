@@ -1,21 +1,21 @@
 import { execFileSync } from 'node:child_process';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import yaml from 'js-yaml';
 import { ogPngPath } from '../src/lib/og-paths.mjs';
 import { ogCardVersion } from '../src/lib/og-version.mjs';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 const origin = 'https://daikimawatari.formforth.com';
 
-const folder = 'src/content/slides';
 const escapeAttribute = (value) => value
   .replaceAll('&', '&amp;')
   .replaceAll('"', '&quot;')
   .replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;');
 
-for (const name of (await readdir(folder, { recursive: true })).filter((x) => x.endsWith('.md')).sort()) {
-  const file = join(folder, name);
+for (const name of contentNames('slides').sort()) {
+  const file = contentFile('slides', name);
   const slug = name.slice(0, -3).replaceAll('\\', '/');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/.test(slug) || slug.split('/').at(-1) === 'index') {
     throw new Error(`Invalid slide filename: ${file}`);
@@ -57,7 +57,7 @@ for (const name of (await readdir(folder, { recursive: true })).filter((x) => x.
     `<meta name="description" content="${escapeAttribute(metadata.description)}">`,
     `<link rel="canonical" href="${origin}/slides/${slug}/">`,
     '<link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml">',
-    // Same title card and tags as the articles; the image URL comes from the content id (the deck's path under src/content/slides).
+    // Same title card and tags as the articles; the image URL comes from the content id (the deck's language and file name).
     '<meta property="og:type" content="article">',
     `<meta property="og:title" content="${escapeAttribute(metadata.title)}">`,
     `<meta property="og:description" content="${escapeAttribute(metadata.description)}">`,

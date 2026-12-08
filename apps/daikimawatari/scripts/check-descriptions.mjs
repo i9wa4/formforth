@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import yaml from 'js-yaml';
 import { topDescription } from '../src/lib/site-description.mjs';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 // Where a page description is shown, and where it is not:
 // - the top page shows topDescription (the same constant as its meta and og descriptions) exactly once, in full;
@@ -32,9 +33,8 @@ assert.equal(problems('<span class="desc">B</span><span class="desc">A</span>', 
 
 const read = (path) => readFileSync(join('dist', path), 'utf8');
 const entriesOf = (section) => {
-	const dir = join('src', 'content', section);
-	return readdirSync(dir, { recursive: true }).map(String).filter((name) => name.endsWith('.md')).sort().flatMap((name) => {
-		const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(dir, name), 'utf8'));
+	return contentNames(section).sort().flatMap((name) => {
+		const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(contentFile(section, name), 'utf8'));
 		const data = match ? yaml.load(match[1]) : null;
 		if (!data || data.draft !== false) return [];
 		assert.ok(typeof data.description === 'string' && normalise(data.description) !== '', `${section}/${name}: a published page needs a description`);

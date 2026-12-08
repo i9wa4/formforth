@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 // Slides stay light, also when the browser or OS is in dark mode. Two guards:
 // 1. every deck pins `colorSchema: light`, so Slidev does not follow prefers-color-scheme;
@@ -43,12 +44,11 @@ try {
 	rmSync(fixtureRoot, { recursive: true, force: true });
 }
 
-const sourceDir = join('src', 'content', 'slides');
-// Decks live under a language folder (ja/ or en/), so walk the tree; `assets/` holds images only.
-const decks = readdirSync(sourceDir, { recursive: true }).map(String).filter((name) => name.endsWith('.md')).sort();
-assert.ok(decks.length > 0, 'Expected slide decks under src/content/slides');
+// Decks live in src/content/<lang>/slides/ (ja or en).
+const decks = contentNames('slides').sort();
+assert.ok(decks.length > 0, 'Expected slide decks under src/content/<lang>/slides');
 for (const name of decks) {
-	const text = readFileSync(join(sourceDir, name), 'utf8');
+	const text = readFileSync(contentFile('slides', name), 'utf8');
 	const frontMatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
 	assert.match(frontMatter, /^colorSchema:\s*light\s*$/m, `${name}: pin "colorSchema: light" so OS dark mode cannot change the deck`);
 }

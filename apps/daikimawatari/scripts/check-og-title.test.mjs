@@ -7,11 +7,11 @@ import { Resvg } from '@resvg/resvg-js';
 import yaml from 'js-yaml';
 import { buildOgSvg } from '../src/lib/og-card.ts';
 import { baseSize, estimateLines, fitTitle, isWide, MAX_LINES } from '../src/lib/og-title.mjs';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const titles = ['articles', 'slides'].flatMap((kind) => readdirSync(join(root, 'src/content', kind), { recursive: true })
-	.map(String).filter((name) => name.endsWith('.md'))
-	.map((name) => yaml.load(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(root, 'src/content', kind, name), 'utf8'))[1]).title));
+const titles = ['articles', 'slides'].flatMap((kind) => contentNames(kind, join(root, 'src/content'))
+	.map((name) => yaml.load(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(contentFile(kind, name, join(root, 'src/content')), 'utf8'))[1]).title));
 
 test('East Asian width: kanji, kana and full-width Latin are wide; ASCII and half-width kana are not', () => {
 	for (const char of 'あア漢Ａ') assert.equal(isWide(char.codePointAt(0)), true, char);

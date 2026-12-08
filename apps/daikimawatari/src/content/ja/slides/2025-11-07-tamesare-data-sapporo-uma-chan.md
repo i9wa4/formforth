@@ -10,7 +10,7 @@ sourcePath: "slides/2025-11-07-tamesare-data-sapporo-uma-chan.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
-  - ./_chrome
+  - ../_chrome
 footer: "[2025-11-07 試されDATA SAPPORO #1](https://tamesaredatahokkaido.connpass.com/event/369741/)"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light

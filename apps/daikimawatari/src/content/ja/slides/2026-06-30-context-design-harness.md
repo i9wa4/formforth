@@ -9,7 +9,7 @@ sourcePath: "slides/2026-06-30-context-design-harness.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
-  - ./_chrome
+  - ../_chrome
 footer: "[2026-06-30 コーディングエージェント ハーネスエンジニアリング LT大会！！](https://mlops.connpass.com/event/395882/)"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light

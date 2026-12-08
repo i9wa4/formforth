@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import yaml from 'js-yaml';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
-// The shared deck style (link colours per original theme) lives in the slides/_chrome addon, because Slidev reads
-// style.css only from the folder of the deck file and the decks sit in ja/ and en/. Two guards:
+// The shared deck style (link colours per original theme) lives in the _chrome addon (src/content/_chrome),
+// because Slidev reads style.css only from the folder of the deck file and the decks sit in ja/slides/ and en/slides/. Two guards:
 // 1. every published deck names the addon, so the style is loaded at all;
 // 2. every built deck CSS carries the link variables of the theme the deck picks with `data-link-theme`.
 
@@ -78,16 +79,18 @@ assert.equal(pinProblems({ ...pinned, 'ja/2025-08-08-midas-ai': 'genda' }).lengt
 assert.equal(pinProblems({ ...pinned, 'ja/2099-01-01-new-deck': 'simple' }).length, 1, 'self-test: an unpinned deck must fail');
 assert.equal(pinProblems(Object.fromEntries(Object.entries(pinned).slice(1))).length, 1, 'self-test: a pinned deck that is gone must fail');
 
-const sourceDir = join('src', 'content', 'slides');
-const decks = readdirSync(sourceDir, { recursive: true }).map(String).filter((name) => name.endsWith('.md')).sort();
+const decks = contentNames('slides').sort();
 let checked = 0;
 const picked = {};
 for (const name of decks) {
 	const slug = name.slice(0, -3).replaceAll('\\', '/');
-	const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(sourceDir, name), 'utf8'));
+	const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(contentFile('slides', name), 'utf8'));
 	const metadata = match ? yaml.load(match[1]) : null;
 	if (!metadata || metadata.draft !== false) continue;
-	assert.ok(Array.isArray(metadata.addons) && metadata.addons.includes('./_chrome'), `${name}: front matter must list the addon ./_chrome (the shared deck style)`);
+	assert.ok(Array.isArray(metadata.addons) && metadata.addons.includes('../_chrome'), `${name}: front matter must list the addon ../_chrome (the shared deck style)`);
+	// Slidev resolves an addon relative to the folder above the deck's folder (dirname(dirname(deck file)), src/content/<lang>/ for these decks), so each listed addon must be a folder there.
+	const addonBase = dirname(dirname(contentFile('slides', name)));
+	for (const addon of metadata.addons) assert.ok(existsSync(join(addonBase, addon, 'package.json')), `${name}: the addon ${addon} must resolve to a folder with a package.json`);
 	const theme = metadata.htmlAttrs?.['data-link-theme'];
 	assert.ok(theme, `${name}: htmlAttrs needs data-link-theme`);
 	picked[slug] = theme;

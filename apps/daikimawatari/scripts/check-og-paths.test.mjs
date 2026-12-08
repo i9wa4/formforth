@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import test from 'node:test';
 import { assertOgId, ogPngPath } from '../src/lib/og-paths.mjs';
+import { contentNames } from '../src/lib/content-files.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -33,12 +34,12 @@ test('slide cards use the same rest-parameter route and the same id mapping', ()
 	assert.equal(ogPngPath('slides', 'ja/2025-05-22-midas-cursor-tips'), '/og/slides/ja/2025-05-22-midas-cursor-tips.png');
 	assert.ok(existsSync(join(root, 'src/pages/og/slides/[...slug].png.ts')));
 	assert.equal(existsSync(join(root, 'src/pages/og/slides/[slug].png.ts')), false);
-	const ids = readdirSync(join(root, 'src/content/slides'), { recursive: true }).map(String).filter((name) => name.endsWith('.md')).map((name) => name.slice(0, -3));
+	const ids = contentNames('slides', join(root, 'src/content')).map((name) => name.slice(0, -3));
 	assert.ok(ids.length > 0 && ids.every((id) => id.includes('/') && ogPngPath('slides', id).endsWith('.png')));
 });
 
 test('every real article id passes the id check, and most are nested', () => {
-	const ids = readdirSync(join(root, 'src/content/articles'), { recursive: true }).map(String).filter((name) => name.endsWith('.md')).map((name) => name.slice(0, -3));
+	const ids = contentNames('articles', join(root, 'src/content')).map((name) => name.slice(0, -3));
 	assert.ok(ids.length > 0);
 	for (const id of ids) assert.ok(ogPngPath('articles', id).endsWith('.png'), id);
 	assert.ok(ids.every((id) => id.includes('/')), 'article ids are <lang>/<name>');
