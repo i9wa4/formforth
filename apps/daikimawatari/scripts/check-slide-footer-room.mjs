@@ -219,3 +219,6 @@ assert.deepEqual(
 	'Slides whose content reaches the footer',
 );
 console.log(`Footer room check passed: ${results.length} slides in ${slugs.length} decks end above the footer (${fitted.length} shrunk to fit, smallest zoom ${fitted.length > 0 ? Math.min(...fitted.map((r) => Number(r.fit))) : 1}).`);
+// The shrink depends on the installed fonts, so the summary alone cannot be checked against another machine.
+// Name every shrunk slide, one per line, so a log can be compared with a local run or with a claim about one slide.
+for (const r of fitted) console.log(`  shrunk: ${r.slug} #${r.n}/${r.total} zoom ${r.fit}`);
