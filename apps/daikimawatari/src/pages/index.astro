@@ -31,6 +31,7 @@ const sw = await getLangSwitch('/', 'en');
 		<LangBar sw={sw} home />
 		<main aria-labelledby="profile-title">
 			<h1 id="profile-title">Daiki Mawatari</h1>
+			<p class="description">{description}</p>
 			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a><a href="https://x.com/i9wa4_" rel="me">X</a><a href="https://www.linkedin.com/in/daikimawatari/" rel="me">LinkedIn</a></p>
 			<nav aria-label="Content">
 				<ul>
@@ -67,6 +68,12 @@ const sw = await getLangSwitch('/', 'en');
 		margin: 0;
 		font-size: clamp(2.5rem, 8vw, 4rem);
 		line-height: 1.1;
+	}
+	.description {
+		margin: 0.75rem 0 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+		line-height: 1.5;
 	}
 	.link {
 		display: flex;
