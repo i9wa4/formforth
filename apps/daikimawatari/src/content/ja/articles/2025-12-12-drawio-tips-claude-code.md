@@ -9,7 +9,7 @@ tags:
 
 > [2025-12-16 追記] 手っ取り早く手元で使いたい方は「6.1. drawio のインストール」を済ませてこちらの記事をチェック！
 >
-> [Claude Code で drawio 向け Skills を作成して使ってみた](https://zenn.dev/genda_jp/articles/2025-12-15-drawio-skills-claude-code)
+> [Claude Code で drawio 向け Skills を作成して使ってみた](/ja/articles/2025-12-15-drawio-skills-claude-code/)
 
 ## 1. はじめに
 
