@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import test from 'node:test';
 import { Resvg } from '@resvg/resvg-js';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { buildOgSvg } from '../src/lib/og-card.ts';
 import { baseSize, estimateLines, fitTitle, isWide, MAX_LINES } from '../src/lib/og-title.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';

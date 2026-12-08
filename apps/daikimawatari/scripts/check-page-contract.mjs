@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { topDescription } from '../src/lib/site-description.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 

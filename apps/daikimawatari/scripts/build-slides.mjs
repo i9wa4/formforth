@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { ogPngPath } from '../src/lib/og-paths.mjs';
 import { ogCardVersion } from '../src/lib/og-version.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
