@@ -1,7 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getPages } from '../../../../lib/get-pages';
 import { feedTags } from '../../../../lib/feed-tags.mjs';
-import { feedTagProblems, guidXml, parseFrozen, renderFeed, site, tagFeeds } from '../../../../lib/feeds.mjs';
+import { feedTagProblems, guidXml, parseFrozen, renderFeed, site, tagFeedPath, tagFeeds } from '../../../../lib/feeds.mjs';
 import { parseId, urlOf } from '../../../../lib/pages.mjs';
 import { groupByTag, tagDescription, tagUrl } from '../../../../lib/tags.mjs';
 import feedGuids from '../../../../../scripts/feed-guids.tsv?raw';
@@ -23,6 +23,6 @@ export const getStaticPaths = (async () => {
 export const GET: APIRoute = async ({ params, props }) => {
   const { lang, tag } = params as { lang: 'ja' | 'en'; tag: string };
   const items = props.items.map((entry) => ({ title: entry.data.title, url: `${site}${urlOf(entry.id)}`, guid: guidXml(frozen, entry.id, `${site}${urlOf(entry.id)}`), description: entry.data.description, pubDate: entry.data.publishedAt.toUTCString() }));
-  const xml = renderFeed({ title: `Daiki Mawatari: ${tag}`, link: `${site}${tagUrl(lang, tag)}`, description: tagDescription(tag), items });
+  const xml = renderFeed({ title: `Daiki Mawatari: ${tag}`, link: `${site}${tagUrl(lang, tag)}`, description: tagDescription(tag), language: lang, selfUrl: `${site}${tagFeedPath(lang, tag)}`, items });
   return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
 };
