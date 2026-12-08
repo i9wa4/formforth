@@ -72,8 +72,8 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-// The bar's GitHub, LinkedIn and X links (in that order, checked in check-switcher.mjs), the three content links, the RSS link and the language link
-// (the home link on the home page is plain text). The top body no longer repeats the profile links.
+// The bar's Articles, Slides and Resume links (in that order, checked in check-switcher.mjs) and the language link, then the top's own
+// GitHub, LinkedIn, X and RSS links (the home link on the home page is plain text).
 assert.equal((html.match(/<a\b/g) ?? []).length, 8);
 assert.match(html, /<a\b[^>]*href="\/en\/rss\.xml"[^>]*>RSS<\/a>/);
 expectMeta('name', 'description', description);
@@ -99,7 +99,7 @@ assert.match(html, /<b\b[^>]*aria-current="true"[^>]*>en<span class="sr"[^>]*> \
 assert.match(html, /<link rel="alternate" hreflang="ja" href="https:\/\/daikimawatari\.formforth\.com\/ja\/">/);
 assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/daikimawatari\.formforth\.com\/en\/">/);
 assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/daikimawatari\.formforth\.com\/en\/">/);
-assert.match(html, /<nav\b[^>]*aria-label="Content"/);
+assert.match(html, /<ul\b[^>]*aria-label="Profile"/);
 assert.match(html, /<a\b[^>]*href="\/en\/resume\/"[^>]*>Resume<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/en\/articles\/"[^>]*>Articles<\/a>/);
 assert.match(html, /<a\b[^>]*href="\/en\/slides\/"[^>]*>Slides<\/a>/);
@@ -123,8 +123,13 @@ assert.match(jaTop, /<link rel="canonical" href="https:\/\/daikimawatari\.formfo
 assert.match(jaTop, /<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btitle="Daiki Mawatari RSS")(?=[^>]*\bhref="\/ja\/rss\.xml")[^>]*>/);
 assert.match(jaTop, /<b\b[^>]*aria-current="true"[^>]*>ja<span class="sr"[^>]*> \(<span lang="ja"[^>]*>日本語<\/span>\)<\/span><\/b>/);
 assert.match(jaTop, /<a\b[^>]*href="\/en\/"[^>]*>en<span class="sr"[^>]*> \(<span lang="en"[^>]*>English<\/span>\)<\/span><\/a>/);
-for (const [label, href] of [['職務経歴書', '/ja/resume/'], ['記事', '/ja/articles/'], ['スライド', '/ja/slides/']]) {
-	assert.match(jaTop, new RegExp(`<a\\b[^>]*href="${escapeRegExp(href)}"[^>]*>${label}</a>`));
+// The tops are the same page: the intro (name, description, profile links) is identical in both languages apart from the feed path.
+// The intro: from <main> to the end of the profile list (anything below it, such as a list of latest items, may differ).
+const mainOf = (page) => /<main\b[\s\S]*?<\/ul>/.exec(page)[0];
+assert.equal(mainOf(jaTop).replaceAll('/ja/', '/en/'), mainOf(html).replaceAll('/ja/', '/en/'), 'the two tops share one intro');
+const profileOf = (page) => [...mainOf(page).matchAll(/<li\b[^>]*><a href="([^"]+)"[^>]*>([^<]*)<\/a><\/li>/g)].map((m) => `${m[2]} ${m[1]}`);
+for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
+	assert.deepEqual(profileOf(page), ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_', `RSS /${lang}/rss.xml`], `${lang} top: profile links and feed`);
 }
 // The entry page: the name and the two languages, no language switch, no feed link.
 const entry = readFileSync(join('dist', 'index.html'), 'utf8');

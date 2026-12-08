@@ -3,7 +3,7 @@ import '../../styles/theme.css';
 import LangBar from '../../layouts/LangBar.astro';
 import { getLangSwitch } from '../../lib/lang-switch.ts';
 import { topDescription } from '../../lib/site-description.mjs';
-import { LANGS, topNav } from '../../lib/site-text.mjs';
+import { LANGS } from '../../lib/site-text.mjs';
 import { site } from '../../lib/site.mjs';
 import { ogCardVersion } from '../../lib/og-version.mjs';
 import { ogPathForPage } from '../../lib/og-paths.mjs';
@@ -46,12 +46,10 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 		<main aria-labelledby="profile-title">
 			<h1 id="profile-title">{site.name}</h1>
 			<p class="description">{description}</p>
-			<p class="feed"><a href={`/${lang}/rss.xml`}>RSS</a></p>
-			<nav aria-label="Content">
-				<ul>
-					{topNav[lang].map(([label, href]) => <li><a href={href}>{label}</a></li>)}
-				</ul>
-			</nav>
+			<ul class="profile" aria-label="Profile">
+				{site.links.map((link) => <li><a href={link.url} rel="me">{link.label}</a></li>)}
+				<li><a href={`/${lang}/rss.xml`}>RSS</a></li>
+			</ul>
 		</main>
 	</body>
 </html>
@@ -87,23 +85,26 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 		font-size: 0.9rem;
 		line-height: 1.5;
 	}
-	.feed {
-		margin: 1.25rem 0 0;
-	}
-	nav {
-		margin-top: 2rem;
-	}
-	nav ul {
+	.profile {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1.5rem;
-		margin: 0;
+		gap: 0.25rem 1.25rem;
+		margin: 1.25rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
 	a {
 		color: inherit;
 		text-underline-offset: 0.2em;
+	}
+	/* The profile links and the feed: 18 px, with 44 px tap targets. */
+	.profile a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		font-size: 1.125rem;
 	}
 	a:focus-visible {
 		outline: 2px solid currentColor;
