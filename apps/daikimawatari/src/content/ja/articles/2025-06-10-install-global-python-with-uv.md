@@ -4,7 +4,6 @@ description: "uv を使って Python のグローバルインストールを行�
 publishedAt: "2025-06-10T14:37:57+09:00"
 draft: false
 tags:
-  - "others"
   - "python"
 sourceUrl: "https://i9wa4.github.io/blog/2025-06-10-install-global-python-with-uv.html"
 sourcePath: "blog/2025-06-10-install-global-python-with-uv.qmd"

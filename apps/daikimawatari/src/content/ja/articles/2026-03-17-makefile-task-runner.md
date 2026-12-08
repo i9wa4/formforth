@@ -4,7 +4,8 @@ description: "dotfiles リポジトリでタスク・ランナーとして Makef
 publishedAt: "2026-03-17T12:00:00+09:00"
 draft: false
 tags:
-  - "others"
+  - "dev-environment"
+  - "nix"
 sourceUrl: "https://i9wa4.github.io/blog/2026-03-17-makefile-task-runner.html"
 sourcePath: "blog/2026-03-17-makefile-task-runner.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

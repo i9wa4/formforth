@@ -4,7 +4,8 @@ description: "Quarto で作ったスライドを GitHub Pages にデプロイす
 publishedAt: "2024-05-05T03:23:09+09:00"
 draft: false
 tags:
-  - "others"
+  - "quarto"
+  - "github-pages"
 sourceUrl: "https://i9wa4.github.io/blog/2024-05-05-deploy-quarto.html"
 sourcePath: "blog/2024-05-05-deploy-quarto.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

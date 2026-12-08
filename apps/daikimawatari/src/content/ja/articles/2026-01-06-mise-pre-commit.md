@@ -4,7 +4,9 @@ description: "dotfiles リポジトリで mise と pre-commit を活用してい
 publishedAt: "2026-01-06T04:36:32+09:00"
 draft: false
 tags:
-  - "others"
+  - "dev-environment"
+  - "git-hooks"
+  - "nix"
 sourceUrl: "https://i9wa4.github.io/blog/2026-01-06-mise-pre-commit.html"
 sourcePath: "blog/2026-01-06-mise-pre-commit.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
