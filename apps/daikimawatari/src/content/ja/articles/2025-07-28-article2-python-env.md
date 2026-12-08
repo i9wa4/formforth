@@ -1,7 +1,7 @@
 ---
 title: "Python 開発環境最適化編 ― uv + pre-commit + GitHub Actions"
-description: "uv と pre-commit で Python 開発環境を最適化。 VS Code 以外のエディタや GitHub Actions でも統一された品質を保てます"
-publishedAt: "2025-07-28T01:53:58+09:00"
+description: "本記事は3部構成の2本目です。"
+publishedAt: "2025-08-06T19:01:00+09:00"
 draft: false
 tags:
   - "python"
@@ -15,8 +15,8 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 本記事は3部構成の2本目です。
 
 1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/ja/articles/2025-07-28-article1-devcontainer/)
-1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
-1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
+2. Python 開発環境最適化編 - uv + pre-commit + GitHub Actions
+3. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
 
 ## 1. はじめに
 
@@ -50,7 +50,7 @@ Python コーディング向け環境設定について説明していきます�
 
 ### 4.1. pyproject.toml
 
-**`pyproject.toml`**
+`pyproject.toml`
 
 ```toml
 [project]
@@ -99,7 +99,7 @@ extend-ignore = [
 
 Formatter設定をVS Codeから切り離すことでVS Code以外のエディタやGitHub Actionsでも利用できるようになります。
 
-**`.pre-commit-config.yaml`**
+`.pre-commit-config.yaml`
 
 ```yaml
 default_stages: [pre-commit]
@@ -151,7 +151,7 @@ repos:
 
 GitHub Actionsでpre-commitを実行するための設定です。
 
-**`.github/workflows/pre-commit.yaml`**
+`.github/workflows/pre-commit.yaml`
 
 ```yaml
 name: pre-commit
@@ -227,6 +227,8 @@ jobs:
 
 前回の devcontainer.json に以下の設定を追加します。
 
+`.devcontainer/devcontainer.json (追加分)`
+
 ```json
 {
     "customizations": {
@@ -252,9 +254,12 @@ VS Code ユーザーは不要ですが一応 JupyterLab を起動するスクリ
 
 ポートは自動割り当てにしています。
 
-**5.2.1. `.devcontainer/start-jupyter.sh`**
+<details>
+<summary>.devcontainer/start-jupyter.sh</summary>
 
-```bash
+`.devcontainer/start-jupyter.sh`
+
+```sh
 #!/usr/bin/env bash
 set -o errexit
 
@@ -308,17 +313,19 @@ else
 fi
 ```
 
+</details>
+
 ## 6. Python 仮想環境更新手順
 
 1. 必要に応じて `.python-version` や `pyproject.toml` を更新します。
 
-1. `uv.lock` を更新します。
+2. `uv.lock` を更新します。
 
     ```sh
     uv lock --upgrade
     ```
 
-1. .venv を更新します。
+3. .venv を更新します。
 
     ```sh
     uv sync --frozen --group dev
@@ -326,7 +333,7 @@ fi
 
 ### 6.1. パッケージ追加手順
 
-```bash
+```sh
 # 新しいパッケージを追加
 uv add pandas matplotlib
 

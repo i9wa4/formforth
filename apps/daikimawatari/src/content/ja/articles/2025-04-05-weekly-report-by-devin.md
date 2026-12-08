@@ -1,7 +1,7 @@
 ---
 title: "Devin に週報を書いてもらった"
-description: "Devin に週報を書いてもらうためのプロンプトを用意して実際に週報を書いてもらったのでその内容を共有します"
-publishedAt: "2025-04-05T12:00:00+09:00"
+description: "最近 Devin で遊びながら勘所を掴んでいる最中です。"
+publishedAt: "2025-04-05T17:15:00+09:00"
 draft: false
 tags:
   - "ai"
@@ -25,9 +25,13 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 Devin では Playbook を利用すればよいですね。
 今回はリポジトリ内の Markdown ファイルを参照させてます。
 
-プロンプトは別記事に分けてます。
+Zenn では Markdown ブロックの入れ子表現ができなかったため別記事に分けてます。
 
 [Devin 週報作成用プロンプト](/ja/articles/2025-04-05-weekly-report-prompt-for-devin/)
+
+生の Markdown は以下を参照してください。
+
+<https://github.com/i9wa4/zenn-i9wa4/blob/main/articles/2025-04-05-weekly-report-prompt-for-devin.md?plain=1>
 
 上に書いたような長文プロンプトを用意した上で以下のように Devin に指示を出します。
 
