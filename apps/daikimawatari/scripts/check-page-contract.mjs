@@ -72,9 +72,10 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-// The bar's GitHub, LinkedIn and X links (in that order, checked in check-switcher.mjs), the three content links and the language link
+// The bar's GitHub, LinkedIn and X links (in that order, checked in check-switcher.mjs), the three content links, the RSS link and the language link
 // (the home link on the home page is plain text). The top body no longer repeats the profile links.
-assert.equal((html.match(/<a\b/g) ?? []).length, 7);
+assert.equal((html.match(/<a\b/g) ?? []).length, 8);
+assert.match(html, /<a\b[^>]*href="\/en\/rss\.xml"[^>]*>RSS<\/a>/);
 expectMeta('name', 'description', description);
 // The RSS autodiscovery link the other pages have: exactly one, with the feed's title and path.
 assert.equal((html.match(/<link\b[^>]*\btype="application\/rss\+xml"[^>]*>/g) ?? []).length, 1);

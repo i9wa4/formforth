@@ -39,6 +39,7 @@ const sw = await getLangSwitch(canonicalPath, lang);
 		<main aria-labelledby="profile-title">
 			<h1 id="profile-title">{site.name}</h1>
 			<p class="description">{description}</p>
+			<p class="feed"><a href={`/${lang}/rss.xml`}>RSS</a></p>
 			<nav aria-label="Content">
 				<ul>
 					{topNav[lang].map(([label, href]) => <li><a href={href}>{label}</a></li>)}
@@ -78,6 +79,9 @@ const sw = await getLangSwitch(canonicalPath, lang);
 		color: var(--muted);
 		font-size: 0.9rem;
 		line-height: 1.5;
+	}
+	.feed {
+		margin: 1.25rem 0 0;
 	}
 	nav {
 		margin-top: 2rem;
