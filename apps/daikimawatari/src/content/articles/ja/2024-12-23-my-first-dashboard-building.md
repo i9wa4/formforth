@@ -3,8 +3,7 @@ title: "データエンジニアが初めてダッシュボードを作成して
 description: "データエンジニア3年目にして初めてダッシュボードを作成する機会を得たので時系列順に思ったことを書いていきます"
 publishedAt: "2024-12-23T07:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-data"
 sourceUrl: "https://i9wa4.github.io/blog/2024-12-23-my-first-dashboard-building.html"
 sourcePath: "blog/2024-12-23-my-first-dashboard-building.qmd"

@@ -3,8 +3,7 @@ title: "個人的ターミナル最適化 for Claude Code"
 description: "Claude Code を便利に使うためのターミナル環境について共有します"
 publishedAt: "2025-07-14T02:27:26+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-ai"
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2025-07-14-optimize-your-teminal-for-claude-code.html"

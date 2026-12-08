@@ -3,8 +3,7 @@ title: "データサイエンス100本ノックの実行環境構築 (WSL2)"
 description: "データサイエンス100本ノックの実行環境構築 (WSL2)"
 publishedAt: "2024-03-26T00:19:36+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-03-26-setup-ds100knock.html"
 sourcePath: "blog/2024-03-26-setup-ds100knock.qmd"

@@ -3,8 +3,7 @@ title: "Vim script で Git ブランチ名を取得するプラグインを Gemi
 description: "Vim script で Git ブランチ名を取得するプラグインを Gemini を使って書いてみました"
 publishedAt: "2024-05-04T04:07:04+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2024-05-04-get-git-branch-name.vim.html"
 sourcePath: "blog/2024-05-04-get-git-branch-name.vim.qmd"

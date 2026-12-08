@@ -3,8 +3,7 @@ title: "Python 開発環境最適化編 ― uv + pre-commit + GitHub Actions"
 description: "uv と pre-commit で Python 開発環境を最適化。 VS Code 以外のエディタや GitHub Actions でも統一された品質を保てます"
 publishedAt: "2025-07-28T01:53:58+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-07-28-article2-python-env.html"
 sourcePath: "blog/2025-07-28-article2-python-env.qmd"

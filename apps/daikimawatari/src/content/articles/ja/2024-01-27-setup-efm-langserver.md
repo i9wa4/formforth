@@ -3,8 +3,7 @@ title: "efm-langserver を Vim/Neovim で利用する"
 description: "efm-langserver を Vim/Neovim で利用するための手順"
 publishedAt: "2024-01-27T22:37:39+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2024-01-27-setup-efm-langserver.html"
 sourcePath: "blog/2024-01-27-setup-efm-langserver.qmd"

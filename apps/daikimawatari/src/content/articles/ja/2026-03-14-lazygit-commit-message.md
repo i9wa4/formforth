@@ -3,8 +3,7 @@ title: "lazygit で AI コミットメッセージ生成"
 description: "lazygit のカスタムコマンドで Ctrl+G を押すだけで Claude がコミットメッセージの下書きを生成してくれるようにしました"
 publishedAt: "2026-03-14T00:00:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-ai"
 sourceUrl: "https://i9wa4.github.io/blog/2026-03-14-lazygit-commit-message.html"
 sourcePath: "blog/2026-03-14-lazygit-commit-message.qmd"

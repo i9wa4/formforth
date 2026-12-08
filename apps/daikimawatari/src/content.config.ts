@@ -6,7 +6,7 @@ const schema = z.object({
   lang: z.enum(['ja', 'en']).default('ja'),
   description: z.string(),
   publishedAt: z.coerce.date(),
-  categories: z.array(z.string()).default([]),
+  tags: z.array(z.string()).default([]),
   draft: z.boolean().default(true),
   // Shared by the two language versions of one page; see src/lib/lang-pairs.mjs.
   pair: z.string().min(1).optional(),

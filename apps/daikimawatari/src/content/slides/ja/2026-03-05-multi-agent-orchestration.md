@@ -3,7 +3,7 @@ title: "マルチエージェントオーケストレーション入門"
 description: "[登壇資料] GENDA 社内勉強会 2026-03-05"
 publishedAt: "2026-03-05"
 draft: false
-categories: ["slides", "genda"]
+tags: ["genda"]
 author: "uma-chan"
 sourceUrl: "https://i9wa4.github.io/slides/2026-03-05-multi-agent-orchestration.html"
 sourcePath: "slides/2026-03-05-multi-agent-orchestration.qmd"

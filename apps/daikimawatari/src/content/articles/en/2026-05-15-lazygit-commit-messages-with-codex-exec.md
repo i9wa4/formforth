@@ -3,8 +3,7 @@ title: "Generate lazygit Commit Messages with `codex exec`"
 description: "I replaced my lazygit commit-message helper's `claude -p` call with `codex exec`.\n\nThe reason is Anthropic's Agent SDK credit change. Starting June 15, 2026, eligible Claude plans can claim separate monthly Agent SDK credits, and Claude Code's non-interactive `claude -p` usage is covered by that credit pool. I do not want this small helper script to depend on casually running `claude -p` every time.\n\nThe important detail is where the parallelism comes from. `codex exec` does not magically make the workflow run in the background. The shell script does that: it starts commit-message generation in the background, launches `git commit`, and lets pre-commit hooks run while the draft message is being generated.\n\n`codex exec` is the non-interactive AI command in that flow.\n\nThe result is a small lazygit custom command: press Ctrl+G, generate a Conventional Commits draft from the staged diff, wait for hooks, then review the message in Vim before committing.\n\nFull config and shell script included.\n\n#lazygit #CodexCLI #Git #PreCommit #DeveloperTools #AIAgents"
 publishedAt: "2026-05-15T00:01:02+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-ai"
   - "ai-generated"
 lang: "en"

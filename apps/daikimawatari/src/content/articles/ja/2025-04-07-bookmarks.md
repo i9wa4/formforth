@@ -3,8 +3,7 @@ title: "個人的ブックマーク"
 description: "個人的な重要記事などをまとめておきます"
 publishedAt: "2025-04-07T23:10:38+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "memo"
 sourceUrl: "https://i9wa4.github.io/blog/2025-04-07-bookmarks.html"
 sourcePath: "blog/2025-04-07-bookmarks.qmd"

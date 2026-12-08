@@ -3,8 +3,7 @@ title: "2025年のGitHub活動を振り返る：AI駆動開発の年"
 description: "1,858コミット、42本の技術記事、4つのVimプラグイン。AI駆動開発に本格参戦した2025年の活動を数値とともに振り返ります"
 publishedAt: "2025-11-23T15:31:03+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "diary"
 sourceUrl: "https://i9wa4.github.io/blog/2025-11-23-github-activity-2025-review.html"
 sourcePath: "blog/2025-11-23-github-activity-2025-review.qmd"

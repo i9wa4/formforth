@@ -3,8 +3,7 @@ title: "Markdown ライクな Quarto でブログやスライドを作って Git
 description: "GitHub でブログやスライドを管理したい方にオススメな Quarto による GitHub Pages 公開手順を紹介します"
 publishedAt: "2024-08-25T17:25:32+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-08-25-publishing-github-pages-with-quarto.html"
 sourcePath: "blog/2024-08-25-publishing-github-pages-with-quarto.qmd"

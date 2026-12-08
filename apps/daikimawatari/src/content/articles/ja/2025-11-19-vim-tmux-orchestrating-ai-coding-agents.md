@@ -3,8 +3,7 @@ title: "Vim と tmux で複数の AI エージェントを操作する"
 description: "Vim と tmux で複数の AI エージェントの並列実行を実現するアイデアを共有します"
 publishedAt: "2025-11-19T00:00:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-vim"
   - "vim-jp"
 sourceUrl: "https://i9wa4.github.io/blog/2025-11-19-vim-tmux-orchestrating-ai-coding-agents.html"

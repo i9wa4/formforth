@@ -3,8 +3,7 @@ title: "Sapporo.vim 自己紹介"
 description: "2024-02-04 Sapporo.vim 自己紹介"
 publishedAt: "2024-02-04"
 draft: false
-categories:
-  - "slides"
+tags:
   - "vim-jp"
 theme: default
 addons:

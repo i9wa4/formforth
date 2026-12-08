@@ -3,8 +3,7 @@ title: "自分用千年戦争アイギスメモ"
 description: "千年戦争アイギスの自分用メモ"
 publishedAt: "2024-07-20T22:46:56+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "memo"
 sourceUrl: "https://i9wa4.github.io/blog/2024-07-20-aigis-note.html"
 sourcePath: "blog/2024-07-20-aigis-note.qmd"

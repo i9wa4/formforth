@@ -3,8 +3,7 @@ title: "個人用コンピューターの中の会社"
 description: "複数エージェント構成は、単なる道具ではなく小さな組織に近づく。共有基盤、差し替え可能な実行エンジン、計画担当、実装担当、レビュー担当、承認担当、調整担当、運用担当を個人用コンピューターに置く未来を考える。"
 publishedAt: "2026-07-14T19:47:00+09:00"
 draft: true
-categories:
-  - "blog"
+tags:
   - "tech-ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-14-company-inside-personal-computer.html"

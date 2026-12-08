@@ -3,8 +3,7 @@ title: "Python でありがちな本体バージョンとライブラリバー�
 description: "Python のバージョンとライブラリのバージョンの不整合で発生したエラーの例を記録に残しておきます"
 publishedAt: "2025-04-16T12:00:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-04-16-issue-with-python-libraries.html"
 sourcePath: "blog/2025-04-16-issue-with-python-libraries.qmd"

@@ -3,7 +3,6 @@ title: "試されDATA SAPPORO #1"
 description: "[オープニングスライド] 2025-11-07 試されDATA SAPPORO #1"
 publishedAt: "2025-11-07"
 draft: false
-categories: ["slides"]
 author: "運営チーム"
 sourceUrl: "https://i9wa4.github.io/slides/2025-11-07-tamesare-data-sapporo-opening.html"
 sourcePath: "slides/2025-11-07-tamesare-data-sapporo-opening.qmd"

@@ -3,8 +3,7 @@ title: "GitHub Pages (Jekyll) blog のタグ追加対応"
 description: "GitHub Pages (Jekyll) blog のタグ追加対応について"
 publishedAt: "2024-01-02T17:34:55+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-01-02-jelyll-adjust.html"
 sourcePath: "blog/2024-01-02-jelyll-adjust.qmd"

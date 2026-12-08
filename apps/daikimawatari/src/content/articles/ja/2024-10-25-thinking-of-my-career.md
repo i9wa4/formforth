@@ -3,8 +3,7 @@ title: "キャリアについてぼんやり考えていたことを時系列順
 description: "自分のキャリアについてぼんやり考えていたことを時系列順にまとめてみました"
 publishedAt: "2024-10-25T23:17:19+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "diary"
 sourceUrl: "https://i9wa4.github.io/blog/2024-10-25-thinking-of-my-career.html"
 sourcePath: "blog/2024-10-25-thinking-of-my-career.qmd"

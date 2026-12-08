@@ -3,8 +3,7 @@ title: "Quarto による DataFrame の表示テスト"
 description: "Pandas の DataFrame をウェブサイト一覧表作成に転用するための実験記事"
 publishedAt: "2024-09-08T00:24:34+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-09-08-quarto-dataframe-preview-test.html"
 sourcePath: "blog/2024-09-08-quarto-dataframe-preview-test.qmd"

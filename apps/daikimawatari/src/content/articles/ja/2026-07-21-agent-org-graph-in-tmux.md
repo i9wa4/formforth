@@ -3,8 +3,7 @@ title: "tmux に置く最小限のエージェント組織図"
 description: "Graph Engineering の語彙は、複数エージェント構成を考えるうえで役に立つ。tmux-a2a-postman は実行グラフのフレームワークではないが、ターミナル上のエージェントに、役割、引き継ぎの辺、Markdown メール、返信責務を持つ小さな組織図を与える。"
 publishedAt: "2026-07-21T21:20:00+09:00"
 draft: true
-categories:
-  - "blog"
+tags:
   - "tech-ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-21-agent-org-graph-in-tmux.html"

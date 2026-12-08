@@ -4,8 +4,7 @@ description: "Claude Code の進化を見るに機能はいずれ収斂して全
 publishedAt: "2026-01-08T01:24:41+09:00"
 draft: false
 pair: "dotfiles-in-the-ai-agent-era"
-categories:
-  - "blog"
+tags:
   - "tech-ai"
 sourceUrl: "https://i9wa4.github.io/blog/2026-01-08-why-dotfiles-still-matters-to-me.html"
 sourcePath: "blog/2026-01-08-why-dotfiles-still-matters-to-me.qmd"

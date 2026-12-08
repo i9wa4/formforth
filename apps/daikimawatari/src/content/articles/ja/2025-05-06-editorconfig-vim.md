@@ -3,8 +3,7 @@ title: "今更ながら Vim に EditorConfig を導入しました"
 description: "今更ながら Vim に EditorConfig を導入しました。設定方法と感想を書いています。"
 publishedAt: "2025-05-06T23:06:23+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2025-05-06-editorconfig-vim.html"
 sourcePath: "blog/2025-05-06-editorconfig-vim.qmd"

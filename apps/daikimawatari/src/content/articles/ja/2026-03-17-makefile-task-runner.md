@@ -3,8 +3,7 @@ title: "Makefile タスク・ランナーの供養"
 description: "dotfiles リポジトリでタスク・ランナーとして Makefile を活用していましたが、Nix 移行に伴い不要になったのでここに知見を残します"
 publishedAt: "2026-03-17T12:00:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2026-03-17-makefile-task-runner.html"
 sourcePath: "blog/2026-03-17-makefile-task-runner.qmd"

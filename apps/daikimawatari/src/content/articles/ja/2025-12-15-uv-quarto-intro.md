@@ -3,8 +3,7 @@ title: "uv + Quarto でブログやスライドを作成して GitHub Pages で�
 description: "uv と Quarto を使ってブログやスライドを作成し、GitHub Pages で公開する方法を紹介します"
 publishedAt: "2025-12-15T04:56:23+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-12-15-uv-quarto-intro.html"
 sourcePath: "blog/2025-12-15-uv-quarto-intro.qmd"

@@ -3,8 +3,7 @@ title: "Agent Skills で作業を設計する"
 description: "[登壇資料] GENDA 社内勉強会 2026-05-28"
 publishedAt: "2026-05-28"
 draft: false
-categories:
-  - "slides"
+tags:
   - "genda"
 theme: default
 addons:

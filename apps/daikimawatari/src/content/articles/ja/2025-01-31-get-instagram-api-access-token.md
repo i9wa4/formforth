@@ -3,8 +3,7 @@ title: "Instagram API のアクセストークンを取得する"
 description: "失敗していますが Instagram API のアクセストークンを取得する手順を途中まで書いておきます"
 publishedAt: "2025-01-31T21:06:02+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-01-31-get-instagram-api-access-token.html"
 sourcePath: "blog/2025-01-31-get-instagram-api-access-token.qmd"

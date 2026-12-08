@@ -4,8 +4,7 @@ description: "Your AI agent just created 12 temp files. Where did they go?\n\nI 
 publishedAt: "2026-03-22T23:55:00+09:00"
 draft: false
 pair: "mkmd-mktemp-wrapper"
-categories:
-  - "blog"
+tags:
   - "tech-ai"
   - "ai-generated"
 lang: "en"

@@ -3,8 +3,7 @@ title: "自分用 Minecraft メモ"
 description: "Minecraft の自分用メモ"
 publishedAt: "2024-07-20T22:39:28+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "memo"
 sourceUrl: "https://i9wa4.github.io/blog/2024-07-20-minecraft-note.html"
 sourcePath: "blog/2024-07-20-minecraft-note.qmd"

@@ -3,8 +3,7 @@ title: "Gemini API に課金した"
 description: "Gemini API に課金したので手順をメモしておきます"
 publishedAt: "2025-04-10T21:08:10+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-ai"
 sourceUrl: "https://i9wa4.github.io/blog/2025-04-10-paid-for-gemini-api.html"
 sourcePath: "blog/2025-04-10-paid-for-gemini-api.qmd"

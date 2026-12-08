@@ -3,8 +3,7 @@ title: "tmux と Zsh に Git リポジトリのステータスを表示する"
 description: "tmux のステータスラインと Zsh プロンプトに Git リポジトリのステータスを表示させる方法を紹介します"
 publishedAt: "2025-05-04T12:00:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-05-04-tmux-zsh-git-status.html"
 sourcePath: "blog/2025-05-04-tmux-zsh-git-status.qmd"

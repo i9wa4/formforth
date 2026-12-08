@@ -3,8 +3,7 @@ title: "tmux で Vim から Claude Code にテキストを送信するプラグ�
 description: "tmux で Vim から Claude Code にテキストを送信する Vim プラグインの紹介"
 publishedAt: "2025-06-20T03:00:02+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-ai"
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2025-06-20-vim-plugin-for-tmux-claude-code.html"

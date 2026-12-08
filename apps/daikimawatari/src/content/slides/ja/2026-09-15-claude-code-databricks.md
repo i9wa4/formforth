@@ -3,7 +3,6 @@ title: "アナリストのClaude Code x Databricks活用について"
 description: "[登壇資料] データ界隈LT祭【第1回】"
 publishedAt: "2026-09-15"
 draft: false
-categories: ["slides"]
 author: "uma-chan"
 sourceUrl: "https://i9wa4.github.io/slides/2026-09-15-claude-code-databricks.html"
 sourcePath: "slides/2026-09-15-claude-code-databricks.qmd"

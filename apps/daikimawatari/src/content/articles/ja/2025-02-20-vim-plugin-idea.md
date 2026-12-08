@@ -3,8 +3,7 @@ title: "最近の Vim プラグイン開発のアイデア"
 description: "最近の Vim プラグイン開発のアイデアを振り返ります"
 publishedAt: "2025-02-20T12:22:55+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2025-02-20-vim-plugin-idea.html"
 sourcePath: "blog/2025-02-20-vim-plugin-idea.qmd"

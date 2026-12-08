@@ -3,8 +3,7 @@ title: "エージェントを使った作業のための二つの状態機械"
 description: "複数エージェントの作業にはプロンプトだけでは足りない。エージェントの運用状態とタスクの意味上の状態を分ける実践的な見取り図を、herdr と tmux-a2a-postman から考える。"
 publishedAt: "2026-07-14T19:46:00+09:00"
 draft: true
-categories:
-  - "blog"
+tags:
   - "tech-ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-14-two-state-machines-for-agent-work.html"

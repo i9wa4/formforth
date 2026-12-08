@@ -3,8 +3,7 @@ title: "Notion データベースでリレーション元のプロパティを�
 description: "Notion データベースでリレーションプロパティ (列) にリレーション元のプロパティも併せて表示させる方法を紹介します"
 publishedAt: "2025-03-23T12:00:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-03-28-display-notion-relation-property.html"
 sourcePath: "blog/2025-03-28-display-notion-relation-property.qmd"

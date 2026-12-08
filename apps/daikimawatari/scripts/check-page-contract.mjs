@@ -120,7 +120,7 @@ if (existsSync(slideIndexPath)) {
 const initialPostPath = join('dist', 'articles', 'ja', '2024-01-01-init', 'index.html');
 // Draft-exclusion fixtures omit unrelated published detail pages.
 if (existsSync(initialPostPath)) {
-	assert.match(readFileSync(initialPostPath, 'utf8'), /Tags: blog, diary/);
+	assert.match(readFileSync(initialPostPath, 'utf8'), /Tags: diary/);
 	assert.match(readFileSync(initialPostPath, 'utf8'), />2024-01-01<\/time>/);
 }
 const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');

@@ -3,8 +3,7 @@ title: "自作 Vim/Neovim プラグイン markdown-number-header.vim の紹介"
 description: "自作 Vim/Neovim プラグイン markdown-number-header.vim の紹介"
 publishedAt: "2024-01-02T21:47:46+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2024-01-02-vim-plugin-mnh.html"
 sourcePath: "blog/2024-01-02-vim-plugin-mnh.qmd"

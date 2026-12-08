@@ -3,7 +3,7 @@ title: "Cursorのおすすめ設定 & Cursorにデータ分析を任せる方法
 description: "[登壇資料] 2025-05-22 AIネイティブ開発 Tips 1000本ノック (ミダスキャピタル投資先企業勉強会)"
 publishedAt: "2025-05-22"
 draft: false
-categories: ["slides", "genda"]
+tags: ["genda"]
 author: "馬渡 大樹"
 sourceUrl: "https://i9wa4.github.io/slides/2025-05-22-midas-cursor-tips.html"
 sourcePath: "slides/2025-05-22-midas-cursor-tips.qmd"

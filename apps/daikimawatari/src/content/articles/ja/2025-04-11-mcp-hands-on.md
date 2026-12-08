@@ -3,8 +3,7 @@ title: "MCP に入門した"
 description: "MCP (Model Context Protocol) に入門してみました"
 publishedAt: "2025-04-11T00:51:06+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-ai"
 sourceUrl: "https://i9wa4.github.io/blog/2025-04-11-mcp-hands-on.html"
 sourcePath: "blog/2025-04-11-mcp-hands-on.qmd"

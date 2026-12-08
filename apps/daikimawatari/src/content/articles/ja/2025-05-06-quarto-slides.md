@@ -3,8 +3,7 @@ title: "Markdown ライクな Quarto でスライドを作成して GitHub Actio
 description: "Markdown ライクな Quarto でスライドを作成して GitHub Actions で HTML 出力する方法を紹介します"
 publishedAt: "2025-05-06T12:00:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-05-06-quarto-slides.html"
 sourcePath: "blog/2025-05-06-quarto-slides.qmd"

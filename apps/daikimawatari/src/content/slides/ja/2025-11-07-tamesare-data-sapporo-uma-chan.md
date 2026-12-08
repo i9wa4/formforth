@@ -3,7 +3,7 @@ title: "GENDA の機械学習環境を AWS から Databricks に移行してみ�
 description: "[登壇資料] 2025-11-07 試されDATA SAPPORO #1"
 publishedAt: "2025-11-07"
 draft: false
-categories: ["slides", "genda"]
+tags: ["genda"]
 author: "uma-chan"
 sourceUrl: "https://i9wa4.github.io/slides/2025-11-07-tamesare-data-sapporo-uma-chan.html"
 sourcePath: "slides/2025-11-07-tamesare-data-sapporo-uma-chan.qmd"

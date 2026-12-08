@@ -3,8 +3,7 @@ title: "Vim/Neovim の dbt 開発環境の現状と Vim を救う話"
 description: "私が業務でよく利用する dbt のローカル開発環境の話をしていきます"
 publishedAt: "2024-12-02T07:00+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-data"
   - "tech-vim"
 sourceUrl: "https://i9wa4.github.io/blog/2024-12-02-vim-neovim-environment-for-dbt.html"

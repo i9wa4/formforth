@@ -3,8 +3,7 @@ title: "Claude Code 対応 Dev Container 環境構築編 ― VS Code でもそ�
 description: "Claude Code 対応の Dev Container 環境をサクッと構築。VS Code 以外のエディタでも恩恵を受けられます"
 publishedAt: "2025-07-28T01:53:53+09:00"
 draft: false
-categories:
-  - "blog"
+tags:
   - "tech-ai"
 sourceUrl: "https://i9wa4.github.io/blog/2025-07-28-article1-devcontainer.html"
 sourcePath: "blog/2025-07-28-article1-devcontainer.qmd"
