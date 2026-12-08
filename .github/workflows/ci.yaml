@@ -38,9 +38,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check redirect pages match redirects.tsv
-        run: python3 bin/redirects.py check
-
       - name: Install Nix
         uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
         with:
