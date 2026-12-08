@@ -6,7 +6,7 @@ pair: resume
 ---
 Daiki Mawatari
 
-Manager in the Data Management Department (assigned to the Data Science Team) | Data Engineer | MLOps Engineer | Databricks MVP 2026
+Databricks MVP 2026 | Data Science Team Manager | Data Engineer | MLOps Engineer
 
 [Website](/) | [LinkedIn](https://www.linkedin.com/in/daikimawatari/) | [GitHub](https://github.com/i9wa4)
 
