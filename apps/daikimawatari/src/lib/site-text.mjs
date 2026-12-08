@@ -3,7 +3,12 @@ import { site } from './site.mjs';
 
 export const LANGS = ['ja', 'en'];
 
-export const sectionText = Object.fromEntries(LANGS.map((lang) => [lang, { ...site.ui[lang].sections, empty: site.ui[lang].empty }]));
+// Titles follow the page language; descriptions are the same English text on both languages' pages.
+export const sectionText = Object.fromEntries(LANGS.map((lang) => [lang, {
+  articles: { title: site.ui[lang].sections.articles.title, description: site.descriptions.articles },
+  slides: { title: site.ui[lang].sections.slides.title, description: site.descriptions.slides },
+  empty: site.ui[lang].empty,
+}]));
 
 // The section name on a row of a tag page (articles and slides are listed together).
 export const rowLabel = { ja: { articles: '記事', slides: 'スライド' }, en: { articles: 'Article', slides: 'Slide' } };
