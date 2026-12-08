@@ -1,7 +1,7 @@
 ---
 title: "Databricks MCP Server を Service Principal 認証対応させた"
-description: "Databricks MCP Server を Service Principal 認証対応させたものを公開しました"
-publishedAt: "2025-04-29T12:00:00+09:00"
+description: "上記の Databricks MCP Server を Service Principal 対応させたものを以下に公開しました。"
+publishedAt: "2025-04-29T21:41:00+09:00"
 draft: false
 tags:
   - "ai"
@@ -11,6 +11,10 @@ sourceUrl: "https://i9wa4.github.io/blog/2025-04-29-mcp-databricks-server-servic
 sourcePath: "blog/2025-04-29-mcp-databricks-server-service-principal.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
+
+> [2026-02-12 追記] 以下の内容は古くなっています。こちらの記事もご参照ください。
+>
+> [Databricks MCP Server をアップデートしました](/ja/articles/2025-12-24-mcp-databricks-server-v2/)
 
 ## 1. はじめに
 
@@ -44,7 +48,7 @@ Databricks MCP Server を含む AI エージェントを社内展開しようと
 
 ちなみに Service Principal 認証の場合は `DATABRICKS_TOKEN` は不要です。
 
-```bash
+```sh
 export DATABRICKS_HOST="your-databricks-instance.cloud.databricks.com"
 export DATABRICKS_TOKEN="your-databricks-access-token"
 export DATABRICKS_SQL_WAREHOUSE_ID="your-sql-warehouse-id"

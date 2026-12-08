@@ -1,7 +1,7 @@
 ---
 title: "Markdown ライクな Quarto でスライドを作成して GitHub Actions で HTML 出力する"
-description: "Markdown ライクな Quarto でスライドを作成して GitHub Actions で HTML 出力する方法を紹介します"
-publishedAt: "2025-05-06T12:00:00+09:00"
+description: "最近 AI にスライドを生成させたいという声をよく聞くようになりましたので、私の好きな Markdown ライクなツールである Quarto でスライドを作成する方法を紹介します。"
+publishedAt: "2025-05-06T01:37:00+09:00"
 draft: false
 tags:
   - "quarto"
@@ -12,11 +12,7 @@ sourcePath: "blog/2025-05-06-quarto-slides.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
 
-> **注意**
->
-> ## Deprecated
->
-> この記事の内容は古くなっています。最新の情報は以下の記事を参照してください。
+> **Deprecated**: この記事の内容は古くなっています。最新の情報は以下の記事を参照してください。
 >
 > [uv + Quarto でブログやスライドを作成して GitHub Pages で公開する (HTML エクスポートにも対応)](/ja/articles/2025-12-15-uv-quarto-intro/)
 
@@ -62,7 +58,7 @@ GitHub Pages での公開方法が気になる方は以下の記事を参考に�
 
 Python 環境のある方は pip でインストールできます。
 
-```bash
+```sh
 pip install quarto-cli
 ```
 
@@ -115,7 +111,7 @@ Quarto では .qmd という拡張子のファイルを使用します。VS Code
 
 に質問するとほとんど全て解決できると思います。
 
-**_quarto.yml**
+`_quarto.yml`
 
 ```yaml
 project:
@@ -153,7 +149,7 @@ HTML 出力させる GitHub Actions ワークフロー設定ファイルの例�
 
 とりあえず下記で動くので、必要に応じて色々変更してください。
 
-**.github/workflows/deploy.yml**
+`.github/workflows/deploy.yml`
 
 ```yaml
 name: Build and Deploy Quarto Website
@@ -205,7 +201,7 @@ jobs:
 
 Quarto の生成物を無駄に GitHub に push したくないので作成しておきます。
 
-**.gitignore**
+`.gitignore`
 
 ```gitignore
 /.quarto/
@@ -228,9 +224,9 @@ Quarto のトップページを作成するためのファイルです。
 
 リポジトリで管理するスライドが複数になったときにインデックスページとして役に立ってくれると思います。
 
-**index.qmd**
+`index.qmd`
 
-```markdown
+```md
 ---
 title: "quarto-slides"
 listing:
@@ -262,9 +258,9 @@ h3 レベル `###` が区切りになっているのは `_quarto.yml` の以下�
 
 スライドを左右に分割することも多いと思いますが、以下のファイルの記述を真似ることで簡単に作成できます。
 
-**slides/2025-05-05-initial-slide.qmd**
+`slides/2025-05-05-initial-slide.qmd`
 
-```markdown
+````md
 ---
 title: スライドタイトル スライドタイトル スライドタイトル
 author: uma-chan
@@ -294,13 +290,13 @@ https://example.com
 
 `test`
 
-> ```{.yaml}
-> format:
->   revealjs:
->     # incremental: true
->     # mainfont: "Noto Sans JP"
->     slide-level: 3
-> ```
+```{.yaml}
+format:
+  revealjs:
+    # incremental: true
+    # mainfont: "Noto Sans JP"
+    slide-level: 3
+```
 
 :::
 
@@ -310,9 +306,9 @@ https://example.com
 
 `test`
 
-> ```{.py}
-> print("Hello, world!")
-> ```
+```{.py}
+print("Hello, world!")
+```
 
 :::
 
@@ -346,21 +342,21 @@ https://example.com
 :::
 
 ::::
-```
+````
 
 ## 7. 手元でプレビューする
 
 リポジトリルートで以下のコマンドを実行することで手元でプレビューできます。
 
-```bash
+```sh
 quarto preview
 ```
 
 ## 8. 手元で HTML 出力する
 
-手元で HTML 出力する場合は以下のコマンドを実行します。上記設定のままの場合、 ``_output`` ディレクトリ配下に HTML ファイルが格納されます。
+手元で HTML 出力する場合は以下のコマンドを実行します。上記設定のままの場合、`_output` フォルダ配下に HTML ファイルが格納されます。
 
-```bash
+```sh
 quarto render
 ```
 
@@ -404,7 +400,7 @@ HTML ファイルを Web ブラウザで開くと以下のような表示にな�
 
 一度作成すると再利用できるのでやる気のある方は頑張ってみましょう。
 
-``_quarto.yml`` のコメントアウトを外して `custom.scss` を編集していくことになります。
+`_quarto.yml` のコメントアウトを外して `custom.scss` を編集していくことになります。
 
 大本になるファイルが以下の SCSS ファイルです。
 
@@ -424,7 +420,7 @@ DeepWiki でなくともよいですが AI にスライド内で利用したい�
 
 一つ言及しておくとすると以下のように SCSS を記載することで h2 レベルのタイトルスライドの背景色等を変更できるはずです。
 
-```scss
+```css
 $anybgcolor: #000000;
 $anyfgcolor: #ffffff;
 
