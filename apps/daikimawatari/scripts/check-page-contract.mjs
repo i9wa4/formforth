@@ -74,7 +74,9 @@ assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
 // The bar's Articles, Slides and Resume links (in that order, checked in check-switcher.mjs) and the language link, then the top's own
 // GitHub, LinkedIn, X and RSS links (the home link on the home page is plain text).
-assert.equal((html.match(/<a\b/g) ?? []).length, 8);
+// The Latest block (checked below) is left out of this count.
+const latestOf = (page) => /<section\b[^>]*\bclass="latest"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
+assert.equal(((html.replace(latestOf(html), '')).match(/<a\b/g) ?? []).length, 8);
 assert.match(html, /<a\b[^>]*href="\/en\/rss\.xml"[^>]*>RSS<\/a>/);
 expectMeta('name', 'description', description);
 // The RSS autodiscovery link the other pages have: exactly one, with the feed's title and path.
@@ -106,7 +108,8 @@ assert.match(html, /<a\b[^>]*href="\/en\/slides\/"[^>]*>Slides<\/a>/);
 assert.equal(html.includes('href="/ja/slides/2023-12-16-sapporo-vim/"'), false);
 assert.doesNotMatch(html, /<section\b[^>]*aria-labelledby="articles-title"/);
 assert.equal((html.match(/href="\/ja\/articles\/2024-[^\"]+\/"/g) ?? []).length, 0);
-assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 0);
+// Only the Latest block has dates (checked below).
+assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, (latestOf(html).match(/<time\b/g) ?? []).length);
 assert.ok(
 	contrastRatio(
 		extractRootCustomProperty('--foreground'),
@@ -130,6 +133,26 @@ assert.equal(mainOf(jaTop).replaceAll('/ja/', '/en/'), mainOf(html).replaceAll('
 const profileOf = (page) => [...mainOf(page).matchAll(/<li\b[^>]*><a href="([^"]+)"[^>]*>([^<]*)<\/a><\/li>/g)].map((m) => `${m[2]} ${m[1]}`);
 for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	assert.deepEqual(profileOf(page), ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_', `RSS /${lang}/rss.xml`], `${lang} top: profile links and feed`);
+}
+// The Latest block on each language top: up to five of the newest items of that language, articles and slides together, newest first, each with
+// its type, then the links to all articles and all slides of the language.
+for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
+	const block = latestOf(page);
+	assert.match(block, /<h2\b[^>]*>Latest<\/h2>/, `${lang} top: Latest heading`);
+	const rows = block.split('<li').slice(1);
+	// Five rows, or every item when the language has fewer (English has four today); the count comes from the two lists.
+	const listPages = ['articles', 'slides'].map((section) => join('dist', lang, section, 'index.html'));
+	if (listPages.every((file) => existsSync(file))) {
+		const listed = listPages.reduce((sum, file) => sum + (readFileSync(file, 'utf8').match(/<time\b/g) ?? []).length, 0);
+		assert.equal(rows.length, Math.min(5, listed), `${lang} top: the latest rows`);
+	} else assert.ok(rows.length >= 1 && rows.length <= 5, `${lang} top: up to five latest rows`);
+	const dates = rows.map((row) => /<time datetime="([^"]+)"/.exec(row)[1]);
+	assert.deepEqual([...dates].sort().reverse(), dates, `${lang} top: newest first`);
+	const kinds = rows.map((row) => />(記事|スライド|Article|Slide)<\/span>/.exec(row)?.[1]);
+	assert.ok(kinds.every(Boolean), `${lang} top: every row carries its type`);
+	for (const row of rows) assert.match(/<a\b[^>]*\bclass="title"[^>]*\bhref="([^"]+)"/.exec(row)?.[1] ?? '', new RegExp(`^/${lang}/(articles|slides)/`), `${lang} top: a row links to its own language`);
+	assert.match(block, new RegExp(`<a href="/${lang}/articles/"[^>]*>All articles</a>`));
+	assert.match(block, new RegExp(`<a href="/${lang}/slides/"[^>]*>All slides</a>`));
 }
 // The entry page: the name and the two languages, no language switch, no feed link.
 const entry = readFileSync(join('dist', 'index.html'), 'utf8');

@@ -1,0 +1,34 @@
+---
+import { urlOf } from '../lib/pages.mjs';
+import { tagUrl } from '../lib/tags.mjs';
+
+// One row of a list of articles and slides: the title as the link, a muted line with the date, the type (only where articles and slides
+// are mixed) and the tags (each a link to its tag page), then the page's own description if it has one (two lines at most).
+interface Props {
+  entry: { id: string; data: { title: string; description?: string; tags: string[]; publishedAt: Date } };
+  lang: 'ja' | 'en';
+  kind?: string;
+}
+
+const { entry, lang, kind } = Astro.props;
+const date = entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+---
+
+<li>
+  <a class="title" href={urlOf(entry.id)} lang={lang}>{entry.data.title}</a>
+  <p class="meta">
+    <time datetime={entry.data.publishedAt.toISOString()}>{date}</time>
+    {kind && <span class="kind" lang={lang}>{kind}</span>}
+    {entry.data.tags.length > 0 && <span class="tags">Tags: {entry.data.tags.map((tag, i) => <>{i > 0 && ', '}<a href={tagUrl(lang, tag)}>{tag}</a></>)}</span>}
+  </p>
+  {entry.data.description && <span class="desc" lang={lang}>{entry.data.description}</span>}
+</li>
+
+<style>
+  li { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+  .title { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+  .meta { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+  .meta .kind::before, .meta .tags::before { content: '\00b7'; margin: 0 0.5em; }
+  .meta a { color: inherit; }
+  .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+</style>
