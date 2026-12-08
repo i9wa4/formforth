@@ -1,9 +1,12 @@
 ---
 import '../../styles/theme.css';
+import ContentRow from '../../layouts/ContentRow.astro';
 import LangBar from '../../layouts/LangBar.astro';
+import { getPages } from '../../lib/get-pages';
+import { parseId } from '../../lib/pages.mjs';
 import { getLangSwitch } from '../../lib/lang-switch.ts';
 import { topDescription } from '../../lib/site-description.mjs';
-import { LANGS } from '../../lib/site-text.mjs';
+import { LANGS, rowLabel } from '../../lib/site-text.mjs';
 import { site } from '../../lib/site.mjs';
 import { ogCardVersion } from '../../lib/og-version.mjs';
 import { ogPathForPage } from '../../lib/og-paths.mjs';
@@ -11,6 +14,12 @@ import { ogPathForPage } from '../../lib/og-paths.mjs';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 
 const { lang } = Astro.params as { lang: 'ja' | 'en' };
+// The latest items of this language, articles and slides together, newest first.
+const LATEST_COUNT = 5;
+const latest = [...(await getPages('articles')), ...(await getPages('slides'))]
+	.filter((entry) => parseId(entry.id).lang === lang)
+	.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+	.slice(0, LATEST_COUNT);
 const title = site.name;
 const description = topDescription;
 const canonicalPath = `/${lang}/`;
@@ -50,6 +59,16 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 				{site.links.map((link) => <li><a href={link.url} rel="me">{link.label}</a></li>)}
 				<li><a href={`/${lang}/rss.xml`}>RSS</a></li>
 			</ul>
+			<section class="latest" aria-labelledby="latest-title">
+				<h2 id="latest-title">Latest</h2>
+				<ul>
+					{latest.map((entry) => <ContentRow entry={entry} lang={lang} kind={rowLabel[lang][parseId(entry.id).section]} />)}
+				</ul>
+				<p class="more">
+					<a href={`/${lang}/articles/`} lang="en">All articles</a>
+					<a href={`/${lang}/slides/`} lang="en">All slides</a>
+				</p>
+			</section>
 		</main>
 	</body>
 </html>
@@ -105,6 +124,34 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 		min-width: 44px;
 		min-height: 44px;
 		font-size: 1.125rem;
+	}
+	.latest {
+		margin-top: 3rem;
+	}
+	.latest h2 {
+		margin: 0 0 0.25rem;
+		color: var(--muted);
+		font-size: 1.1rem;
+		font-weight: 600;
+	}
+	.latest ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.latest :global(li:first-child) {
+		border-top: 0;
+	}
+	.more {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.25rem;
+		margin: 0.5rem 0 0;
+	}
+	.more a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 	a:focus-visible {
 		outline: 2px solid currentColor;
