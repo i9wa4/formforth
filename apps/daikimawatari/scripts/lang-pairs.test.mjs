@@ -92,3 +92,13 @@ test('a page outside the language tree has no fallback', () => {
   assert.throws(() => switchFor('/', 'en', new Map()), /No language fallback for \//);
   assert.throws(() => switchFor('/articles/old/', 'ja', new Map()), /No language fallback/);
 });
+
+test('a tag page without a twin falls back to the other language top; one with a twin links to it', () => {
+  const none = new Map();
+  assert.deepEqual(switchFor('/ja/tags/pivot/', 'ja', none).other, { lang: 'en', href: '/en/', label: 'English（トップへ）', kind: 'list' });
+  assert.equal(switchFor('/en/tags/x/', 'en', none).other.label, '日本語（トップへ）');
+  const twins = new Map([['/ja/tags/ai/', '/en/tags/ai/'], ['/en/tags/ai/', '/ja/tags/ai/']]);
+  const sw = switchFor('/ja/tags/ai/', 'ja', twins);
+  assert.equal(sw.other.href, '/en/tags/ai/');
+  assert.equal(sw.other.kind, 'twin');
+});
