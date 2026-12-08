@@ -64,11 +64,6 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 				<ul>
 					{latest.map((entry) => <ContentRow entry={entry} lang={lang} kind={rowLabel[lang][parseId(entry.id).section]} />)}
 				</ul>
-				<p class="more">
-					<a href={`/${lang}/articles/`} lang="en">All articles</a>
-					<a href={`/${lang}/slides/`} lang="en">All slides</a>
-					<a href={`/${lang}/tags/`} lang="en">All tags</a>
-				</p>
 			</section>
 		</main>
 	</body>
@@ -142,17 +137,6 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 	}
 	.latest :global(li:first-child) {
 		border-top: 0;
-	}
-	.more {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 1.25rem;
-		margin: 0.5rem 0 0;
-	}
-	.more a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
 	}
 	a:focus-visible {
 		outline: 2px solid currentColor;

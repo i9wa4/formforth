@@ -135,7 +135,7 @@ for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	assert.deepEqual(profileOf(page), ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_', `RSS /${lang}/rss.xml`], `${lang} top: profile links and feed`);
 }
 // The Latest block on each language top: up to five of the newest items of that language, articles and slides together, newest first, each with
-// its type, then the links to all articles and all slides of the language.
+// its type. The block has no "All ..." links.
 for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	const block = latestOf(page);
 	assert.match(block, /<h2\b[^>]*>Latest<\/h2>/, `${lang} top: Latest heading`);
@@ -151,9 +151,9 @@ for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	const kinds = rows.map((row) => />(記事|スライド|Article|Slide)<\/span>/.exec(row)?.[1]);
 	assert.ok(kinds.every(Boolean), `${lang} top: every row carries its type`);
 	for (const row of rows) assert.match(/<a\b[^>]*\bclass="title"[^>]*\bhref="([^"]+)"/.exec(row)?.[1] ?? '', new RegExp(`^/${lang}/(articles|slides)/`), `${lang} top: a row links to its own language`);
-	assert.match(block, new RegExp(`<a href="/${lang}/articles/"[^>]*>All articles</a>`));
-	assert.match(block, new RegExp(`<a href="/${lang}/slides/"[^>]*>All slides</a>`));
-	assert.match(block, new RegExp(`<a href="/${lang}/tags/"[^>]*>All tags</a>`), `${lang} top: All tags link`);
+	// The block ends with its rows: the bar already links to the two lists, and the tag list is reached from the lists, so there are no "All ..." links.
+	assert.equal(/>All (articles|slides|tags)</.test(page), false, `${lang} top: no All articles, All slides or All tags link`);
+	assert.deepEqual([...block.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]).filter((href) => !new RegExp(`^/${lang}/(articles|slides)/.+/$|^/${lang}/tags/.+/$`).test(href)), [], `${lang} top: the Latest block links only to its rows and their tags`);
 }
 // The entry page: the name and the two languages, no language switch, no feed link.
 const entry = readFileSync(join('dist', 'index.html'), 'utf8');
