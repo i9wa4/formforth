@@ -3,7 +3,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import test from 'node:test';
-import { assertOgId, ogPngPath } from '../src/lib/og-paths.mjs';
+import { assertOgId, ogPathForPage, ogPngPath } from '../src/lib/og-paths.mjs';
 import { contentNames } from '../src/lib/content-files.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -27,14 +27,12 @@ test('a percent-encoded dot segment is refused because new URL() would turn it i
 
 test('the page route and the PNG route both take a rest parameter, so nested ids cannot lose their PNG', () => {
 	assert.ok(existsSync(join(root, 'src/pages/[lang]/articles/[...slug].astro')));
-	assert.ok(existsSync(join(root, 'src/pages/og/[lang]/articles/[...slug].png.ts')));
-	assert.equal(existsSync(join(root, 'src/pages/og/[lang]/articles/[slug].png.ts')), false, 'a single-segment PNG route would drop nested ids');
+	assert.ok(existsSync(join(root, 'src/pages/og/[...slug].png.ts')), 'one card route for every page');
+	assert.equal(existsSync(join(root, 'src/pages/og/[slug].png.ts')), false, 'a single-segment PNG route would drop nested ids');
 });
 
 test('slide cards use the same rest-parameter route and the same id mapping', () => {
 	assert.equal(ogPngPath('slides', 'ja/2025-05-22-midas-cursor-tips'), '/og/ja/slides/2025-05-22-midas-cursor-tips.png');
-	assert.ok(existsSync(join(root, 'src/pages/og/[lang]/slides/[...slug].png.ts')));
-	assert.equal(existsSync(join(root, 'src/pages/og/[lang]/slides/[slug].png.ts')), false);
 	const ids = contentNames('slides', join(root, 'src/content')).map((name) => name.slice(0, -3));
 	assert.ok(ids.length > 0 && ids.every((id) => id.includes('/') && ogPngPath('slides', id).endsWith('.png')));
 });
@@ -44,4 +42,14 @@ test('every real article id passes the id check, and most are nested', () => {
 	assert.ok(ids.length > 0);
 	for (const id of ids) assert.ok(ogPngPath('articles', id).endsWith('.png'), id);
 	assert.ok(ids.every((id) => id.includes('/')), 'article ids are <lang>/<name>');
+});
+
+test('every page maps to a card path that mirrors its URL', () => {
+	assert.equal(ogPathForPage('/'), '/og/index.png');
+	assert.equal(ogPathForPage('/ja/'), '/og/ja.png');
+	assert.equal(ogPathForPage('/ja/articles/'), '/og/ja/articles.png');
+	assert.equal(ogPathForPage('/ja/articles/2024-01-01-init/'), '/og/ja/articles/2024-01-01-init.png');
+	assert.equal(ogPathForPage('/ja/resume/05-genda/'), '/og/ja/resume/05-genda.png');
+	assert.equal(ogPathForPage('/en/slides/x/'), ogPngPath('slides', 'en/x'));
+	assert.throws(() => ogPathForPage('/ja/../x/'), /Invalid content id/);
 });

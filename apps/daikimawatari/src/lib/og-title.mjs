@@ -50,3 +50,24 @@ export function fitTitle(title) {
   while (chars.length > 1 && estimateLines(`${chars.join('')}…`, size) > MAX_LINES) chars.pop();
   return { text: `${chars.join('')}…`, size };
 }
+
+// The part of a description the card can show: the text up to the end of the last allowed line, with an ellipsis, so a rare
+// character in the part that is cut off does not fail the glyph guard. Text that fits is returned whole. A cut inside a Latin word
+// backs off to whichever comes later: the last space or the end of the last wide (Japanese) character, so a mixed text never loses
+// the Japanese in between ("by Daiki Maw…" becomes "by Daiki…"). A cut after a wide character is cut by character.
+export function visibleText(text, size, maxLines) {
+  if (estimateLines(text, size) <= maxLines) return text;
+  const chars = [...text];
+  while (chars.length > 1 && estimateLines(`${chars.join('')}…`, size) > maxLines) chars.pop();
+  const last = chars[chars.length - 1] ?? '';
+  const next = text.slice(chars.join('').length)[0] ?? '';
+  const insideWord = /\S/.test(last) && /\S/.test(next) && !isWide(last.codePointAt(0) ?? 0);
+  if (insideWord) {
+    const lastSpace = chars.lastIndexOf(' ');
+    let lastWide = -1;
+    chars.forEach((char, index) => { if (isWide(char.codePointAt(0) ?? 0)) lastWide = index; });
+    const cut = Math.max(lastSpace, lastWide + 1);
+    if (cut > 0) return `${chars.slice(0, cut).join('').trimEnd()}…`;
+  }
+  return `${chars.join('')}…`;
+}

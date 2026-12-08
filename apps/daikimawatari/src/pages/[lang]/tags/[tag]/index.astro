@@ -20,7 +20,7 @@ const { lang, tag } = Astro.params as { lang: 'ja' | 'en'; tag: string };
 const { items } = Astro.props;
 ---
 
-<ContentPage title={tag} description={tagDescription(tag)} canonicalPath={tagUrl(lang, tag)} lang={lang}>
+<ContentPage title={tag} description={tagDescription(tag)} canonicalPath={tagUrl(lang, tag)} lang={lang} ogImagePath={false}>
   <h1>{tag}</h1>
   <p class="lead">{tagDescription(tag)}</p>
   <ul>
