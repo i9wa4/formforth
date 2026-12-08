@@ -1,7 +1,7 @@
 ---
 title: "tmux と Zsh に Git リポジトリのステータスを表示する"
-description: "tmux のステータスラインと Zsh プロンプトに Git リポジトリのステータスを表示させる方法を紹介します"
-publishedAt: "2025-05-04T12:00:00+09:00"
+description: "tmux / Zsh / Vim を愛用してターミナルに引き籠っている者です。"
+publishedAt: "2025-05-04T22:36:00+09:00"
 draft: false
 tags:
   - "terminal"
@@ -39,7 +39,7 @@ tmux 上の表示内容が結構気に入ったので同様の表示を Zsh プ�
 
 `git status` で
 
-> ```text {.sh}
+> ```sh
 > Untracked files:
 > ```
 
@@ -47,7 +47,7 @@ tmux 上の表示内容が結構気に入ったので同様の表示を Zsh プ�
 
 以下の実行例の場合は "1" です。
 
-```bash
+```sh
 $ git status
 On branch tmux-zsh-git-status
 Changes not staged for commit:
@@ -67,7 +67,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 `git status` で
 
-> ```text {.sh}
+> ```sh
 > Changes not staged for commit:
 > ```
 
@@ -75,7 +75,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 他の確認方法としては以下の行数や
 
-```bash
+```sh
 $ git diff --name-only
 package-lock.json
 package.json
@@ -83,7 +83,7 @@ package.json
 
 以下の `files changed` の表示を確認する方法もあります。
 
-```bash
+```sh
 $ git diff --shortstat
  2 files changed, 5 insertions(+), 5 deletions(-)
 ```
@@ -94,7 +94,7 @@ $ git diff --shortstat
 
 行数カウントは以下のように `--shortstat` オプションを使うと簡単にできます。
 
-```bash
+```sh
 $ git diff --shortstat
  2 files changed, 5 insertions(+), 5 deletions(-)
 ```
@@ -117,7 +117,7 @@ tmux プラグインを利用して tmux のステータスラインにリポジ
 
 tmux の設定ファイルがない、もしくは設定ファイルを `~/.tmux.conf` に配置している方は以下のコマンドを実行してください。
 
-```bash
+```sh
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
@@ -127,7 +127,7 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 tpm を有効化させ、かつ tpm に tpm 自身を管理させる記述ですね。
 `run` コマンドが `~/.tmux.conf` の最終行になるようにしてください。
 
-**~/.tmux.conf**
+`~/.tmux.conf`
 
 ```conf
 # List of plugins
@@ -147,7 +147,7 @@ run '~/.tmux/plugins/tpm/tpm'
 
 まずは `~/.tmux.conf` のプラグインリストに以下のように記載します。
 
-**~/.tmux.conf**
+`~/.tmux.conf`
 
 ```conf
 # List of plugins
@@ -166,7 +166,7 @@ run '~/.tmux/plugins/tpm/tpm'
 私は `status-right` 派ですので以下の設定をオススメします。
 見切れることが気になる場合は `status-right-length` を調整してください。
 
-**~/.tmux.conf**
+`~/.tmux.conf`
 
 ```conf
 # List of plugins
@@ -199,9 +199,9 @@ run '~/.tmux/plugins/tpm/tpm'
 
 おまけなので細かい説明は省略しますが、私は以下のように設定しています。
 
-**~/.zshrc**
+`~/.zshrc`
 
-```zsh
+```sh
 # Git
 autoload -Uz add-zsh-hook
 autoload -Uz vcs_info
@@ -244,7 +244,6 @@ function +vi-simple-git-status() {
 
 _vcs_precmd(){ vcs_info }
 add-zsh-hook precmd _vcs_precmd
-
 
 # Prompt
 if { [ -n "${SSH_CONNECTION}" ] } \

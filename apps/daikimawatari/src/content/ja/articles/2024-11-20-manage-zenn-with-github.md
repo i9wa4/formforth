@@ -1,7 +1,7 @@
 ---
-title: "Zennの記事をGitHubリポジトリで管理する"
-description: "Zenn の記事を GitHub リポジトリで管理する方法をまとめました"
-publishedAt: "2024-11-20T17:49:32+09:00"
+title: "Zenn の記事を GitHub リポジトリで管理する"
+description: "初投稿なので新鮮な気持ちで Zenn 公式の記事を見ながら GitHub リポジトリ経由で Zenn の記事を投稿するまでの手順をまとめます。"
+publishedAt: "2024-11-20T18:00:00+09:00"
 draft: false
 tags:
   - "others"
@@ -9,13 +9,6 @@ sourceUrl: "https://i9wa4.github.io/blog/2024-11-20-manage-zenn-with-github.html
 sourcePath: "blog/2024-11-20-manage-zenn-with-github.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 ---
-
-Zenn に書いた以下の記事と全く同じ内容です。
-
-[Zennの記事をGitHubリポジトリで管理する](https://zenn.dev/i9wa4/articles/2024-11-20-manage-zenn-with-github)
-
-気の向くままにこちらの個人ブログの方で先に公開します。
-Markdown で管理しているので流用しやすくて便利！
 
 ## 1. はじめに
 
@@ -41,7 +34,7 @@ Markdown で管理しているので流用しやすくて便利！
 
 ### 3.1. スラッグを最初に指定する
 
-```bash
+```sh
 npx zenn new:article
 ```
 
@@ -62,7 +55,7 @@ YAML ヘッダの記載例として以下のように記載されています。
 
 [Zenn CLIで記事・本を管理する方法](https://zenn.dev/zenn/articles/zenn-cli-guide)
 
-```markdown
+```md
 ---
 title: "" # 記事のタイトル
 emoji: "😸" # アイキャッチとして使われる絵文字（1文字だけ）
@@ -70,12 +63,13 @@ type: "tech" # tech: 技術記事 / idea: アイデア記事
 topics: [] # タグ。["markdown", "rust", "aws"]のように指定する
 published: true # 公開設定（falseにすると下書き）
 ---
+
 ここから本文を書く
 ```
 
 個人的には
 
-```markdown
+```md
 ---
 topics: ["markdown", "rust", "aws"]
 ---
@@ -83,7 +77,7 @@ topics: ["markdown", "rust", "aws"]
 
 よりも
 
-```markdown
+```md
 ---
 topics:
   - "markdown"
@@ -98,7 +92,7 @@ topics:
 
 会社の Publication から予約投稿するには以下でよさそうです。
 
-```markdown
+```md
 ---
 published: true
 published_at: 2024-11-20 18:00
@@ -110,6 +104,15 @@ publication_name: "Publication Name"
 
 ただこれだといきなり投稿されて、かつ公開前のレビューのために個人のリポジトリのPRを見せる面倒臭さが発生します。
 個人リポジトリの利用を前提として事前に内容を秘匿する場合はローカルで作成したプレビューを PDF 化していこうかなと考えています。
+
+(2024/11/21 追記) 以下でプッシュしてしまえば下書き状態で Publication 内に共有できる (はず) ということに気付きました。
+
+```md
+---
+published: false
+publication_name: "Publication Name"
+---
+```
 
 ## 4. おわりに
 

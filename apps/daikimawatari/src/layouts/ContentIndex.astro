@@ -1,8 +1,8 @@
 ---
 import ContentPage from './ContentPage.astro';
+import ContentRow from './ContentRow.astro';
 import { getPages } from '../lib/get-pages';
-import { parseId, urlOf } from '../lib/pages.mjs';
-import { tagUrl } from '../lib/tags.mjs';
+import { parseId } from '../lib/pages.mjs';
 
 // A list of the published articles or slides of one language folder (ja or en), like an ordinary blog index: the title as the
 // link, a muted line with the date and the tags (each a link to its tag page), the page's own description if it has one. The folder is
@@ -36,14 +36,7 @@ const groups = GROUP_BY_YEAR
       {year && <h2>{year}</h2>}
       <ul>
         {items.map((entry) => (
-          <li>
-            <a class="title" href={urlOf(entry.id)} lang={only}>{entry.data.title}</a>
-            <p class="meta">
-              <time datetime={entry.data.publishedAt.toISOString()}>{dateOf(entry)}</time>
-              {entry.data.tags.length > 0 && <span class="tags">Tags: {entry.data.tags.map((tag, i) => <>{i > 0 && ', '}<a href={tagUrl(only, tag)}>{tag}</a></>)}</span>}
-            </p>
-            {entry.data.description && <span class="desc" lang={only}>{entry.data.description}</span>}
-          </li>
+          <ContentRow entry={entry} lang={only} />
         ))}
       </ul>
     </section>
@@ -53,11 +46,5 @@ const groups = GROUP_BY_YEAR
 <style>
   .group h2 { margin: 2rem 0 0.25rem; font-size: 1.1rem; color: var(--muted); font-weight: 600; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
-  .group:first-of-type li:first-child { border-top: 0; }
-  .title { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
-  .meta { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
-  .meta .tags::before { content: '\00b7'; margin: 0 0.5em; }
-  .meta a { color: inherit; }
-  .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .group:first-of-type :global(li:first-child) { border-top: 0; }
 </style>

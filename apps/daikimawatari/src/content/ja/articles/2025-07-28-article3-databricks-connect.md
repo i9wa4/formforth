@@ -1,7 +1,7 @@
 ---
 title: "Databricks Connect 実践編 ― ローカルから Databricks コンピュートを利用"
-description: "Databricks Connect でローカル開発環境から Databricks の Spark セッションを制御します"
-publishedAt: "2025-07-28T01:54:03+09:00"
+description: "本記事は3部構成の3本目です。"
+publishedAt: "2025-08-06T19:02:00+09:00"
 draft: false
 tags:
   - "data"
@@ -14,8 +14,8 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 本記事は3部構成の3本目です。
 
 1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/ja/articles/2025-07-28-article1-devcontainer/)
-1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
-1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
+2. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
+3. Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用
 
 ## 1. はじめに
 
@@ -44,7 +44,7 @@ Databricks Connect は、ローカル開発環境から Databricks クラスタ�
 
 前回の pyproject.toml に以下の依存関係を追加します。
 
-**`pyproject.toml`**
+`pyproject.toml`
 
 ```toml
 [project]
@@ -72,7 +72,7 @@ extend-ignore = [
 
 devcontainer.json に以下の設定を追加します。
 
-**`.devcontainer/devcontainer.json`**
+`.devcontainer/devcontainer.json`
 
 ```json
 {
@@ -91,9 +91,9 @@ devcontainer.json に以下の設定を追加します。
 
 `.env.example` ファイルを作成します。
 
-**`.env.example`**
+`.env.example`
 
-```text
+```sh
 # Databricks設定
 
 # .databrickscfgのプロファイル名（推奨）
@@ -126,17 +126,163 @@ df.show()
 
 ### 5.2. ライブラリ実装
 
-**5.2.1. `databricks_spark.py`**
+<details>
+<summary>databricks_setup.py</summary>
+
+`databricks_setup.py`
 
 ```python
 """
-Databricks Spark セッション管理
-Databricksとローカル両対応の1ファイル完結型ライブラリ
+Databricks統一セットアップユーティリティ
+
+ノートブックとジョブで同じコードでDatabricks環境をセットアップ
+Spark、dbutils、display関数を環境に応じて自動初期化
 
 使用方法:
-    from databricks_spark import create_spark_session
+    from databricks_setup import setup_spark, setup_dbutils_mock, setup_display_function
 
-    # 新しいSparkセッションを作成
+    spark = setup_spark()
+    dbutils = setup_dbutils_mock()
+    display = setup_display_function()
+
+機能:
+- 環境自動判定（Databricks vs ローカル）
+- Sparkセッション作成
+- dbutilsモック（ローカル環境用）
+- display関数代替（ローカル環境用）
+"""
+
+import logging
+import os
+import sys
+from pathlib import Path
+
+# ロギング設定
+logger = logging.getLogger(__name__)
+logger.handlers.clear()
+logger.propagate = False
+logger.setLevel(logging.INFO)
+formatter = logging.Formatter("%(asctime)s %(name)s [%(levelname)s] %(message)s")
+
+handler = logging.StreamHandler(sys.stdout)
+handler.setFormatter(formatter)
+logger.addHandler(handler)
+
+def setup_spark():
+    """環境に応じてSparkセッションを作成・取得
+
+    Databricks環境では既存のsparkを使用し、
+    ローカル環境ではDatabricks Connectでセッションを新規作成
+
+    Returns:
+        SparkSession: 使用可能なSparkセッション
+    """
+    # 実行環境の検出
+    if os.environ.get("DATABRICKS_RUNTIME_VERSION"):
+        logger.info("🔍 実行環境検出: Databricks Runtime")
+        logger.info(
+            f"Databricks環境を検出 (Runtime: {os.environ.get('DATABRICKS_RUNTIME_VERSION')})"
+        )
+    else:
+        logger.info("🔍 実行環境検出: local")
+
+    logger.info("Sparkセッションのセットアップを開始")
+
+    # Databricks環境の場合は何もしない（既存のsparkを使用）
+    if os.environ.get("DATABRICKS_RUNTIME_VERSION"):
+        spark = globals().get("spark")
+        logger.info("✅ 既存のSparkセッションを使用")
+        return spark
+
+    # ローカル環境の場合はdatabricks_sessionをインポート
+    logger.info("ローカル環境を検出、Databricks Connectをセットアップ")
+    if "__file__" in globals():
+        current_dir = Path(__file__).parent
+    else:
+        current_dir = Path.cwd()
+
+    project_root = current_dir
+    while project_root.parent != project_root:
+        if (project_root / ".devcontainer").exists():
+            break
+        project_root = project_root.parent
+
+    devcontainer_path = project_root / ".devcontainer"
+    if str(devcontainer_path) not in sys.path:
+        sys.path.insert(0, str(devcontainer_path))
+
+    from databricks_session import create_spark_session
+
+    logger.info("Databricks Connectセッションを作成中...")
+    spark = create_spark_session()
+    logger.info("Sparkセッションの作成完了")
+    return spark
+
+def setup_dbutils_mock():
+    """ローカル環境用のdbutilsモックオブジェクトを作成
+
+    Databricks環境のdbutilsと同じインターフェースを提供
+    - widgets.getAll(): 空の辞書を返す
+    - secrets.get(): 環境変数から値を取得
+
+    Returns:
+        MockDbutils: dbutilsのモックオブジェクト
+    """
+
+    class MockDbutils:
+        class Widgets:
+            def getAll(self):
+                return {}
+
+        class Secrets:
+            def get(self, scope, key):
+                env_var = f"DATABRICKS_SECRET_{scope.upper()}_{key.upper()}".replace(
+                    "-", "_"
+                )
+                return os.environ.get(env_var, "")
+
+        def __init__(self):
+            self.widgets = self.Widgets()
+            self.secrets = self.Secrets()
+
+    return MockDbutils()
+
+def setup_display_function():
+    """ローカル環境用のdisplay関数代替を作成
+
+    DataFrameを整形して標準出力に表示
+    Databricks環境のdisplay()と同様の機能を提供
+
+    Returns:
+        function: display関数の代替
+    """
+
+    def display(df):
+        print("\n=== DataFrame ===")
+        if df.empty:
+            print("データがありません")
+        else:
+            print(df.to_string())
+        print()
+
+    return display
+```
+
+</details>
+
+<details>
+<summary>databricks_session.py</summary>
+
+`databricks_session.py`
+
+```python
+"""
+Databricks Sparkセッション管理
+
+ローカル環境でのDatabricks Connectセッション作成機能
+
+使用方法:
+    from databricks_session import create_spark_session
     spark = create_spark_session()
     df = spark.sql("SHOW CATALOGS")
     df.show()
@@ -146,48 +292,31 @@ import logging
 import os
 import sys
 
-# ロガー設定
-_logger = logging.getLogger(__name__)
-if not _logger.handlers:
-    _logger.setLevel(logging.INFO)
-    formatter = logging.Formatter("%(asctime)s %(name)s [%(levelname)s] %(message)s")
-    handler = logging.StreamHandler(sys.stdout)
-    handler.setFormatter(formatter)
-    _logger.addHandler(handler)
+# ロギング設定
+logger = logging.getLogger(__name__)
+logger.handlers.clear()
+logger.propagate = False
+logger.setLevel(logging.INFO)
+formatter = logging.Formatter("%(asctime)s %(name)s [%(levelname)s] %(message)s")
 
+handler = logging.StreamHandler(sys.stdout)
+handler.setFormatter(formatter)
+logger.addHandler(handler)
 
-def is_databricks_environment() -> bool:
-    """Databricks環境で実行されているかを判定"""
-    return os.environ.get("DATABRICKS_RUNTIME_VERSION") is not None
+def create_spark_session():
+    """Databricks Connectセッション作成
 
+    .databrickscfgまたは環境変数から認証情報を取得し、
+    DatabricksクラスターまたはServerless Computeに接続
 
-def get_environment_type() -> str:
-    """実行環境のタイプを取得"""
-    if is_databricks_environment():
-        return "databricks"
-    else:
-        return "local"
+    Returns:
+        SparkSession: Databricks Connectセッション
 
-
-def create_databricks_native_session():
-    """Databricks上でのネイティブSparkセッション作成"""
-    try:
-        from pyspark.sql import SparkSession
-
-        spark = SparkSession.getActiveSession()
-        if spark is None:
-            spark = SparkSession.builder.appName("DatabricksNotebook").getOrCreate()
-
-        _logger.info("✅ Databricks native Sparkセッション取得完了")
-        _logger.info(f"📊 Spark version: {spark.version}")
-        return spark
-
-    except ImportError:
-        raise ImportError("Databricks環境でPySparkが利用できません")
-
-
-def create_local_connect_session():
-    """ローカルでのDatabricksConnect Sparkセッション作成"""
+    Raises:
+        ImportError: databricks-connectが利用できない場合
+        ValueError: 必要な環境変数が未設定の場合
+    """
+    logger.info("Databricks Connectセッションの作成を開始")
     try:
         from databricks.connect import DatabricksSession
 
@@ -196,41 +325,43 @@ def create_local_connect_session():
         os.environ.setdefault("DATABRICKS_SERVERLESS_COMPUTE_ID", "auto")
         os.environ.setdefault("DATABRICKS_CONNECT_DISABLE_VERSION_CHECK", "true")
 
+        profile = os.environ.get("DATABRICKS_CONFIG_PROFILE")
+        logger.info(f"環境変数: DATABRICKS_CONFIG_PROFILE={profile}")
+        serverless_id = os.environ.get("DATABRICKS_SERVERLESS_COMPUTE_ID")
+        logger.info(f"環境変数: DATABRICKS_SERVERLESS_COMPUTE_ID={serverless_id}")
+
         # .env読み込み（オプション）
         try:
             from dotenv import find_dotenv, load_dotenv
 
             env_file = find_dotenv()
             if env_file:
+                logger.info(f"📁 .env読み込み: {env_file}")
                 load_dotenv(env_file)
-                _logger.info(f"📁 .env読み込み: {env_file}")
         except ImportError:
-            _logger.info("📁 dotenvモジュールなし - 環境変数のみ使用")
+            pass
 
         # プロファイル指定チェック
         profile_name = os.environ.get("DATABRICKS_CONFIG_PROFILE")
+        logger.info(f"🔧 .databrickscfgプロファイル使用: {profile_name}")
 
         if profile_name:
-            _logger.info(f"🔧 .databrickscfgプロファイル使用: {profile_name}")
-
             if os.environ.get("DATABRICKS_CLUSTER_ID"):
                 cluster_id = os.environ.get("DATABRICKS_CLUSTER_ID")
+                logger.info(f"🔗 クラスターID {cluster_id} に接続")
                 spark = (
                     DatabricksSession.builder.profile(profile_name)
                     .clusterId(cluster_id)
                     .getOrCreate()
                 )
-                _logger.info(f"🆔 クラスター使用: {cluster_id}")
             else:
+                logger.info("🚀 Serverless Compute使用")
                 spark = (
                     DatabricksSession.builder.profile(profile_name)
                     .serverless(True)
                     .getOrCreate()
                 )
-                _logger.info("🚀 Serverless Compute使用")
         else:
-            _logger.info("🔧 環境変数から直接接続")
-
             required_vars = ["DATABRICKS_HOST", "DATABRICKS_TOKEN"]
             missing_vars = [var for var in required_vars if not os.environ.get(var)]
 
@@ -240,61 +371,36 @@ def create_local_connect_session():
             if os.environ.get("DATABRICKS_CLUSTER_ID"):
                 cluster_id = os.environ.get("DATABRICKS_CLUSTER_ID")
                 spark = DatabricksSession.builder.clusterId(cluster_id).getOrCreate()
-                _logger.info(f"🆔 クラスター使用: {cluster_id}")
             else:
                 spark = DatabricksSession.builder.serverless(True).getOrCreate()
-                _logger.info("🚀 Serverless Compute使用")
 
         # DataFrame表示最適化（Serverless環境では一部設定が制限される）
         try:
             spark.conf.set("spark.sql.repl.eagerEval.enabled", True)
         except Exception:
-            # Serverless Computeでは設定できない場合があるのでスキップ
             pass
 
-        _logger.info("✅ Databricks Connect Sparkセッション作成完了")
-        _logger.info(f"📊 Spark version: {spark.version}")
-        _logger.info(f"🌐 接続先: {spark.client.host}")
+        logger.info("✅ Databricks Connect Sparkセッション作成完了")
+
+        # Spark情報の表示
+        try:
+            spark_version = spark.version
+            logger.info(f"📊 Spark version: {spark_version}")
+
+            # 接続先情報
+            host = os.environ.get("DATABRICKS_HOST", "")
+            if host:
+                logger.info(f"🌐 接続先: {host}")
+        except Exception:
+            pass
+
         return spark
 
     except ImportError as e:
         raise ImportError(f"databricks-connectが利用できません: {e}")
-
-
-def create_spark_session():
-    """実行環境に応じて適切なSparkセッションを作成"""
-    env_type = get_environment_type()
-    _logger.info(f"🔍 実行環境検出: {env_type}")
-
-    try:
-        if env_type == "databricks":
-            return create_databricks_native_session()
-        else:  # local環境（VS Code、Cursor、Dev Container CLI等）
-            return create_local_connect_session()
-
-    except Exception as e:
-        error_msg = str(e)
-        _logger.error(f"❌ Sparkセッション作成失敗: {error_msg}")
-
-        # バージョン不整合の検出と対応提案
-        if "Unsupported combination" in error_msg and "Databricks Runtime" in error_msg:
-            _logger.error("🔧 バージョン不整合が検出されました")
-            _logger.error("💡 以下のいずれかの対応を行ってください:")
-            _logger.error(
-                "   1. DatabricksConnectをクラスターのランタイムに合わせてダウングレード:"
-            )
-            _logger.error(
-                "      uv add 'databricks-connect~=[クラスターのランタイムバージョン]'"
-            )
-            _logger.error("   2. Databricksクラスターのランタイムをアップグレード")
-
-        _logger.error(f"💡 環境タイプ: {env_type}")
-        raise
-
-
-# 明示的にcreate_spark_session()を呼び出してセッションを作成してください
-# 例: spark = create_spark_session()
 ```
+
+</details>
 
 ## 6. Databricks側の設定
 
@@ -302,13 +408,17 @@ def create_spark_session():
 
 Spark config で以下を設定します。
 
-```text
+`Spark config`
+
+```properties
 spark.databricks.service.server.enabled true
 ```
 
 ### 6.2. Databricks 接続設定
 
 Databricks へ接続する場合は `~/.databrickscfg` に以下の内容を記述します。
+
+`~/.databrickscfg`
 
 ```ini
 [DEFAULT]
@@ -329,38 +439,66 @@ token = your-access-token
     cp .env.example .env
     ```
 
-1. 必要であれば `.env` ファイルの内容を変更してください
+2. 必要であれば `.env` ファイルの内容を変更してください
 
 ### 7.2. 開発ワークフロー
 
 1. Dev Container を起動
-1. Python カーネルを選択
-1. Spark セッションを作成して開発開始
+2. Python カーネルを選択
+3. Spark セッションを作成して開発開始
 
 ```python
-from databricks_spark import create_spark_session
+# .ipynb & .py (Databricks Notebook) 共通セットアップ
+import os
+import sys
+from pathlib import Path
 
-# Sparkセッション作成
-spark = create_spark_session()
+# プロジェクトルートを探す (.devcontainer または .git を基準に)
+project_root = None
+for parent in [Path.cwd()] + list(Path.cwd().parents):
+    # .devcontainer または .git が存在する場所をプロジェクトルートとする
+    if (parent / '.devcontainer').exists() or (parent / '.git').exists():
+        project_root = parent
+        break
 
-# データの取得
-df = spark.sql("SELECT * FROM your_table LIMIT 10")
-df.show()
+# Databricks環境の判定
+if not os.environ.get("DATABRICKS_RUNTIME_VERSION"):
+    # === ローカル環境の場合 ===
+    # Databricks Connect を使用してリモートクラスターに接続する
+    if project_root and (project_root / '.devcontainer').exists():
+        # NOTE: databricks_setup.py のパスを追加
+        sys.path.insert(0, str(project_root / '.devcontainer'))
+        from databricks_setup import setup_spark, setup_dbutils_mock, setup_display_function
 
-# データ分析
-df.groupBy("category").count().show()
+        spark = setup_spark()
+        dbutils = setup_dbutils_mock()
+        display = setup_display_function()
+    else:
+        raise FileNotFoundError("プロジェクトルートまたは .devcontainer ディレクトリが見つかりません")
+else:
+    # === Databricks 環境の場合 ===
+    # spark, dbutils は既に定義済みなので依存関係のインストールのみ
+    if project_root and (project_root / 'pyproject.toml').exists():
+        # NOTE: uv は DBR にインストールされている
+        %pip install -r <(uv pip compile {project_root}/pyproject.toml --color never)
+        %restart_python
+    else:
+        print("⚠️ プロジェクトルートまたはpyproject.tomlが見つかりません。依存関係のインストールをスキップします。")
 ```
+
+書き味があまり良くないので改善ポイントです。。
 
 ## 8. ノートブックでの Python モジュールインストール方法
 
-Databricks での実行時のみ Python パッケージをインストールする HACK な方法です。
+上の参考コードにも記載ありますが Databricks での実行時のみ Python パッケージをインストールする HACK な方法です。
 
-uv を使っていない場合は `%pip install <package>` で大丈夫です。
+uv を使っていない場合は `%pip install <package>` 等で大丈夫です。
 
-```py
+```python
 import os
+
 if os.environ.get("DATABRICKS_RUNTIME_VERSION"):
-    %pip install uv
+    # NOTE: uv は DBR にインストールされている
     %pip install -r <(uv pip compile pyproject.toml --color never)
 ```
 
@@ -370,7 +508,7 @@ if os.environ.get("DATABRICKS_RUNTIME_VERSION"):
 
 Databricks Connect のバージョンとクラスタのランタイムバージョンが合わない場合があります
 
-```bash
+```sh
 # クラスタのランタイムに合わせてダウングレード
 uv add 'databricks-connect~=14.3.0'  # この場合は DBR 14.3 に対応
 ```
@@ -389,7 +527,7 @@ Claude Code にこの手の作業を任せるときは時間がかかるので�
 
 ## 11. (おまけ) Claude Code に読ませると便利なルール
 
-**`CONTRIBUTING.md`**
+`CONTRIBUTING.md`
 
 ```md
 # CONTRIBUTING
