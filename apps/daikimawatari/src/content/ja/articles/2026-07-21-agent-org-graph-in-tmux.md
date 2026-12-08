@@ -189,7 +189,7 @@ mailbox は言う。これが起きたことである。
 
 今のところ、これが私の見つけた最小限で役に立つエージェント組織図である。tmux に収まるのは、最初の問題が分散グラフを実行することではないからだ。最初の問題は、次の message を誰が持っているのかを知ることである。
 
-## Sources
+## 9. Sources
 
 - [`tmux-a2a-postman`](https://github.com/i9wa4/tmux-a2a-postman)
 - [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)

@@ -4,13 +4,13 @@ FormForth is not a default destination for personal-context material. Any
 private-context intake must be intentional, summarized, and reviewable in this
 repository.
 
-## Allowed shape
+## 1. Allowed shape
 
 An intake may contain durable, non-secret knowledge that has a clear
 FormForth-specific purpose. It must be a new, human-readable summary rather
 than a raw export or a copy of the source material.
 
-## Never add
+## 2. Never add
 
 Do not add any of the following to this repository:
 
@@ -23,7 +23,7 @@ Do not add any of the following to this repository:
   source financial documents;
 - raw exports from personal tools, archives, or services.
 
-## Intake rule
+## 3. Intake rule
 
 Every proposed intake needs its own GitHub issue and reviewable pull request.
 The issue must record:

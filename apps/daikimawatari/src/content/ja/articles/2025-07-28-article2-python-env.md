@@ -308,10 +308,10 @@ else
 fi
 ```
 
-
 ## 6. Python 仮想環境更新手順
 
 1. 必要に応じて `.python-version` や `pyproject.toml` を更新します。
+
 1. `uv.lock` を更新します。
 
     ```sh

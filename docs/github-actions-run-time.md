@@ -2,7 +2,7 @@
 
 Document only. No workflow or code changes, and nothing is decided here. The ranked list is for choosing from later.
 
-## Summary
+## 1. Summary
 
 - Only one workflow is long: `daikimawatari-build.yml`. Its job takes a median of 239 s, up from 97 s before the slide footer check was added on 2026-12-07.
 - The cause is one step. The headless-Chrome slide footer check ([#165, restore the footer, slide number and progress bar of the original decks](https://github.com/i9wa4/formforth/pull/165)) joined `check:page`. That step now takes a median of 156 s; the Chrome check in it is about 154 s, about 64 % of the job.
@@ -10,16 +10,16 @@ Document only. No workflow or code changes, and nothing is decided here. The ran
 - Best idea: run the Chrome check only when decks can be affected. A skipped run saves about 154 s: about 80 s instead of about 240 s (estimated from step times; first measured skip: 87 s, one run: [run 48015462927](https://github.com/i9wa4/formforth/actions/runs/48015462927) of [#176, a resume-only change](https://github.com/i9wa4/formforth/pull/176)). On the last 40 site commits, 8 (about 20 %) would have skipped, so the average saving is about 30 s per run.
 - Cloudflare Workers Builds is not measured. No number is claimed for it.
 
-## Ideas, ranked
+## 2. Ideas, ranked
 
-| Rank | Idea | Expected saving | Risk | Based on |
-| --- | --- | --- | --- | --- |
-| 1 | Run the Chrome check only when decks can be affected | about 154 s on about 20 % of runs; about 30 s per run on average | medium (the skip list must be right) | 8 runs since `47943611385`; 8 of 40 commits |
-| 2 | Cancel superseded pull request runs | runner time only, about 240 s per redundant run | low | 2 redundant runs in 30 (`daikimawatari-build.yml`) |
-| 3 | Build the decks in parallel | 15 to 25 s (an estimate) | low to medium | not measured in CI |
-| 4 | Make the footer check itself faster | unknown until profiled | low | 156 s over 226 slides |
-| 5 | Cache the pnpm store | a few seconds at most; not recommended | medium (the cache becomes a build input) | install median 8 s |
-| 6 | Skip the runs on pushes to `main` | not offered | removes a safety check; not recommended | n/a |
+| Rank | Idea                                                 | Expected saving                                                  | Risk                                     | Based on                                           |
+| ---- | ---------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------- | -------------------------------------------------- |
+| 1    | Run the Chrome check only when decks can be affected | about 154 s on about 20 % of runs; about 30 s per run on average | medium (the skip list must be right)     | 8 runs since `47943611385`; 8 of 40 commits        |
+| 2    | Cancel superseded pull request runs                  | runner time only, about 240 s per redundant run                  | low                                      | 2 redundant runs in 30 (`daikimawatari-build.yml`) |
+| 3    | Build the decks in parallel                          | 15 to 25 s (an estimate)                                         | low to medium                            | not measured in CI                                 |
+| 4    | Make the footer check itself faster                  | unknown until profiled                                           | low                                      | 156 s over 226 slides                              |
+| 5    | Cache the pnpm store                                 | a few seconds at most; not recommended                           | medium (the cache becomes a build input) | install median 8 s                                 |
+| 6    | Skip the runs on pushes to `main`                    | not offered                                                      | removes a safety check; not recommended  | n/a                                                |
 
 Idea 1 saves the most on each run it applies to (154 of 239 s), but only about 20 % of runs qualify, so its average is about 30 s. Ideas 3 and 4 each need one measurement before they can be ranked against it.
 
@@ -30,7 +30,7 @@ Idea 1 saves the most on each run it applies to (154 of 239 s), but only about 2
 5. **Cache the pnpm store.** Install has a median of 8 s. A warm cache saves a few seconds at most. The workflows set up Node.js without a cache on purpose (see the `zizmor` note in `deploy.yml`), because a restored cache is an input to the build. Not recommended.
 6. **Do not skip the runs on pushes to `main`.** They check the merged result and cost the same as one pull request run. They are listed so that nobody removes them to save time.
 
-## How the numbers were taken
+## 3. How the numbers were taken
 
 - Source: the GitHub REST API, read only (`actions/workflows/<file>/runs`, then `actions/runs/<id>/jobs` for each run). Nothing was re-run, cancelled or dispatched.
 - Taken on 2026-12-08. `main` was `1a8d1154` at measurement time. This branch is based on `ffc3cfba`.
@@ -40,30 +40,30 @@ Idea 1 saves the most on each run it applies to (154 of 239 s), but only about 2
 - A run is at `https://github.com/i9wa4/formforth/actions/runs/<id>`.
 - Table cells are min / median / max in seconds over the successful runs of the sample.
 
-## The four workflows
+## 4. The four workflows
 
-| Workflow | File | Runs on | Job (median) |
-| --- | --- | --- | --- |
-| Daiki Mawatari Site | `daikimawatari-build.yml` | pull requests and pushes to `main` that touch `apps/daikimawatari/**` or the workflow file | 239 s now (97 s before the slide footer check was added on 2026-12-07) |
-| Validate Formforth | `deploy.yml` | pull requests and pushes to `main` that touch `apps/formforth/**` or the workflow file | 26 s |
-| Deploy to Zenn branch | `deploy-zenn.yaml` | pushes to `main` that touch `zenn/**`, and manual runs | 6 s (1 run) |
-| Validate Nix development shell | `nix.yml` | pull requests that touch `flake.nix`, `flake.lock` or the workflow file | 19 s (2 runs) |
+| Workflow                       | File                      | Runs on                                                                                    | Job (median)                                                           |
+| ------------------------------ | ------------------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Daiki Mawatari Site            | `daikimawatari-build.yml` | pull requests and pushes to `main` that touch `apps/daikimawatari/**` or the workflow file | 239 s now (97 s before the slide footer check was added on 2026-12-07) |
+| Validate Formforth             | `deploy.yml`              | pull requests and pushes to `main` that touch `apps/formforth/**` or the workflow file     | 26 s                                                                   |
+| Deploy to Zenn branch          | `deploy-zenn.yaml`        | pushes to `main` that touch `zenn/**`, and manual runs                                     | 6 s (1 run)                                                            |
+| Validate Nix development shell | `nix.yml`                 | pull requests that touch `flake.nix`, `flake.lock` or the workflow file                    | 19 s (2 runs)                                                          |
 
 The three small workflows add up to under a minute and are not worth tuning. Queue wait is 1 to 2 s everywhere (one 38 s outlier in `deploy.yml`).
 
-## Daiki Mawatari Site (`daikimawatari-build.yml`)
+## 5. Daiki Mawatari Site (`daikimawatari-build.yml`)
 
 One job, `Build`. Steps: check out, set up pnpm, set up Node.js, install dependencies, `pnpm build`, `pnpm check:page`. There is no cache and no concurrency setting.
 
 On 2026-12-07 commit `1278b80` ([#165, restore the footer, slide number and progress bar of the original decks](https://github.com/i9wa4/formforth/pull/165)) added a check that opens every slide of every deck in headless Chrome (`check-slide-footer-room`) to `check:page`. The sample, split at the first run that includes it (run `47943611385`):
 
-| Step | Before (21 runs) | Since (8 runs) |
-| --- | --- | --- |
-| Queue wait | 1 / 2 / 2 | 1 / 2 / 2 |
-| Install dependencies | 7 / 11 / 20 | 7 / 8 / 11 |
-| Build site | 40 / 65 / 93 | 42 / 54 / 78 |
-| Check page contract | 2 / 2 / 3 | 122 / 156 / 180 |
-| **Job** | **61 / 97 / 131** | **185 / 239 / 266** |
+| Step                 | Before (21 runs)  | Since (8 runs)      |
+| -------------------- | ----------------- | ------------------- |
+| Queue wait           | 1 / 2 / 2         | 1 / 2 / 2           |
+| Install dependencies | 7 / 11 / 20       | 7 / 8 / 11          |
+| Build site           | 40 / 65 / 93      | 42 / 54 / 78        |
+| Check page contract  | 2 / 2 / 3         | 122 / 156 / 180     |
+| **Job**              | **61 / 97 / 131** | **185 / 239 / 266** |
 
 Share of the median job: before, build 67 %, install 11 %, check 2 %. Since, check about 64 % (154 of 239 s), build 23 %, install 4 %. The other steps (set up job, checkout, pnpm, Node.js, post steps) add up to about 8 s.
 
@@ -80,25 +80,25 @@ The sample has 16 pull request runs and 14 push runs. A merge to `main` runs the
 
 How often the check is needed: of the last 40 commits that touched `apps/daikimawatari`, 8 changed only articles, resume pages or docs and would have skipped (about 20 %, counting old article paths in their current folders), so the average saving is about 30 s per run. Method: paths from before the content move are mapped to the current layout. The 40 commits include the migration weeks, which touched decks and scripts often. The saving grows with the share of article-only changes.
 
-## Validate Formforth (`deploy.yml`)
+## 6. Validate Formforth (`deploy.yml`)
 
 One job: checkout, pnpm, Node.js, install, a preview consumer check, a static build. Successful runs with the current steps (21 runs, ids `35632158776` to `47941783593`, 2026-09-21 to 2026-12-07):
 
-| Step | min / median / max |
-| --- | --- |
-| Queue wait | 1 / 2 / 3 |
-| Install dependencies | 4 / 9 / 28 |
-| Check preview consumer | 3 / 5 / 7 |
-| Build static site | 1 / 2 / 3 |
-| **Job** | **14 / 26 / 54** |
+| Step                   | min / median / max |
+| ---------------------- | ------------------ |
+| Queue wait             | 1 / 2 / 3          |
+| Install dependencies   | 4 / 9 / 28         |
+| Check preview consumer | 3 / 5 / 7          |
+| Build static site      | 1 / 2 / 3          |
+| **Job**                | **14 / 26 / 54**   |
 
 Install is the largest step, about a third of the median. The last 10 runs are 14 / 25 / 47 s. One run failed, in the preview consumer check (`35631942342`). Four pull request branches had more than one run: 8 redundant runs, about 206 s of job time. Older runs in the sample also had a Workers Static Assets deploy step (7 to 11 s). The current workflow has none.
 
-## The two small workflows
+## 7. The two small workflows
 
 - `deploy-zenn.yaml`: one run in history, `47660740945`. Job 6 s (the deploy step 2 s), 9 s from first to last. It already has `cancel-in-progress` concurrency.
 - `nix.yml`: two runs, `47280391249` and `47292230568`. Job 18 and 20 s (Install Nix 4 to 5 s, evaluate development shells 8 to 11 s). It already cancels superseded pull request runs.
 
-## Cloudflare Workers Builds
+## 8. Cloudflare Workers Builds
 
 Not measured. The "Workers Builds" check runs on a commit carry the same start and end time, so they have no duration. Stage timings live only in the Cloudflare dashboard, which this note did not read. No Cloudflare number is claimed. To trace a merged commit to the route it serves, see the section on that in [workers-builds-operations.md](workers-builds-operations.md) (it comes from [#122, trace a merged commit to its public route](https://github.com/i9wa4/formforth/issues/122)).

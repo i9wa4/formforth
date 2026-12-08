@@ -296,7 +296,6 @@ def create_spark_session():
 # 例: spark = create_spark_session()
 ```
 
-
 ## 6. Databricks側の設定
 
 ### 6.1. 接続先クラスタ設定

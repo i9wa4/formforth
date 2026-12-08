@@ -3,7 +3,7 @@
 This app owns the personal profile surface for
 `daikimawatari.formforth.com`.
 
-## Local Preview
+## 1. Local Preview
 
 Build the Astro pages and the Slidev deck, then preview the production output:
 
@@ -19,7 +19,7 @@ Sapporo.vim deck. The Articles link opens the full article index. For Astro-only
 127.0.0.1 --port 4323` still serves the homepage and content indexes. Published slide Markdown (draft: false) automatically appears in the generated
 Slides index and is built as a deck during the production build.
 
-## Validation
+## 2. Validation
 
 ```sh
 pnpm --dir apps/daikimawatari build
@@ -29,33 +29,33 @@ pnpm --dir apps/daikimawatari check:slide-footer
 
 `check:slide-footer` opens every slide in headless Chrome (about 150 s) and is not part of `check:page`. Run it when a change can affect a deck. CI runs it on pushes to `main` only, not on pull requests. A slide that does not settle within 15 s is measured once more; any other failure fails at once.
 
-## Deferred Scope
+## 3. Deferred Scope
 
 Quarto build wrappers, PDF generation, legacy GitHub Pages
 redirects, deployment, and DNS changes are intentionally outside this initial
 landing/profile slice.
 
-## Article and Slide Scaffold
+## 4. Article and Slide Scaffold
 
-## URL Layout
+## 5. URL Layout
 
 The language is the first folder, and the folder tree is the URL tree. Content files sit in
 `src/content/<lang>/<section>/`, and every content page's URL is `/<lang>/<section>/<name>/`.
 `urlOf()` in `src/lib/pages.mjs` is the one place that maps a file to its URL:
 
-| Source | URL |
-| --- | --- |
-| (the entry page, `src/pages/index.astro`) | `/` (the name and the two languages; no language switch) |
-| (the language tops, `src/pages/[lang]/index.astro`) | `/ja/` and `/en/` |
-| `src/content/ja/articles/<YYYY-MM-DD-slug>.md` | `/ja/articles/<YYYY-MM-DD-slug>/` |
-| `src/content/en/articles/<YYYY-MM-DD-slug>.md` | `/en/articles/<YYYY-MM-DD-slug>/` |
-| `src/content/ja/slides/<deck>.md` | `/ja/slides/<deck>/` |
-| `src/content/en/slides/<deck>.md` | `/en/slides/<deck>/` |
-| `src/pages/ja/resume/` (index and `0N-*.md`) | `/ja/resume/` and `/ja/resume/0N-*/` |
-| `src/pages/en/resume/index.md` | `/en/resume/` |
-| (each language's lists) | `/<lang>/articles/` and `/<lang>/slides/` |
-| (each language's feed) | `/ja/rss.xml` and `/en/rss.xml` |
-| (each page's card) | `/og/<lang>/<section>/<name>.png`, the page URL with `/og` in front |
+| Source                                              | URL                                                                 |
+| --------------------------------------------------- | ------------------------------------------------------------------- |
+| (the entry page, `src/pages/index.astro`)           | `/` (the name and the two languages; no language switch)            |
+| (the language tops, `src/pages/[lang]/index.astro`) | `/ja/` and `/en/`                                                   |
+| `src/content/ja/articles/<YYYY-MM-DD-slug>.md`      | `/ja/articles/<YYYY-MM-DD-slug>/`                                   |
+| `src/content/en/articles/<YYYY-MM-DD-slug>.md`      | `/en/articles/<YYYY-MM-DD-slug>/`                                   |
+| `src/content/ja/slides/<deck>.md`                   | `/ja/slides/<deck>/`                                                |
+| `src/content/en/slides/<deck>.md`                   | `/en/slides/<deck>/`                                                |
+| `src/pages/ja/resume/` (index and `0N-*.md`)        | `/ja/resume/` and `/ja/resume/0N-*/`                                |
+| `src/pages/en/resume/index.md`                      | `/en/resume/`                                                       |
+| (each language's lists)                             | `/<lang>/articles/` and `/<lang>/slides/`                           |
+| (each language's feed)                              | `/ja/rss.xml` and `/en/rss.xml`                                     |
+| (each page's card)                                  | `/og/<lang>/<section>/<name>.png`, the page URL with `/og` in front |
 
 The language is not a front matter field: the first folder decides it, and a leftover `lang`
 field fails the build. The six company pages under `/ja/resume/` carry `noindex`; the two
@@ -67,7 +67,7 @@ Slidev looks for an addon relative to the folder above the deck's folder (`src/c
 `pnpm check:page` runs `scripts/check-url-tree.mjs`: the pages in `dist` must equal the pages the sources
 ask for, and the old `/articles/`, `/slides/` and `/resume/` trees, `/rss.xml` and `_redirects` must be gone.
 
-### Top bar
+### 5.1. Top bar
 
 Settings that several places repeat (the name, origin, profile links, language names, the text of the tops and
 lists, the feed tag list) live in `src/site.yaml`; `src/lib/site.mjs` is the one loader.
@@ -85,14 +85,14 @@ other language's list page, for example "English（記事一覧へ）", and has 
 language tops and the per-language lists are twins of each other without a key (`LIST_TWINS` in
 `src/lib/lang-pairs.mjs`). The entry page `/` has no language line.
 
-### Old URLs
+### 5.2. Old URLs
 
 There are no redirects. The site used to serve articles and decks at `/articles/<lang>/<name>/` and
 `/slides/<lang>/<deck>/`, the résumé chooser at `/resume/` and the feed at `/rss.xml`; all of these answer 404.
 `scripts/feed-guids.tsv` freezes the guid of every feed item that existed when the URLs moved, so feed readers
 do not show them again; `scripts/check-rss-guids.mjs` checks it.
 
-## Article and Slide Scaffold
+## 6. Article and Slide Scaffold
 
 Markdown entries belong in `src/content/<lang>/articles` or `src/content/<lang>/slides`.
 Each entry needs `title`, `description`, and `publishedAt` frontmatter. `draft`
