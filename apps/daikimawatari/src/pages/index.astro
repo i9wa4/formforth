@@ -2,11 +2,14 @@
 import '../styles/theme.css';
 import { topDescription } from '../lib/site-description.mjs';
 import { site } from '../lib/site.mjs';
+import { ogCardVersion } from '../lib/og-version.mjs';
+import { ogPathForPage } from '../lib/og-paths.mjs';
 
 // The entry page: the name and the two languages. It has no language switch; every other page does.
 const title = site.name;
 const description = topDescription;
 const canonicalUrl = `${site.origin}/`;
+const ogImageUrl = `${site.origin}${ogPathForPage('/')}?v=${ogCardVersion()}`;
 ---
 
 <html lang="en">
@@ -20,7 +23,11 @@ const canonicalUrl = `${site.origin}/`;
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content={title} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImageUrl} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<title>{title}</title>

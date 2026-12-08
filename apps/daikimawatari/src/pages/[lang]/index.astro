@@ -5,6 +5,8 @@ import { getLangSwitch } from '../../lib/lang-switch.ts';
 import { topDescription } from '../../lib/site-description.mjs';
 import { LANGS, topNav } from '../../lib/site-text.mjs';
 import { site } from '../../lib/site.mjs';
+import { ogCardVersion } from '../../lib/og-version.mjs';
+import { ogPathForPage } from '../../lib/og-paths.mjs';
 
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 
@@ -14,6 +16,7 @@ const description = topDescription;
 const canonicalPath = `/${lang}/`;
 const canonicalUrl = `${site.origin}${canonicalPath}`;
 const sw = await getLangSwitch(canonicalPath, lang);
+const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVersion()}`;
 ---
 
 <html lang={lang}>
@@ -29,7 +32,11 @@ const sw = await getLangSwitch(canonicalPath, lang);
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content={title} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImageUrl} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<title>{title}</title>

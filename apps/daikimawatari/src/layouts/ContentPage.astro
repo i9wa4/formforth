@@ -3,6 +3,7 @@ import '../styles/theme.css';
 import LangBar from './LangBar.astro';
 import { getLangSwitch } from '../lib/lang-switch.ts';
 import { ogCardVersion } from '../lib/og-version.mjs';
+import { ogPathForPage } from '../lib/og-paths.mjs';
 import { site } from '../lib/site.mjs';
 
 interface Props {
@@ -10,17 +11,19 @@ interface Props {
   description: string;
   canonicalPath: string;
   ogType?: 'website' | 'article';
-  ogImagePath?: string;
+  // The card of the page (default: /og/<page path>.png). `false` means the page has no card (the tag pages).
+  ogImagePath?: string | false;
   lang?: 'ja' | 'en';
   // A second feed this page offers (a tag with a feed of its own): its title and path.
   extraFeed?: { title: string; href: string };
 }
 
 const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath, extraFeed } = Astro.props;
+const cardPath = ogImagePath === undefined ? ogPathForPage(canonicalPath) : ogImagePath;
 const origin = site.origin;
 const canonicalUrl = new URL(canonicalPath, origin).href;
 // ?v= changes when the card template changes, so platforms that cache og:image by URL refetch it; the PNG path stays the same.
-const ogImageUrl = ogImagePath ? `${new URL(ogImagePath, origin).href}?v=${ogCardVersion()}` : undefined;
+const ogImageUrl = cardPath ? `${new URL(cardPath, origin).href}?v=${ogCardVersion()}` : undefined;
 const sw = await getLangSwitch(canonicalPath, lang);
 ---
 

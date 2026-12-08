@@ -3,6 +3,8 @@ import '../styles/theme.css';
 import LangBar from './LangBar.astro';
 import { getLangSwitch } from '../lib/lang-switch.ts';
 import { site } from '../lib/site.mjs';
+import { ogCardVersion } from '../lib/og-version.mjs';
+import { ogPathForPage } from '../lib/og-paths.mjs';
 
 interface Props {
   frontmatter: {
@@ -22,6 +24,7 @@ const canonicalUrl = new URL(Astro.url.pathname, site.origin).toString();
 const descriptionLines = frontmatter.description?.split(/<br\s*\/?>|\r?\n/gi).map((line) => line.trim()).filter(Boolean) ?? [];
 const description = descriptionLines.join(' ') || frontmatter.title;
 // The two résumé indexes are public; the company pages are reachable but kept out of search results.
+const ogImageUrl = `${site.origin}${ogPathForPage(Astro.url.pathname)}?v=${ogCardVersion()}`;
 const isIndex = /^\/(ja|en)\/resume\/$/.test(Astro.url.pathname);
 ---
 <html lang={lang}>
@@ -36,6 +39,11 @@ const isIndex = /^\/(ja|en)\/resume\/$/.test(Astro.url.pathname);
     <meta property="og:title" content={frontmatter.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImageUrl} />
     <title>{frontmatter.title} | {site.name}</title>
   </head>
   <body>
@@ -45,7 +53,7 @@ const isIndex = /^\/(ja|en)\/resume\/$/.test(Astro.url.pathname);
         <h1>{frontmatter.title}</h1>
         {frontmatter.period && <p class="period">{lang === 'en' ? 'Period' : '期間'}: {frontmatter.period}</p>}
         {frontmatter.categories?.length && <p class="category">{frontmatter.categories.join(' · ')}</p>}
-        {descriptionLines.length > 0 && <div class="description">{descriptionLines.map((line) => <p>{line}</p>)}</div>}
+        {descriptionLines.length > 0 && !isIndex && <div class="description">{descriptionLines.map((line) => <p>{line}</p>)}</div>}
         <slot />
       </article>
     </main>

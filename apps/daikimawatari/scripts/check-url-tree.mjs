@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 import { LANGS } from '../src/lib/site-text.mjs';
 import { tagPageUrls } from '../src/lib/tags.mjs';

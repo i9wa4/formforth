@@ -17,3 +17,10 @@ export function ogPngPath(kind, id) {
   if (name.length === 0) throw new Error(`An OG image id is <lang>/<name>: ${JSON.stringify(id)}`);
   return `/og/${lang}/${kind}/${name.join('/')}.png`;
 }
+
+// The card of any page: its URL path with /og in front and .png at the end (the entry page is /og/index.png).
+// /ja/ -> /og/ja.png, /ja/articles/ -> /og/ja/articles.png, /ja/articles/<name>/ -> /og/ja/articles/<name>.png.
+export function ogPathForPage(pagePath) {
+  const clean = pagePath.replace(/^\/|\/$/g, '');
+  return `/og/${clean === '' ? 'index' : assertOgId(clean)}.png`;
+}
