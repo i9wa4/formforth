@@ -8,7 +8,7 @@ Document only. No workflow or code changes, and nothing is decided here. The ran
 - The cause is one step. The headless-Chrome slide footer check ([#165, restore the footer, slide number and progress bar of the original decks](https://github.com/i9wa4/formforth/pull/165)) joined `check:page`. That step now takes a median of 156 s; the Chrome check in it is about 154 s, about 64 % of the job.
 - The other three workflows take 6 to 26 s per job. Queue wait is 1 to 2 s everywhere, so runners are not the problem.
 - Best idea: run the Chrome check only when decks can be affected. A skipped run saves about 154 s: about 80 s instead of about 240 s (estimated from step times; first measured skip: 87 s, one run: [run 48015462927](https://github.com/i9wa4/formforth/actions/runs/48015462927) of [#176, a resume-only change](https://github.com/i9wa4/formforth/pull/176)). On the last 40 site commits, 8 (about 20 %) would have skipped, so the average saving is about 30 s per run.
-- Cloudflare Workers Builds is not measured. No number is claimed for it.
+- Cloudflare Workers Builds has no stage timing here, but the time from a merge to the check appearing is measured (section 8): for merges unlikely to queue behind the previous one, a median of 55 s for Workbench, 104 s for Formforth and 227 s for Daiki Mawatari, in that order every time. Queue and execution cannot be told apart from GitHub data.
 
 ## 2. Ideas, ranked
 
@@ -101,4 +101,41 @@ Install is the largest step, about a third of the median. The last 10 runs are 1
 
 ## 8. Cloudflare Workers Builds
 
-Not measured. The "Workers Builds" check runs on a commit carry the same start and end time, so they have no duration. Stage timings live only in the Cloudflare dashboard, which this note did not read. No Cloudflare number is claimed. To trace a merged commit to the route it serves, see the section on that in [workers-builds-operations.md](workers-builds-operations.md) (it comes from [#122, trace a merged commit to its public route](https://github.com/i9wa4/formforth/issues/122)).
+Stage timings (queue, install, build, upload, deploy) are not measured, and none is claimed. What is measured is the time from a merge to `main` until each Worker's "Workers Builds" check appears on the merge commit. It was taken for [#121, measure and keep Workers Builds fast](https://github.com/i9wa4/formforth/issues/121).
+
+### 8.1. What the number is
+
+- The check has no duration: its start and end time are the same on all 165 checks in the sample (`completed_at - started_at` is 0 s). So each check is one point in time.
+- The number is that point minus the commit time of the merge commit on `main`. It covers everything between the merge and the check showing up: the wait before the build starts, the build and deploy, and the time Cloudflare takes to report. These parts cannot be separated with GitHub data.
+- It is not the build time. The shortest Formforth value is 68 s, and it includes the other parts.
+
+### 8.2. How it was taken
+
+- Source: the GitHub REST API, read only (the commits on `main`, then the check runs of each commit). Nothing was re-run or dispatched. No Cloudflare login or token was used.
+- Period: the commits on `main` from 2026-12-05 16:01 UTC to 2026-12-08 11:06 UTC. All 165 checks (Workbench 56, Formforth 55, Daiki Mawatari 54) succeeded.
+- A second view keeps only "isolated" merges: 42 commits whose previous merge was 15 minutes or more earlier, so a merge is unlikely to queue behind the previous one.
+
+### 8.3. Seconds from merge to check
+
+| Worker         | Commits | Min | Median | p90 | Max |
+| -------------- | ------- | --- | ------ | --- | --- |
+| Workbench      | 56      | 34  | 56     | 144 | 817 |
+| Formforth      | 55      | 68  | 106    | 190 | 843 |
+| Daiki Mawatari | 54      | 140 | 222    | 317 | 934 |
+
+Isolated merges only (42 commits):
+
+| Worker         | Min | Median | p90 | Max |
+| -------------- | --- | ------ | --- | --- |
+| Workbench      | 34  | 55     | 138 | 817 |
+| Formforth      | 69  | 104    | 188 | 843 |
+| Daiki Mawatari | 140 | 227    | 304 | 934 |
+
+### 8.4. What the data shows, and what it does not
+
+- In all 42 isolated merges the checks appeared in the same order: Workbench, then Formforth, then Daiki Mawatari. The median gap from Workbench to Formforth is 44 s and from Formforth to Daiki Mawatari 110 s (the gaps range from 23 to 115 s and from 42 to 320 s).
+- Daiki Mawatari is the slowest in every row. Whether the order and the gaps come from the three builds running one after another or from their different lengths cannot be told from check times.
+- The maximum of each Worker (817, 843 and 934 s, about 14 to 16 minutes) is far above the p90, and all three come from one merge commit, `47261047` (2026-12-06 09:47 UTC). The first commit in the sample, `8e4f1a86` (2026-12-05 16:01 UTC), took 771 s for Daiki Mawatari. The causes are unknown.
+- To separate queue from execution, and to compare the stages, read the build history of each Worker in the Cloudflare dashboard, or the Builds API ([Cloudflare's Builds API reference](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/)). That was not done for this note, so no regression or speedup is claimed.
+
+To trace a merged commit to the route it serves, see the section on that in [workers-builds-operations.md](workers-builds-operations.md) (it comes from [#122, trace a merged commit to its public route](https://github.com/i9wa4/formforth/issues/122)).
