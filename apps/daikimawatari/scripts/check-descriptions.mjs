@@ -43,7 +43,8 @@ const entriesOf = (section) => {
 };
 
 const found = [];
-found.push(...problems(read('index.html'), 'p', 'description', [topDescription], 'top page'));
+for (const lang of ['ja', 'en']) found.push(...problems(read(`${lang}/index.html`), 'p', 'description', [topDescription], `top page /${lang}/`));
+found.push(...problems(read('index.html'), 'p', 'description', [topDescription], 'entry page /'));
 
 let pages = 0;
 for (const section of ['articles', 'slides']) {
@@ -51,12 +52,13 @@ for (const section of ['articles', 'slides']) {
 	assert.ok(entries.length > 0, `Expected published ${section}`);
 	if (section === 'articles') {
 		for (const entry of entries) {
-			found.push(...problems(read(`articles/${entry.id}/index.html`), 'p', 'lead', [entry.description], `article ${entry.id}`));
+			const [lang, ...name] = entry.id.split('/');
+			found.push(...problems(read(`${lang}/articles/${name.join('/')}/index.html`), 'p', 'lead', [entry.description], `article ${entry.id}`));
 			pages += 1;
 		}
 	}
-	for (const [path, only] of [[`${section}/index.html`, undefined], [`${section}/ja/index.html`, 'ja'], [`${section}/en/index.html`, 'en']]) {
-		const shown = entries.filter((entry) => only === undefined || entry.id.startsWith(`${only}/`));
+	for (const [path, only] of [[`ja/${section}/index.html`, 'ja'], [`en/${section}/index.html`, 'en']]) {
+		const shown = entries.filter((entry) => entry.id.startsWith(`${only}/`));
 		found.push(...problems(read(path), 'span', 'desc', shown.map((entry) => entry.description), `list /${path.replace('index.html', '')}`));
 		pages += 1;
 	}
@@ -64,12 +66,12 @@ for (const section of ['articles', 'slides']) {
 
 // The resume pages and the slide decks do not carry the new classes.
 const walk = (dir) => readdirSync(join('dist', dir), { withFileTypes: true }).flatMap((item) => item.isDirectory() ? walk(join(dir, item.name)) : item.name === 'index.html' ? [join(dir, item.name)] : []);
-const resumePages = ['resume', 'ja/resume', 'en/resume'].flatMap((dir) => (existsSync(join('dist', dir)) ? walk(dir) : []));
+const resumePages = ['ja/resume', 'en/resume'].flatMap((dir) => (existsSync(join('dist', dir)) ? walk(dir) : []));
 for (const page of resumePages) {
 	const html = read(page);
 	if (/\bclass="(?:lead|desc)"/.test(html)) found.push(`${page}: a resume page must not carry the article description classes`);
 }
-for (const deck of existsSync('dist/slides') ? walk('slides').filter((page) => page.split('/').length > 3) : []) {
+for (const deck of ['ja', 'en'].flatMap((lang) => (existsSync(`dist/${lang}/slides`) ? walk(`${lang}/slides`).filter((page) => page.split('/').length > 3) : []))) {
 	if (/<p\b[^>]*\bclass="lead"/.test(read(deck))) found.push(`${deck}: a slide deck must not carry the article description line`);
 }
 

@@ -20,7 +20,7 @@ const fixture = (files) => {
 };
 
 test('the check passes when every page has exactly one tag, in nested pages too', () => {
-	const dir = fixture({ 'index.html': page(hatenaTag), 'slides/ja/a/index.html': page('<meta name="Hatena::Bookmark" content="nocomment" />') });
+	const dir = fixture({ 'index.html': page(hatenaTag), 'ja/slides/a/index.html': page('<meta name="Hatena::Bookmark" content="nocomment" />') });
 	const result = run('check-hatena-tag.mjs', dir);
 	rmSync(dir, { recursive: true });
 	assert.equal(result.status, 0, result.stderr);
@@ -28,11 +28,11 @@ test('the check passes when every page has exactly one tag, in nested pages too'
 });
 
 test('plant: a page without the tag fails the check', () => {
-	const dir = fixture({ 'index.html': page(hatenaTag), 'slides/ja/a/index.html': page() });
+	const dir = fixture({ 'index.html': page(hatenaTag), 'ja/slides/a/index.html': page() });
 	const result = run('check-hatena-tag.mjs', dir);
 	rmSync(dir, { recursive: true });
 	assert.equal(result.status, 1);
-	assert.match(result.stderr, /slides\/ja\/a\/index\.html: expected exactly one .* found 0/);
+	assert.match(result.stderr, /ja\/slides\/a\/index\.html: expected exactly one .* found 0/);
 });
 
 test('plant: a duplicate tag fails the check', () => {
@@ -56,7 +56,7 @@ test('plant: a tag with another content, and an empty dist, fail the check', () 
 });
 
 test('the post-build step adds the tag once, and running it again changes nothing', () => {
-	const dir = fixture({ 'index.html': page(), 'slides/ja/a/index.html': page(hatenaTag) });
+	const dir = fixture({ 'index.html': page(), 'ja/slides/a/index.html': page(hatenaTag) });
 	const first = run('add-hatena-tag.mjs', dir);
 	const once = readFileSync(join(dir, 'index.html'), 'utf8');
 	const second = run('add-hatena-tag.mjs', dir);

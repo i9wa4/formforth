@@ -101,7 +101,7 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   const option = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? resolve(args[i + 1]) : resolve(fallback); };
   const problems = [
     ...(args.includes('--slides') ? [option('--slides', '')] : ['src/content/ja/slides', 'src/content/en/slides'].map((dir) => resolve(dir))).flatMap((dir) => findSourceProblems(dir)),
-    ...findOutputProblems(option('--dist', join('dist', 'slides'))),
+    ...(args.includes('--dist') ? [option('--dist', '')] : [join('dist', 'ja', 'slides'), join('dist', 'en', 'slides')].map((dir) => resolve(dir))).flatMap((dir) => findOutputProblems(dir)),
   ];
   if (problems.length > 0) {
     console.error(`Slide notes found (${problems.length}):\n${problems.map((p) => `  ${p}`).join('\n')}`);

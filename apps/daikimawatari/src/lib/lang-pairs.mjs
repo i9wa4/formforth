@@ -13,26 +13,20 @@
 
 export const origin = 'https://daikimawatari.formforth.com';
 
-// The language-neutral English pages and the Japanese page their "日本語" link goes to. Change a target here.
-export const NEUTRAL_JA = {
-  '/': '/ja/resume/',
-  '/articles/': '/articles/ja/',
-  '/slides/': '/slides/ja/',
-  '/resume/': '/ja/resume/',
-};
-
-// The per-language list pages are real counterparts of each other.
+// The pages that are real counterparts of each other without a pair key: the two language tops and the per-language lists.
 const LIST_TWINS = {
-  '/articles/ja/': '/articles/en/',
-  '/articles/en/': '/articles/ja/',
-  '/slides/ja/': '/slides/en/',
-  '/slides/en/': '/slides/ja/',
+  '/ja/': '/en/',
+  '/en/': '/ja/',
+  '/ja/articles/': '/en/articles/',
+  '/en/articles/': '/ja/articles/',
+  '/ja/slides/': '/en/slides/',
+  '/en/slides/': '/ja/slides/',
 };
 
 // Where a page without a twin sends the reader, and the exact link text.
 const FALLBACK = {
-  articles: { ja: ['/articles/en/', 'English（記事一覧へ）'], en: ['/articles/ja/', '日本語（記事一覧へ）'] },
-  slides: { ja: ['/slides/en/', 'English（スライド一覧へ）'], en: ['/slides/ja/', '日本語（スライド一覧へ）'] },
+  articles: { ja: ['/en/articles/', 'English（記事一覧へ）'], en: ['/ja/articles/', '日本語（記事一覧へ）'] },
+  slides: { ja: ['/en/slides/', 'English（スライド一覧へ）'], en: ['/ja/slides/', '日本語（スライド一覧へ）'] },
   resume: { ja: ['/en/resume/', 'English（職務経歴書へ）'], en: ['/ja/resume/', '日本語（職務経歴書へ）'] },
 };
 
@@ -80,16 +74,13 @@ export const twinMap = (pages) => {
   return twins;
 };
 
-const sectionOf = (pathname) => (pathname.startsWith('/articles/') ? 'articles' : pathname.startsWith('/slides/') ? 'slides' : /^\/(ja|en)\/resume\//.test(pathname) ? 'resume' : null);
+const sectionOf = (pathname) => /^\/(?:ja|en)\/(articles|slides|resume)\//.exec(pathname)?.[1] ?? null;
 
 // What the language line shows on one page.
 //   current   the page language ('ja' | 'en')
-//   other     the link to the other language: { lang, href, label, kind: 'twin' | 'list' | 'neutral' }
+//   other     the link to the other language: { lang, href, label, kind: 'twin' | 'list' }
 //   alternates  absolute hreflang URLs for real twins ({ ja, en, 'x-default' }), otherwise null
 export const switchFor = (pathname, lang, twins) => {
-  if (NEUTRAL_JA[pathname] !== undefined) {
-    return { current: 'en', other: { lang: 'ja', href: NEUTRAL_JA[pathname], label: '日本語', kind: 'neutral' }, alternates: null };
-  }
   const otherLang = lang === 'ja' ? 'en' : 'ja';
   const twin = LIST_TWINS[pathname] ?? twins.get(pathname);
   if (twin !== undefined) {

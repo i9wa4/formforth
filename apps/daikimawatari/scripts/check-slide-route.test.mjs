@@ -16,7 +16,7 @@ test('published slide with a custom slug fails before deck output', () => {
     const result = spawnSync(process.execPath, [builder], { cwd: fixture, encoding: 'utf8' });
     assert.notEqual(result.status, 0);
     assert.match(result.stderr, /Custom slide slug is unsupported: .*filename\.md/);
-    assert.equal(existsSync(join(fixture, 'dist', 'slides', 'ja', 'filename')), false);
+    assert.equal(existsSync(join(fixture, 'dist', 'ja', 'slides', 'filename')), false);
   } finally {
     rmSync(fixture, { recursive: true, force: true });
   }

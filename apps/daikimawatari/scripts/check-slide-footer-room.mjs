@@ -156,7 +156,7 @@ const scanDeck = async (slug) => {
 		const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true })).result?.result?.value;
 		await send('Page.enable');
 		await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
-		await send('Page.navigate', { url: `${base}/slides/${slug}/#/1` });
+		await send('Page.navigate', { url: `${base}/${slug.split('/')[0]}/slides/${slug.split('/').slice(1).join('/')}/#/1` });
 		const numberText = await waitFor(evaluate, `(() => { const t = document.querySelector('.deck-number')?.textContent ?? ''; return document.querySelector('.deck-footer') && document.querySelector('.slidev-layout') && /\\d+\\s*\\/\\s*\\d+/.test(t) ? t : ''; })()`, 'the footer, a slide layout and the slide count', slug);
 		const total = Number(/\/\s*(\d+)/.exec(numberText)?.[1]);
 		assert.ok(total > 0, `${slug}: could not read the slide count from "${numberText}"`);

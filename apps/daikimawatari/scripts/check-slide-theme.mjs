@@ -56,18 +56,20 @@ for (const name of decks) {
 // Positive control: the markers above really are in the built site CSS, so a leak would be seen.
 const siteCss = readdirSync(join('dist', '_astro')).filter((name) => name.endsWith('.css'))
 	.map((name) => readFileSync(join('dist', '_astro', name), 'utf8')).join('\n');
-const siteHtml = readFileSync(join('dist', 'index.html'), 'utf8');
+const siteHtml = readFileSync(join('dist', 'en', 'index.html'), 'utf8');
 for (const variable of themeVariables) {
 	assert.ok(siteCss.includes(variable) || siteHtml.includes(variable), `Expected the site build to define ${variable}`);
 }
 
 // Every source deck must have a built deck at the same path, and no other deck folder may exist.
+// A deck source is <lang>/<name>.md and its built deck is dist/<lang>/slides/<name>/.
 const builtDecks = decks.map((name) => name.slice(0, -'.md'.length));
-const deckDirs = readdirSync(join('dist', 'slides'), { recursive: true }).map(String)
-	.filter((name) => name.endsWith('/index.html') && name.split('/').length === 3)
-	.map((name) => name.slice(0, -'/index.html'.length)).sort();
-assert.deepEqual(deckDirs, builtDecks, 'Built decks under dist/slides must equal the deck sources');
+const deckDirs = ['ja', 'en'].flatMap((lang) => readdirSync(join('dist', lang, 'slides'), { recursive: true }).map(String)
+	.filter((name) => name.endsWith('/index.html') && name.split('/').length === 2)
+	.map((name) => `${lang}/${name.slice(0, -'/index.html'.length)}`)).sort();
+assert.deepEqual(deckDirs, [...builtDecks].sort(), 'Built decks under dist/<lang>/slides must equal the deck sources');
 for (const deck of builtDecks) {
-	assert.deepEqual(findLeaks(join('dist', 'slides', deck)), [], `dist/slides/${deck} must not contain the site theme`);
+	const [lang, ...name] = deck.split('/');
+	assert.deepEqual(findLeaks(join('dist', lang, 'slides', ...name)), [], `dist/${lang}/slides/${name.join('/')} must not contain the site theme`);
 }
 console.log(`Slide theme check passed: self-test ok, ${decks.length} decks pin light, ${builtDecks.length} built decks (css, html, js) are free of site theme styles.`);

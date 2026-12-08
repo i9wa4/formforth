@@ -1,0 +1,107 @@
+---
+import '../../styles/theme.css';
+import LangBar from '../../layouts/LangBar.astro';
+import { getLangSwitch } from '../../lib/lang-switch.ts';
+import { topDescription } from '../../lib/site-description.mjs';
+import { LANGS, topNav } from '../../lib/site-text.mjs';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+
+const { lang } = Astro.params as { lang: 'ja' | 'en' };
+const title = 'Daiki Mawatari';
+const description = topDescription;
+const canonicalPath = `/${lang}/`;
+const canonicalUrl = `https://daikimawatari.formforth.com${canonicalPath}`;
+const sw = await getLangSwitch(canonicalPath, lang);
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		{sw.alternates && Object.entries(sw.alternates).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+		<link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href={`/${lang}/rss.xml`} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content={title} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<LangBar sw={sw} home />
+		<main aria-labelledby="profile-title">
+			<h1 id="profile-title">Daiki Mawatari</h1>
+			<p class="description">{description}</p>
+			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a><a href="https://x.com/i9wa4_" rel="me">X</a><a href="https://www.linkedin.com/in/daikimawatari/" rel="me">LinkedIn</a></p>
+			<nav aria-label="Content">
+				<ul>
+					{topNav[lang].map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+				</ul>
+			</nav>
+		</main>
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+	:global(body) {
+		margin: 0;
+		min-width: 320px;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: system-ui, sans-serif;
+		line-height: 1.6;
+	}
+	main {
+		display: grid;
+		min-height: calc(100svh - 45px);
+		align-content: center;
+		width: min(100% - 3rem, 44rem);
+		margin-inline: auto;
+		padding-block: 4rem;
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(2.5rem, 8vw, 4rem);
+		line-height: 1.1;
+	}
+	.description {
+		margin: 0.75rem 0 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+	.link {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		margin: 2rem 0 0;
+	}
+	nav {
+		margin-top: 2rem;
+	}
+	nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		color: inherit;
+		text-underline-offset: 0.2em;
+	}
+	a:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+</style>

@@ -1,0 +1,11 @@
+---
+import ContentIndex from '../../../layouts/ContentIndex.astro';
+import { LANGS, sectionText } from '../../../lib/site-text.mjs';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+
+const { lang } = Astro.params as { lang: 'ja' | 'en' };
+const text = sectionText[lang];
+---
+
+<ContentIndex section="slides" only={lang} title={text.slides.title} description={text.slides.description} canonicalPath={`/${lang}/slides/`} lang={lang} empty={text.empty} />

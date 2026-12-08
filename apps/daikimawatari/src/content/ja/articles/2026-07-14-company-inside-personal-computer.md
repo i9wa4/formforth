@@ -17,7 +17,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 単一のエージェントは道具である。引き継ぎを持ついくつかのエージェントは作業の流れである。役割、レビュー、承認、経路選択、記憶、エスカレーションを持つ永続的なエージェント群は、組織に見え始める。
 
-前の記事では、[なぜ複数エージェントなのか](/articles/ja/2026-07-14-why-multi-agent/)、[生き残る実行基盤としての tmux](/articles/ja/2026-07-14-tmux-survives-visible-form-disappears/)、[エージェントを使った作業の背後にある二つの状態機械](/articles/ja/2026-07-14-two-state-machines-for-agent-work/) を扱った。最後に残る問いは、責務を分けた後、個人用コンピューターの中に何ができるのかである。
+前の記事では、[なぜ複数エージェントなのか](/ja/articles/2026-07-14-why-multi-agent/)、[生き残る実行基盤としての tmux](/ja/articles/2026-07-14-tmux-survives-visible-form-disappears/)、[エージェントを使った作業の背後にある二つの状態機械](/ja/articles/2026-07-14-two-state-machines-for-agent-work/) を扱った。最後に残る問いは、責務を分けた後、個人用コンピューターの中に何ができるのかである。
 
 その組織は、法律上の会社である必要はない。一人のコンピューターの中に住める。ただし運用上の形は見慣れたものになる。
 
