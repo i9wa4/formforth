@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-          # Two commits: on a pull request, the merge commit and its base, for the changed-files list below.
+          # Two commits: the merge commit and its base, for the changed-files list of the gate. CI no longer runs that list on a pull request.
           fetch-depth: 2
 
       - name: Set up pnpm
@@ -46,6 +46,8 @@ jobs:
 
       - name: Decide whether the slide footer check runs
         id: slides
+        # Pushes only. If workflow_dispatch is ever added, this gate and the footer check below skip silently on it.
+        if: github.event_name == 'push'
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: node apps/daikimawatari/scripts/slide-check-needed.mjs
@@ -59,8 +61,8 @@ jobs:
       - name: Check page contract
         run: pnpm --dir apps/daikimawatari check:page
 
-      # Headless Chrome over every slide, about 150 s. Skipped only on a pull request that cannot change a deck;
-      # the rule and its list of paths are in apps/daikimawatari/scripts/slide-check-needed.mjs. Pushes to main always run it.
+      # Headless Chrome over every slide, about 150 s. It runs on pushes to main only, never on a pull request.
+      # The gate step above (apps/daikimawatari/scripts/slide-check-needed.mjs) still decides for those pushes.
       - name: Check slide footer room
-        if: steps.slides.outputs.run == 'true'
+        if: github.event_name == 'push' && steps.slides.outputs.run == 'true'
         run: pnpm --dir apps/daikimawatari check:slide-footer

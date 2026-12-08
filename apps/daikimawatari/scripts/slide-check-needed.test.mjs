@@ -79,14 +79,15 @@ test('check:page no longer runs the footer check; its own script does', () => {
 	assert.ok(pkg.scripts['check:page'].includes('scripts/slide-check-needed.test.mjs'), 'check:page must run the gate tests');
 });
 
-test('the workflow runs the gate, then the footer check only when the gate says run', () => {
+test('the workflow runs the gate, then the footer check on pushes only, and only when the gate says run', () => {
 	const gate = steps.find((step) => step.id === 'slides');
 	assert.ok(gate, 'a step with id slides must exist');
 	assert.match(gate.run, /slide-check-needed\.mjs/);
 	assert.equal(gate.env.EVENT_NAME, '${{ github.event_name }}');
+	assert.equal(gate.if, "github.event_name == 'push'", 'the gate runs on pushes only');
 	const footer = steps.filter((step) => /check:slide-footer/.test(step.run || ''));
 	assert.equal(footer.length, 1, 'exactly one step runs check:slide-footer');
-	assert.equal(footer[0].if, "steps.slides.outputs.run == 'true'");
+	assert.equal(footer[0].if, "github.event_name == 'push' && steps.slides.outputs.run == 'true'", 'the footer check runs on pushes only, and only when the gate says run');
 	assert.ok(steps.indexOf(gate) < steps.indexOf(footer[0]), 'the gate must come before the footer check');
 	assert.ok(steps.some((step) => /pnpm .*build$/.test((step.run || '').trim())), 'the build step must still run for every run');
 });

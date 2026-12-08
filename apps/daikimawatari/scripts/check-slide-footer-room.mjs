@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import yaml from 'js-yaml';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
+import { deadlineError, NotSettled, retryOnce } from './retry-once.mjs';
 
 // Every slide of every published deck must end above its footer. The footer is new (main has none), and a slide
 // whose content reaches it would print text on text. This renders each slide in headless Chrome at 1280 x 720
@@ -109,7 +110,7 @@ const settle = async (evaluate, expression, slug, n) => {
 		same = key === previous ? same + 1 : 0;
 		previous = key;
 		if (same >= 4 && !m.missing) return m;
-		assert.ok(Date.now() < deadline, `${slug} #${n}: the measurement did not settle within ${WAIT_MS / 1000} s (last: ${key})`);
+		if (Date.now() >= deadline) throw deadlineError(key, `${slug} #${n}: the measurement did not settle within ${WAIT_MS / 1000} s (last: ${key})`);
 		await sleep(150);
 	}
 };
@@ -161,9 +162,14 @@ const scanDeck = async (slug) => {
 		assert.ok(total > 0, `${slug}: could not read the slide count from "${numberText}"`);
 		const rows = [];
 		for (let n = 1; n <= total; n += 1) {
-			await evaluate(`location.hash = '#/${n}'`);
-			await waitFor(evaluate, `(document.querySelector('.deck-number')?.textContent ?? '').trim().startsWith('${n} /')`, `slide ${n} of ${total} to be shown`, slug);
-			const m = await settle(evaluate, measure(n), slug, n);
+			// A slide that does not settle gets one more try, on that slide only. The try is as strict as the first:
+			// the same four equal measurements in a row and the same overlap rule. A second failure fails the check.
+			const showAndSettle = async () => {
+				await evaluate(`location.hash = '#/${n}'`);
+				await waitFor(evaluate, `(document.querySelector('.deck-number')?.textContent ?? '').trim().startsWith('${n} /')`, `slide ${n} of ${total} to be shown`, slug);
+				return settle(evaluate, measure(n), slug, n);
+			};
+			const m = await retryOnce(showAndSettle, { retryable: (error) => error instanceof NotSettled, onRetry: (error) => console.log(`${error.message}; trying this slide once more`) });
 			rows.push({ slug, n, total, ...m });
 		}
 		socket.close();

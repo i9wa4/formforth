@@ -27,7 +27,7 @@ pnpm --dir apps/daikimawatari check:page
 pnpm --dir apps/daikimawatari check:slide-footer
 ```
 
-`check:slide-footer` opens every slide in headless Chrome (about 150 s) and is not part of `check:page`. Run it when a change can affect a deck. CI runs it on every push to `main`, and on a pull request unless every changed file is on the skip list in `scripts/slide-check-needed.mjs`.
+`check:slide-footer` opens every slide in headless Chrome (about 150 s) and is not part of `check:page`. Run it when a change can affect a deck. CI runs it on pushes to `main` only, not on pull requests. A slide that does not settle within 15 s is measured once more; any other failure fails at once.
 
 ## Deferred Scope
 
