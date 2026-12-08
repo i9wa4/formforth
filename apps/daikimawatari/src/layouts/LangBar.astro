@@ -1,4 +1,5 @@
 ---
+import { site } from '../lib/site.mjs';
 // The one line at the very top of every page: home on the left, the language on the right.
 // Nothing else belongs here (no menu).
 interface Props {
@@ -18,11 +19,11 @@ const otherLang = other.kind === 'list' ? 'ja' : other.lang;
 
 <div class:list={['bar', { wide }]}>
   <nav class="langbar" aria-label="Home and language">
-    {home ? <span class="home" aria-current="page">Daiki Mawatari</span> : <a class="home" href={`/${current}/`}>Daiki Mawatari</a>}
+    {home ? <span class="home" aria-current="page">{site.name}</span> : <a class="home" href={`/${current}/`}>{site.name}</a>}
     <span class="langs">
-      {current === 'ja' ? <b lang="ja" aria-current="true">日本語</b> : <a href={other.href} lang={otherLang} hreflang={other.kind === 'twin' ? 'ja' : undefined}>{other.label}</a>}
+      {current === 'ja' ? <b lang="ja" aria-current="true">{site.language.ja.name}</b> : <a href={other.href} lang={otherLang} hreflang={other.kind === 'twin' ? 'ja' : undefined}>{other.label}</a>}
       <span class="sep" aria-hidden="true">/</span>
-      {current === 'en' ? <b lang="en" aria-current="true">English</b> : <a href={other.href} lang={otherLang} hreflang={other.kind === 'twin' ? 'en' : undefined}>{other.label}</a>}
+      {current === 'en' ? <b lang="en" aria-current="true">{site.language.en.name}</b> : <a href={other.href} lang={otherLang} hreflang={other.kind === 'twin' ? 'en' : undefined}>{other.label}</a>}
     </span>
   </nav>
 </div>
