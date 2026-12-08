@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { feedTagProblems, renderFeed, tagFeeds } from '../src/lib/feeds.mjs';
+import { feedTagProblems, renderFeed, site, tagFeeds } from '../src/lib/feeds.mjs';
 import { feedLinkProblems, findFeedProblems, wellFormed } from './check-feeds.mjs';
 
 const item = (n, guid = `g${n}`) => ({ title: `T${n}`, url: `https://x/${n}/`, guid: `<guid isPermaLink="false">${guid}</guid>`, description: 'd & e', pubDate: new Date(2026, 0, n).toUTCString() });
-const feed = (...items) => renderFeed({ title: 'Daiki Mawatari', link: 'https://x/', description: 'desc', items });
+const feedAt = (path, ...items) => renderFeed({ title: 'Daiki Mawatari', link: 'https://x/', description: 'desc', language: path.split('/')[1], selfUrl: `${site}${path}`, items });
+const feed = (...items) => feedAt('/ja/rss.xml', ...items);
 
 test('a feed from renderFeed is well-formed and escapes text', () => {
   const xml = feed(item(1));
@@ -23,15 +24,29 @@ test('counts, missing feeds and unexpected feeds are reported', () => {
   assert.deepEqual(findFeedProblems(feeds, { '/ja/rss.xml': 2 }), []);
   assert.match(findFeedProblems(feeds, { '/ja/rss.xml': 3 }).join('\n'), /2 items, expected 3/);
   assert.match(findFeedProblems(feeds, { '/ja/rss.xml': 2, '/en/rss.xml': 1 }).join('\n'), /Missing feed \/en\/rss\.xml/);
-  assert.match(findFeedProblems({ ...feeds, '/ja/tags/x/rss.xml': feed(item(1)) }, { '/ja/rss.xml': 2 }).join('\n'), /A feed nobody asked for/);
+  assert.match(findFeedProblems({ ...feeds, '/ja/tags/x/rss.xml': feedAt('/ja/tags/x/rss.xml', item(1)) }, { '/ja/rss.xml': 2 }).join('\n'), /A feed nobody asked for/);
 });
 
 test('a tag feed item must carry the guid of the same item in the all-content feed', () => {
   const all = feed(item(1, 'old-1'), item(2));
-  const same = { '/ja/rss.xml': all, '/ja/tags/g/rss.xml': feed(item(1, 'old-1')) };
+  const same = { '/ja/rss.xml': all, '/ja/tags/g/rss.xml': feedAt('/ja/tags/g/rss.xml', item(1, 'old-1')) };
   assert.deepEqual(findFeedProblems(same, { '/ja/rss.xml': 2, '/ja/tags/g/rss.xml': 1 }), []);
-  const other = { '/ja/rss.xml': all, '/ja/tags/g/rss.xml': feed(item(1, 'new-1')) };
+  const other = { '/ja/rss.xml': all, '/ja/tags/g/rss.xml': feedAt('/ja/tags/g/rss.xml', item(1, 'new-1')) };
   assert.match(findFeedProblems(other, { '/ja/rss.xml': 2, '/ja/tags/g/rss.xml': 1 }).join('\n'), /another guid than in the all-content feed/);
+});
+
+test('the channel names its own address and its language, and a feed that does not is reported', () => {
+  const path = '/en/tags/genda/rss.xml';
+  const xml = feedAt(path, item(1));
+  assert.ok(wellFormed(xml));
+  assert.ok(xml.includes('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">'));
+  assert.ok(xml.includes(`<atom:link href="${site}${path}" rel="self" type="application/rss+xml"/>`));
+  assert.ok(xml.includes('<language>en</language>'));
+  const expected = { '/en/rss.xml': 1, [path]: 1 };
+  const withTag = (tagXml) => ({ '/en/rss.xml': feedAt('/en/rss.xml', item(1)), [path]: tagXml });
+  assert.deepEqual(findFeedProblems(withTag(xml), expected), []);
+  assert.match(findFeedProblems(withTag(xml.replace(`${site}${path}`, `${site}/ja/rss.xml`)), expected).join('\n'), /needs one atom:link rel="self"/);
+  assert.match(findFeedProblems(withTag(xml.replace('<language>en</language>', '')), expected).join('\n'), /channel language/);
 });
 
 test('a missing item field is reported', () => {

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import * as yaml from 'js-yaml';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 import { feedTags } from '../src/lib/feed-tags.mjs';
-import { feedTagProblems, tagFeeds } from '../src/lib/feeds.mjs';
+import { feedTagProblems, site, tagFeeds } from '../src/lib/feeds.mjs';
 import { groupByTag } from '../src/lib/tags.mjs';
 import { LANGS } from '../src/lib/site-text.mjs';
 
@@ -39,9 +39,14 @@ export const findFeedProblems = (feeds, expected) => {
   const all = new Map(); // link -> guid, from the all-content feeds
   for (const [path, xml] of Object.entries(feeds)) {
     if (!wellFormed(xml)) { problems.push(`${path} is not well-formed XML`); continue; }
-    if (!/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<rss version="2\.0"><channel>/.test(xml)) problems.push(`${path}: not an RSS 2.0 channel`);
+    if (!/^<\?xml version="1\.0" encoding="UTF-8"\?>\s*<rss version="2\.0" xmlns:atom="http:\/\/www\.w3\.org\/2005\/Atom"><channel>/.test(xml)) problems.push(`${path}: not an RSS 2.0 channel with the Atom namespace`);
     const channel = xml.replace(/<item>[\s\S]*?<\/item>/g, '');
     for (const name of ['title', 'link', 'description']) if (!new RegExp(`<${name}>[^<]+</${name}>`).test(channel)) problems.push(`${path}: the channel needs a ${name}`);
+    // The channel names its own address and its language (the first part of the path).
+    const selfLinks = [...channel.matchAll(/<atom:link\b[^>]*>/g)].map(([tag]) => tag).filter((tag) => /\brel="self"/.test(tag));
+    if (selfLinks.length !== 1 || !selfLinks[0].includes(`href="${site}${path}"`) || !/\btype="application\/rss\+xml"/.test(selfLinks[0])) problems.push(`${path}: the channel needs one atom:link rel="self" with the address ${site}${path}`);
+    const language = /<language>([^<]*)<\/language>/.exec(channel)?.[1];
+    if (language !== path.split('/')[1]) problems.push(`${path}: the channel language is ${JSON.stringify(language)}, expected ${JSON.stringify(path.split('/')[1])}`);
     const items = itemsOf(xml);
     if (path in expected && items.length !== expected[path]) problems.push(`${path}: ${items.length} items, expected ${expected[path]}`);
     for (const item of items) {
