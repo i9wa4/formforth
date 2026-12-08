@@ -1,32 +1,18 @@
-# Workers Builds のリポジトリ管理
+# Repository management of Workers Builds
 
-`config/workers-builds.json` に、独立した 3 Worker（`formforth`、`workbench`、
-`daikimawatari`）の production Builds 設定候補を記録する。各 Worker は
-`apps/<name>` をビルドし、既存の Workers Builds から公開する。
-`formforth.com` と `workbench.formforth.com` は相互リンクのない最小限の
-ランディングページ、`daikimawatari.formforth.com` は独立したプロフィールサイトである。
-この manifest は Cloudflare の保存済み設定を証明せず、マージだけでは設定を変更しない。
-GitHub Actions は既存の検証用 workflow を使い、デプロイ用 workflow は追加しない。
+`config/workers-builds.json` records the candidate production Builds settings of the three independent Workers (`formforth`, `workbench` and `daikimawatari`). Each Worker builds `apps/<name>` and is released through the existing Workers Builds. `formforth.com` and `workbench.formforth.com` are minimal landing pages that do not link to each other. `daikimawatari.formforth.com` is an independent profile site. The manifest does not prove what Cloudflare has saved, and merging it changes no setting. GitHub Actions keeps its existing checks-only workflows, and no deploy workflow is added.
 
-## 宣言する値と未確認の値
+## Declared values and unverified values
 
-各 Worker には `main`、`/apps/<name>`、`pnpm run build`、
-`npx wrangler deploy`、全変更を監視する watch path `*`、`PNPM_VERSION=12.9.0` を
-宣言する。2026-12-03 には Daiki の production と Preview 基本設定の
-`PNPM_VERSION=12.9.0` を保存・読み戻し、同じ main の SHA からの成功 build と
-active version を確認した。他の設定項目すべての一致や、旧 trigger 一覧の
-完全性まで、この事実からは推定しない。
-watch path は共有ルートファイルの依存関係が未確認のため `*` とし、全変更で build が起こり得る。Cloudflare 側の条件によって build を完全には隔離しない。
-この manifest と CLI は Preview 設定を宣言・変更せず、適用前後に保持を検査する。上記の運用修正は別経路で行った。
+Each Worker declares `main`, `/apps/<name>`, `pnpm run build`, `npx wrangler deploy`, the watch path `*` (watch all changes) and `PNPM_VERSION=12.9.0`. On 2026-12-03 we saved `PNPM_VERSION=12.9.0` in the Daiki Worker's production and Preview base settings and read it back. We also confirmed a successful build from the same `main` SHA and its active version. Do not infer from this that every other setting matches, or that the old trigger list is complete.
 
-Cloudflare account ID、GitHub provider account ID と repo ID、各 Worker の
-Git connection UUID と Dashboard で独立に確認する trigger UUID 一覧は `null` のままにする。
-値を確認して private repository の manifest に記録するまでは `apply` が停止する。
-ID は認証情報ではないが、公開 issue やログには貼らない。API token、build token の値、
-secret はリポジトリに保存しない。既存の Git connection は再利用し、
-3 Worker の trigger や共有接続を削除しない。
+The watch path is `*` because the dependencies of the shared root files are unverified. So every change can start a build. Cloudflare's conditions do not fully isolate builds.
 
-## 検証と読み取り専用の比較
+This manifest and the CLI neither declare nor change Preview settings. They check that Preview settings are kept before and after an apply. The fix above was made by another route.
+
+Leave these as `null`: the Cloudflare account ID, the GitHub provider account ID and repo ID, each Worker's Git connection UUID, and the trigger UUID list that is checked independently in the Dashboard. `apply` stops until the values are checked and recorded in the manifest of the private repository. IDs are not credentials, but do not paste them into public issues or logs. Do not store API tokens, build token values or secrets in the repository. Reuse the existing Git connection. Do not delete the triggers or the shared connection of the three Workers.
+
+## Validation and read-only comparison
 
 ```sh
 node scripts/workers-builds-config.mjs validate
@@ -35,60 +21,42 @@ node scripts/workers-builds-config.mjs plan
 node scripts/workers-builds-config.mjs plan --worker daikimawatari
 ```
 
-`validate` とテストに認証情報は不要。`plan` は `CLOUDFLARE_ACCOUNT_ID` と
-読み取り可能な user-scoped `CLOUDFLARE_API_TOKEN` を環境から取得し、GET だけを使う。
-2026-12-03 の限定的な Cloudflare 設定読み戻しと本番ビルド結果は
-[本番公開と Workers Builds](workers-builds-operations.md) に記録した。
-この CLI の `plan` では引き続き 3 Worker それぞれの Worker tag、production/preview
-trigger、Git 接続、build token の参照、build variables、現在値と候補値の差を確認する。
-現在値の平文は出さず SHA-256 で示す。表示される ID と差分はローカルで扱い、
-公開 issue にそのまま貼らない。trigger 一覧の `result_info` は API 仕様上省略され得る。
-trigger 一覧の `result_info` だけが省略され、build variable 一覧の完全性を確認できる場合、
-`plan` は `trigger_list_complete: false` の暫定情報を表示するが、`apply` は停止する。
-build variable 一覧の `result_info` が省略または不完全な場合は、該当 Worker の
-`plan` を表示する前にエラーで停止する。
-`apply` の最初の取得、PATCH 直前の再取得、書き込み後の読み戻しでは、
-1 ページ目が全件であると件数・総件数から確認できなければ進まない。
-未知の trigger、`SKIP_DEPENDENCY_INSTALL`、宣言対象と衝突する secret、
-別の Git 接続があれば適用しない。
+`validate` and the tests need no credentials. `plan` takes `CLOUDFLARE_ACCOUNT_ID` and a readable user-scoped `CLOUDFLARE_API_TOKEN` from the environment, and uses GET only. The limited read-back of the Cloudflare settings and the production build result of 2026-12-03 are recorded in [production release and Workers Builds](workers-builds-operations.md).
 
-読み取り用 token と build/deploy 用 token は別の用途である。`apply` には
-Workers Builds の設定変更に必要な user-scoped 権限が要る。権限を推測して
-拡大せず、Cloudflare 側で実際の scope と保存済み token 参照を確認する。
+For each of the three Workers, `plan` still shows:
 
-## 現時点の適用ゲート
+- the Worker tag;
+- the production and preview triggers;
+- the Git connection;
+- the build token reference;
+- the build variables;
+- the diff between the current values and the candidate values.
 
-この CLI は旧 trigger API と変数一覧 API を使う。両方の `result_info` は仕様上省略可能で、保護された実環境の読み取りでも省略された。そのため、現在は一覧の完全性を証明できず、`apply` は実行可能と見なさない。Worker 単位の設定 API は production 設定と Preview の既定値を返すが、旧 trigger UUID や接続 UUID との完全な対応はそこから推定しない。対応表と移行条件は [後継設計](workers-builds-successor-plan.md) に記録する。実環境への GET、PATCH、公開は別の承認が必要である。
+It shows current values only as SHA-256, never in plain text. Keep the IDs and diffs it prints local, and do not paste them into public issues. By the API specification, `result_info` of the trigger list can be omitted.
 
-## 1 Worker 限定の反映
+If only the trigger list's `result_info` is omitted and the completeness of the build variable list can be confirmed, `plan` shows provisional information with `trigger_list_complete: false`, but `apply` stops. If `result_info` of the build variable list is omitted or incomplete, `plan` stops with an error before it shows that Worker.
 
-対象 Worker、**完全な対象コミット SHA**、直前の `plan` の差分と fingerprint、
-production/preview trigger の保存済み設定、build token と Git 接続を
-実行前に記録する。対象 SHA は GitHub の対象 commit と Cloudflare の build
-対象表示で照合する。このスクリプトは commit を選択せず、build を開始せず、
-SHA の一致を自動検証しない。Cloudflare の設定変更が build を誘発する可能性も
-実行前に確認する。
+At the first fetch of `apply`, at the re-fetch just before the PATCH, and at the read-back after the write, it proceeds only if the counts show that page 1 holds everything. It does not apply when there is an unknown trigger, `SKIP_DEPENDENCY_INSTALL`, a secret that collides with a declared one, or another Git connection.
 
-固定 ID と trigger UUID 一覧を確認して manifest に記録し、対象 Worker の
-`plan` を取り直してから、指定した 1 Worker にだけ適用する。以下の
-`--approve` は直前の plan fingerprint を入力させる **CLI の取り違え防止**で、
-追加の人間承認フローを作るものではない。実行時の権限・承認制御には従う。
+The read token and the build/deploy token have different purposes. `apply` needs the user-scoped permission to change Workers Builds settings. Do not guess and widen permissions. Check the actual scope and the saved token reference in Cloudflare.
+
+## Current apply gate
+
+Apply is not ready. The CLI uses the old trigger API and the variable list API. For both, `result_info` may be omitted by the specification, and it was omitted in a protected real-environment read as well. So the CLI cannot prove that a list is complete, and `apply` is not treated as runnable. The per-Worker settings API returns the production settings and the Preview defaults, but do not infer from it a full match with the old trigger UUIDs or connection UUIDs. The mapping table and the migration conditions are in the [successor design](workers-builds-successor-plan.md). GET, PATCH and release against the real environment each need a separate approval.
+
+## Applying to one Worker
+
+Before you run it, record these: the target Worker, the **full target commit SHA**, the diff and fingerprint of the latest `plan`, the saved production/preview trigger settings, the build token and the Git connection. Match the target SHA against the GitHub commit and the build target shown in Cloudflare. The script does not choose a commit, does not start a build and does not check automatically that the SHA matches. Also check beforehand whether the Cloudflare settings change could trigger a build.
+
+Check the fixed IDs and the trigger UUID list and record them in the manifest. Take the target Worker's `plan` again, then apply to the one named Worker only. The `--approve` below makes you type the fingerprint of the latest plan. It is a **guard against CLI mix-ups** and does not create an extra human approval flow. Follow the approval and permission controls at run time.
 
 ```sh
 node scripts/workers-builds-config.mjs apply \
   --worker daikimawatari \
-  --plan-hash <直前のplanのfingerprint> \
-  --approve apply:daikimawatari:<直前のplanのfingerprint>
+  --plan-hash <fingerprint-of-the-latest-plan> \
+  --approve apply:daikimawatari:<fingerprint-of-the-latest-plan>
 ```
 
-root の表記を確認して意図的に変える場合だけ `--allow-root-change` を付ける。
-`apply` は同じ Worker の状態を PATCH 直前に再取得し、差分や保持対象が変われば停止する。
-変更するのは既存 production trigger と宣言した変数だけで、Preview、
-未知の変数・secret、token の選択は維持する。書き込み後は保持対象を含む
-保存状態を読み返す。途中で失敗した場合は PATCH を自動再試行せず、GET の
-再確認と Dashboard で部分的な保存状態を調べる。Cloudflare API に条件付き
-更新がないため、再取得と PATCH の間の競合は完全には防げない。
+Add `--allow-root-change` only when you checked the root notation and mean to change it. `apply` fetches the same Worker's state again just before the PATCH, and stops if the diff or the kept items changed. It changes only the existing production trigger and the declared variables. It keeps the Preview, unknown variables and secrets, and the token choice. After the write it reads back the saved state, including the kept items. If it fails midway, it does not retry the PATCH. Check the partial state with GET again and in the Dashboard. The Cloudflare API has no conditional update, so a race between the re-fetch and the PATCH cannot be fully prevented.
 
-反映後は対象 SHA の build log、生成バージョン、active deployment と公開 HTTPS を
-Worker ごとに確認し、結果を [本番公開と Workers Builds](workers-builds-operations.md)
-に記録する。既存の Daiki Worker、Custom Domain、DNS、Builds trigger を維持する。
+After applying, check for each Worker the build log of the target SHA, the generated version, the active deployment and the public HTTPS. Record the result in [production release and Workers Builds](workers-builds-operations.md). Keep the existing Daiki Worker, Custom Domain, DNS and Builds triggers.
