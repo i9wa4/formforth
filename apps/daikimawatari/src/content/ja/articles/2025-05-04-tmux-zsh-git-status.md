@@ -39,7 +39,7 @@ tmux 上の表示内容が結構気に入ったので同様の表示を Zsh プ�
 
 `git status` で
 
-> ```{.sh}
+> ```text {.sh}
 > Untracked files:
 > ```
 
@@ -67,7 +67,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 `git status` で
 
-> ```{.sh}
+> ```text {.sh}
 > Changes not staged for commit:
 > ```
 

@@ -4,6 +4,7 @@ title: "職務経歴書 ― 馬渡 大樹"
 description: "Resume of Daiki Mawatari."
 pair: resume
 ---
+
 馬渡 大樹
 
 Databricks MVP 2026 | Data Science Team Manager | Data Engineer | MLOps Engineer
