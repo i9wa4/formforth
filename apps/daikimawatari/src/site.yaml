@@ -4,11 +4,11 @@ origin: https://daikimawatari.formforth.com
 # The top pages' description (meta, og and twitter descriptions, and the line under the name).
 description: Building data platforms and developer tools, and managing a data team. Articles, slides and resume by Daiki Mawatari.
 
-# The profile links, in the order the chrome shows them.
+# The profile links, in the order the bar shows them: GitHub, LinkedIn, X.
 links:
   - { id: github, label: GitHub, url: "https://github.com/i9wa4" }
-  - { id: x, label: X, url: "https://x.com/i9wa4_" }
   - { id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/daikimawatari/" }
+  - { id: x, label: X, url: "https://x.com/i9wa4_" }
 
 # short: the visible code in the language switch; name: the language's own name, the accessible name and the switch text today.
 language:

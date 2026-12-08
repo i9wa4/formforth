@@ -8,7 +8,7 @@ const text = readFileSync('src/site.yaml', 'utf8');
 test('the real file loads, with the values the pages show today', () => {
 	assert.equal(site.name, 'Daiki Mawatari');
 	assert.equal(site.origin, 'https://daikimawatari.formforth.com');
-	assert.deepEqual(site.links.map((link) => link.id), ['github', 'x', 'linkedin']);
+	assert.deepEqual(site.links.map((link) => link.id), ['github', 'linkedin', 'x']);
 	assert.deepEqual([site.language.ja.name, site.language.en.name], ['日本語', 'English']);
 	assert.deepEqual(site.feeds.feedTags, ['genda']);
 	assert.equal(site.ui.en.sections.articles.title, 'Articles');
