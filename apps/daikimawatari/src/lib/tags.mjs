@@ -1,0 +1,42 @@
+// Tags, in one place: which tags a language has, and where a tag page lives. Pure, so node --test can import it.
+// A tag page exists for every tag used by at least one published article or deck of that language (no threshold).
+// There is no all-tags page: a reader reaches a tag from the "Tags:" line of a page.
+export const TAG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export const tagUrl = (lang, tag) => {
+  if (!TAG_PATTERN.test(tag)) throw new Error(`Invalid tag ${JSON.stringify(tag)}: tags are lowercase kebab-case`);
+  return `/${lang}/tags/${tag}/`;
+};
+
+// items: [{ lang, tags, draft }] (published items only count). Returns Map<lang, Map<tag, items[]>>.
+export const groupByTag = (items) => {
+  const byLang = new Map();
+  for (const item of items) {
+    if (item.draft) continue;
+    for (const tag of item.tags ?? []) {
+      tagUrl(item.lang, tag); // fails the build on a tag that cannot be a URL
+      const tags = byLang.get(item.lang) ?? new Map();
+      tags.set(tag, [...(tags.get(tag) ?? []), item]);
+      byLang.set(item.lang, tags);
+    }
+  }
+  return byLang;
+};
+
+// Every tag page URL, sorted.
+export const tagPageUrls = (items) => [...groupByTag(items)].flatMap(([lang, tags]) => [...tags.keys()].map((tag) => tagUrl(lang, tag))).sort();
+
+// Tag pages that exist in both languages are twins of each other: Map<url, twinUrl>, both directions.
+export const tagTwins = (items) => {
+  const groups = groupByTag(items);
+  const twins = new Map();
+  for (const tag of groups.get('ja')?.keys() ?? []) {
+    if (groups.get('en')?.has(tag)) {
+      twins.set(tagUrl('ja', tag), tagUrl('en', tag));
+      twins.set(tagUrl('en', tag), tagUrl('ja', tag));
+    }
+  }
+  return twins;
+};
+
+export const tagDescription = (tag) => `Articles and slides tagged ${tag}.`;

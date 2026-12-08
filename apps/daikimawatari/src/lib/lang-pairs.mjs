@@ -30,6 +30,8 @@ const FALLBACK = {
   articles: { ja: ['/en/articles/', 'English（記事一覧へ）'], en: ['/ja/articles/', '日本語（記事一覧へ）'] },
   slides: { ja: ['/en/slides/', 'English（スライド一覧へ）'], en: ['/ja/slides/', '日本語（スライド一覧へ）'] },
   resume: { ja: ['/en/resume/', 'English（職務経歴書へ）'], en: ['/ja/resume/', '日本語（職務経歴書へ）'] },
+  // A tag that only one language uses: the other language's top.
+  tags: { ja: ['/en/', 'English（トップへ）'], en: ['/ja/', '日本語（トップへ）'] },
 };
 
 export const fallbackStrings = () => Object.values(FALLBACK).flatMap((byLang) => Object.values(byLang).map(([, label]) => label));
@@ -76,7 +78,7 @@ export const twinMap = (pages) => {
   return twins;
 };
 
-const sectionOf = (pathname) => /^\/(?:ja|en)\/(articles|slides|resume)\//.exec(pathname)?.[1] ?? null;
+const sectionOf = (pathname) => /^\/(?:ja|en)\/(articles|slides|resume|tags)\//.exec(pathname)?.[1] ?? null;
 
 // What the language line shows on one page.
 //   current   the page language ('ja' | 'en')
