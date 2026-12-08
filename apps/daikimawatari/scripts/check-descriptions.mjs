@@ -64,7 +64,7 @@ for (const section of ['articles', 'slides']) {
 
 // The resume pages and the slide decks do not carry the new classes.
 const walk = (dir) => readdirSync(join('dist', dir), { withFileTypes: true }).flatMap((item) => item.isDirectory() ? walk(join(dir, item.name)) : item.name === 'index.html' ? [join(dir, item.name)] : []);
-const resumePages = walk('resume');
+const resumePages = ['resume', 'ja/resume', 'en/resume'].flatMap((dir) => (existsSync(join('dist', dir)) ? walk(dir) : []));
 for (const page of resumePages) {
 	const html = read(page);
 	if (/\bclass="(?:lead|desc)"/.test(html)) found.push(`${page}: a resume page must not carry the article description classes`);

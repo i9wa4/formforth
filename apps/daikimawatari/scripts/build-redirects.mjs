@@ -16,8 +16,7 @@ export const mapOldUrl = (path) => {
   if ((match = /^\/articles\/(?!ja\/|en\/|assets\/)([^/]+)\/$/.exec(path))) return `/articles/ja/${match[1]}/`;
   if ((match = /^\/og\/articles\/(?!ja\/|en\/)([^/]+\.png)$/.exec(path))) return `/og/articles/ja/${match[1]}`;
   if ((match = /^\/slides\/(?!ja\/|en\/)([^/]+)\/$/.exec(path))) return `/slides/${match[1] === englishDeck ? 'en' : 'ja'}/${match[1]}/`;
-  if ((match = /^\/resume\/(0\d-[^/]+)\/$/.exec(path))) return `/resume/ja/${match[1]}/`;
-  if (path === '/en/resume/') return '/resume/en/';
+  if ((match = /^\/resume\/(0\d-[^/]+)\/$/.exec(path))) return `/ja/resume/${match[1]}/`;
   return null;
 };
 

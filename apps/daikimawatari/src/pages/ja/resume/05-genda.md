@@ -50,4 +50,4 @@ period: "2024/11 - 現在"
 
 Databricks を使った開発・運用の知見を記事や登壇で発信しています。2025年12月の[公開登壇](https://zenn.dev/genda_jp/articles/f04bf81ab235a5)では、グループの拡大に伴うデータ利用の課題と権限設計を紹介しました。
 
-2025年のコミュニティ活動を対象とする JEDAI Order 2026 に選出され、2026年4月に[GENDA 公式の記事](https://zenn.dev/genda_jp/articles/e3f6da7d2224c1)で紹介されました。2026年には Databricks MVP 2026 に選出され、[GENDA 公式の記事](https://zenn.dev/genda_jp/articles/cca9cbba54d06f)で紹介されました。登壇・執筆の一覧は[職務経歴書の活動欄](/resume/ja/#activities)にまとめています。
+2025年のコミュニティ活動を対象とする JEDAI Order 2026 に選出され、2026年4月に[GENDA 公式の記事](https://zenn.dev/genda_jp/articles/e3f6da7d2224c1)で紹介されました。2026年には Databricks MVP 2026 に選出され、[GENDA 公式の記事](https://zenn.dev/genda_jp/articles/cca9cbba54d06f)で紹介されました。登壇・執筆の一覧は[職務経歴書の活動欄](/ja/resume/#activities)にまとめています。
