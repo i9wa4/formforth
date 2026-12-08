@@ -1,63 +1,80 @@
-# Workers Builds のトークン発行・切り替え・廃止
+# Issuing, switching and retiring Workers Builds tokens
 
-対象は `formforth.com`、`workbench.formforth.com`、`daikimawatari.formforth.com` を公開する 3 Worker。Cloudflare の保存済み設定と [本番公開手順](production-release-procedure.md) を確認してから作業する。この文書の設定値は再現用の基準であり、保存済み設定を一括上書きする指示ではない。実際の経過は [運用記録](workers-builds-operations.md) に日付と証跡を残す。
+Do not delete the old token yet. Four Preview settings still refer to it, and the permissions to check it are missing (see "Retirement decision of 2026-12-03 JST").
 
-## 1. 二種類のトークンを分ける
+The scope is the three Workers that serve `formforth.com`, `workbench.formforth.com` and `daikimawatari.formforth.com`. Before you work, check the saved Cloudflare settings and the [production release procedure](production-release-procedure.md). The setting values in this document are a baseline for reproduction. They are not an instruction to overwrite the saved settings in bulk. Record the actual course of events, with dates and evidence, in the [operations log](workers-builds-operations.md).
 
-| 用途 | 発行主体・権限 | 使用場所 |
+## 1. Keep two kinds of token apart
+
+| Purpose | Issuer and permissions | Where it is used |
 | --- | --- | --- |
-| 設定を読み書きする運用 API トークン | ユーザー所有。対象アカウントの Workers Builds Configuration Edit と Workers Scripts Read。DNS 等を確認する場合は、その読み取り権限を用途に応じて追加する。 | 設定 API の読み書きと検証。Builds がデプロイする際の資格情報ではない。 |
-| Workers Builds の build token | ユーザー所有。既存 Worker のデプロイに必要な Worker 単位の Editor 権限を起点に、実際の deploy command と bindings を照合して必要な権限を決める。Domains & Routes を変更する場合は対象 zone の Workers Routes Write も確認する。 | Cloudflare の各 Worker の production、Preview 基本設定、個別 Preview 設定。 |
+| Operations API token that reads and writes settings | Owned by the user. Workers Builds Configuration Edit and Workers Scripts Read on the target account. To check DNS and the like, add the matching read permission as needed. | Reading, writing and verifying settings through the settings API. It is not the credential Builds uses to deploy. |
+| Workers Builds build token | Owned by the user. Start from the Worker-level Editor permission that deploying the existing Worker needs, then decide the permissions that are really needed by checking the actual deploy command and bindings. If you change Domains & Routes, also check Workers Routes Write on the target zone. | Each Worker's production settings, Preview base settings and individual Preview settings in Cloudflare. |
 
-Cloudflare が自動生成する build token は Workers Scripts、KV、R2、すべての zone の Workers Routes など広い権限を含む。用途を確認し、必要な範囲のカスタムトークンを選ぶ。対象 Worker の作成や追加を伴う場合は別の権限が必要になる。トークン値、アカウント ID、Worker tag、完全な API 応答をリポジトリ、PR、ログへ貼らない。
+The build token that Cloudflare generates automatically has broad permissions: Workers Scripts, KV, R2, Workers Routes on all zones, and more. Check what it is for, and choose a custom token with only the scope you need. Creating or adding a target Worker needs other permissions. Do not paste token values, account IDs, Worker tags or full API responses into the repository, pull requests or logs.
 
-## 2. 変更前に参照先と戻し先を記録する
+## 2. Before you change anything, record what is referenced and where to go back
 
-トークンを発行して設定へ結び付ける前に、対象アカウント・3 Worker と、変更対象以外を含む利用先を棚卸しする。保存済み build-token record の一覧、各 Worker の production・Preview 基本設定、ページを最後まで取得した個別 Preview の詳細設定を照合する。運用 API で見える record だけをアカウント全体の一覧と見なさない。元のユーザートークンの所有者・権限・他の利用先も権限のある所有者に確認する。確認できない範囲があれば切り替えを止める。
+Before you issue a token and tie it to the settings, take an inventory of the target account, the three Workers and every place that uses a token, including places you will not change. Match these against each other:
 
-変更する**各設定**について、Worker、production / Preview 基本設定 / 個別 Preview の区別、Preview ID・branch、現在参照する非秘密の build-token record UUID、変更後の参照先、従来の正常な build・deploy・active version と公開ホストを、アクセス制限のある作業記録へ残す。個別 Preview の override を基本設定から推測しない。旧 build-token record と元のユーザー API token は、復旧検証が終わるまで有効なまま保持する。
+- the list of saved build-token records;
+- each Worker's production and Preview base settings;
+- the detailed settings of the individual Previews, fetched to the last page.
 
-## 3. 発行と安全な保管
+Do not treat the records the operations API can see as the list for the whole account. Also ask a privileged owner about the original user token's owner, permissions and other uses. If any scope cannot be checked, stop the switch.
 
-1. 権限のある Cloudflare ユーザーで **My Profile > API Tokens > Create Token** を開く。運用用と build 用を別々に発行し、目的が分かる名前、対象アカウント・Worker・zone、必要な権限を設定する。有効期限と IP 制限は実行環境に合わせて決め、更新予定日と所有者を管理台帳に記録する。
-2. 表示が一度だけのトークン値を承認済みの秘密保管先へ保存する。シェル履歴、スクリーンショット、issue、文書へ残さない。運用トークンは Cloudflare の token verify API で有効性を確認する。build token は保存前に実際の権限と対象をレビューする。
-3. Cloudflare Dashboard の **Workers & Pages > 対象 Worker > Settings > Build** で既存の値を読み取る。GitHub App の接続が必要なら `i9wa4/formforth` だけを承認する。3 Worker とも production branch は `main`。root directory は順に `/apps/formforth`、`/apps/workbench`、`/apps/daikimawatari`。build command は各アプリの `pnpm run build`、deploy command は保存済みの Wrangler command と `wrangler` 設定を突き合わせる。Preview command、watch paths、変数、Git 接続は読み取り結果を確認し、無関係な値を変更しない。
-4. 前節で旧参照先を記録した設定に限り、Build settings の production と Preview 基本設定に意図した build token を設定する。`PNPM_VERSION=12.9.0` を両方の build 環境で確認する。個別 Preview には基本設定と異なる token override があり得るため、各 Preview の設定も列挙して照合する。設定保存後は各設定を読み返す。secret 値が API 応答に出ないことを、未設定と解釈しない。
+For **each setting** you change, keep these in an access-restricted work record:
 
-`previews_base_config` の変更は、通常は変更後に新しく作られる Preview に適用される。既存の Preview は各自の設定コピーを持つため、個別に詳細を読み取り、必要なものだけ更新する。API の `?patch_existing_previews=true` は既存 Preview 全件にも変更を適用するため、第2節で各 Preview の旧 token-record UUID と override を記録し、対象・差分・保持する設定を確認した独立の変更として扱う。
+- the Worker;
+- whether it is production, a Preview base setting or an individual Preview;
+- the Preview ID and branch;
+- the non-secret build-token record UUID it refers to now;
+- the reference after the change;
+- the last good build, deploy, active version and public host.
 
-CLI で設定を計画する場合は [#72 の設定手順](workers-builds-repo-config.md) に従う。既存 trigger の対応が確定しない場合は `apply` を実行しない。
+Do not infer an individual Preview's override from the base settings. Keep the old build-token record and the original user API token valid until the recovery check is done.
 
-## 4. 発行後の確認
+## 3. Issue and store safely
 
-1. 変更対象、採用する完全な commit SHA、3 Worker の従来の正常 version、公開経路を記録する。GitHub Actions は検証用で、Workers Builds と手動 Wrangler を同じ本番公開の書き込み元として並走させない。
-2. レビュー済み SHA を `main` に反映し、各 Worker の production build log で同じ SHA、build 成功、deploy 成功、生成 version を確認する。Preview も対象 branch で build と deploy を確認する。失敗時は [Cloudflare の Builds 障害対応](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/) に従い、token の選択と build 変数を確認する。`Retry` はその時点の設定を使用する。
-3. 各 Worker の active deployment が生成 version を 100% 使用していることを確認する。3 ホストの HTTPS 応答、DNS、Domains & Routes、TLS、タイトルと主要文言を [本番公開手順](production-release-procedure.md) に沿って検査する。build 成功だけで公開完了としない。
+1. As a Cloudflare user with the right permissions, open **My Profile > API Tokens > Create Token**. Issue the operations token and the build token separately. Give each a name that shows its purpose, the target account, Workers and zones, and the permissions it needs. Decide the expiry and the IP restriction to suit the execution environment. Record the renewal date and the owner in the management ledger.
+2. The token value is shown only once. Save it in an approved secret store. Do not leave it in shell history, screenshots, issues or documents. Check that an operations token is valid with Cloudflare's token verify API. For a build token, review the actual permissions and targets before you save it.
+3. In the Cloudflare Dashboard, read the existing values at **Workers & Pages > the target Worker > Settings > Build**. If the GitHub App connection is needed, approve `i9wa4/formforth` only. For all three Workers the production branch is `main`. The root directories are `/apps/formforth`, `/apps/workbench` and `/apps/daikimawatari`, in that order. The build command is each app's `pnpm run build`. For the deploy command, match the saved Wrangler command against the `wrangler` settings. Check the Preview command, the watch paths, the variables and the Git connection from what you read, and do not change unrelated values.
+4. Only for the settings whose old reference you recorded in the previous section, set the intended build token in the production and Preview base settings under Build settings. Check `PNPM_VERSION=12.9.0` in both build environments. An individual Preview can have a token override that differs from the base settings, so list and match each Preview's settings too. After you save, read each setting back. Do not read a secret value that is absent from the API response as "not set".
 
-## 5. 旧トークンの退役判定と切り替え
+A change to `previews_base_config` normally applies to Previews created after the change. Existing Previews each hold their own copy of the settings, so read their details one by one and update only the ones that need it. The API option `?patch_existing_previews=true` also applies the change to all existing Previews. Treat it as an independent change. In section 2, record each Preview's old token-record UUID and override first, and check the targets, the diff and the settings to keep.
 
-1. 第2節の棚卸しを切り替え直前に再実施する。`GET /accounts/{account_id}/builds/tokens` をページ最後まで取得し、その運用 API の資格情報から見える保存済み build-token record を識別する。`GET /accounts/{account_id}/workers/scripts` で対象 Worker を確認し、各 Worker の `GET /accounts/{account_id}/builds/workers/{tag}` で production と Preview 基本設定の参照を記録する。各 Worker の Preview 一覧をページ最後まで取得し、**各 Preview の詳細設定**も読み取る。一覧の件数だけで未参照と判定しない。読み取れる範囲と API 権限も記録する。
-2. 旧 token を参照する production、Preview 基本設定、個別 Preview の override と他の利用先をすべて特定し、各変更前の record UUID を作業記録に残す。旧 build-token record と元のユーザートークンを有効に保ったまま、必要な Preview は新 token へ切り替え、不要な Preview は運用判断に従って停止・整理する。設定を読み返し、対象 branch の Preview build と production build の成功、deploy、公開応答を確認する。旧 token の他の利用先も所有者とともに確認する。
-3. Cloudflare のユーザー API token 一覧または権限のある Dashboard で、元のユーザートークンの所有者、権限、使用状況、他サービスの利用先を確認する。運用 API token に `GET /user/tokens` の権限がない場合はここで止め、権限のある所有者へ引き継ぐ。別の資格情報で権限制御を迂回しない。
-4. 旧 token の全参照がなく、切り替え後の exact-SHA build・deploy・active version・公開ホストの検証と復旧検証が完了し、他の利用先もないと確認できた場合に限り、所有者が退役を実施する。Builds に保存された build-token record の削除 API は `DELETE /accounts/{account_id}/builds/tokens/{build_token_uuid}`。元のユーザー API token の失効は別の操作として確認する。片方の削除で他方も失効すると推測しない。削除後は保存済み設定と次回 build を再確認し、日時・対象・検証結果を記録する。
+To plan settings with the CLI, follow the [settings steps](workers-builds-repo-config.md) of the Workers Builds settings issue (https://github.com/i9wa4/formforth/issues/72). If the mapping of the existing triggers is not settled, do not run `apply`.
 
-参照、所有者、権限、他の利用先、Preview のいずれかが未確認なら削除しない。
+## 4. Check after issuing
 
-## 6. 問題が起きた場合
+1. Record the change, the full commit SHA you adopt, the last good version of each of the three Workers, and the release route. GitHub Actions only checks. Do not run Workers Builds and a manual Wrangler release in parallel as production writers.
+2. Put the reviewed SHA on `main`. In each Worker's production build log, confirm the same SHA, a successful build, a successful deploy and the generated version. Also confirm the build and deploy of the Preview on the target branch. On a failure, follow [Cloudflare's Builds troubleshooting](https://developers.cloudflare.com/workers/ci-cd/builds/troubleshoot/), and check the token choice and the build variables. `Retry` uses the settings of that moment.
+3. Confirm that each Worker's active deployment uses the generated version at 100%. Check the HTTPS responses of the three hosts, DNS, Domains & Routes, TLS, the title and the main text, following the [production release procedure](production-release-procedure.md). A successful build alone does not complete the release.
 
-切り替え後の build・deploy・公開検証に失敗したら後続の変更と自動再試行を止め、第2節に記録した**変更済みの全設定**（production、Preview 基本設定、各個別 Preview override）をそれぞれ元の build-token record UUID に戻す。各設定を読み返して旧参照先との一致を確認し、旧 record と元のユーザー API token は有効なまま維持する。そのうえで対象の完全な SHA で build・deploy を再実行し、生成 version、active deployment の 100%、公開ホストの HTTPS・主要内容を再検査する。失敗した設定だけを戻して完了としない。復旧検証中は両方の旧 token を退役しない。
+## 5. Decide whether to retire the old token, and switch
 
-Worker の version 自体にも問題があれば、Cloudflare Dashboard の **Workers & Pages > Worker > Deployments** から事前に記録した正常 version を選んで **Rollback** し、同じ公開検査を行う。version だけを戻しても Builds の誤った token binding は残り、次の build で再び失敗する。bindings や静的 asset の互換性も確認する。次の `main` build が再び変更を公開し得るため、build の再開条件と担当者を記録する。ロールバックの実地成功は別途確認する。
+1. Repeat the inventory of section 2 just before the switch. Fetch `GET /accounts/{account_id}/builds/tokens` to the last page, and identify the saved build-token records that the operations API credentials can see. Check the target Workers with `GET /accounts/{account_id}/workers/scripts`. For each Worker, record the production and Preview base references with `GET /accounts/{account_id}/builds/workers/{tag}`. Fetch each Worker's Preview list to the last page, and also read **each Preview's detailed settings**. Do not call a token unreferenced from a list count alone. Also record the range you could read and the API permissions.
+2. Find every production setting, Preview base setting, individual Preview override and other use that refers to the old token, and record each record UUID from before the change in the work record. Keep the old build-token record and the original user token valid. Switch the Previews you need to the new token. Stop or tidy the Previews you do not need, as operations decide. Read the settings back. Confirm successful Preview builds on the target branch and production builds, the deploys and the public responses. Also check the old token's other uses with their owner.
+3. In Cloudflare's user API token list or in a privileged Dashboard, check the original user token's owner, permissions, usage and the other services that use it. If the operations API token has no permission for `GET /user/tokens`, stop here and hand over to a privileged owner. Do not go around the permission control with other credentials.
+4. Only when no reference to the old token remains, the exact-SHA build, deploy, active version and public host checks after the switch and the recovery check are done, and no other use exists, the owner retires it. The API that deletes a build-token record saved in Builds is `DELETE /accounts/{account_id}/builds/tokens/{build_token_uuid}`. Treat revoking the original user API token as a separate operation. Do not assume that deleting one also revokes the other. After the deletion, check the saved settings and the next build again, and record the date and time, the target and the check results.
 
-## 2026-12-03 JST の退役判定
+If any of the references, the owner, the permissions, the other uses or the Previews is unchecked, do not delete.
 
-使用した運用 API 資格情報から見えた保存済み build-token record は 2 件であり、アカウント全体の件数は確認できていない。3 Worker の production と Preview 基本設定、個別 Preview 9 件は現行の共有 token を参照する。一方、個別 Preview 4 件は旧 token を参照し、いずれも auto-build が有効だった。内訳は `formforth` と `workbench` の `issue-70-unify-minimal-site-design`、`daikimawatari` の同 branch と `issue-72-manage-cloudflare-worker-builds`。運用トークンでの `GET /user/tokens` は HTTP 403、code 9109 で、元のユーザートークンの所有者・権限・使用状況も未確認。**旧 token は削除していない。** 上記の Preview 参照と権限不足が退役の阻害要因である。
+## 6. When something goes wrong
 
-## Cloudflare の一次資料
+If the build, deploy or public check fails after the switch, stop later changes and automatic retries. Put **all the settings you changed** (production, Preview base settings and each individual Preview override), as recorded in section 2, back to their original build-token record UUIDs, each one. Read each setting back and confirm it matches the old reference. Keep the old record and the original user API token valid. Then run the build and deploy again with the full target SHA, and check again the generated version, the 100% active deployment, and the HTTPS and main content of the public hosts. Do not call it done after you put back only the setting that failed. Do not retire either old token during the recovery check.
 
-- [API token の作成](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
-- [Workers Builds API と必要な権限](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/)
-- [Build 設定と build token](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
-- [Worker 単位の権限](https://developers.cloudflare.com/workers/authorization/workers/)
-- [Build token record の削除 API](https://developers.cloudflare.com/api/resources/workers_builds/subresources/tokens/methods/delete/)
-- [Worker のロールバック](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+If the Worker version itself is also bad, choose the good version you recorded beforehand in the Cloudflare Dashboard at **Workers & Pages > Worker > Deployments**, press **Rollback**, and run the same public checks. Rolling back only the version leaves the wrong token binding in Builds, and the next build fails again. Also check the compatibility of bindings and static assets. The next `main` build may publish the change again, so record the conditions to resume builds and who is responsible. Check separately that a real rollback succeeds.
+
+## Retirement decision of 2026-12-03 JST
+
+The operations API credentials we used saw 2 saved build-token records. We could not check the count for the whole account. The production and Preview base settings of the three Workers and 9 individual Previews refer to the current shared token. But 4 individual Previews refer to the old token, and all of them had auto-build enabled. They are: `issue-70-unify-minimal-site-design` of `formforth` and `workbench`, and the same branch and `issue-72-manage-cloudflare-worker-builds` of `daikimawatari`. `GET /user/tokens` with the operations token returned HTTP 403, code 9109, so the original user token's owner, permissions and usage are also unchecked. **We have not deleted the old token.** The Preview references above and the missing permissions block the retirement.
+
+## Cloudflare primary sources
+
+- [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
+- [Workers Builds API and required permissions](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/)
+- [Build settings and build tokens](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+- [Worker-level permissions](https://developers.cloudflare.com/workers/authorization/workers/)
+- [API to delete a build token record](https://developers.cloudflare.com/api/resources/workers_builds/subresources/tokens/methods/delete/)
+- [Worker rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)

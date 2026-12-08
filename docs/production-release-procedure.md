@@ -1,39 +1,56 @@
-# 3 サイトの本番公開手順
+# Production release of the three sites
 
-Workers Builds のトークン発行・切り替え・退役は [トークン運用手順](cloudflare-builds-token-runbook.md) を参照する。
+Release one Worker at a time, from one fixed commit. Accept a release only when Cloudflare shows the same SHA and the same version.
 
-観測日時: 2026-12-02 23:07 JST。対象は `formforth`、`workbench`、`daikimawatari` の独立した 3 Worker と、対応する 3 ホストである。この文書は次の公開で使う作業順と現在の阻害要因を記録する。過去の公開証跡は [Workers Builds 運用記録](workers-builds-operations.md)、設定候補と CLI の制約は [#72 のリポジトリ管理手順](workers-builds-repo-config.md) を参照する。
+For issuing, switching and retiring Workers Builds tokens, see the [token runbook](cloudflare-builds-token-runbook.md).
 
-## 2026-12-02 の実測
+Observed: 2026-12-02 23:07 JST. Scope: the three independent Workers `formforth`, `workbench` and `daikimawatari`, and their three hosts. This document records the order of work for the next release and the current blockers. Earlier release evidence is in the [Workers Builds operations log](workers-builds-operations.md). Settings candidates and CLI limits are in the [repository management steps](workers-builds-repo-config.md) for the Workers Builds settings issue (https://github.com/i9wa4/formforth/issues/72).
 
-| ホスト | HTTPS `/` | 表示内容と未公開の変更 |
+## Measured on 2026-12-02
+
+| Host | HTTPS `/` | What it shows, and the change that is not live |
 | --- | --- | --- |
-| `formforth.com` | 200、リダイレクトなし | `FormForth` とテーマ切替、日本語・英語の文言を表示。ローカルの英語 1 行だけの変更 `f6d4294` は未反映。 |
-| `workbench.formforth.com` | 200、リダイレクトなし | 記事・ポッドキャストへのリンクを表示。ローカルの landing-only 変更 `9edf9e6` は未反映。 |
-| `daikimawatari.formforth.com` | 200、リダイレクトなし | 独立したプロフィールを表示。最新のローカル変更と同一かは未照合。 |
+| `formforth.com` | 200, no redirect | Shows `FormForth`, the theme switch, and Japanese and English text. The local one-line English change `f6d4294` is not live. |
+| `workbench.formforth.com` | 200, no redirect | Shows links to articles and the podcast. The local landing-only change `9edf9e6` is not live. |
+| `daikimawatari.formforth.com` | 200, no redirect | Shows the independent profile. Not compared with the latest local change. |
 
-この pane の `wrangler whoami` は「You are not authenticated」を返した。環境変数 `CLOUDFLARE_API_TOKEN`、`CF_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`CF_ACCOUNT_ID` も未設定だった。したがって Cloudflare に保存済みの Workers Builds 設定、現在の Worker バージョン、最後の build SHA は今回取得できていない。公開応答が 200 でも設定の成功や新しい変更のデプロイは証明できない。
+`wrangler whoami` in this session returned "You are not authenticated". The environment variables `CLOUDFLARE_API_TOKEN`, `CF_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `CF_ACCOUNT_ID` were also unset. So this time we could not read the saved Workers Builds settings, the current Worker versions or the last build SHA. A 200 response does not prove that the settings are right or that a new change was deployed.
 
-## 1. 公開するソースを固定する
+## 1. Fix the source to release
 
-1. 3 サイトの採用する変更を統合した単一のコミットを決め、完全な SHA と `git status --short` の結果を記録する。元の `f6d4294`、`9edf9e6`、#72 の `3a269b6` は個別ブランチで準備された変更であり、採用コミットに統合されたことを差分で確認する。必要な変更が入る前に公開しない。
-2. そのコミットで `git diff --check` を実行し、各アプリの `pnpm --dir apps/<app> build` を実行する。Workbench は `dist/index.html` だけが生成され、タイトルと英語の文言が期待どおりか確認する。
-3. #72 の設定案では `node scripts/workers-builds-config.mjs validate`、`node --test scripts/workers-builds-config.test.mjs` を実行する。候補値は `config/workers-builds.json` にあり、保存済みの Cloudflare 設定ではない。
+1. Pick one commit that merges the changes adopted for the three sites. Record its full SHA and the output of `git status --short`. The originals `f6d4294`, `9edf9e6` and `3a269b6` (from the settings issue, https://github.com/i9wa4/formforth/issues/72) were prepared on separate branches. Check by diff that they are merged into the adopted commit. Do not release before the needed changes are in.
+2. On that commit, run `git diff --check`, then `pnpm --dir apps/<app> build` for each app. Workbench produces only `dist/index.html`. Check that its title and English text are as expected.
+3. For the settings proposal of that issue, run `node scripts/workers-builds-config.mjs validate` and `node --test scripts/workers-builds-config.test.mjs`. The candidate values are in `config/workers-builds.json`. They are not the saved Cloudflare settings.
 
-## 2. Cloudflare の保存済み設定を読み取る
+## 2. Read the saved Cloudflare settings
 
-承認済みの認証経路で対象アカウントに接続し、`wrangler whoami` でログイン状態を確かめる。認証情報、レスポンス全文、秘密変数の値はログや文書へ写さない。認証できない場合はここで停止し、権限のある実行環境へ引き継ぐ。
+Connect to the target account through an approved authentication route, and check the login with `wrangler whoami`. Do not copy credentials, full responses or secret variable values into logs or documents. If you cannot authenticate, stop here and hand over to an environment with the right permissions.
 
-`node scripts/workers-builds-config.mjs plan --worker <name>` を 3 Worker それぞれで実行する。Worker 名と immutable tag、Git 接続、production/preview の設定、root directory、build/deploy command、branch と watch path、変数名と値のハッシュを Cloudflare の読み取り結果と照合する。`result_info` が欠けた一覧を全件と見なさない。旧 trigger UUID と Worker 単位の設定の対応が独立に確認できない限り、#72 CLI の `apply` は使わない。3 Worker の現在値、設定候補、変更差分、Preview 保持の結果を記録してから書き込み判断へ進む。
+Run `node scripts/workers-builds-config.mjs plan --worker <name>` for each of the three Workers. Compare these with what Cloudflare returns:
 
-## 3. 設定変更と公開
+- the Worker name and immutable tag;
+- the Git connection;
+- the production and preview settings;
+- the root directory and the build and deploy commands;
+- the branch and the watch path;
+- the variable names and the value hashes.
 
-変更する Worker、対象コミットの完全な SHA、設定差分、発火する build、公開先、ロールバック先を先に確定する。Cloudflare への設定保存、build の開始、手動デプロイは、差分を確認したうえで実行時の承認・権限制御に従う。Git 接続や Preview を推測で変更しない。
+Do not treat a list that lacks `result_info` as complete. Do not use `apply` of the settings issue's CLI unless the old trigger UUIDs can be matched, independently, to the per-Worker settings. Record the current values, the candidate settings, the diff and the Preview retention result for the three Workers. Only then decide whether to write.
 
-Workers Builds を使う場合は、各 Worker の production build log に対象 SHA、成功した build/deploy、生成バージョンを確認する。手動公開を選ぶ場合は、同じクリーンな対象コミットからアプリごとに `pnpm --dir apps/<app> run deploy` を実行し、Cloudflare の結果に記載されたバージョンを記録する。3 Worker を同時に変更せず、1 Worker ごとに次節を検証してから次へ進む。二重の本番書き込み元が生じないよう、選んだ公開経路と手動公開を止める時点を記録する。
+## 3. Change settings and release
 
-## 4. 公開後の受け入れ
+First fix these: the Workers to change, the full SHA of the target commit, the settings diff, the build that will fire, the release target and the rollback target. Saving settings to Cloudflare, starting a build and a manual deploy each need a diff check first. Follow the approval and permission controls at run time. Do not change the Git connection or Previews on a guess.
 
-各 Worker の active deployment が意図したバージョンで 100% になったことを Cloudflare 側で確認する。Custom Domain の割当と公開 HTTPS の `/` を照合し、HTTP 状態、リダイレクト先、タイトル、主要文言を記録する。`formforth.com` は `Formforth` と `Shape what matters. Move it forward.`、`workbench.formforth.com` は `Workbench` と `A place to tinker. Room to wander.` を期待する。`daikimawatari.formforth.com` は採用したプロフィール実装の期待値と照合する。公開 HTML と対象コミットの production build も比較する。
+With Workers Builds: confirm in each Worker's production build log the target SHA, the successful build and deploy, and the generated version. With a manual release: from the same clean target commit, run `pnpm --dir apps/<app> run deploy` for each app, and record the version that Cloudflare reports. Do not change the three Workers at once. Verify the next section for one Worker before you move to the next. To avoid two production writers, record the release route you chose and the point at which manual releases stop.
 
-Workers Builds の成功は、各 Worker の build log に対象 SHA があり、その生成バージョンが active deployment と一致したときだけ記録する。公開応答だけでは判断しない。DNS、Domains & Routes、TLS 証明書を再確認し、結果を日付付きで [運用記録](workers-builds-operations.md) に追記する。失敗時は次の Worker へ進まず、事前に記録した正常バージョンへ戻して同じ検査を繰り返す。
+## 4. Acceptance after release
+
+In Cloudflare, confirm that each Worker's active deployment is at 100% on the intended version. Match the Custom Domain assignment against the public HTTPS `/`, and record the HTTP status, the redirect target, the title and the main text.
+
+- `formforth.com`: expect `Formforth` and `Shape what matters. Move it forward.`
+- `workbench.formforth.com`: expect `Workbench` and `A place to tinker. Room to wander.`
+- `daikimawatari.formforth.com`: compare with the expected values of the adopted profile implementation.
+
+Also compare the public HTML with the production build of the target commit.
+
+Record a Workers Builds success only when each Worker's build log shows the target SHA and its generated version equals the active deployment. A public response alone is not enough. Check DNS, Domains & Routes and the TLS certificate again, and add the result with a date to the [operations log](workers-builds-operations.md). On a failure, do not move to the next Worker. Roll back to the good version recorded beforehand, and repeat the same checks.
