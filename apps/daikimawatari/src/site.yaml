@@ -1,0 +1,35 @@
+# The one place for the site's settings. Read by src/lib/site.mjs; nothing else reads this file.
+name: Daiki Mawatari
+origin: https://daikimawatari.formforth.com
+# The top pages' description (meta, og and twitter descriptions, and the line under the name).
+description: Building data platforms and developer tools, and managing a data team. Articles, slides and resume by Daiki Mawatari.
+
+# The profile links, in the order the bar shows them: GitHub, LinkedIn, X.
+links:
+  - { id: github, label: GitHub, url: "https://github.com/i9wa4" }
+  - { id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/daikimawatari/" }
+  - { id: x, label: X, url: "https://x.com/i9wa4_" }
+
+# short: the visible code in the language switch; name: the language's own name, the accessible name and the switch text today.
+language:
+  ja: { short: ja, name: 日本語 }
+  en: { short: en, name: English }
+
+# Text of the pages that are not content (tops and lists), per language. Titles and labels follow the page language.
+ui:
+  ja:
+    sections:
+      articles: { title: 記事一覧, description: Daiki Mawatari の記事の一覧です。 }
+      slides: { title: スライド一覧, description: Daiki Mawatari のスライドの一覧です。 }
+    empty: 準備中です。
+    nav: [{ label: 職務経歴書, path: /ja/resume/ }, { label: 記事, path: /ja/articles/ }, { label: スライド, path: /ja/slides/ }]
+  en:
+    sections:
+      articles: { title: Articles, description: Articles by Daiki Mawatari. }
+      slides: { title: Slides, description: Slides by Daiki Mawatari. }
+    empty: Coming soon.
+    nav: [{ label: Resume, path: /en/resume/ }, { label: Articles, path: /en/articles/ }, { label: Slides, path: /en/slides/ }]
+
+# Tags that get a feed (PR 7 reads this; today nothing does).
+feeds:
+  feedTags: [genda]

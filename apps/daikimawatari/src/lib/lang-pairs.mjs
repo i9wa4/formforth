@@ -11,7 +11,9 @@
 // same key, in the same section and in the other language. A page without a key has no twin and the
 // switcher links to the other language's list page. A draft never counts as a twin.
 
-export const origin = 'https://daikimawatari.formforth.com';
+import { site } from './site.mjs';
+
+export const origin = site.origin;
 
 // The pages that are real counterparts of each other without a pair key: the two language tops and the per-language lists.
 const LIST_TWINS = {
@@ -89,7 +91,7 @@ export const switchFor = (pathname, lang, twins) => {
     const urls = lang === 'ja' ? { ja: pathname, en: twin } : { ja: twin, en: pathname };
     return {
       current: lang,
-      other: { lang: otherLang, href: twin, label: otherLang === 'ja' ? '日本語' : 'English', kind: 'twin' },
+      other: { lang: otherLang, href: twin, label: site.language[otherLang].name, kind: 'twin' },
       alternates: { ja: `${origin}${urls.ja}`, en: `${origin}${urls.en}`, 'x-default': `${origin}${urls.en}` },
     };
   }

@@ -4,7 +4,9 @@ import { parseId, urlOf } from '../../lib/pages.mjs';
 import { LANGS } from '../../lib/site-text.mjs';
 import feedGuids from '../../../scripts/feed-guids.tsv?raw';
 
-const site = 'https://daikimawatari.formforth.com';
+import { site as siteConfig } from '../../lib/site.mjs';
+
+const site = siteConfig.origin;
 const escapeXml = (value: string) => value.replace(/[<>&"']/g, (character) => ({
   '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
 })[character] ?? character);
@@ -25,7 +27,7 @@ export const GET: APIRoute = async ({ params }) => {
   const items = [...articles, ...slides]
     .filter((entry) => parseId(entry.id).lang === lang)
     .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Daiki Mawatari</title><link>${site}/${lang}/</link><description>Articles and slides by Daiki Mawatari.</description>${items.map((entry) => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${siteConfig.name}</title><link>${site}/${lang}/</link><description>Articles and slides by Daiki Mawatari.</description>${items.map((entry) => {
     const url = `${site}${urlOf(entry.id)}`;
     const old = frozen.get(entry.id);
     const guid = old !== undefined
