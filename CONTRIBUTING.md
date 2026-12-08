@@ -87,7 +87,7 @@ pnpm --dir apps/daikimawatari check:page
 pnpm --dir apps/daikimawatari check:slide-footer
 ```
 
-`check:slide-footer` (headless Chrome, about 150 s) is for changes that can affect a slide deck; CI skips it only for pull requests that change articles, article pages, resume pages or docs.
+`check:slide-footer` (headless Chrome, about 150 s) is for changes that can affect a slide deck; CI runs it on pushes to `main` only, not on pull requests, so run it yourself before you open a pull request that can affect a deck.
 
 Do not deploy, publish, use credentials, probe domains, or mutate production
 state as part of local validation.

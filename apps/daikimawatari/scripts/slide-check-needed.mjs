@@ -3,7 +3,8 @@ import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 // Decides whether CI runs the slide footer check (check:slide-footer, about 150 s in headless Chrome).
-// The rule is built to fail safe: the check is skipped only on a pull request, and only when EVERY changed
+// CI now calls this only on pushes to main, where the answer is always "run"; the pull request rule below is kept
+// but unused by CI. The rule is built to fail safe: the check is skipped only on a pull request, and only when EVERY changed
 // file is on the list below of files that cannot change a built deck. Anything else runs the check: a deck,
 // the shared deck style (src/content/_chrome), deck images, src/lib, layouts, styles, the build scripts and
 // the checks, package.json, the lockfile, the workspace and Astro config, the workflow file, and any path
