@@ -217,7 +217,7 @@ uv を使うことでパッケージ依存関係を効率的に管理できま�
 
 ## 7. 関連記事
 
-[Databricks Notebook 開発環境を AI-Ready にする](https://zenn.dev/genda_jp/articles/2025-12-19-databricks-notebook-ai-ready)
+[Databricks Notebook 開発環境を AI-Ready にする](/ja/articles/2025-12-19-databricks-notebook-ai-ready/)
 
 [Databricksのノートブック管理方法2選](/ja/articles/2025-12-10-organize-databricks-notebook-management/)
 

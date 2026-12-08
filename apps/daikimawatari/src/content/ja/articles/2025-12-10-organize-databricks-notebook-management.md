@@ -345,7 +345,7 @@ from common.utils import greet  # 別階層からインポート可能
 
 ## 8. 関連記事
 
-[Databricks Notebook 開発環境を AI-Ready にする](https://zenn.dev/genda_jp/articles/2025-12-19-databricks-notebook-ai-ready)
+[Databricks Notebook 開発環境を AI-Ready にする](/ja/articles/2025-12-19-databricks-notebook-ai-ready/)
 
 [mise + pre-commit + Renovate で作るメンテしやすいガードレール](/ja/articles/2025-12-06-ai-guardrails-local-cloud/)
 
