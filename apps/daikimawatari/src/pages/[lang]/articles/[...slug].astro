@@ -4,6 +4,7 @@ import ContentPage from '../../../layouts/ContentPage.astro';
 import { ogPngPath } from '../../../lib/og-paths.mjs';
 import { getPages } from '../../../lib/get-pages';
 import { parseId, routeId, urlOf } from '../../../lib/pages.mjs';
+import { tagUrl } from '../../../lib/tags.mjs';
 
 export async function getStaticPaths() {
   const entries = await getPages('articles');
@@ -19,7 +20,7 @@ const { Content } = await render(entry);
     <h1>{entry.data.title}</h1>
     <p class="lead">{entry.data.description}</p>
     <time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time>
-    {entry.data.tags.length > 0 && <p>Tags: {entry.data.tags.join(', ')}</p>}
+    {entry.data.tags.length > 0 && <p>Tags: {entry.data.tags.map((tag, index) => <>{index > 0 && ', '}<a href={tagUrl(parseId(entry.id).lang, tag)}>{tag}</a></>)}</p>}
     <Content />
   </article>
 </ContentPage>
