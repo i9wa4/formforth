@@ -17,6 +17,26 @@ updates:
     commit-message:
       prefix: "chore(deps)"
 
+  - package-ecosystem: "npm"
+    directories:
+      - "/apps/daikimawatari"
+      - "/apps/formforth"
+      - "/apps/workbench"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        patterns:
+          - "*"
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(deps)"
+
   - package-ecosystem: "nix"
     directory: "/"
     schedule:
