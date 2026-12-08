@@ -3,19 +3,19 @@
 Formforth is a private monorepo for the root Formforth site and related
 publishing surfaces.
 
-## Brand
+## 1. Brand
 
 Formforth is the company name (and the planned name for a future corporation);
 Workbench is a Formforth product. This does not state that Formforth is already
 incorporated, and Formforth's activity is not limited to Workbench or a
 particular technology or profession.
 
-| Brand | English | Japanese |
-| --- | --- | --- |
+| Brand     | English                              | Japanese                           |
+| --------- | ------------------------------------ | ---------------------------------- |
 | Formforth | Shape what matters. Move it forward. | 大切なことをかたちにして、その先へ |
-| Workbench | A place to tinker. Room to wander. | 試すことも寄り道もできる場所 |
+| Workbench | A place to tinker. Room to wander.   | 試すことも寄り道もできる場所       |
 
-## Apps
+## 2. Apps
 
 - `apps/formforth`: the root Formforth site for `formforth.com`.
 - `apps/workbench`: the Workbench site for `workbench.formforth.com`.
@@ -25,7 +25,7 @@ particular technology or profession.
 There is no root-level package script yet. Run commands from the app directory
 or with `pnpm --dir <app>`.
 
-## Local Preview
+## 3. Local Preview
 
 Use fixed ports when running more than one app locally:
 
@@ -55,7 +55,7 @@ pnpm --dir apps/daikimawatari build
 pnpm --dir apps/daikimawatari preview -- --host 127.0.0.1 --port 4323
 ```
 
-## Validation
+## 4. Validation
 
 Run the focused checks for the area you changed:
 

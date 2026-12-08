@@ -202,7 +202,6 @@ $ diff -u ../../anthropics/claude-code/.devcontainer/Dockerfile .devcontainer/Do
  USER node
 ```
 
-
 ### 4.3. devcontainer.json
 
 以下のような `devcontainer.json` を作成しました。
@@ -282,7 +281,6 @@ Anthropic のリファレンス実装 ([33e37bd](https://github.com/anthropics/c
 - `remoteEnv` に以下の環境変数を追加
   - `CLAUDE_CONFIG_DIR`
     - Claude Code の設定参照箇所の安定化を図る
-
 
 ## 5. 利用手順
 

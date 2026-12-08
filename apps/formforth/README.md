@@ -2,7 +2,7 @@
 
 This app owns the root Formforth site for `formforth.com`.
 
-## Local Development
+## 1. Local Development
 
 Run the development server on localhost:
 
@@ -12,7 +12,7 @@ pnpm exec astro dev --host 127.0.0.1 --port 4321
 
 The expected local URL is <http://127.0.0.1:4321/>.
 
-## Preview Gateway Consumer Contract
+## 2. Preview Gateway Consumer Contract
 
 Formforth is only a consumer of the shared private preview gateway. The reusable
 gateway, Cloudflare Tunnel, Cloudflare Access policy, preview discovery, reverse

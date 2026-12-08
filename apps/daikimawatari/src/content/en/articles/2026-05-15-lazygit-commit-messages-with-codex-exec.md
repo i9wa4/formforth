@@ -57,7 +57,6 @@ Here is the full `~/.config/lazygit/lazygit-ai-commit.sh` script.
 
 I checked this with Codex CLI v0.130.0.
 
-
 ### 4.1. `~/.config/lazygit/lazygit-ai-commit.sh`
 
 **`~/.config/lazygit/lazygit-ai-commit.sh`**
@@ -138,7 +137,6 @@ LAZYGIT_AI_COMMIT_MESSAGE="$ai_message" \
   GIT_EDITOR="$editor" \
   git commit
 ```
-
 
 The AI part is intentionally small. It reads the staged diff from stdin and returns only one line: a Conventional Commits message.
 

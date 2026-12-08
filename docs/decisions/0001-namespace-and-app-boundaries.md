@@ -1,10 +1,10 @@
 # 0001: Namespace And App Boundaries
 
-## Status
+## 1. Status
 
 Accepted for the current bootstrap phase.
 
-## Context
+## 2. Context
 
 FormForth is the umbrella namespace for long-lived public work that may grow
 from a personal project into a company. The repository currently contains three
@@ -20,7 +20,7 @@ Issue #1 also sketches future surfaces such as a personal site, resume, slides,
 membership, billing, and syndication. Those are intentionally not all present in
 the repository yet.
 
-## Decision
+## 3. Decision
 
 Use `formforth.com` as the root namespace and keep each public surface in an
 app-specific directory under `apps/`.
@@ -39,7 +39,7 @@ Current app ownership:
 Shared repository docs belong under `docs/`. App-specific authoring,
 validation, and operational notes belong in the relevant app directory.
 
-## Boundaries
+## 4. Boundaries
 
 The root namespace decision does not require every future surface to exist now.
 Do not add Clerk, Stripe, D1, R2, member-only content, slide migration, resume
@@ -52,7 +52,7 @@ Deployment and DNS changes remain separate operational work. Documentation
 changes to this decision record do not authorize deploys, publication, or
 Cloudflare/DNS mutation.
 
-## Consequences
+## 5. Consequences
 
 This keeps the initial monorepo simple while preserving stable public URL
 ownership. It also gives future work a clear default: add shared decisions to

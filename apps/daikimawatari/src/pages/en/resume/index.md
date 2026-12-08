@@ -4,6 +4,7 @@ title: "Resume - Daiki Mawatari"
 lang: en
 pair: resume
 ---
+
 Daiki Mawatari
 
 Databricks MVP 2026 | Data Science Team Manager | Data Engineer | MLOps Engineer

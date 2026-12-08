@@ -14,7 +14,7 @@ The language audit in section 2 was done at `main` 4726104 (59 items). The 29
 items merged since (4 + 16 + 2 + 7) were checked for slug collisions only, not
 for language signals.
 
-## Result in one paragraph
+## 1. Result in one paragraph
 
 On `main` there are 88 content files: 57 Japanese articles, 16 English articles
 (in `articles/en/`) and 15 slides, all with a date prefix. Removing the date
@@ -25,12 +25,12 @@ language-specific source folders") does not allow, and it is already live. The
 language of an item cannot be derived from its title. A short redirect table is
 needed for every URL that is already public.
 
-## 1. Collisions after removing the date
+## 2. Collisions after removing the date
 
-| Date-free slug | Items | Kind | Needed decision |
-| --- | --- | --- | --- |
+| Date-free slug    | Items                                                                                            | Kind               | Needed decision                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `vim-plugin-idea` | `articles/2024-09-22-vim-plugin-idea` and `articles/2025-02-20-vim-plugin-idea` (both on `main`) | article vs article | Rename one slug (for example `vim-plugin-idea-2025`) or merge them. Needs Daiki's call on which is canonical. |
-| `sapporo-vim` | `slides/2023-12-16-sapporo-vim` and `slides/2024-02-04-sapporo-vim` (both on `main` since #126) | slide vs slide | Same as above. The date-free route rule cannot ship until one of them is renamed. |
+| `sapporo-vim`     | `slides/2023-12-16-sapporo-vim` and `slides/2024-02-04-sapporo-vim` (both on `main` since #126)  | slide vs slide     | Same as above. The date-free route rule cannot ship until one of them is renamed.                             |
 
 Not collisions (same slug, different language): the four Japanese essays from
 PR #124 (`company-inside-personal-computer`,
@@ -57,7 +57,7 @@ The 10 local #105 drafts (not committed, under independent review) had no slug
 clash with `main` or the PRs at 4726104. Re-run that check against `f238cb3`
 before they are committed.
 
-## 2. Language rule
+## 3. Language rule
 
 The rules below are quoted from the #111 body
 ([issue](https://github.com/i9wa4/formforth/issues/111)):
@@ -66,12 +66,12 @@ The rules below are quoted from the #111 body
 > in article and slide directories, without language-specific source folders.
 > Filename date is for human scanning; preserve original publication and
 > editorial update dates as separate metadata.
-
+>
 > Keep dates out of canonical detail URLs, with language-aware article paths
 > such as `/articles/ja/databricks-cli/`; keep deck URLs date-free under
 > `/slides/`. Coordinate existing redirects with #105 and deck paths with the
 > slide migration.
-
+>
 > Derive language from filenames or a validated shared field. Keep independently
 > authored Japanese/English pieces independent; link only confirmed
 > translations.
@@ -100,16 +100,16 @@ PR #125 already stores English files in `articles/en/` and that is live on
 which fits the asymmetric shape). The current `ContentPage` and index code have
 no language field, so either change is part of the #111 implementation.
 
-## 3. URLs that need redirects
+## 4. URLs that need redirects
 
 Every item already live today is reachable at its dated URL, and the combined
 `/rss.xml` uses that URL as the item `guid`:
 
-| Public today | After the rule | Count on `main` |
-| --- | --- | --- |
-| `/articles/<YYYY-MM-DD>-<slug>/` (Japanese) | `/articles/<slug>/` or `/articles/ja/<slug>/`, depending on decision 1 | 57 |
-| `/articles/en/<YYYY-MM-DD>-<slug>/` (English) | `/articles/en/<slug>/` | 16 |
-| `/slides/<YYYY-MM-DD>-<slug>/` | `/slides/<slug>/` (date-free, no language segment) | 15 |
+| Public today                                  | After the rule                                                         | Count on `main` |
+| --------------------------------------------- | ---------------------------------------------------------------------- | --------------- |
+| `/articles/<YYYY-MM-DD>-<slug>/` (Japanese)   | `/articles/<slug>/` or `/articles/ja/<slug>/`, depending on decision 1 | 57              |
+| `/articles/en/<YYYY-MM-DD>-<slug>/` (English) | `/articles/en/<slug>/`                                                 | 16              |
+| `/slides/<YYYY-MM-DD>-<slug>/`                | `/slides/<slug>/` (date-free, no language segment)                     | 15              |
 
 Notes:
 
@@ -137,7 +137,7 @@ Notes:
   published legacy decks) and #129 (the remaining six) are already public with
   dated URLs, so they are inside the 88.
 
-## 4. Slides
+## 5. Slides
 
 Slides stay language-free (`/slides/<slug>/`). They use Slidev
 (`scripts/build-slides.mjs`), which builds `dist/slides/<slug>/` from the file
@@ -150,7 +150,7 @@ deck's `<html lang>` to `ja` unless the deck sets `htmlAttrs.lang`
 `check-slide-output.mjs`, which pins dated slugs (lines 5, 19 and 27-32) and
 needs the same update.
 
-## 5. Proposed first implementation step (needs a go from Daiki)
+## 6. Proposed first implementation step (needs a go from Daiki)
 
 1. Add a build check (not a route change) that computes each item's date-free
    key and fails on a duplicate. Run it first with the current dated URLs, so it
@@ -159,7 +159,7 @@ needs the same update.
 3. Then change the URL rule, generate the redirect table from the source list,
    and verify with the real build output.
 
-## Open decisions for Daiki
+## 7. Open decisions for Daiki
 
 1. Symmetric (`/articles/ja/<slug>/` and `/articles/en/<slug>/`) or asymmetric
    (Japanese unprefixed, English under `/articles/en/`) article URLs.
@@ -177,7 +177,7 @@ articles, GENDA and Advent Calendar) are in `docs/zenn-migration-inventory.md`.
 Slides language, redirect mechanism, the `teminal` slug and redirect ownership
 were decided; see the next section.
 
-## Decisions taken (FormForth, 2026-12-06 19:43 JST)
+## 8. Decisions taken (FormForth, 2026-12-06 19:43 JST)
 
 Taken by the FormForth orchestrator under the rule "decide small things yourself
 and tell the human afterward". Daiki can overrule any of them.
@@ -203,7 +203,7 @@ and tell the human afterward". Daiki can overrule any of them.
   `2025-07-28-article{1,2,3}-*` old-blog URLs are handled in the #105 cutover
   (see #106 rows 12-14).
 
-## Method
+## 9. Method
 
 A short Python script read the front matter and body of each Markdown file,
 stripped `^YYYY-MM-DD-` from the file name, grouped by remaining slug, and
