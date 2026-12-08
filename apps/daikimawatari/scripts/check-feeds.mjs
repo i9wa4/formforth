@@ -31,6 +31,9 @@ export const itemsOf = (xml) => [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].m
   return { title: field('title'), link: field('link'), guid: field('guid'), guidIsPermalink: /<guid isPermaLink="true">/.test(item), description: field('description'), pubDate: field('pubDate') };
 });
 
+// What a reader sees after decoding the XML text once: the five XML entities.
+export const decodeXml = (text) => text.replace(/&(lt|gt|quot|apos|amp);/g, (_, name) => ({ lt: '<', gt: '>', quot: '"', apos: "'", amp: '&' })[name]);
+
 // `feeds`: { path: xml }. `expected`: { path: count }. Returns the problems.
 export const findFeedProblems = (feeds, expected) => {
   const problems = [];
@@ -51,6 +54,8 @@ export const findFeedProblems = (feeds, expected) => {
     if (path in expected && items.length !== expected[path]) problems.push(`${path}: ${items.length} items, expected ${expected[path]}`);
     for (const item of items) {
       for (const name of ['title', 'link', 'guid', 'description', 'pubDate']) if (!item[name]) problems.push(`${path}: an item lacks ${name} (${item.link ?? item.title})`);
+      // A reader decodes the description once and reads it as HTML: a bare "<" or "&" would be taken as a tag or an entity.
+      if (item.description && /<|&(?!(?:amp|lt|gt|quot|apos|#\d+);)/.test(decodeXml(item.description))) problems.push(`${path}: the description of ${item.link} has an unescaped < or & for HTML readers`);
       if (item.pubDate && Number.isNaN(Date.parse(item.pubDate))) problems.push(`${path}: bad pubDate on ${item.link}`);
       if (/\/tags\/[^/]+\/rss\.xml$/.test(path)) continue;
       all.set(item.link, item.guid);

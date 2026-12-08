@@ -10,6 +10,11 @@ export const escapeXml = (value) => value.replace(/[<>&"']/g, (character) => ({
   '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
 })[character] ?? character);
 
+// A feed description is HTML that is then written as XML text. Readers decode the XML once and read the result as HTML,
+// so a literal "<C-w>" in a description must reach them as &lt;C-w&gt; (which is &amp;lt;C-w&amp;gt; in the XML).
+// Titles are plain text in RSS and only get the XML escape.
+export const escapeHtml = (value) => value.replace(/[<>&]/g, (character) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[character] ?? character);
+
 // scripts/feed-guids.tsv: page id, tab, the path the item had when the URLs moved.
 export const parseFrozen = (tsv) => new Map(tsv.split('\n').filter(Boolean).map((line) => line.split('\t')));
 
@@ -24,7 +29,7 @@ export const guidXml = (frozen, id, url) => {
 // The channel names its own address (atom:link rel="self", which feed readers and validators expect) and its language.
 // selfUrl: the absolute URL of this feed. items: [{ title, url, guid (xml), description, pubDate }]
 export const renderFeed = ({ title, link, description, language, selfUrl, items }) =>
-  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${escapeXml(title)}</title><link>${escapeXml(link)}</link><description>${escapeXml(description)}</description><language>${escapeXml(language)}</language><atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml"/>${items.map((item) => `<item><title>${escapeXml(item.title)}</title><link>${escapeXml(item.url)}</link>${item.guid}<description>${escapeXml(item.description)}</description><pubDate>${item.pubDate}</pubDate></item>`).join('')}</channel></rss>`;
+  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${escapeXml(title)}</title><link>${escapeXml(link)}</link><description>${escapeXml(escapeHtml(description))}</description><language>${escapeXml(language)}</language><atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml"/>${items.map((item) => `<item><title>${escapeXml(item.title)}</title><link>${escapeXml(item.url)}</link>${item.guid}<description>${escapeXml(escapeHtml(item.description))}</description><pubDate>${item.pubDate}</pubDate></item>`).join('')}</channel></rss>`;
 
 // The feeds a tag list asks for: one per listed tag and language where the tag has at least one published item.
 // groups: Map<lang, Map<tag, items[]>> (see groupByTag in tags.mjs).
