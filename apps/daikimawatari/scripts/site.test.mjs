@@ -13,6 +13,7 @@ test('the real file loads, with the values the pages show today', () => {
 	assert.deepEqual(site.feeds.feedTags, ['genda']);
 	assert.equal(site.ui.en.sections.articles.title, 'Articles');
 	assert.equal(site.descriptions.articles, 'Articles by Daiki Mawatari.');
+	assert.equal(site.descriptions.tags, 'Tags of the articles and slides by Daiki Mawatari.');
 	assert.equal(tagDescription('genda'), 'Articles and slides tagged genda.');
 });
 

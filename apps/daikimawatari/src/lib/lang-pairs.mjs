@@ -23,6 +23,8 @@ const LIST_TWINS = {
   '/en/articles/': '/ja/articles/',
   '/ja/slides/': '/en/slides/',
   '/en/slides/': '/ja/slides/',
+  '/ja/tags/': '/en/tags/',
+  '/en/tags/': '/ja/tags/',
 };
 
 // Where a page without a twin sends the reader, and the exact link text.

@@ -1,0 +1,37 @@
+---
+import ContentPage from '../../../layouts/ContentPage.astro';
+import { getPages } from '../../../lib/get-pages';
+import { parseId } from '../../../lib/pages.mjs';
+import { LANGS, countLabel, sectionText } from '../../../lib/site-text.mjs';
+import { tagCounts, tagUrl } from '../../../lib/tags.mjs';
+
+// Every tag of one language, linked to its tag page, with its item count (articles and slides together), A to Z by tag name.
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+
+const { lang } = Astro.params as { lang: 'ja' | 'en' };
+const entries = [...(await getPages('articles')), ...(await getPages('slides'))];
+const tags = tagCounts(entries.map((entry) => ({ lang: parseId(entry.id).lang, tags: entry.data.tags, draft: entry.data.draft })), lang);
+const text = sectionText[lang];
+---
+
+<ContentPage title={text.tags.title} description={text.tags.description} canonicalPath={`/${lang}/tags/`} lang={lang} ogImagePath={false}>
+  <h1>{text.tags.title}</h1>
+  {tags.length === 0 ? <p>{text.empty}</p> : (
+    <ul class="tag-list">
+      {tags.map(({ tag, count }) => (
+        <li>
+          <a class="title" href={tagUrl(lang, tag)}>{tag}</a>
+          <p class="meta">{countLabel(lang, count)}</p>
+        </li>
+      ))}
+    </ul>
+  )}
+</ContentPage>
+
+<style>
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 0.9rem 0; border-top: 1px solid var(--rule); }
+  li:first-child { border-top: 0; }
+  .title { font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+  .meta { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+</style>

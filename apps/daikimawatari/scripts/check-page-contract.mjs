@@ -135,7 +135,7 @@ for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	assert.deepEqual(profileOf(page), ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_', `RSS /${lang}/rss.xml`], `${lang} top: profile links and feed`);
 }
 // The Latest block on each language top: up to five of the newest items of that language, articles and slides together, newest first, each with
-// its type, then the links to all articles and all slides of the language.
+// its type. The block has no "All ..." links.
 for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	const block = latestOf(page);
 	assert.match(block, /<h2\b[^>]*>Latest<\/h2>/, `${lang} top: Latest heading`);
@@ -151,8 +151,9 @@ for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	const kinds = rows.map((row) => />(記事|スライド|Article|Slide)<\/span>/.exec(row)?.[1]);
 	assert.ok(kinds.every(Boolean), `${lang} top: every row carries its type`);
 	for (const row of rows) assert.match(/<a\b[^>]*\bclass="title"[^>]*\bhref="([^"]+)"/.exec(row)?.[1] ?? '', new RegExp(`^/${lang}/(articles|slides)/`), `${lang} top: a row links to its own language`);
-	assert.match(block, new RegExp(`<a href="/${lang}/articles/"[^>]*>All articles</a>`));
-	assert.match(block, new RegExp(`<a href="/${lang}/slides/"[^>]*>All slides</a>`));
+	// The block ends with its rows: the bar already links to the two lists, and the tag list is reached from the lists, so there are no "All ..." links.
+	assert.equal(/>All (articles|slides|tags)</.test(page), false, `${lang} top: no All articles, All slides or All tags link`);
+	assert.deepEqual([...block.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]).filter((href) => !new RegExp(`^/${lang}/(articles|slides)/.+/$|^/${lang}/tags/.+/$`).test(href)), [], `${lang} top: the Latest block links only to its rows and their tags`);
 }
 // The entry page: the name and the two languages, no language switch, no feed link.
 const entry = readFileSync(join('dist', 'index.html'), 'utf8');
@@ -239,6 +240,7 @@ const expectedDescriptions = [
 	['index.html', topDescription], ['ja/index.html', topDescription], ['en/index.html', topDescription],
 	['ja/articles/index.html', 'Articles by Daiki Mawatari.'], ['en/articles/index.html', 'Articles by Daiki Mawatari.'],
 	['ja/slides/index.html', 'Slides by Daiki Mawatari.'], ['en/slides/index.html', 'Slides by Daiki Mawatari.'],
+	['ja/tags/index.html', 'Tags of the articles and slides by Daiki Mawatari.'], ['en/tags/index.html', 'Tags of the articles and slides by Daiki Mawatari.'],
 	['ja/resume/index.html', 'Resume of Daiki Mawatari.'], ['en/resume/index.html', 'Resume of Daiki Mawatari.'],
 ];
 for (const [file, expected] of expectedDescriptions) {
@@ -248,5 +250,40 @@ for (const [file, expected] of expectedDescriptions) {
 		assert.equal(found, expected, `${file}: ${name} of a non-content page`);
 		// Read from the built page, not from the expectation: no Japanese in any of them.
 		assert.doesNotMatch(found, /[\u3000-\u9fff]/, `${file}: no Japanese in a non-content description`);
+	}
+}
+
+// The tag lists, /ja/tags/ and /en/tags/ (the parent of the tag pages): every tag of the language, linked to its tag page, with its item count
+// (articles and slides together), A to Z by tag name (case-insensitive, code-point order); the two lists are twins; there is no card; the
+// two list pages carry an "All tags" link above their rows. Draft-exclusion fixtures omit most pages.
+for (const lang of ['ja', 'en']) {
+	const file = join('dist', lang, 'tags', 'index.html');
+	if (!existsSync(file)) continue;
+	const page = readFileSync(file, 'utf8');
+	const heading = lang === 'ja' ? 'タグ一覧' : 'Tags';
+	assert.match(page, new RegExp(`<html\\b[^>]*\\blang="${lang}"`), `/${lang}/tags/: language`);
+	assert.ok(page.includes(`<title>${heading} | Daiki Mawatari</title>`), `/${lang}/tags/: title`);
+	assert.match(page, new RegExp(`<h1\\b[^>]*>${heading}</h1>`), `/${lang}/tags/: heading`);
+	assert.match(page, new RegExp(`<link rel="canonical" href="https://daikimawatari\\.formforth\\.com/${lang}/tags/"`), `/${lang}/tags/: canonical`);
+	const otherLang = lang === 'ja' ? 'en' : 'ja';
+	assert.match(page, new RegExp(`<link rel="alternate" hreflang="${otherLang}" href="https://daikimawatari\\.formforth\\.com/${otherLang}/tags/">`), `/${lang}/tags/: hreflang twin`);
+	assert.equal(page.includes('property="og:image"'), false, `/${lang}/tags/: no card`);
+	const rows = [...page.matchAll(/<li\b[^>]*>\s*<a\b[^>]*\bclass="title"[^>]*\bhref="\/(ja|en)\/tags\/([^/"]+)\/"[^>]*>([^<]*)<\/a>\s*<p class="meta"[^>]*>([^<]*)<\/p>\s*<\/li>/g)].map((m) => ({ lang: m[1], tag: m[2], text: m[3], label: m[4] }));
+	assert.ok(rows.length > 0, `/${lang}/tags/: tags are listed`);
+	assert.ok(rows.every((row) => row.lang === lang && row.text === row.tag), `/${lang}/tags/: every row links to its own tag page with the tag as its text`);
+	// The tags are exactly the tag pages of the language, and each count is the number of rows on that tag page.
+	const tagDirs = readdirSync(join('dist', lang, 'tags'), { withFileTypes: true }).filter((item) => item.isDirectory()).map((item) => item.name).sort();
+	assert.deepEqual(rows.map((row) => row.tag).sort(), tagDirs, `/${lang}/tags/: lists exactly the tag pages`);
+	const counts = rows.map((row) => (readFileSync(join('dist', lang, 'tags', row.tag, 'index.html'), 'utf8').match(/<li\b[^>]*><time\b/g) ?? []).length);
+	assert.deepEqual(rows.map((row) => row.label), counts.map((count) => (lang === 'ja' ? `${count}件` : `${count} ${count === 1 ? 'item' : 'items'}`)), `/${lang}/tags/: the item counts`);
+	const order = rows.map((row, i) => ({ tag: row.tag, count: counts[i] }));
+	assert.deepEqual(order.map((row) => row.tag), [...order.map((row) => row.tag)].sort((a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0)), `/${lang}/tags/: A to Z by tag name`);
+	// The two list pages offer the tag list above their rows.
+	for (const section of ['articles', 'slides']) {
+		const listFile = join('dist', lang, section, 'index.html');
+		if (!existsSync(listFile)) continue;
+		const list = readFileSync(listFile, 'utf8');
+		const link = list.search(new RegExp(`<a href="/${lang}/tags/"[^>]*>All tags</a>`));
+		assert.ok(link >= 0 && link < list.search(/<a\b[^>]*\bclass="title"/), `/${lang}/${section}/: All tags link above the rows`);
 	}
 }
