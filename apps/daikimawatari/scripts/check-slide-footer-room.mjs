@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 import { deadlineError, NotSettled, retryOnce } from './retry-once.mjs';
 
@@ -156,7 +156,7 @@ const scanDeck = async (slug) => {
 		const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true })).result?.result?.value;
 		await send('Page.enable');
 		await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1, mobile: false });
-		await send('Page.navigate', { url: `${base}/slides/${slug}/#/1` });
+		await send('Page.navigate', { url: `${base}/${slug.split('/')[0]}/slides/${slug.split('/').slice(1).join('/')}/#/1` });
 		const numberText = await waitFor(evaluate, `(() => { const t = document.querySelector('.deck-number')?.textContent ?? ''; return document.querySelector('.deck-footer') && document.querySelector('.slidev-layout') && /\\d+\\s*\\/\\s*\\d+/.test(t) ? t : ''; })()`, 'the footer, a slide layout and the slide count', slug);
 		const total = Number(/\/\s*(\d+)/.exec(numberText)?.[1]);
 		assert.ok(total > 0, `${slug}: could not read the slide count from "${numberText}"`);
@@ -219,3 +219,6 @@ assert.deepEqual(
 	'Slides whose content reaches the footer',
 );
 console.log(`Footer room check passed: ${results.length} slides in ${slugs.length} decks end above the footer (${fitted.length} shrunk to fit, smallest zoom ${fitted.length > 0 ? Math.min(...fitted.map((r) => Number(r.fit))) : 1}).`);
+// The shrink depends on the installed fonts, so the summary alone cannot be checked against another machine.
+// Name every shrunk slide, one per line, so a log can be compared with a local run or with a claim about one slide.
+for (const r of fitted) console.log(`  shrunk: ${r.slug} #${r.n}/${r.total} zoom ${r.fit}`);

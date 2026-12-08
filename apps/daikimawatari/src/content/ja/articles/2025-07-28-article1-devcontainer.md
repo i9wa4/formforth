@@ -12,9 +12,9 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 本記事は3部構成の1本目です。
 
-1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/articles/ja/2025-07-28-article1-devcontainer/)
-1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/articles/ja/2025-07-28-article2-python-env/)
-1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/articles/ja/2025-07-28-article3-databricks-connect/)
+1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/ja/articles/2025-07-28-article1-devcontainer/)
+1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
+1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
 
 ## 1. はじめに
 
@@ -202,7 +202,6 @@ $ diff -u ../../anthropics/claude-code/.devcontainer/Dockerfile .devcontainer/Do
  USER node
 ```
 
-
 ### 4.3. devcontainer.json
 
 以下のような `devcontainer.json` を作成しました。
@@ -283,7 +282,6 @@ Anthropic のリファレンス実装 ([33e37bd](https://github.com/anthropics/c
   - `CLAUDE_CONFIG_DIR`
     - Claude Code の設定参照箇所の安定化を図る
 
-
 ## 5. 利用手順
 
 ### 5.1. Claude Code 設定
@@ -320,4 +318,4 @@ devcontainer exec --workspace-folder . zsh
 
 次回はこの環境に Python 開発環境を追加する方法を紹介します。
 
-[Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/articles/ja/2025-07-28-article2-python-env/)
+[Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)

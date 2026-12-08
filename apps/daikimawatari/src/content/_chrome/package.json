@@ -3,6 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "keywords": ["slidev-addon", "slidev"],
-  "engines": { "slidev": ">=0.47.0" }
+  "keywords": [
+    "slidev-addon",
+    "slidev"
+  ],
+  "engines": {
+    "slidev": ">=0.47.0"
+  }
 }

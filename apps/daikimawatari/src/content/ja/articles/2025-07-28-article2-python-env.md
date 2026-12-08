@@ -14,9 +14,9 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 本記事は3部構成の2本目です。
 
-1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/articles/ja/2025-07-28-article1-devcontainer/)
-1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/articles/ja/2025-07-28-article2-python-env/)
-1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/articles/ja/2025-07-28-article3-databricks-connect/)
+1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/ja/articles/2025-07-28-article1-devcontainer/)
+1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
+1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
 
 ## 1. はじめに
 
@@ -308,10 +308,10 @@ else
 fi
 ```
 
-
 ## 6. Python 仮想環境更新手順
 
 1. 必要に応じて `.python-version` や `pyproject.toml` を更新します。
+
 1. `uv.lock` を更新します。
 
     ```sh
@@ -340,4 +340,4 @@ uv add --group dev pytest
 
 次回はこの環境に Databricks Connect を追加してクラウドデータウェアハウスと連携する方法を紹介します。
 
-[Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/articles/ja/2025-07-28-article3-databricks-connect/)
+[Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)

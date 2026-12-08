@@ -7,7 +7,6 @@ pair: "mkmd-mktemp-wrapper"
 tags:
   - "ai"
   - "ai-generated"
-lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-03-22-mkmd-mktemp-wrapper-for-ai-agents.html"
 sourcePath: "en/blog/2026-03-22-mkmd-mktemp-wrapper-for-ai-agents.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

@@ -1,14 +1,16 @@
 ---
 layout: ../../../layouts/ResumePage.astro
-title: "Resume - Daiki Mawatari"
+title: "Resume"
+description: "Resume of Daiki Mawatari."
 lang: en
 pair: resume
 ---
+
 Daiki Mawatari
 
 Databricks MVP 2026 | Data Science Team Manager | Data Engineer | MLOps Engineer
 
-[Website](/) | [LinkedIn](https://www.linkedin.com/in/daikimawatari/) | [GitHub](https://github.com/i9wa4)
+[Website](/en/) | [LinkedIn](https://www.linkedin.com/in/daikimawatari/) | [GitHub](https://github.com/i9wa4)
 
 ## 1. Professional Summary
 
@@ -129,16 +131,16 @@ Apr 2016 - Jul 2018 | Full-time
 
 ### 6.1. Talks
 
-- October 15, 2026: [AI, tmux, and Me: Where We Stand in 2026](/slides/ja/2026-10-15-terminal-night-3-tmux/)
-- September 15, 2026: [How Analysts Use Claude Code with Databricks](/slides/ja/2026-09-15-claude-code-databricks/)
+- October 15, 2026: [AI, tmux, and Me: Where We Stand in 2026](/ja/slides/2026-10-15-terminal-night-3-tmux/)
+- September 15, 2026: [How Analysts Use Claude Code with Databricks](/ja/slides/2026-09-15-claude-code-databricks/)
   - [Speaker Profile: uma-chan | Data Community LT Festival](https://ltfes.datayokocho.info/todanvol1_uma-chan/)
-- June 30, 2026: [Harness Engineering Through the Lens of Context Design](/slides/ja/2026-06-30-context-design-harness/)
-- March 6, 2026: [Challenges and Solutions for Writing Robust Code with Databricks](/slides/ja/2026-03-06-kenro-py/)
+- June 30, 2026: [Harness Engineering Through the Lens of Context Design](/ja/slides/2026-06-30-context-design-harness/)
+- March 6, 2026: [Challenges and Solutions for Writing Robust Code with Databricks](/ja/slides/2026-03-06-kenro-py/)
 - January 27, 2026: [Operational Tips for Distributing Coding Agents with Mosaic AI Gateway](https://speakerdeck.com/genda/jedai-2026-meetup-ai-coding-mawatari)
 - December 22, 2025: [Databricks Permission Management for Enabling Data Use at GENDA as M&A Expands](https://speakerdeck.com/genda/aeon-tech-hub-22-mawatari)
 - December 12, 2025: [Making Data Scientists' Development Environments AI-Ready with a Jupyter Kernel for Databricks](https://speakerdeck.com/genda/data-ai-world-tour-tokyo-after-party-mawatari)
-- November 7, 2025: [Migrating GENDA's Machine Learning Environment from AWS to Databricks](/slides/ja/2025-11-07-tamesare-data-sapporo-uma-chan/)
-- May 22, 2025: [Recommended Cursor Settings and How to Let Cursor Handle Data Analysis](/slides/ja/2025-05-22-midas-cursor-tips/)
+- November 7, 2025: [Migrating GENDA's Machine Learning Environment from AWS to Databricks](/ja/slides/2025-11-07-tamesare-data-sapporo-uma-chan/)
+- May 22, 2025: [Recommended Cursor Settings and How to Let Cursor Handle Data Analysis](/ja/slides/2025-05-22-midas-cursor-tips/)
 
 ### 6.2. Writing
 

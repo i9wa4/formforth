@@ -3,21 +3,27 @@ import '../styles/theme.css';
 import LangBar from './LangBar.astro';
 import { getLangSwitch } from '../lib/lang-switch.ts';
 import { ogCardVersion } from '../lib/og-version.mjs';
+import { ogPathForPage } from '../lib/og-paths.mjs';
+import { site } from '../lib/site.mjs';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath: string;
   ogType?: 'website' | 'article';
-  ogImagePath?: string;
+  // The card of the page (default: /og/<page path>.png). `false` means the page has no card (the tag pages).
+  ogImagePath?: string | false;
   lang?: 'ja' | 'en';
+  // A second feed this page offers (a tag with a feed of its own): its title and path.
+  extraFeed?: { title: string; href: string };
 }
 
-const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath } = Astro.props;
-const origin = 'https://daikimawatari.formforth.com';
+const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath, extraFeed } = Astro.props;
+const cardPath = ogImagePath === undefined ? ogPathForPage(canonicalPath) : ogImagePath;
+const origin = site.origin;
 const canonicalUrl = new URL(canonicalPath, origin).href;
 // ?v= changes when the card template changes, so platforms that cache og:image by URL refetch it; the PNG path stays the same.
-const ogImageUrl = ogImagePath ? `${new URL(ogImagePath, origin).href}?v=${ogCardVersion()}` : undefined;
+const ogImageUrl = cardPath ? `${new URL(cardPath, origin).href}?v=${ogCardVersion()}` : undefined;
 const sw = await getLangSwitch(canonicalPath, lang);
 ---
 
@@ -28,12 +34,13 @@ const sw = await getLangSwitch(canonicalPath, lang);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     {sw.alternates && Object.entries(sw.alternates).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
-    <link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href={`/${lang}/rss.xml`} />
+    {extraFeed && <link rel="alternate" type="application/rss+xml" title={extraFeed.title} href={extraFeed.href} />}
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Daiki Mawatari" />
+    <meta property="og:site_name" content={site.name} />
     {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
     {ogImageUrl && <meta property="og:image:width" content="1200" />}
     {ogImageUrl && <meta property="og:image:height" content="630" />}
@@ -41,7 +48,7 @@ const sw = await getLangSwitch(canonicalPath, lang);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
-    <title>{title} | Daiki Mawatari</title>
+    <title>{title} | {site.name}</title>
   </head>
   <body>
     <LangBar sw={sw} />

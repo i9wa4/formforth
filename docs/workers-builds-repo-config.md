@@ -2,7 +2,7 @@
 
 `config/workers-builds.json` records the candidate production Builds settings of the three independent Workers (`formforth`, `workbench` and `daikimawatari`). Each Worker builds `apps/<name>` and is released through the existing Workers Builds. `formforth.com` and `workbench.formforth.com` are minimal landing pages that do not link to each other. `daikimawatari.formforth.com` is an independent profile site. The manifest does not prove what Cloudflare has saved, and merging it changes no setting. GitHub Actions keeps its existing checks-only workflows, and no deploy workflow is added.
 
-## Declared values and unverified values
+## 1. Declared values and unverified values
 
 Each Worker declares `main`, `/apps/<name>`, `pnpm run build`, `npx wrangler deploy`, the watch path `*` (watch all changes) and `PNPM_VERSION=12.9.0`. On 2026-12-03 we saved `PNPM_VERSION=12.9.0` in the Daiki Worker's production and Preview base settings and read it back. We also confirmed a successful build from the same `main` SHA and its active version. Do not infer from this that every other setting matches, or that the old trigger list is complete.
 
@@ -12,7 +12,7 @@ This manifest and the CLI neither declare nor change Preview settings. They chec
 
 Leave these as `null`: the Cloudflare account ID, the GitHub provider account ID and repo ID, each Worker's Git connection UUID, and the trigger UUID list that is checked independently in the Dashboard. `apply` stops until the values are checked and recorded in the manifest of the private repository. IDs are not credentials, but do not paste them into public issues or logs. Do not store API tokens, build token values or secrets in the repository. Reuse the existing Git connection. Do not delete the triggers or the shared connection of the three Workers.
 
-## Validation and read-only comparison
+## 2. Validation and read-only comparison
 
 ```sh
 node scripts/workers-builds-config.mjs validate
@@ -40,11 +40,11 @@ At the first fetch of `apply`, at the re-fetch just before the PATCH, and at the
 
 The read token and the build/deploy token have different purposes. `apply` needs the user-scoped permission to change Workers Builds settings. Do not guess and widen permissions. Check the actual scope and the saved token reference in Cloudflare.
 
-## Current apply gate
+## 3. Current apply gate
 
 Apply is not ready. The CLI uses the old trigger API and the variable list API. For both, `result_info` may be omitted by the specification, and it was omitted in a protected real-environment read as well. So the CLI cannot prove that a list is complete, and `apply` is not treated as runnable. The per-Worker settings API returns the production settings and the Preview defaults, but do not infer from it a full match with the old trigger UUIDs or connection UUIDs. The mapping table and the migration conditions are in the [successor design](workers-builds-successor-plan.md). GET, PATCH and release against the real environment each need a separate approval.
 
-## Applying to one Worker
+## 4. Applying to one Worker
 
 Before you run it, record these: the target Worker, the **full target commit SHA**, the diff and fingerprint of the latest `plan`, the saved production/preview trigger settings, the build token and the Git connection. Match the target SHA against the GitHub commit and the build target shown in Cloudflare. The script does not choose a commit, does not start a build and does not check automatically that the SHA matches. Also check beforehand whether the Cloudflare settings change could trigger a build.
 

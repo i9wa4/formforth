@@ -1,17 +1,17 @@
 # 0002: Formforth Favicon Brand Direction
 
-## Status
+## 1. Status
 
 Superseded on 2026-12-02 by the decision to use no icon on the minimal Formforth root site. This record preserves the earlier direction only.
 
-## Context
+## 2. Context
 
 At the time, the root site had a template-derived favicon. Issue #7 asked for a
 direction, not a production asset implementation. The finalized brand hierarchy
 states that Formforth is the company name and Workbench is one Formforth
 product, so the root favicon must not present the two as peer products.
 
-## Decision
+## 3. Decision
 
 The future root Formforth favicon will use a compact **F monogram**: one clear,
 geometric letterform with a stable square silhouette. It should be drawn as a
@@ -26,7 +26,7 @@ Workbench may receive its own product favicon in a future, separately scoped
 issue. That work must remain visibly related to the Formforth system without
 replacing the Formforth root mark.
 
-## Consequences
+## 4. Consequences
 
 This decision gives a later asset implementation a bounded target:
 

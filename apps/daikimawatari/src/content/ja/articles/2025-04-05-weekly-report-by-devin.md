@@ -27,7 +27,7 @@ Devin では Playbook を利用すればよいですね。
 
 プロンプトは別記事に分けてます。
 
-[Devin 週報作成用プロンプト](/articles/ja/2025-04-05-weekly-report-prompt-for-devin/)
+[Devin 週報作成用プロンプト](/ja/articles/2025-04-05-weekly-report-prompt-for-devin/)
 
 上に書いたような長文プロンプトを用意した上で以下のように Devin に指示を出します。
 

@@ -7,16 +7,16 @@ import { join } from 'node:path';
 import { fallbackStrings, origin } from '../src/lib/lang-pairs.mjs';
 
 const dist = process.argv[2] ?? 'dist';
-// Every page folder, except the Slidev decks (slides/<lang>/<deck>/), which are outside the language line.
-const isDeck = (file) => /^slides\/(ja|en)\/[^/]+\/index\.html$/.test(file);
-const pages = readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('index.html') && !isDeck(f));
+// Every page folder, except the entry page (/, which has no switch) and the Slidev decks (<lang>/slides/<deck>/), which are outside the language line.
+const isDeck = (file) => /^(ja|en)\/slides\/[^/]+\/index\.html$/.test(file);
+const pages = readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('index.html') && f !== 'index.html' && !isDeck(f));
 const pathOf = (file) => `/${file.replace(/index\.html$/, '')}`;
 const read = (path) => readFileSync(join(dist, path.slice(1), 'index.html'), 'utf8');
 const exists = (path) => existsSync(join(dist, path.slice(1), 'index.html'));
 
 const alternatesOf = (html) => Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]));
 const labels = new Set(fallbackStrings());
-const stats = { pages: 0, twins: 0, lists: 0, neutral: 0 };
+const stats = { pages: 0, twins: 0, lists: 0 };
 
 for (const file of pages) {
   const path = pathOf(file);
@@ -25,25 +25,33 @@ for (const file of pages) {
   assert.ok(lang === 'ja' || lang === 'en', `${path}: unexpected html lang ${lang}`);
   stats.pages += 1;
 
-  // The language line: exactly one, before <main>, nothing but home and the two languages.
+  // The bar: exactly one, before <main>: the name (home), the three profile links, and the language group.
   const bars = [...html.matchAll(/<nav class="langbar[^"]*"[^>]*>([\s\S]*?)<\/nav>/g)];
-  assert.equal(bars.length, 1, `${path}: expected exactly one language line`);
-  assert.ok(html.indexOf('class="langbar') < html.indexOf('<main'), `${path}: the language line must come before <main>`);
+  assert.equal(bars.length, 1, `${path}: expected exactly one bar`);
+  assert.ok(html.indexOf('class="langbar') < html.indexOf('<main'), `${path}: the bar must come before <main>`);
   const bar = bars[0][1];
-  assert.equal([...bar.matchAll(/<a\b/g)].length + [...bar.matchAll(/<span class="home"/g)].length, 2, `${path}: the line holds home and one language link only`);
-  assert.ok(/<a class="home"[^>]*href="\/"[^>]*>Daiki Mawatari<\/a>|<span class="home"[^>]*aria-current="page"[^>]*>Daiki Mawatari<\/span>/.test(bar), `${path}: home link text`);
+  assert.ok(new RegExp(`<a class="home"[^>]*href="/${lang}/"[^>]*>Daiki Mawatari</a>|<span class="home"[^>]*aria-current="page"[^>]*>Daiki Mawatari</span>`).test(bar), `${path}: home link goes to /${lang}/`);
+  const sns = [...bar.matchAll(/<li[^>]*><a href="([^"]+)" rel="me"[^>]*>([^<]*)<\/a><\/li>/g)].map((m) => `${m[2]} ${m[1]}`);
+  assert.deepEqual(sns, ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_'], `${path}: profile links, in the order GitHub, LinkedIn, X`);
 
-  // The current language is bold, not a link, with aria-current.
-  const current = /<b\b[^>]*aria-current="true"[^>]*>([^<]*)<\/b>/.exec(bar)?.[1];
-  assert.equal(current, lang === 'ja' ? '日本語' : 'English', `${path}: the current language must match <html lang>`);
-  assert.equal([...bar.matchAll(/<b\b/g)].length, 1, `${path}: only the current language is bold`);
+  // The language group: visible "ja / en", the current language bold with aria-current, the hidden text carries the name.
+  const start = bar.indexOf('<span class="nb-lang" role="group" aria-label="Language"');
+  assert.ok(start >= 0, `${path}: the language group is missing`);
+  const lang_ = bar.slice(start);
+  const visible = (fragment) => fragment.replace(/<span class="sr"[\s\S]*?<\/span>\)<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
+  assert.equal([...lang_.matchAll(/<b\b/g)].length, 1, `${path}: only the current language is bold`);
+  const current = /<b\b[^>]*aria-current="true"[^>]*>([\s\S]*?)<\/b>/.exec(lang_)?.[1];
+  assert.ok(current, `${path}: the current language needs aria-current`);
+  assert.equal(visible(current), lang, `${path}: the current language must match <html lang>`);
+  assert.ok(current.includes(lang === 'ja' ? '日本語' : 'English'), `${path}: the hidden name of the current language`);
 
   // The other language links to a page that exists.
-  const link = /<a\b(?![^>]*class="home")([^>]*)>([^<]*)<\/a>/.exec(bar);
+  const link = /<a\b([^>]*)>([\s\S]*?)<\/a>/.exec(lang_);
   assert.ok(link, `${path}: missing link to the other language`);
   const href = /href="([^"]+)"/.exec(link[1])[1];
   assert.ok(href.startsWith('/') && exists(href), `${path}: the language link ${href} does not exist`);
-  const text = link[2];
+  assert.equal(visible(link[2]), lang === 'ja' ? 'en' : 'ja', `${path}: visible text of the other language`);
+  const text = link[2].replace(/<[^>]+>/g, '').replace(/^[a-z]{2}\s*\(/, '').replace(/\)$/, '');
 
   const alternates = alternatesOf(html);
   if (Object.keys(alternates).length > 0) {
@@ -56,13 +64,10 @@ for (const file of pages) {
     assert.equal(`${origin}${href}`, alternates[lang === 'ja' ? 'en' : 'ja'], `${path}: the language link must be the hreflang twin`);
     const twinPath = href;
     assert.deepEqual(alternatesOf(read(twinPath)), alternates, `${path}: hreflang is not reciprocal with ${twinPath}`);
-    assert.equal(text, lang === 'ja' ? 'English' : '日本語', `${path}: twin link text`);
-  } else if (lang === 'en' && text === '日本語') {
-    // A language-neutral English page: no hreflang, links to its Japanese counterpart.
-    stats.neutral += 1;
+    assert.equal(text, lang === 'ja' ? 'English' : '日本語', `${path}: twin link hidden name`);
   } else {
     stats.lists += 1;
     assert.ok(labels.has(text), `${path}: a page without a twin must use a fallback string, got "${text}"`);
   }
 }
-console.log(`Language line check passed: ${stats.pages} pages carry it; ${stats.twins} twin pages (reciprocal hreflang), ${stats.lists} fall back to a list page, ${stats.neutral} neutral English pages.`);
+console.log(`Language line check passed: ${stats.pages} pages carry it; ${stats.twins} twin pages (reciprocal hreflang), ${stats.lists} fall back to a list page.`);

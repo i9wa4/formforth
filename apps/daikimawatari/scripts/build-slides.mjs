@@ -1,12 +1,14 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { ogPngPath } from '../src/lib/og-paths.mjs';
 import { ogCardVersion } from '../src/lib/og-version.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
+import { urlOf } from '../src/lib/pages.mjs';
+import { site } from '../src/lib/site.mjs';
 
-const origin = 'https://daikimawatari.formforth.com';
+const origin = site.origin;
 
 const escapeAttribute = (value) => value
   .replaceAll('&', '&amp;')
@@ -34,8 +36,10 @@ for (const name of contentNames('slides').sort()) {
     throw new Error(`Invalid slide language: ${file}`);
   }
 
-  const output = resolve('dist', 'slides', slug);
-  const args = ['build', file, '--base', `/slides/${slug}/`, '--out', output];
+  // The deck lives where its page URL says: /<lang>/slides/<name>/ (the file's folder is the language).
+  const deckPath = urlOf(`${slug.split('/')[0]}/slides/${slug.split('/').slice(1).join('/')}`);
+  const output = resolve('dist', ...deckPath.split('/').filter(Boolean));
+  const args = ['build', file, '--base', deckPath, '--out', output];
   if (metadata.presenterNotes !== true) args.push('--without-notes');
   execFileSync('slidev', args, { stdio: 'inherit' });
 
@@ -55,14 +59,14 @@ for (const name of contentNames('slides').sort()) {
   const ogImageUrl = `${origin}${ogPngPath('slides', slug)}?v=${ogCardVersion()}`;
   const head = [
     `<meta name="description" content="${escapeAttribute(metadata.description)}">`,
-    `<link rel="canonical" href="${origin}/slides/${slug}/">`,
-    '<link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml">',
+    `<link rel="canonical" href="${origin}${deckPath}">`,
+    `<link rel="alternate" type="application/rss+xml" title="${site.name} RSS" href="/${slug.split('/')[0]}/rss.xml">`,
     // Same title card and tags as the articles; the image URL comes from the content id (the deck's language and file name).
     '<meta property="og:type" content="article">',
     `<meta property="og:title" content="${escapeAttribute(metadata.title)}">`,
     `<meta property="og:description" content="${escapeAttribute(metadata.description)}">`,
-    `<meta property="og:url" content="${origin}/slides/${slug}/">`,
-    '<meta property="og:site_name" content="Daiki Mawatari">',
+    `<meta property="og:url" content="${origin}${deckPath}">`,
+    `<meta property="og:site_name" content="${site.name}">`,
     `<meta property="og:image" content="${ogImageUrl}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',

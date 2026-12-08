@@ -13,9 +13,9 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 本記事は3部構成の3本目です。
 
-1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/articles/ja/2025-07-28-article1-devcontainer/)
-1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/articles/ja/2025-07-28-article2-python-env/)
-1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/articles/ja/2025-07-28-article3-databricks-connect/)
+1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/ja/articles/2025-07-28-article1-devcontainer/)
+1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
+1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
 
 ## 1. はじめに
 
@@ -295,7 +295,6 @@ def create_spark_session():
 # 明示的にcreate_spark_session()を呼び出してセッションを作成してください
 # 例: spark = create_spark_session()
 ```
-
 
 ## 6. Databricks側の設定
 

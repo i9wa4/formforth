@@ -1,0 +1,44 @@
+---
+import ContentPage from '../../../../layouts/ContentPage.astro';
+import { getPages } from '../../../../lib/get-pages';
+import { parseId, urlOf } from '../../../../lib/pages.mjs';
+import { rowLabel } from '../../../../lib/site-text.mjs';
+import { feedTags } from '../../../../lib/feed-tags.mjs';
+import { tagFeedPath } from '../../../../lib/feeds.mjs';
+import { groupByTag, tagDescription, tagUrl } from '../../../../lib/tags.mjs';
+
+// One page per tag and language: the articles and decks that carry the tag, newest first.
+export async function getStaticPaths() {
+  const [articles, slides] = await Promise.all([getPages('articles'), getPages('slides')]);
+  const entries = [...articles, ...slides];
+  const groups = groupByTag(entries.map((entry) => ({ lang: parseId(entry.id).lang, tags: entry.data.tags, draft: entry.data.draft, entry })));
+  return [...groups].flatMap(([lang, tags]) => [...tags].map(([tag, items]) => ({
+    params: { lang, tag },
+    props: { items: items.map((item) => item.entry).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()) },
+  })));
+}
+
+const { lang, tag } = Astro.params as { lang: 'ja' | 'en'; tag: string };
+const { items } = Astro.props;
+// Only a listed tag has a feed (every tag page here has items, so the feed exists in this language).
+const feed = feedTags.includes(tag) ? { title: `Daiki Mawatari: ${tag} RSS`, href: tagFeedPath(lang, tag) } : undefined;
+---
+
+<ContentPage title={tag} description={tagDescription(tag)} canonicalPath={tagUrl(lang, tag)} lang={lang} ogImagePath={false} extraFeed={feed}>
+  <h1>{tag}</h1>
+  <p class="lead">{tagDescription(tag)}</p>
+  {feed && <p class="rss"><a href={feed.href}>RSS</a></p>}
+  <ul>
+    {items.map((entry) => {
+      const { section } = parseId(entry.id);
+      return <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <span class="kind" lang={lang}>{rowLabel[lang][section]}</span> <a href={urlOf(entry.id)} lang={lang}>{entry.data.title}</a><span class="desc" lang={lang}>{entry.data.description}</span></li>;
+    })}
+  </ul>
+</ContentPage>
+
+<style>
+  .lead { margin: 0.25rem 0 0.75rem; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+  .rss { margin: 0 0 0.75rem; }
+  .kind { color: var(--muted); font-size: 0.85rem; }
+  .desc { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>

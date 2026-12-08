@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import test from 'node:test';
 import { Resvg } from '@resvg/resvg-js';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { buildOgSvg } from '../src/lib/og-card.ts';
 import { baseSize, estimateLines, fitTitle, isWide, MAX_LINES } from '../src/lib/og-title.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
@@ -74,4 +74,28 @@ test('long titles render in at most four lines and stay clear of the site name',
 		assert.ok(runs(rows, 0, 440) <= MAX_LINES, `${title.slice(0, 12)}...: ${runs(rows, 0, 440)} lines`);
 		assert.equal(rows.slice(440, nameTop - 10).some(Boolean), false, `${title.slice(0, 12)}... reaches the site name`);
 	}
+});
+
+test('a description cut inside a word backs off to the last space; Japanese is cut by character; backticks are not on the card', async () => {
+	const { visibleText } = await import('../src/lib/og-title.mjs');
+	const english = 'Building data platforms and developer tools, and managing a data team. Articles, slides and resume by Daiki Mawatari.';
+	const cut = visibleText(english, 28, 2);
+	assert.ok(cut.endsWith('…'), cut);
+	assert.match(cut, /[a-z,.]…$/);
+	assert.ok(english.startsWith(cut.slice(0, -1)) && english[cut.length - 1] === ' ', `cut at a word end: ${cut}`);
+	assert.equal(visibleText('short', 28, 2), 'short');
+	const japanese = 'あ'.repeat(200);
+	assert.match(visibleText(japanese, 28, 2), /^あ+…$/);
+	const svg = await buildOgSvg('test/ticks', '`code` title', 'with `ticks` inside');
+	assert.ok(!svg.includes('`'), 'no backtick in the card');
+});
+
+test('a mixed Japanese and Latin description backs off to the later of the last space and the last Japanese character', async () => {
+	const { visibleText } = await import('../src/lib/og-title.mjs');
+	// One early space, 60 Japanese characters, then a long Latin word that the two-line limit cuts in half.
+	const text = `AI を${'あ'.repeat(60)}${'abcdefghij'.repeat(12)} end`;
+	const cut = visibleText(text, 28, 2);
+	assert.equal(cut, `AI を${'あ'.repeat(60)}…`, 'the Japanese is kept and the half word is dropped');
+	// A Latin cut after an early space only still backs off to that space.
+	assert.equal(visibleText(`${'word '.repeat(30)}`, 28, 2).endsWith(' …'), false);
 });

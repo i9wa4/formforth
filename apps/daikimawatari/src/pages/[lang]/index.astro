@@ -1,0 +1,112 @@
+---
+import '../../styles/theme.css';
+import LangBar from '../../layouts/LangBar.astro';
+import { getLangSwitch } from '../../lib/lang-switch.ts';
+import { topDescription } from '../../lib/site-description.mjs';
+import { LANGS, topNav } from '../../lib/site-text.mjs';
+import { site } from '../../lib/site.mjs';
+import { ogCardVersion } from '../../lib/og-version.mjs';
+import { ogPathForPage } from '../../lib/og-paths.mjs';
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+
+const { lang } = Astro.params as { lang: 'ja' | 'en' };
+const title = site.name;
+const description = topDescription;
+const canonicalPath = `/${lang}/`;
+const canonicalUrl = `${site.origin}${canonicalPath}`;
+const sw = await getLangSwitch(canonicalPath, lang);
+const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVersion()}`;
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		{sw.alternates && Object.entries(sw.alternates).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+		<link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href={`/${lang}/rss.xml`} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content={title} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<LangBar sw={sw} home />
+		<main aria-labelledby="profile-title">
+			<h1 id="profile-title">{site.name}</h1>
+			<p class="description">{description}</p>
+			<p class="feed"><a href={`/${lang}/rss.xml`}>RSS</a></p>
+			<nav aria-label="Content">
+				<ul>
+					{topNav[lang].map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+				</ul>
+			</nav>
+		</main>
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+	:global(body) {
+		margin: 0;
+		min-width: 320px;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: system-ui, sans-serif;
+		line-height: 1.6;
+	}
+	main {
+		display: grid;
+		min-height: calc(100svh - 45px);
+		align-content: center;
+		width: min(100% - 3rem, 44rem);
+		margin-inline: auto;
+		padding-block: 4rem;
+	}
+	h1 {
+		margin: 0;
+		font-size: clamp(2.5rem, 8vw, 4rem);
+		line-height: 1.1;
+	}
+	.description {
+		margin: 0.75rem 0 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+	.feed {
+		margin: 1.25rem 0 0;
+	}
+	nav {
+		margin-top: 2rem;
+	}
+	nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		color: inherit;
+		text-underline-offset: 0.2em;
+	}
+	a:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+</style>

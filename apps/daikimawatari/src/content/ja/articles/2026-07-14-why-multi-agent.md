@@ -23,7 +23,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 責務を分けるためにある。
 
-最初にこの圧力を置く。続く記事では、[生き残る実行基盤としての tmux](/articles/ja/2026-07-14-tmux-survives-visible-form-disappears/)、[エージェントを使った作業の背後にある二つの状態機械](/articles/ja/2026-07-14-two-state-machines-for-agent-work/)、[個人用コンピューターの中の会社](/articles/ja/2026-07-14-company-inside-personal-computer/) を順に扱う。
+最初にこの圧力を置く。続く記事では、[生き残る実行基盤としての tmux](/ja/articles/2026-07-14-tmux-survives-visible-form-disappears/)、[エージェントを使った作業の背後にある二つの状態機械](/ja/articles/2026-07-14-two-state-machines-for-agent-work/)、[個人用コンピューターの中の会社](/ja/articles/2026-07-14-company-inside-personal-computer/) を順に扱う。
 
 ## 2. 一つのエージェントは万能に見えすぎる
 
@@ -130,11 +130,11 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 この問いを先に置くと、続く三つの記事の位置づけも変わる。単なる道具紹介ではなく、責務を分けた後に何が必要になるかを見る記事になる。
 
-次の記事の [「tmux は生き残るが、見える形は消える」](/articles/ja/2026-07-14-tmux-survives-visible-form-disappears/) は、複数エージェントを載せる実行基盤の話である。ターミナルは消えない。ただし、人間が直接見続ける対象ではなくなる。
+次の記事の [「tmux は生き残るが、見える形は消える」](/ja/articles/2026-07-14-tmux-survives-visible-form-disappears/) は、複数エージェントを載せる実行基盤の話である。ターミナルは消えない。ただし、人間が直接見続ける対象ではなくなる。
 
-その次の [「エージェントを使った作業のための二つの状態機械」](/articles/ja/2026-07-14-two-state-machines-for-agent-work/) は、運用状態とタスクの意味上の状態を分ける話である。メッセージが届いたことと、タスクが受理できることは違う。
+その次の [「エージェントを使った作業のための二つの状態機械」](/ja/articles/2026-07-14-two-state-machines-for-agent-work/) は、運用状態とタスクの意味上の状態を分ける話である。メッセージが届いたことと、タスクが受理できることは違う。
 
-最後の [「個人用コンピューターの中の会社」](/articles/ja/2026-07-14-company-inside-personal-computer/) は、この構造が個人の作業環境に入ると、なぜ小さな組織の形に見えるのかを扱う。
+最後の [「個人用コンピューターの中の会社」](/ja/articles/2026-07-14-company-inside-personal-computer/) は、この構造が個人の作業環境に入ると、なぜ小さな組織の形に見えるのかを扱う。
 
 複数エージェントで見るべきものは、派手な群れではない。
 

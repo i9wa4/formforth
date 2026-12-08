@@ -1,14 +1,15 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { topDescription } from '../src/lib/site-description.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
-const html = readFileSync(join('dist', 'index.html'), 'utf8');
+// The English top is the page this contract was written for; the Japanese top and the entry page follow below.
+const html = readFileSync(join('dist', 'en', 'index.html'), 'utf8');
 const title = 'Daiki Mawatari';
 const description = topDescription;
-const canonicalUrl = 'https://daikimawatari.formforth.com/';
+const canonicalUrl = 'https://daikimawatari.formforth.com/en/';
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -71,12 +72,14 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-// GitHub, X, LinkedIn, the three content links and the language link (the home link on the home page is plain text).
-assert.equal((html.match(/<a\b/g) ?? []).length, 7);
+// The bar's GitHub, LinkedIn and X links (in that order, checked in check-switcher.mjs), the three content links, the RSS link and the language link
+// (the home link on the home page is plain text). The top body no longer repeats the profile links.
+assert.equal((html.match(/<a\b/g) ?? []).length, 8);
+assert.match(html, /<a\b[^>]*href="\/en\/rss\.xml"[^>]*>RSS<\/a>/);
 expectMeta('name', 'description', description);
 // The RSS autodiscovery link the other pages have: exactly one, with the feed's title and path.
 assert.equal((html.match(/<link\b[^>]*\btype="application\/rss\+xml"[^>]*>/g) ?? []).length, 1);
-assert.match(html, /<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btitle="Daiki Mawatari RSS")(?=[^>]*\bhref="\/rss\.xml")[^>]*>/);
+assert.match(html, /<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btitle="Daiki Mawatari RSS")(?=[^>]*\bhref="\/en\/rss\.xml")[^>]*>/);
 assert.equal(html.includes('rel="icon"'), false);
 assert.equal(html.includes('aria-labelledby="profile-title"'), true);
 expectMeta('property', 'og:type', 'website');
@@ -89,16 +92,20 @@ expectProfileLink({ href: 'https://x.com/i9wa4_', text: 'X' });
 expectProfileLink({ href: 'https://www.linkedin.com/in/daikimawatari/', text: 'LinkedIn' });
 assert.equal(html.includes('FormForth'), false);
 assert.equal(html.includes('Zenn'), false);
-assert.match(html, /<a\b[^>]*href="\/ja\/resume\/"[^>]*>日本語<\/a>/);
-assert.match(html, /<b\b[^>]*aria-current="true"[^>]*>English<\/b>/);
-assert.equal(html.includes('hreflang'), false);
+// The language switch reads "ja / en"; the native name is hidden text, so the accessible name keeps the visible code.
+assert.match(html, /<a\b[^>]*href="\/ja\/"[^>]*>ja<span class="sr"[^>]*> \(<span lang="ja"[^>]*>日本語<\/span>\)<\/span><\/a>/);
+assert.match(html, /<b\b[^>]*aria-current="true"[^>]*>en<span class="sr"[^>]*> \(<span lang="en"[^>]*>English<\/span>\)<\/span><\/b>/);
+// The two language tops are real twins: hreflang for both and x-default (the English top).
+assert.match(html, /<link rel="alternate" hreflang="ja" href="https:\/\/daikimawatari\.formforth\.com\/ja\/">/);
+assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/daikimawatari\.formforth\.com\/en\/">/);
+assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/daikimawatari\.formforth\.com\/en\/">/);
 assert.match(html, /<nav\b[^>]*aria-label="Content"/);
-assert.match(html, /<a\b[^>]*href="\/resume\/"[^>]*>Resume<\/a>/);
-assert.match(html, /<a\b[^>]*href="\/articles\/"[^>]*>Articles<\/a>/);
-assert.match(html, /<a\b[^>]*href="\/slides\/"[^>]*>Slides<\/a>/);
-assert.equal(html.includes('href="/slides/ja/2023-12-16-sapporo-vim/"'), false);
+assert.match(html, /<a\b[^>]*href="\/en\/resume\/"[^>]*>Resume<\/a>/);
+assert.match(html, /<a\b[^>]*href="\/en\/articles\/"[^>]*>Articles<\/a>/);
+assert.match(html, /<a\b[^>]*href="\/en\/slides\/"[^>]*>Slides<\/a>/);
+assert.equal(html.includes('href="/ja/slides/2023-12-16-sapporo-vim/"'), false);
 assert.doesNotMatch(html, /<section\b[^>]*aria-labelledby="articles-title"/);
-assert.equal((html.match(/href="\/articles\/ja\/2024-[^\"]+\/"/g) ?? []).length, 0);
+assert.equal((html.match(/href="\/ja\/articles\/2024-[^\"]+\/"/g) ?? []).length, 0);
 assert.equal((html.match(/<time\b[^>]*datetime=/g) ?? []).length, 0);
 assert.ok(
 	contrastRatio(
@@ -108,22 +115,45 @@ assert.ok(
 	`Light-mode text contrast must be at least 4.5:1; got ${contrastRatio(extractRootCustomProperty('--foreground'), extractRootCustomProperty('--background')).toFixed(3)}:1`,
 );
 
+// The Japanese top: the same page in Japanese, its own canonical URL and feed, the Japanese labels.
+const jaTop = readFileSync(join('dist', 'ja', 'index.html'), 'utf8');
+assert.match(jaTop, /<html\b[^>]*\blang="ja"/);
+assert.ok(jaTop.includes(`<title>${title}</title>`));
+assert.match(jaTop, /<link rel="canonical" href="https:\/\/daikimawatari\.formforth\.com\/ja\/"/);
+assert.match(jaTop, /<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btitle="Daiki Mawatari RSS")(?=[^>]*\bhref="\/ja\/rss\.xml")[^>]*>/);
+assert.match(jaTop, /<b\b[^>]*aria-current="true"[^>]*>ja<span class="sr"[^>]*> \(<span lang="ja"[^>]*>日本語<\/span>\)<\/span><\/b>/);
+assert.match(jaTop, /<a\b[^>]*href="\/en\/"[^>]*>en<span class="sr"[^>]*> \(<span lang="en"[^>]*>English<\/span>\)<\/span><\/a>/);
+for (const [label, href] of [['職務経歴書', '/ja/resume/'], ['記事', '/ja/articles/'], ['スライド', '/ja/slides/']]) {
+	assert.match(jaTop, new RegExp(`<a\\b[^>]*href="${escapeRegExp(href)}"[^>]*>${label}</a>`));
+}
+// The entry page: the name and the two languages, no language switch, no feed link.
+const entry = readFileSync(join('dist', 'index.html'), 'utf8');
+assert.ok(entry.includes(`<title>${title}</title>`));
+assert.match(entry, /<link rel="canonical" href="https:\/\/daikimawatari\.formforth\.com\/"/);
+assert.match(entry, /<a\b[^>]*href="\/ja\/"[^>]*>日本語<\/a>/);
+assert.match(entry, /<a\b[^>]*href="\/en\/"[^>]*>English<\/a>/);
+assert.equal(entry.includes('class="langbar'), false, 'The entry page has no language switch');
+assert.equal(entry.includes('rel="alternate"'), false, 'The entry page has no feed or hreflang link');
+
 // Draft article entries must not create public routes, links, or feed items.
-const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
-assert.match(articleIndexHtml, />2024-06-28<\/time>\s*<a href="\/articles\/ja\/2024-06-28-systemd-user\/"/);
-assert.match(articleIndexHtml, />2024-01-01<\/time>\s*<a href="\/articles\/ja\/2024-01-01-init\/"/);
-const slideIndexPath = join('dist', 'slides', 'index.html');
+const articleIndexHtml = readFileSync(join('dist', 'ja', 'articles', 'index.html'), 'utf8');
+// A list row: the title link, then a muted line with the date (and the tags, each a link to its tag page).
+const rowOf = (path, date) => new RegExp(`<a\\b[^>]*href="${path.replaceAll('/', '\\/')}"[^>]*>[^<]*<\\/a>\\s*<p class="meta"[^>]*>\\s*<time[^>]*>${date}<\\/time>`);
+assert.match(articleIndexHtml, rowOf('/ja/articles/2024-06-28-systemd-user/', '2024-06-28'));
+assert.match(articleIndexHtml, rowOf('/ja/articles/2024-01-01-init/', '2024-01-01'));
+assert.match(articleIndexHtml, /Tags: <a\b[^>]*href="\/ja\/tags\/diary\/"[^>]*>diary<\/a>/, 'the list shows the tags of a row as links');
+const slideIndexPath = join('dist', 'ja', 'slides', 'index.html');
 // Draft-exclusion fixtures omit the unrelated slide index.
 if (existsSync(slideIndexPath)) {
-	assert.match(readFileSync(slideIndexPath, 'utf8'), />2023-12-16<\/time>\s*<a href="\/slides\/ja\/2023-12-16-sapporo-vim\/"/);
+	assert.match(readFileSync(slideIndexPath, 'utf8'), rowOf('/ja/slides/2023-12-16-sapporo-vim/', '2023-12-16'));
 }
-const initialPostPath = join('dist', 'articles', 'ja', '2024-01-01-init', 'index.html');
+const initialPostPath = join('dist', 'ja', 'articles', '2024-01-01-init', 'index.html');
 // Draft-exclusion fixtures omit unrelated published detail pages.
 if (existsSync(initialPostPath)) {
-	assert.match(readFileSync(initialPostPath, 'utf8'), /Tags: diary/);
+	assert.match(readFileSync(initialPostPath, 'utf8'), /Tags: <a href="\/ja\/tags\/diary\/"[^>]*>diary<\/a><\/p>/);
 	assert.match(readFileSync(initialPostPath, 'utf8'), />2024-01-01<\/time>/);
 }
-const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');
+const rssXml = ['ja', 'en'].map((lang) => readFileSync(join('dist', lang, 'rss.xml'), 'utf8')).join('\n');
 const draftArticleSlugs = contentNames('articles')
 	.filter((file) => file.endsWith('.md'))
 	.map((file) => {
@@ -143,9 +173,10 @@ const draftArticleSlugs = contentNames('articles')
 	.filter((slug) => slug !== null);
 
 for (const slug of draftArticleSlugs) {
-	const articleUrl = `/articles/${slug}/`;
+	const [lang, ...name] = slug.split('/');
+	const articleUrl = `/${lang}/articles/${name.join('/')}/`;
 	assert.equal(
-		existsSync(join('dist', 'articles', ...slug.split('/'), 'index.html')),
+		existsSync(join('dist', lang, 'articles', ...name, 'index.html')),
 		false,
 		`Draft article has a detail page: ${articleUrl}`,
 	);
@@ -162,8 +193,7 @@ for (const slug of draftArticleSlugs) {
 }
 
 // Resume pages live at /ja/resume/ and /en/resume/. The two indexes are indexable; every company page under
-// /ja/resume/ carries noindex. The old /resume/ja/ and /resume/en/ pages are gone (the chooser at /resume/ stays).
-// Draft-exclusion fixtures omit the resume pages.
+// /ja/resume/ carries noindex (D11). Draft-exclusion fixtures omit the resume pages.
 if (existsSync(join('dist', 'ja', 'resume', 'index.html'))) {
 	const robotsOf = (path) => /<meta name="robots" content="([^"]*)"/.exec(readFileSync(join('dist', ...path.split('/'), 'index.html'), 'utf8'))?.[1];
 	assert.equal(robotsOf('ja/resume'), undefined, 'The Japanese resume index must be indexable');
@@ -171,6 +201,24 @@ if (existsSync(join('dist', 'ja', 'resume', 'index.html'))) {
 	const companies = readdirSync(join('dist', 'ja', 'resume'), { withFileTypes: true }).filter((item) => item.isDirectory()).map((item) => item.name);
 	assert.equal(companies.length, 6, `Expected 6 company pages, found ${companies.length}`);
 	for (const name of companies) assert.equal(robotsOf(`ja/resume/${name}`), 'noindex', `Company page must carry noindex: /ja/resume/${name}/`);
-	assert.equal(existsSync(join('dist', 'resume', 'ja')), false, 'The old /resume/ja/ pages must be gone');
-	assert.equal(existsSync(join('dist', 'resume', 'en')), false, 'The old /resume/en/ page must be gone');
+}
+
+// Every page that is not content (the entry, the tops, the lists) has an English description, also on the Japanese pages (the titles
+// and labels stay Japanese); the text comes from src/site.yaml, except the two resume indexes, which carry the same line in their front
+// matter. None names an employer, a date or a job title, so none goes stale on a job change. Draft-exclusion fixtures omit most pages.
+const metaOf = (file, attribute, name) => new RegExp(`<meta\\b(?=[^>]*\\b${attribute}="${name}")[^>]*\\bcontent="([^"]*)"`).exec(readFileSync(file, 'utf8'))?.[1];
+const expectedDescriptions = [
+	['index.html', topDescription], ['ja/index.html', topDescription], ['en/index.html', topDescription],
+	['ja/articles/index.html', 'Articles by Daiki Mawatari.'], ['en/articles/index.html', 'Articles by Daiki Mawatari.'],
+	['ja/slides/index.html', 'Slides by Daiki Mawatari.'], ['en/slides/index.html', 'Slides by Daiki Mawatari.'],
+	['ja/resume/index.html', 'Resume of Daiki Mawatari.'], ['en/resume/index.html', 'Resume of Daiki Mawatari.'],
+];
+for (const [file, expected] of expectedDescriptions) {
+	if (!existsSync(join('dist', file))) continue;
+	for (const [attribute, name] of [['name', 'description'], ['property', 'og:description']]) {
+		const found = metaOf(join('dist', file), attribute, name);
+		assert.equal(found, expected, `${file}: ${name} of a non-content page`);
+		// Read from the built page, not from the expectation: no Japanese in any of them.
+		assert.doesNotMatch(found, /[\u3000-\u9fff]/, `${file}: no Japanese in a non-content description`);
+	}
 }

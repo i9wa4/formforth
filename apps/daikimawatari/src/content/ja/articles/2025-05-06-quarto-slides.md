@@ -18,7 +18,7 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 >
 > この記事の内容は古くなっています。最新の情報は以下の記事を参照してください。
 >
-> [uv + Quarto でブログやスライドを作成して GitHub Pages で公開する (HTML エクスポートにも対応)](/articles/ja/2025-12-15-uv-quarto-intro/)
+> [uv + Quarto でブログやスライドを作成して GitHub Pages で公開する (HTML エクスポートにも対応)](/ja/articles/2025-12-15-uv-quarto-intro/)
 
 ## 1. はじめに
 
@@ -42,7 +42,7 @@ Organization のプライベートリポジトリでも気軽に使えるよう�
 GitHub Pages でブログ・スライド・Wikiを公開することも非常に簡単にできます。私は個人ページを Quarto で作成しています。
 GitHub Pages での公開方法が気になる方は以下の記事を参考にしてください。
 
-[Markdown ライクな Quarto でブログやスライドを作って GitHub Pages で公開する](/articles/ja/2024-08-25-publishing-github-pages-with-quarto/)
+[Markdown ライクな Quarto でブログやスライドを作って GitHub Pages で公開する](/ja/articles/2024-08-25-publishing-github-pages-with-quarto/)
 
 ## 4. この記事でやること
 

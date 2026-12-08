@@ -1,9 +1,10 @@
 import { switchFor, twinMap, validatePairs } from './lang-pairs.mjs';
 import { getPages } from './get-pages';
-import { urlOf } from './pages.mjs';
+import { parseId, urlOf } from './pages.mjs';
+import { tagTwins } from './tags.mjs';
 
 type Lang = 'ja' | 'en';
-type Page = { section: 'articles' | 'slides' | 'resume'; url: string; lang: Lang; pair?: string; draft: boolean };
+type Page = { section: 'articles' | 'slides' | 'resume'; url: string; lang: Lang; pair?: string; draft: boolean; tags?: string[] };
 
 // Résumé pages are plain Markdown pages, so their frontmatter is read from the files themselves.
 const resumeModules = import.meta.glob('../pages/{ja,en}/resume/**/*.md', { eager: true }) as Record<string, { frontmatter: { lang?: Lang; pair?: string } }>;
@@ -18,8 +19,8 @@ const loadPages = async (): Promise<Page[]> => {
     draft: false,
   }));
   return [
-    ...articles.map((entry): Page => ({ section: 'articles', url: urlOf(entry.id), lang: entry.data.lang, pair: entry.data.pair, draft: entry.data.draft })),
-    ...slides.map((entry): Page => ({ section: 'slides', url: urlOf(entry.id), lang: entry.data.lang, pair: entry.data.pair, draft: entry.data.draft })),
+    ...articles.map((entry): Page => ({ section: 'articles', url: urlOf(entry.id), lang: parseId(entry.id).lang, pair: entry.data.pair, draft: entry.data.draft, tags: entry.data.tags })),
+    ...slides.map((entry): Page => ({ section: 'slides', url: urlOf(entry.id), lang: parseId(entry.id).lang, pair: entry.data.pair, draft: entry.data.draft, tags: entry.data.tags })),
     ...resume,
   ];
 };
@@ -29,7 +30,7 @@ let twins: Promise<Map<string, string>> | undefined;
 const getTwins = () => (twins ??= loadPages().then((pages) => {
   const problems = validatePairs(pages);
   if (problems.length > 0) throw new Error(`Language pair problems:\n${problems.map((p) => `  ${p}`).join('\n')}`);
-  return twinMap(pages);
+  return new Map([...twinMap(pages), ...tagTwins(pages.filter((page) => page.section !== 'resume'))]);
 }));
 
 export const getLangSwitch = async (pathname: string, lang: Lang) => switchFor(pathname, lang, await getTwins());

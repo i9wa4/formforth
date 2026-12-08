@@ -1,13 +1,15 @@
 ---
 import '../styles/theme.css';
-import LangBar from '../layouts/LangBar.astro';
-import { getLangSwitch } from '../lib/lang-switch.ts';
 import { topDescription } from '../lib/site-description.mjs';
+import { site } from '../lib/site.mjs';
+import { ogCardVersion } from '../lib/og-version.mjs';
+import { ogPathForPage } from '../lib/og-paths.mjs';
 
-const title = 'Daiki Mawatari';
+// The entry page: the name and the two languages. It has no language switch; every other page does.
+const title = site.name;
 const description = topDescription;
-const canonicalUrl = 'https://daikimawatari.formforth.com/';
-const sw = await getLangSwitch('/', 'en');
+const canonicalUrl = `${site.origin}/`;
+const ogImageUrl = `${site.origin}${ogPathForPage('/')}?v=${ogCardVersion()}`;
 ---
 
 <html lang="en">
@@ -16,28 +18,28 @@ const sw = await getLangSwitch('/', 'en');
 		<meta name="viewport" content="width=device-width" />
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonicalUrl} />
-		<link rel="alternate" type="application/rss+xml" title="Daiki Mawatari RSS" href="/rss.xml" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:site_name" content={title} />
-		<meta name="twitter:card" content="summary" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={ogImageUrl} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<title>{title}</title>
 	</head>
 	<body>
-		<LangBar sw={sw} home />
 		<main aria-labelledby="profile-title">
-			<h1 id="profile-title">Daiki Mawatari</h1>
+			<h1 id="profile-title">{site.name}</h1>
 			<p class="description">{description}</p>
-			<p class="link"><a href="https://github.com/i9wa4" rel="me">GitHub</a><a href="https://x.com/i9wa4_" rel="me">X</a><a href="https://www.linkedin.com/in/daikimawatari/" rel="me">LinkedIn</a></p>
-			<nav aria-label="Content">
+			<nav aria-label="Language">
 				<ul>
-					<li><a href="/resume/">Resume</a></li>
-					<li><a href="/articles/">Articles</a></li>
-					<li><a href="/slides/">Slides</a></li>
+					<li><a href="/ja/" lang="ja" hreflang="ja">{site.language.ja.name}</a></li>
+					<li><a href="/en/" lang="en" hreflang="en">{site.language.en.name}</a></li>
 				</ul>
 			</nav>
 		</main>
@@ -58,7 +60,7 @@ const sw = await getLangSwitch('/', 'en');
 	}
 	main {
 		display: grid;
-		min-height: calc(100svh - 45px);
+		min-height: 100svh;
 		align-content: center;
 		width: min(100% - 3rem, 44rem);
 		margin-inline: auto;
@@ -75,12 +77,6 @@ const sw = await getLangSwitch('/', 'en');
 		font-size: 0.9rem;
 		line-height: 1.5;
 	}
-	.link {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.5rem;
-		margin: 2rem 0 0;
-	}
 	nav {
 		margin-top: 2rem;
 	}
@@ -93,6 +89,9 @@ const sw = await getLangSwitch('/', 'en');
 		list-style: none;
 	}
 	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 		color: inherit;
 		text-underline-offset: 0.2em;
 	}

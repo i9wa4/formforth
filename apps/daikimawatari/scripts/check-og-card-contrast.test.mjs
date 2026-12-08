@@ -13,7 +13,7 @@ const contrast = (a, b) => {
 };
 
 test('OG card: title and site name reach WCAG AAA (7:1) on the card background', () => {
-	for (const name of ['title', 'siteName']) {
+	for (const name of ['title', 'siteName', 'description']) {
 		const ratio = contrast(channels(OG_COLORS[name]), channels(OG_COLORS.background));
 		assert.ok(ratio >= 7, `OG ${name} ${OG_COLORS[name]} on ${OG_COLORS.background} is ${ratio.toFixed(2)}:1, needs 7:1`);
 	}
@@ -25,7 +25,7 @@ test('OG card: text stays at 4.5:1 or better over the veil on the darkest and li
 	const veil = [red, green, blue].map(Number);
 	for (const [label, base] of [['black', [0, 0, 0]], ['white', [255, 255, 255]]]) {
 		const blended = veil.map((value, index) => Math.round(value * Number(alpha) + base[index] * (1 - Number(alpha))));
-		for (const name of ['title', 'siteName']) {
+		for (const name of ['title', 'siteName', 'description']) {
 			const ratio = contrast(channels(OG_COLORS[name]), blended);
 			assert.ok(ratio >= 4.5, `OG ${name} over the veil on a ${label} image is ${ratio.toFixed(2)}:1, needs 4.5:1`);
 		}

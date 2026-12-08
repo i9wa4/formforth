@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { decide } from './slide-check-needed.mjs';
 
 const pr = (...files) => decide({ event: 'pull_request', files });
