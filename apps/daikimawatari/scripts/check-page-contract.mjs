@@ -200,21 +200,21 @@ if (existsSync(join('dist', 'ja', 'resume', 'index.html'))) {
 }
 
 // Every page that is not content (the entry, the tops, the lists) has an English description, also on the Japanese pages (the titles
-// and labels stay Japanese); the text comes from src/site.yaml. The two resume indexes are the exception: their description is the first
-// sentence of their own summary (Daiki's choice), so it is Japanese on /ja/resume/. Draft-exclusion fixtures omit most of these pages.
+// and labels stay Japanese); the text comes from src/site.yaml, except the two resume indexes, which carry the same line in their front
+// matter. None names an employer, a date or a job title, so none goes stale on a job change. Draft-exclusion fixtures omit most pages.
 const metaOf = (file, attribute, name) => new RegExp(`<meta\\b(?=[^>]*\\b${attribute}="${name}")[^>]*\\bcontent="([^"]*)"`).exec(readFileSync(file, 'utf8'))?.[1];
 const expectedDescriptions = [
 	['index.html', topDescription], ['ja/index.html', topDescription], ['en/index.html', topDescription],
 	['ja/articles/index.html', 'Articles by Daiki Mawatari.'], ['en/articles/index.html', 'Articles by Daiki Mawatari.'],
 	['ja/slides/index.html', 'Slides by Daiki Mawatari.'], ['en/slides/index.html', 'Slides by Daiki Mawatari.'],
-	['ja/resume/index.html', '2024年11月にGENDAに入社しました。'], ['en/resume/index.html', 'I joined GENDA in November 2024.'],
+	['ja/resume/index.html', 'Resume of Daiki Mawatari.'], ['en/resume/index.html', 'Resume of Daiki Mawatari.'],
 ];
 for (const [file, expected] of expectedDescriptions) {
 	if (!existsSync(join('dist', file))) continue;
 	for (const [attribute, name] of [['name', 'description'], ['property', 'og:description']]) {
 		const found = metaOf(join('dist', file), attribute, name);
 		assert.equal(found, expected, `${file}: ${name} of a non-content page`);
-		// Read from the built page, not from the expectation: no Japanese outside the Japanese resume index.
-		if (file !== 'ja/resume/index.html') assert.doesNotMatch(found, /[\u3000-\u9fff]/, `${file}: no Japanese in a non-content description`);
+		// Read from the built page, not from the expectation: no Japanese in any of them.
+		assert.doesNotMatch(found, /[\u3000-\u9fff]/, `${file}: no Japanese in a non-content description`);
 	}
 }
