@@ -4,7 +4,7 @@ description: "tmux は消えない。ただし、人間がペインを直接見�
 publishedAt: "2026-07-14T19:45:00+09:00"
 draft: true
 tags:
-  - "tech-ai"
+  - "ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-14-tmux-survives-visible-form-disappears.html"
 sourcePath: "blog/2026-07-14-tmux-survives-visible-form-disappears.qmd"

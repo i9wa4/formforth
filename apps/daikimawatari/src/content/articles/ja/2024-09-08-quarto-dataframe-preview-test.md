@@ -4,7 +4,7 @@ description: "Pandas の DataFrame をウェブサイト一覧表作成に転用
 publishedAt: "2024-09-08T00:24:34+09:00"
 draft: false
 tags:
-  - "tech-others"
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-09-08-quarto-dataframe-preview-test.html"
 sourcePath: "blog/2024-09-08-quarto-dataframe-preview-test.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

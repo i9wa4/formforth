@@ -4,7 +4,7 @@ description: "Codex CLI の設定ファイルを dotfiles で管理する方法�
 publishedAt: "2025-09-14T21:55:32+09:00"
 draft: false
 tags:
-  - "tech-ai"
+  - "ai"
 sourceUrl: "https://i9wa4.github.io/blog/2025-09-14-codex-cli-config-management.html"
 sourcePath: "blog/2025-09-14-codex-cli-config-management.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

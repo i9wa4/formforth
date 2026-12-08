@@ -3,6 +3,7 @@ title: "Sapporo.vim 自己紹介"
 description: "2023-12-16 Sapporo.vim 自己紹介"
 publishedAt: "2023-12-16"
 draft: false
+tags: ["vim-jp"]
 theme: default
 addons:
   - ./_chrome

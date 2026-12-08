@@ -4,8 +4,8 @@ description: "私が業務でよく利用する dbt のローカル開発環境�
 publishedAt: "2024-12-02T07:00+09:00"
 draft: false
 tags:
-  - "tech-data"
-  - "tech-vim"
+  - "data"
+  - "vim"
 sourceUrl: "https://i9wa4.github.io/blog/2024-12-02-vim-neovim-environment-for-dbt.html"
 sourcePath: "blog/2024-12-02-vim-neovim-environment-for-dbt.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

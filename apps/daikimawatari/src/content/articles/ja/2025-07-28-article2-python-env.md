@@ -4,7 +4,8 @@ description: "uv と pre-commit で Python 開発環境を最適化。 VS Code �
 publishedAt: "2025-07-28T01:53:58+09:00"
 draft: false
 tags:
-  - "tech-others"
+  - "others"
+  - "python"
 sourceUrl: "https://i9wa4.github.io/blog/2025-07-28-article2-python-env.html"
 sourcePath: "blog/2025-07-28-article2-python-env.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

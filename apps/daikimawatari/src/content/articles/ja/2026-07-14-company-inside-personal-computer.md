@@ -4,7 +4,7 @@ description: "複数エージェント構成は、単なる道具ではなく小
 publishedAt: "2026-07-14T19:47:00+09:00"
 draft: true
 tags:
-  - "tech-ai"
+  - "ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-14-company-inside-personal-computer.html"
 sourcePath: "blog/2026-07-14-company-inside-personal-computer.qmd"

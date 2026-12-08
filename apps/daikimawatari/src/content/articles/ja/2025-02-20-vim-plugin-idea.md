@@ -4,7 +4,7 @@ description: "最近の Vim プラグイン開発のアイデアを振り返り�
 publishedAt: "2025-02-20T12:22:55+09:00"
 draft: false
 tags:
-  - "tech-vim"
+  - "vim"
 sourceUrl: "https://i9wa4.github.io/blog/2025-02-20-vim-plugin-idea.html"
 sourcePath: "blog/2025-02-20-vim-plugin-idea.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

@@ -4,7 +4,7 @@ description: "lazygit のカスタムコマンドで Ctrl+G を押すだけで C
 publishedAt: "2026-03-14T00:00:00+09:00"
 draft: false
 tags:
-  - "tech-ai"
+  - "ai"
 sourceUrl: "https://i9wa4.github.io/blog/2026-03-14-lazygit-commit-message.html"
 sourcePath: "blog/2026-03-14-lazygit-commit-message.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

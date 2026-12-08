@@ -4,7 +4,7 @@ description: "拒否コマンドリスト・MCPサーバー・Agent Skills・サ
 publishedAt: "2026-03-15T16:21:50+09:00"
 draft: false
 tags:
-  - "tech-ai"
+  - "ai"
 sourceUrl: "https://i9wa4.github.io/blog/2026-03-15-agent-config-ssot-nix.html"
 sourcePath: "blog/2026-03-15-agent-config-ssot-nix.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

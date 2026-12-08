@@ -4,7 +4,7 @@ description: "OneDrive の設定変更手順をまとめました。デスクト
 publishedAt: "2024-12-07T15:30:24+09:00"
 draft: false
 tags:
-  - "tech-others"
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-12-07-configure-onedrive.html"
 sourcePath: "blog/2024-12-07-configure-onedrive.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

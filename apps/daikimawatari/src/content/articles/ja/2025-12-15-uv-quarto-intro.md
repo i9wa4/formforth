@@ -4,7 +4,7 @@ description: "uv と Quarto を使ってブログやスライドを作成し、G
 publishedAt: "2025-12-15T04:56:23+09:00"
 draft: false
 tags:
-  - "tech-others"
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2025-12-15-uv-quarto-intro.html"
 sourcePath: "blog/2025-12-15-uv-quarto-intro.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

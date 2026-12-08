@@ -4,7 +4,7 @@ description: "Graph Engineering の語彙は、複数エージェント構成を
 publishedAt: "2026-07-21T21:20:00+09:00"
 draft: true
 tags:
-  - "tech-ai"
+  - "ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-21-agent-org-graph-in-tmux.html"
 sourcePath: "blog/2026-07-21-agent-org-graph-in-tmux.qmd"

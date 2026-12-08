@@ -4,7 +4,7 @@ description: "I replaced my lazygit commit-message helper's `claude -p` call wit
 publishedAt: "2026-05-15T00:01:02+09:00"
 draft: false
 tags:
-  - "tech-ai"
+  - "ai"
   - "ai-generated"
 lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-05-15-lazygit-commit-messages-with-codex-exec.html"

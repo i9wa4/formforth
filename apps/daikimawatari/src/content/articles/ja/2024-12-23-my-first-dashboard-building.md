@@ -4,7 +4,7 @@ description: "データエンジニア3年目にして初めてダッシュボ�
 publishedAt: "2024-12-23T07:00+09:00"
 draft: false
 tags:
-  - "tech-data"
+  - "data"
 sourceUrl: "https://i9wa4.github.io/blog/2024-12-23-my-first-dashboard-building.html"
 sourcePath: "blog/2024-12-23-my-first-dashboard-building.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

@@ -4,7 +4,7 @@ description: "たまに使うけど忘れてしまうような技術系の小ネ
 publishedAt: "2024-07-15T16:15:11+09:00"
 draft: false
 tags:
-  - "tech-others"
+  - "others"
 sourceUrl: "https://i9wa4.github.io/blog/2024-07-15-technical-tips.html"
 sourcePath: "blog/2024-07-15-technical-tips.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"

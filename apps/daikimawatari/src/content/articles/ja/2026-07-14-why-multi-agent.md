@@ -4,7 +4,7 @@ description: "一つの強いエージェントに全部任せればよい、と
 publishedAt: "2026-07-14T19:44:00+09:00"
 draft: true
 tags:
-  - "tech-ai"
+  - "ai"
   - "ai-generated"
 sourceUrl: "https://i9wa4.github.io/blog/2026-07-14-why-multi-agent.html"
 sourcePath: "blog/2026-07-14-why-multi-agent.qmd"

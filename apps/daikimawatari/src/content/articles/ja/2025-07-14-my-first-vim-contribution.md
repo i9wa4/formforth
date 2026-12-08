@@ -4,7 +4,7 @@ description: "Vim 本体への初コントリビューションの経緯と学�
 publishedAt: "2025-07-14T00:06:04+09:00"
 draft: false
 tags:
-  - "tech-vim"
+  - "vim"
   - "vim-jp"
 sourceUrl: "https://i9wa4.github.io/blog/2025-07-14-my-first-vim-contribution.html"
 sourcePath: "blog/2025-07-14-my-first-vim-contribution.qmd"

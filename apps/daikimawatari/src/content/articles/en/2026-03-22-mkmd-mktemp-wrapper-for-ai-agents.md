@@ -5,7 +5,7 @@ publishedAt: "2026-03-22T23:55:00+09:00"
 draft: false
 pair: "mkmd-mktemp-wrapper"
 tags:
-  - "tech-ai"
+  - "ai"
   - "ai-generated"
 lang: "en"
 sourceUrl: "https://i9wa4.github.io/en/blog/2026-03-22-mkmd-mktemp-wrapper-for-ai-agents.html"
