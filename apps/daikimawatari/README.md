@@ -67,11 +67,16 @@ Slidev looks for an addon relative to the folder above the deck's folder (`src/c
 `pnpm check:page` runs `scripts/check-url-tree.mjs`: the pages in `dist` must equal the pages the sources
 ask for, and the old `/articles/`, `/slides/` and `/resume/` trees, `/rss.xml` and `_redirects` must be gone.
 
-### Language line
+### Top bar
 
-Every page except the Slidev decks starts with one slim line (`src/layouts/LangBar.astro`):
-"Daiki Mawatari" (home) on the left, "日本語 / English" on the right, with the current language
-in bold text and the other as a link. Two language versions of one page share a frontmatter key
+Settings that several places repeat (the name, origin, profile links, language names, the text of the tops and
+lists, the feed tag list) live in `src/site.yaml`; `src/lib/site.mjs` is the one loader.
+
+Every page except the Slidev decks starts with one bar (`src/layouts/LangBar.astro`): "Daiki Mawatari" (home)
+on the left, the GitHub, LinkedIn and X links, and "ja / en" on the right, with the current language
+in bold text and the other as a link. The visible text is the short code; the language's own name is
+hidden text, so the accessible name still contains the visible code. The bar is one line from 360 px
+and two rows below (name and language, then the links), with 44 px tap targets. Two language versions of one page share a frontmatter key
 (`pair: <key>`; the résumé index pages use `pair: resume`). The key drives the link and the
 `hreflang` alternates. A page that declares a key needs exactly one published page with the same
 key in the other language; a missing twin, a draft twin, a third page with the key, or two pages

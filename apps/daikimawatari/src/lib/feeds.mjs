@@ -1,5 +1,7 @@
 // Feed building, in one place and free of Astro so node --test can import it.
-export const site = 'https://daikimawatari.formforth.com';
+import { site as siteConfig } from './site.mjs';
+
+export const site = siteConfig.origin;
 
 export const feedPath = (lang) => `/${lang}/rss.xml`;
 export const tagFeedPath = (lang, tag) => `/${lang}/tags/${tag}/rss.xml`;

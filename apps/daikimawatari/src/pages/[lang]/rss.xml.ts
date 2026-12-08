@@ -1,6 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getPages } from '../../lib/get-pages';
 import { guidXml, renderFeed, parseFrozen, site } from '../../lib/feeds.mjs';
+import { site as siteConfig } from '../../lib/site.mjs';
 import { parseId, urlOf } from '../../lib/pages.mjs';
 import { LANGS } from '../../lib/site-text.mjs';
 import feedGuids from '../../../scripts/feed-guids.tsv?raw';
@@ -18,6 +19,6 @@ export const GET: APIRoute = async ({ params }) => {
     .filter((entry) => parseId(entry.id).lang === lang)
     .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
     .map((entry) => ({ title: entry.data.title, url: `${site}${urlOf(entry.id)}`, guid: guidXml(frozen, entry.id, `${site}${urlOf(entry.id)}`), description: entry.data.description, pubDate: entry.data.publishedAt.toUTCString() }));
-  const xml = renderFeed({ title: 'Daiki Mawatari', link: `${site}/${lang}/`, description: 'Articles and slides by Daiki Mawatari.', items });
+  const xml = renderFeed({ title: siteConfig.name, link: `${site}/${lang}/`, description: 'Articles and slides by Daiki Mawatari.', items });
   return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
 };

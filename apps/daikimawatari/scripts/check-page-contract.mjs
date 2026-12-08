@@ -72,7 +72,8 @@ const expectProfileLink = ({ href, text }) => {
 assert.match(html, /<html\b[^>]*\blang="en"/);
 assert.equal(html.includes(`<title>${title}</title>`), true);
 assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
-// GitHub, X, LinkedIn, RSS, the three content links and the language link (the home link on the home page is plain text).
+// The bar's GitHub, LinkedIn and X links (in that order, checked in check-switcher.mjs), the three content links, the RSS link and the language link
+// (the home link on the home page is plain text). The top body no longer repeats the profile links.
 assert.equal((html.match(/<a\b/g) ?? []).length, 8);
 assert.match(html, /<a\b[^>]*href="\/en\/rss\.xml"[^>]*>RSS<\/a>/);
 expectMeta('name', 'description', description);
@@ -91,8 +92,9 @@ expectProfileLink({ href: 'https://x.com/i9wa4_', text: 'X' });
 expectProfileLink({ href: 'https://www.linkedin.com/in/daikimawatari/', text: 'LinkedIn' });
 assert.equal(html.includes('FormForth'), false);
 assert.equal(html.includes('Zenn'), false);
-assert.match(html, /<a\b[^>]*href="\/ja\/"[^>]*>日本語<\/a>/);
-assert.match(html, /<b\b[^>]*aria-current="true"[^>]*>English<\/b>/);
+// The language switch reads "ja / en"; the native name is hidden text, so the accessible name keeps the visible code.
+assert.match(html, /<a\b[^>]*href="\/ja\/"[^>]*>ja<span class="sr"[^>]*> \(<span lang="ja"[^>]*>日本語<\/span>\)<\/span><\/a>/);
+assert.match(html, /<b\b[^>]*aria-current="true"[^>]*>en<span class="sr"[^>]*> \(<span lang="en"[^>]*>English<\/span>\)<\/span><\/b>/);
 // The two language tops are real twins: hreflang for both and x-default (the English top).
 assert.match(html, /<link rel="alternate" hreflang="ja" href="https:\/\/daikimawatari\.formforth\.com\/ja\/">/);
 assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/daikimawatari\.formforth\.com\/en\/">/);
@@ -119,8 +121,8 @@ assert.match(jaTop, /<html\b[^>]*\blang="ja"/);
 assert.ok(jaTop.includes(`<title>${title}</title>`));
 assert.match(jaTop, /<link rel="canonical" href="https:\/\/daikimawatari\.formforth\.com\/ja\/"/);
 assert.match(jaTop, /<link\b(?=[^>]*\brel="alternate")(?=[^>]*\btitle="Daiki Mawatari RSS")(?=[^>]*\bhref="\/ja\/rss\.xml")[^>]*>/);
-assert.match(jaTop, /<b\b[^>]*aria-current="true"[^>]*>日本語<\/b>/);
-assert.match(jaTop, /<a\b[^>]*href="\/en\/"[^>]*>English<\/a>/);
+assert.match(jaTop, /<b\b[^>]*aria-current="true"[^>]*>ja<span class="sr"[^>]*> \(<span lang="ja"[^>]*>日本語<\/span>\)<\/span><\/b>/);
+assert.match(jaTop, /<a\b[^>]*href="\/en\/"[^>]*>en<span class="sr"[^>]*> \(<span lang="en"[^>]*>English<\/span>\)<\/span><\/a>/);
 for (const [label, href] of [['職務経歴書', '/ja/resume/'], ['記事', '/ja/articles/'], ['スライド', '/ja/slides/']]) {
 	assert.match(jaTop, new RegExp(`<a\\b[^>]*href="${escapeRegExp(href)}"[^>]*>${label}</a>`));
 }
