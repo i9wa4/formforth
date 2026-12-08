@@ -48,12 +48,13 @@ Content files sit in `src/content/<lang>/<section>/` (language first), and every
 | `src/content/en/articles/<YYYY-MM-DD-slug>.md` | `/articles/en/<YYYY-MM-DD-slug>/` |
 | `src/content/ja/slides/<deck>.md` | `/slides/ja/<deck>/` |
 | `src/content/en/slides/<deck>.md` | `/slides/en/<deck>/` |
-| `src/pages/resume/ja/` (index and `0N-*.md`) | `/resume/ja/` and `/resume/ja/0N-*/` |
-| `src/pages/resume/en/index.md` | `/resume/en/` |
+| `src/pages/ja/resume/` (index and `0N-*.md`) | `/ja/resume/` and `/ja/resume/0N-*/` |
+| `src/pages/en/resume/index.md` | `/en/resume/` |
 
 `/articles/` and `/slides/` list Japanese and English entries together, `/resume/`
-is a short English page that links to `/resume/ja/` and `/resume/en/`, and
-language-neutral pages carry `lang="en"`. Slide Markdown reaches the shared
+is a short English page that links to `/ja/resume/` and `/en/resume/`, and
+language-neutral pages carry `lang="en"`. The six company pages under `/ja/resume/`
+carry `noindex`; the two indexes do not. Slide Markdown reaches the shared
 images with `../assets/` (`src/content/ja/assets/`) because the deck sits in `src/content/ja/slides/`. The shared
 deck style is the addon in `src/content/_chrome`, which each deck's front matter names as `../_chrome`, because
 Slidev looks for an addon relative to the folder above the deck's folder (`src/content/<lang>/`).
@@ -85,7 +86,9 @@ exist. `pnpm check:page` runs `scripts/check-redirects.mjs`, which follows every
 URL in both forms through a model of the host: it must end on a page that exists
 after no hop (still exists), only the host slash hop (a slash-less request for a page
 that still exists), or exactly one 301 (moved). Anything else fails the build.
-(`/resume/` still exists but is now the chooser, so it has no redirect.) Do not add
+(`/resume/` still exists but is now the chooser, so it has no redirect.) The résumé
+company pages moved to `/ja/resume/0N-*/`, so `/resume/0N-*/` redirects there. The interim
+`/resume/ja/` and `/resume/en/` pages have no redirect and return 404. Do not add
 new entries to `old-urls.txt`; to regenerate the list from a build, run
 `node scripts/list-live-urls.mjs dist`.
 

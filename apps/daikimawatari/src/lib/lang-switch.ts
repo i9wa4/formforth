@@ -6,7 +6,7 @@ type Lang = 'ja' | 'en';
 type Page = { section: 'articles' | 'slides' | 'resume'; url: string; lang: Lang; pair?: string; draft: boolean };
 
 // Résumé pages are plain Markdown pages, so their frontmatter is read from the files themselves.
-const resumeModules = import.meta.glob('../pages/resume/**/*.md', { eager: true }) as Record<string, { frontmatter: { lang?: Lang; pair?: string } }>;
+const resumeModules = import.meta.glob('../pages/{ja,en}/resume/**/*.md', { eager: true }) as Record<string, { frontmatter: { lang?: Lang; pair?: string } }>;
 
 const loadPages = async (): Promise<Page[]> => {
   const [articles, slides] = await Promise.all([getPages('articles', { drafts: true }), getPages('slides', { drafts: true })]);

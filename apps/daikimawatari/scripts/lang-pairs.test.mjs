@@ -65,8 +65,8 @@ test('a page without a twin falls back to the other language list, with no hrefl
   assert.equal(switchFor('/articles/en/solo/', 'en', none).other.label, '日本語（記事一覧へ）');
   assert.equal(switchFor('/slides/ja/deck/', 'ja', none).other.label, 'English（スライド一覧へ）');
   assert.equal(switchFor('/slides/en/deck/', 'en', none).other.label, '日本語（スライド一覧へ）');
-  assert.equal(switchFor('/resume/ja/05-genda/', 'ja', none).other.href, '/resume/en/');
-  assert.equal(switchFor('/resume/ja/05-genda/', 'ja', none).other.label, 'English（職務経歴書へ）');
+  assert.equal(switchFor('/ja/resume/05-genda/', 'ja', none).other.href, '/en/resume/');
+  assert.equal(switchFor('/ja/resume/05-genda/', 'ja', none).other.label, 'English（職務経歴書へ）');
 });
 
 test('the four fallback strings for articles and slides use full-width parentheses', () => {
@@ -88,5 +88,5 @@ test('the neutral English pages show English as current, link to the Japanese pa
     assert.deepEqual(sw.other, { lang: 'ja', href: target, label: '日本語', kind: 'neutral' });
     assert.equal(sw.alternates, null);
   }
-  assert.equal(NEUTRAL_JA['/'], '/resume/ja/');
+  assert.equal(NEUTRAL_JA['/'], '/ja/resume/');
 });

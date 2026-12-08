@@ -89,7 +89,7 @@ expectProfileLink({ href: 'https://x.com/i9wa4_', text: 'X' });
 expectProfileLink({ href: 'https://www.linkedin.com/in/daikimawatari/', text: 'LinkedIn' });
 assert.equal(html.includes('FormForth'), false);
 assert.equal(html.includes('Zenn'), false);
-assert.match(html, /<a\b[^>]*href="\/resume\/ja\/"[^>]*>日本語<\/a>/);
+assert.match(html, /<a\b[^>]*href="\/ja\/resume\/"[^>]*>日本語<\/a>/);
 assert.match(html, /<b\b[^>]*aria-current="true"[^>]*>English<\/b>/);
 assert.equal(html.includes('hreflang'), false);
 assert.match(html, /<nav\b[^>]*aria-label="Content"/);
@@ -159,4 +159,18 @@ for (const slug of draftArticleSlugs) {
 		false,
 		`Draft article appears in RSS: ${articleUrl}`,
 	);
+}
+
+// Resume pages live at /ja/resume/ and /en/resume/. The two indexes are indexable; every company page under
+// /ja/resume/ carries noindex. The old /resume/ja/ and /resume/en/ pages are gone (the chooser at /resume/ stays).
+// Draft-exclusion fixtures omit the resume pages.
+if (existsSync(join('dist', 'ja', 'resume', 'index.html'))) {
+	const robotsOf = (path) => /<meta name="robots" content="([^"]*)"/.exec(readFileSync(join('dist', ...path.split('/'), 'index.html'), 'utf8'))?.[1];
+	assert.equal(robotsOf('ja/resume'), undefined, 'The Japanese resume index must be indexable');
+	assert.equal(robotsOf('en/resume'), undefined, 'The English resume index must be indexable');
+	const companies = readdirSync(join('dist', 'ja', 'resume'), { withFileTypes: true }).filter((item) => item.isDirectory()).map((item) => item.name);
+	assert.equal(companies.length, 6, `Expected 6 company pages, found ${companies.length}`);
+	for (const name of companies) assert.equal(robotsOf(`ja/resume/${name}`), 'noindex', `Company page must carry noindex: /ja/resume/${name}/`);
+	assert.equal(existsSync(join('dist', 'resume', 'ja')), false, 'The old /resume/ja/ pages must be gone');
+	assert.equal(existsSync(join('dist', 'resume', 'en')), false, 'The old /resume/en/ page must be gone');
 }

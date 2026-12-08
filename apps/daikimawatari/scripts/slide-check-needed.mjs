@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 // Files that cannot change a built deck. Keep this list short; a new kind of file runs the check until it is added here.
 export const SKIP_PATTERNS = [
 	/^apps\/daikimawatari\/src\/content\/(ja|en)\/articles\//,
-	/^apps\/daikimawatari\/src\/pages\/(articles|og|resume)\//,
+	/^apps\/daikimawatari\/src\/pages\/(articles|og|resume|ja\/resume|en\/resume)\//,
 	/^apps\/daikimawatari\/src\/pages\/(index\.astro|rss\.xml\.ts)$/,
 	/^apps\/daikimawatari\/README\.md$/,
 	/^(README|CONTRIBUTING)\.md$/,

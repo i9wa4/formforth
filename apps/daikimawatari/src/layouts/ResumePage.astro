@@ -20,12 +20,15 @@ const sw = await getLangSwitch(Astro.url.pathname, lang);
 const canonicalUrl = new URL(Astro.url.pathname, 'https://daikimawatari.formforth.com').toString();
 const descriptionLines = frontmatter.description?.split(/<br\s*\/?>|\r?\n/gi).map((line) => line.trim()).filter(Boolean) ?? [];
 const description = descriptionLines.join(' ') || frontmatter.title;
+// The two résumé indexes are public; the company pages are reachable but kept out of search results.
+const isIndex = /^\/(ja|en)\/resume\/$/.test(Astro.url.pathname);
 ---
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {!isIndex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     {sw.alternates && Object.entries(sw.alternates).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <meta property="og:type" content="article" />

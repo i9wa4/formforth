@@ -101,8 +101,9 @@ test('mapOldUrl covers each moved section', () => {
   assert.equal(mapOldUrl('/og/articles/2024-01-01-init.png'), '/og/articles/ja/2024-01-01-init.png');
   assert.equal(mapOldUrl('/slides/2025-08-08-midas-ai/'), '/slides/ja/2025-08-08-midas-ai/');
   assert.equal(mapOldUrl('/slides/2026-02-13-databricks-cfp-demo/'), '/slides/en/2026-02-13-databricks-cfp-demo/');
-  assert.equal(mapOldUrl('/resume/05-genda/'), '/resume/ja/05-genda/');
-  assert.equal(mapOldUrl('/en/resume/'), '/resume/en/');
+  assert.equal(mapOldUrl('/resume/05-genda/'), '/ja/resume/05-genda/');
+  // /en/resume/ is a live page again, so it needs no rule.
+  assert.equal(mapOldUrl('/en/resume/'), null);
 });
 
 test('cleanup', () => rmSync(dist, { recursive: true, force: true }));

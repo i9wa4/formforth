@@ -15,10 +15,10 @@ export const origin = 'https://daikimawatari.formforth.com';
 
 // The language-neutral English pages and the Japanese page their "日本語" link goes to. Change a target here.
 export const NEUTRAL_JA = {
-  '/': '/resume/ja/',
+  '/': '/ja/resume/',
   '/articles/': '/articles/ja/',
   '/slides/': '/slides/ja/',
-  '/resume/': '/resume/ja/',
+  '/resume/': '/ja/resume/',
 };
 
 // The per-language list pages are real counterparts of each other.
@@ -33,7 +33,7 @@ const LIST_TWINS = {
 const FALLBACK = {
   articles: { ja: ['/articles/en/', 'English（記事一覧へ）'], en: ['/articles/ja/', '日本語（記事一覧へ）'] },
   slides: { ja: ['/slides/en/', 'English（スライド一覧へ）'], en: ['/slides/ja/', '日本語（スライド一覧へ）'] },
-  resume: { ja: ['/resume/en/', 'English（職務経歴書へ）'], en: ['/resume/ja/', '日本語（職務経歴書へ）'] },
+  resume: { ja: ['/en/resume/', 'English（職務経歴書へ）'], en: ['/ja/resume/', '日本語（職務経歴書へ）'] },
 };
 
 export const fallbackStrings = () => Object.values(FALLBACK).flatMap((byLang) => Object.values(byLang).map(([, label]) => label));
@@ -80,7 +80,7 @@ export const twinMap = (pages) => {
   return twins;
 };
 
-const sectionOf = (pathname) => (pathname.startsWith('/articles/') ? 'articles' : pathname.startsWith('/slides/') ? 'slides' : pathname.startsWith('/resume/') ? 'resume' : null);
+const sectionOf = (pathname) => (pathname.startsWith('/articles/') ? 'articles' : pathname.startsWith('/slides/') ? 'slides' : /^\/(ja|en)\/resume\//.test(pathname) ? 'resume' : null);
 
 // What the language line shows on one page.
 //   current   the page language ('ja' | 'en')

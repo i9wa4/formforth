@@ -32,7 +32,7 @@ At GENDA, I have helped build data marts and dashboards, connect business system
 
 ### 3.1. GENDA Inc. | Manager in the Data Management Department (assigned to the Data Science Team) / Data Engineer / MLOps Engineer
 
-[Details (Japanese)](/resume/ja/05-genda/)
+[Details (Japanese)](/ja/resume/05-genda/)
 
 Nov 2024 - Present | Full-time
 
@@ -44,7 +44,7 @@ Nov 2024 - Present | Full-time
 
 ### 3.2. PIVOT Inc. | Freelance Data Engineer
 
-[Details (Japanese)](/resume/ja/07-pivot/)
+[Details (Japanese)](/ja/resume/07-pivot/)
 
 Jun 2025 - Present | Contract
 
@@ -59,7 +59,7 @@ Jun 2025 - Present | Contract
 
 ### 3.3. hacomono Inc. | Data Engineer
 
-[Details (Japanese)](/resume/ja/04-hacomono/)
+[Details (Japanese)](/ja/resume/04-hacomono/)
 
 Apr 2024 - Oct 2024 | Full-time
 
@@ -75,7 +75,7 @@ Apr 2024 - Oct 2024 | Full-time
 
 ### 3.4. CNS HOKKAIDO Co., Ltd. | Data Engineer / MLOps Engineer
 
-[Details (Japanese)](/resume/ja/03-cnsh/)
+[Details (Japanese)](/ja/resume/03-cnsh/)
 
 Apr 2022 - Mar 2024 | Full-time
 
@@ -91,7 +91,7 @@ Apr 2022 - Mar 2024 | Full-time
 
 ### 3.5. Shinko Shoji LSI Design Center Co., Ltd. | Embedded Software Engineer
 
-[Details (Japanese)](/resume/ja/02-sld/)
+[Details (Japanese)](/ja/resume/02-sld/)
 
 Aug 2018 - Mar 2022 | Full-time
 
@@ -106,7 +106,7 @@ Aug 2018 - Mar 2022 | Full-time
 
 ### 3.6. Okuma Corporation | Windows Application Engineer
 
-[Details (Japanese)](/resume/ja/01-okuma/)
+[Details (Japanese)](/ja/resume/01-okuma/)
 
 Apr 2016 - Jul 2018 | Full-time
 

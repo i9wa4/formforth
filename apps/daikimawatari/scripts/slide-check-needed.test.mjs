@@ -11,7 +11,8 @@ test('a pull request that changes only articles, article pages, resume pages or 
 	assert.equal(pr(`${app}src/content/ja/articles/2026-12-01-a.md`).run, false);
 	assert.equal(pr(`${app}src/content/en/articles/2026-12-01-a.md`, `${app}src/content/ja/articles/2026-12-01-b.md`).run, false);
 	assert.equal(pr(`${app}src/pages/articles/[...slug].astro`, `${app}src/pages/og/articles/[...slug].png.ts`).run, false);
-	assert.equal(pr(`${app}src/pages/resume/ja/index.md`, `${app}src/pages/index.astro`, `${app}src/pages/rss.xml.ts`).run, false);
+	assert.equal(pr(`${app}src/pages/ja/resume/index.md`, `${app}src/pages/en/resume/index.md`, `${app}src/pages/resume/index.astro`).run, false);
+	assert.equal(pr(`${app}src/pages/index.astro`, `${app}src/pages/rss.xml.ts`).run, false);
 	assert.equal(pr(`${app}README.md`, 'docs/github-actions-run-time.md', 'zenn/articles/a.md', 'CONTRIBUTING.md').run, false);
 });
 
