@@ -1,7 +1,7 @@
 ---
 title: "Notion データベースでリレーション元のプロパティを表示する (2025年3月28日時点)"
-description: "Notion データベースでリレーションプロパティ (列) にリレーション元のプロパティも併せて表示させる方法を紹介します"
-publishedAt: "2025-03-23T12:00:00+09:00"
+description: "下図のように Notion データベースでリレーションプロパティ (列) にはリレーション元のプロパティも併せて表示させると便利ですよね。"
+publishedAt: "2025-03-28T16:27:00+09:00"
 draft: false
 tags:
   - "others"
@@ -14,7 +14,8 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 下図のように Notion データベースでリレーションプロパティ (列) にはリレーション元のプロパティも併せて表示させると便利ですよね。
 
-![リレーションプロパティの表示設定成功例](/articles/assets/2025-03-28-display-notion-relation-property/goal.png)
+![Goal image](/articles/assets/2025-03-28-display-notion-relation-property/goal.png)
+*リレーションプロパティの表示設定成功例*
 
 タイトル記載日時点で公式ドキュメントに記載された通りに設定ができなかったので手順を共有します。
 

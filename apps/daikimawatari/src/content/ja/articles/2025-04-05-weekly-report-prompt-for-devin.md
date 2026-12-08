@@ -1,7 +1,7 @@
 ---
 title: "Devin 週報作成用プロンプト"
-description: "Devin に週報を書いてもらうためのプロンプト"
-publishedAt: "2025-04-05T12:00:00+09:00"
+description: "親記事は以下です。"
+publishedAt: "2025-04-05T17:15:00+09:00"
 draft: false
 tags:
   - "ai"
@@ -13,6 +13,10 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 親記事は以下です。
 
 [Devin に週報を書いてもらった](/ja/articles/2025-04-05-weekly-report-by-devin/)
+
+本記事の生の Markdown は以下です。
+
+<https://github.com/i9wa4/zenn-i9wa4/blob/main/articles/2025-04-05-weekly-report-prompt-for-devin.md?plain=1>
 
 ## 1. 人間への補足
 
@@ -44,7 +48,7 @@ Devin にこのプロンプトを見せて、集計開始日と集計終了日�
 
 集計開始日と集計終了日を YYYY/MM/DD 形式で記載してください。
 
-```markdown
+```text
 [Devin] チーム週報 (YYYY/MM/DD-YYYY/MM/DD)
 ```
 

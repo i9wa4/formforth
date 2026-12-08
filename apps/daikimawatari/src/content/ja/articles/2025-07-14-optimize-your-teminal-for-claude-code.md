@@ -1,7 +1,7 @@
 ---
 title: "個人的ターミナル最適化 for Claude Code"
-description: "Claude Code を便利に使うためのターミナル環境について共有します"
-publishedAt: "2025-07-14T02:27:26+09:00"
+description: "Claude Code で並行作業を行いやすくなるための工夫ポイントを全て共有します！"
+publishedAt: "2025-07-16T15:31:00+09:00"
 draft: false
 tags:
   - "ai"
@@ -127,7 +127,7 @@ ghq でリポジトリ移動すると tmux セッション名が自動でリポ�
 
 ### 6.1. tmux おすすめキーバインド
 
-**`tmux.conf`**
+`tmux.conf`
 
 ```conf
 bind-key -n M-Left previous-window
@@ -145,7 +145,7 @@ bind-key -n M-Down switch-client -n
 
 これにより Claude Code の並行作業の様子を片手でセッションやウインドウを切り替えながら確認できます。
 
-**`tmux.conf`**
+`tmux.conf`
 
 ```conf
 bind-key % split-window -h -c "#{pane_current_path}"
@@ -245,7 +245,9 @@ ddc.vim の source です。ファイル名やパスを補完してくれます�
 
 私は以下のように設定しています。
 
-```bash
+`~/.zshenv`
+
+```sh
 export CLAUDE_CONFIG_DIR="${XDG_CONFIG_HOME}"/claude
 ```
 
@@ -263,7 +265,7 @@ CLAUDE.md を作成せず Claude Code に最適化しすぎないことで Gemin
 
 私の dotfiles では以下のカスタムスラッシュコマンドを用意しています。
 
-```text
+```sh
 .
 └── commands
     ├── commit.md
@@ -281,7 +283,7 @@ issue-to-pr.md については、羃等性をもたせ Anthropic のベストプ
 
 あまり凝ったことはしていません。
 
-**`settings.json`**
+`settings.json`
 
 ```json
 {
@@ -303,7 +305,7 @@ issue-to-pr.md については、羃等性をもたせ Anthropic のベストプ
 
 基本的に
 
-```bash
+```sh
 claude --dangerously-skip-permissions
 ```
 
@@ -315,13 +317,13 @@ Claude Code はよくファイル削除を試みるので `Bash(rm:*)` は必須
 
 通知音を鳴らすための設定を行います。
 
-```bash
+```sh
 claude config set --global preferredNotifChannel terminal_bell
 ```
 
 このコマンドを実行すると以下のような設定が `.claude.json` に追加されます。
 
-**`.claude.json`**
+`.claude.json`
 
 ```json
   "preferredNotifChannel": "terminal_bell",
@@ -335,7 +337,7 @@ claude config set --global preferredNotifChannel terminal_bell
 
 Dev Container で Claude Code を利用することで安全に
 
-```bash
+```sh
 claude --dangerously-skip-permissions
 ```
 
@@ -347,7 +349,7 @@ Anthropic 公式が示す `.devcontainer` がそのまま使えます。
 
 以下のようにグローバルな Claude Code 設定をマウントするなどして利便性向上を図りつつ使っていきましょう。
 
-**`.devcontainer/devcontainer.json`**
+`.devcontainer/devcontainer.json`
 
 ```json
     "mounts": [

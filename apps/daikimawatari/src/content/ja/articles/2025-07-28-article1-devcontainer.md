@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 対応 Dev Container 環境構築編 ― VS Code でもそれ以外でも"
-description: "Claude Code 対応の Dev Container 環境をサクッと構築。VS Code 以外のエディタでも恩恵を受けられます"
-publishedAt: "2025-07-28T01:53:53+09:00"
+description: "本記事は3部構成の1本目です。"
+publishedAt: "2025-08-06T19:00:00+09:00"
 draft: false
 tags:
   - "ai"
@@ -12,9 +12,9 @@ sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 
 本記事は3部構成の1本目です。
 
-1. [Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも](/ja/articles/2025-07-28-article1-devcontainer/)
-1. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
-1. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
+1. Claude Code 対応 Dev Container 環境構築編 - VS Code でもそれ以外でも
+2. [Python 開発環境最適化編 - uv + pre-commit + GitHub Actions](/ja/articles/2025-07-28-article2-python-env/)
+3. [Databricks Connect 実践編 - ローカルから Databricks コンピュートを利用](/ja/articles/2025-07-28-article3-databricks-connect/)
 
 ## 1. はじめに
 
@@ -51,7 +51,7 @@ Claude Code を Dev Container で利用する方法について2通り紹介し�
 
 抜粋すると以下の通りです。
 
-**`.devcontainer/devcontainer.json`**
+`.devcontainer/devcontainer.json`
 
 ```json
 "features": {
@@ -72,7 +72,7 @@ Claude Code を Dev Container で利用する方法について2通り紹介し�
 
 <https://github.com/anthropics/claude-code/tree/main/.devcontainer>
 
-```text
+```sh
 .devcontainer
 ├── devcontainer.json
 ├── Dockerfile
@@ -95,9 +95,12 @@ Anthropic のリファレンス実装をベースにして以下のような Doc
 
 見て分かる通り hadolint で結構指摘が出る書き味ですが特に意思もないのでそのままにしています。
 
-**4.2.1. `.devcontainer/Dockerfile`**
+<details>
+<summary>.devcontainer/Dockerfile</summary>
 
-```Dockerfile
+`.devcontainer/Dockerfile`
+
+```dockerfile
 FROM node:20
 
 ARG TZ
@@ -176,7 +179,7 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 USER node
 ```
 
-Anthropic のリファレンス実装 ([e394b39](https://github.com/anthropics/claude-code/blob/55219b8b4e612b5fc6a85f7dc4eb4382ec4134eb/.devcontainer/Dockerfile)) と比較すると以下のような変更を行っています。
+Anthropic のリファレンス実装と比較すると以下のような変更を行っています。
 
 - firewall スクリプト対応部分を削除
 - uv インストール部分を追加
@@ -202,13 +205,18 @@ $ diff -u ../../anthropics/claude-code/.devcontainer/Dockerfile .devcontainer/Do
  USER node
 ```
 
+</details>
+
 ### 4.3. devcontainer.json
 
 以下のような `devcontainer.json` を作成しました。
 
 こちらは Anthropic のリファレンス実装に比べると割と変更点が多いです。
 
-**4.3.1. `.devcontainer/devcontainer.json`**
+<details>
+<summary>.devcontainer/devcontainer.json</summary>
+
+`.devcontainer/devcontainer.json`
 
 ```json
 {
@@ -262,7 +270,7 @@ $ diff -u ../../anthropics/claude-code/.devcontainer/Dockerfile .devcontainer/Do
 }
 ```
 
-Anthropic のリファレンス実装 ([33e37bd](https://github.com/anthropics/claude-code/blob/55219b8b4e612b5fc6a85f7dc4eb4382ec4134eb/.devcontainer/devcontainer.json)) と比較すると以下のような変更を行っています。
+Anthropic のリファレンス実装と比較すると以下のような変更を行っています。
 
 - VS Code 向け拡張機能を追加
   - `editorconfig.editorconfig`
@@ -282,26 +290,30 @@ Anthropic のリファレンス実装 ([33e37bd](https://github.com/anthropics/c
   - `CLAUDE_CONFIG_DIR`
     - Claude Code の設定参照箇所の安定化を図る
 
+</details>
+
 ## 5. 利用手順
 
 ### 5.1. Claude Code 設定
 
 Claude Code の設定ディレクトリを環境変数で指定しておきます。
 
-```bash
+`~/.bashrc または ~/.zshrc`
+
+```sh
 export CLAUDE_CONFIG_DIR="$HOME/.claude"
 ```
 
 ### 5.2. Dev Container VS Code
 
 1. F1 -> "Dev Containers: Open Folder in Container..." を選択します
-1. Claude Code はインストール済みなのでターミナルから起動できます
+2. Claude Code はインストール済みなのでターミナルから起動できます
 
 ### 5.3. Dev Container CLI
 
 VS Code を使わない場合は Dev Container CLI を利用できます。
 
-```bash
+```sh
 # Dev Container CLI のインストール
 npm install -g @devcontainers/cli
 
