@@ -7,7 +7,7 @@ tags:
   - "genda"
 theme: default
 addons:
-  - ./_chrome
+  - ../_chrome
 footer: "GENDA 社内勉強会 2026-05-28"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light

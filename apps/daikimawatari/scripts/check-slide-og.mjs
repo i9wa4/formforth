@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import yaml from 'js-yaml';
 import { ogCardVersion } from '../src/lib/og-version.mjs';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 const origin = 'https://daikimawatari.formforth.com';
 const unescape = (value) => value.replaceAll('&#34;', '"').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
@@ -17,9 +18,8 @@ const walk = (dir, prefix = '') => readdirSync(join(dir, prefix), { withFileType
 	.flatMap((entry) => entry.isDirectory() ? walk(dir, `${prefix}${entry.name}/`) : [`${prefix}${entry.name}`]);
 
 // Published decks come from the Markdown itself (draft: false), like the build does; ids are <lang>/<name>.
-const published = new Map(readdirSync(join('src', 'content', 'slides'), { recursive: true })
-	.map(String).filter((name) => name.endsWith('.md'))
-	.map((name) => [name.slice(0, -3), yaml.load(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(join('src', 'content', 'slides', name), 'utf8'))[1])])
+const published = new Map(contentNames('slides')
+	.map((name) => [name.slice(0, -3), yaml.load(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(contentFile('slides', name), 'utf8'))[1])])
 	.filter(([, data]) => data.draft === false));
 assert.ok(published.size > 0, 'Expected published slide decks');
 

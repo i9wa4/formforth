@@ -7,7 +7,7 @@ tags:
   - "vim-jp"
 theme: default
 addons:
-  - ./_chrome
+  - ../_chrome
 footer: "https://connpass.com/event/307552/"
 logo: hhkb3
 titleTemplate: '%s | Daiki Mawatari'

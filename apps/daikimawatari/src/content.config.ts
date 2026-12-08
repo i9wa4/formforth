@@ -16,14 +16,11 @@ const schema = z.object({
     .optional(),
 });
 
-const articles = defineCollection({
-  loader: glob({ base: './src/content/articles', pattern: '**/*.md' }),
+// One collection for every page. Files sit in src/content/<lang>/<section>/ (ja or en; articles or slides) and the id is
+// the path without .md; src/lib/pages.mjs maps an id to its URL. Folders that start with _ (the deck addon) are not pages.
+const pages = defineCollection({
+  loader: glob({ base: './src/content', pattern: '{ja,en}/{articles,slides}/**/*.md' }),
   schema,
 });
 
-const slides = defineCollection({
-  loader: glob({ base: './src/content/slides', pattern: '**/*.md' }),
-  schema,
-});
-
-export const collections = { articles, slides };
+export const collections = { pages };

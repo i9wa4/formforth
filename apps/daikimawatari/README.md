@@ -36,21 +36,24 @@ landing/profile slice.
 
 ## URL Layout
 
-The folder is the URL, one to one, and every content page sits under its language:
+Content files sit in `src/content/<lang>/<section>/` (language first), and every content page's URL is
+`/<section>/<lang>/<name>/`. `urlOf()` in `src/lib/pages.mjs` is the one place that maps a file to its URL:
 
 | Source | URL |
 | --- | --- |
-| `src/content/articles/ja/<YYYY-MM-DD-slug>.md` | `/articles/ja/<YYYY-MM-DD-slug>/` |
-| `src/content/articles/en/<YYYY-MM-DD-slug>.md` | `/articles/en/<YYYY-MM-DD-slug>/` |
-| `src/content/slides/ja/<deck>.md` | `/slides/ja/<deck>/` |
-| `src/content/slides/en/<deck>.md` | `/slides/en/<deck>/` |
+| `src/content/ja/articles/<YYYY-MM-DD-slug>.md` | `/articles/ja/<YYYY-MM-DD-slug>/` |
+| `src/content/en/articles/<YYYY-MM-DD-slug>.md` | `/articles/en/<YYYY-MM-DD-slug>/` |
+| `src/content/ja/slides/<deck>.md` | `/slides/ja/<deck>/` |
+| `src/content/en/slides/<deck>.md` | `/slides/en/<deck>/` |
 | `src/pages/resume/ja/` (index and `0N-*.md`) | `/resume/ja/` and `/resume/ja/0N-*/` |
 | `src/pages/resume/en/index.md` | `/resume/en/` |
 
 `/articles/` and `/slides/` list Japanese and English entries together, `/resume/`
 is a short English page that links to `/resume/ja/` and `/resume/en/`, and
 language-neutral pages carry `lang="en"`. Slide Markdown reaches the shared
-images with `../assets/` because the deck sits one folder below `slides/`.
+images with `../assets/` (`src/content/ja/assets/`) because the deck sits in `src/content/ja/slides/`. The shared
+deck style is the addon in `src/content/_chrome`, which each deck's front matter names as `../_chrome`, because
+Slidev looks for an addon relative to the folder above the deck's folder (`src/content/<lang>/`).
 
 ### Language line
 
@@ -85,7 +88,7 @@ new entries to `old-urls.txt`; to regenerate the list from a build, run
 
 ## Article and Slide Scaffold
 
-Markdown entries belong in `src/content/articles/<lang>` or `src/content/slides/<lang>`.
+Markdown entries belong in `src/content/<lang>/articles` or `src/content/<lang>/slides`.
 Each entry needs `title`, `description`, and `publishedAt` frontmatter. `draft`
 defaults to `true`; only entries explicitly marked `draft: false` produce a
 page, appear on the section index, and enter `/rss.xml`.
@@ -128,7 +131,7 @@ The deck keeps title, description, and canonical metadata without a custom OGP
 image or social card.
 
 Ten early blog posts from `i9wa4.github.io/blog/` are published in
-`src/content/articles`, with their original publication times and source URLs.
+`src/content/ja/articles`, with their original publication times and source URLs.
 Review authorship, canonical URL, and editorial copy before publishing further
 entries; the OGP card is generated from the title (see above). Keep legacy GitHub Pages and Zenn URLs serving;
 redirects and removal are separate decisions.

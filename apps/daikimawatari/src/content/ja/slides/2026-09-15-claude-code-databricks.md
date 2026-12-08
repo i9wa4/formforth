@@ -10,7 +10,7 @@ sourcePath: "slides/2026-09-15-claude-code-databricks.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
-  - ./_chrome
+  - ../_chrome
 footer: "[2026-09-15 データ界隈LT祭【第1回】～熱量や面白さを3分間に凝縮するLT祭～ - connpass](https://datayokocho.connpass.com/event/393250/)"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light

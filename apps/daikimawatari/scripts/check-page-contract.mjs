@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import yaml from 'js-yaml';
 import { topDescription } from '../src/lib/site-description.mjs';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 const html = readFileSync(join('dist', 'index.html'), 'utf8');
 const title = 'Daiki Mawatari';
@@ -108,7 +109,6 @@ assert.ok(
 );
 
 // Draft article entries must not create public routes, links, or feed items.
-const articlesDirectory = join('src', 'content', 'articles');
 const articleIndexHtml = readFileSync(join('dist', 'articles', 'index.html'), 'utf8');
 assert.match(articleIndexHtml, />2024-06-28<\/time>\s*<a href="\/articles\/ja\/2024-06-28-systemd-user\/"/);
 assert.match(articleIndexHtml, />2024-01-01<\/time>\s*<a href="\/articles\/ja\/2024-01-01-init\/"/);
@@ -124,10 +124,10 @@ if (existsSync(initialPostPath)) {
 	assert.match(readFileSync(initialPostPath, 'utf8'), />2024-01-01<\/time>/);
 }
 const rssXml = readFileSync(join('dist', 'rss.xml'), 'utf8');
-const draftArticleSlugs = readdirSync(articlesDirectory, { recursive: true })
+const draftArticleSlugs = contentNames('articles')
 	.filter((file) => file.endsWith('.md'))
 	.map((file) => {
-		const content = readFileSync(join(articlesDirectory, file), 'utf8');
+		const content = readFileSync(contentFile('articles', file), 'utf8');
 		const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(content);
 		assert.notEqual(frontmatter, null, `Missing frontmatter: ${file}`);
 		const metadata = yaml.load(frontmatter[1]);

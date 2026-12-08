@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import yaml from 'js-yaml';
 import { ogCardVersion } from '../src/lib/og-version.mjs';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 const origin = 'https://daikimawatari.formforth.com';
 const unescape = (value) =>
@@ -36,9 +37,8 @@ assert.ok(slugs.length > 0, 'Expected built article pages');
 
 // The built article pages must equal the number of source articles with `draft: false`,
 // counted from the Markdown itself rather than from the build output.
-const publishedSources = readdirSync(join('src', 'content', 'articles'), { recursive: true })
-	.filter((name) => String(name).endsWith('.md'))
-	.filter((name) => yaml.load(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(join('src', 'content', 'articles', String(name)), 'utf8'))?.[1] ?? '')?.draft === false);
+const publishedSources = contentNames('articles')
+	.filter((name) => yaml.load(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(contentFile('articles', name), 'utf8'))?.[1] ?? '')?.draft === false);
 assert.equal(slugs.length, publishedSources.length, 'built article pages must equal draft:false source articles');
 
 // Exactly one PNG per built (non-draft) article page, no more and no fewer.

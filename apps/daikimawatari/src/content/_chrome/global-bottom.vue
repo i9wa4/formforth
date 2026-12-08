@@ -7,7 +7,7 @@ import { useNav, useSlideContext } from '@slidev/client'
 // the original qmd: plain text, `[text](url)` links and `code` spans. A bare URL stays plain
 // text, as in the original footers. The Sapporo.vim decks set `logo`, which shows a small
 // logo at the bottom right and moves the slide number to the top, as reveal.js did.
-import hhkb3 from '../assets/common/icon_hhkb3.png'
+import hhkb3 from '../ja/assets/common/icon_hhkb3.png'
 const logos: Record<string, string> = { hhkb3 }
 const { currentPage, total } = useNav()
 const { $slidev } = useSlideContext()

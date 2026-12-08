@@ -100,7 +100,7 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   const args = process.argv.slice(2);
   const option = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? resolve(args[i + 1]) : resolve(fallback); };
   const problems = [
-    ...findSourceProblems(option('--slides', 'src/content/slides')),
+    ...(args.includes('--slides') ? [option('--slides', '')] : ['src/content/ja/slides', 'src/content/en/slides'].map((dir) => resolve(dir))).flatMap((dir) => findSourceProblems(dir)),
     ...findOutputProblems(option('--dist', join('dist', 'slides'))),
   ];
   if (problems.length > 0) {

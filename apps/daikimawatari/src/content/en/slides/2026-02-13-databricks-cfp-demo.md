@@ -10,7 +10,7 @@ sourcePath: "slides/2026-02-13-databricks-cfp-demo.qmd"
 sourceRevision: "91cdbb721267b656bfbf28474713757c80010ad0"
 theme: default
 addons:
-  - ./_chrome
+  - ../_chrome
 footer: "From `jupyter execute` to Production"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light

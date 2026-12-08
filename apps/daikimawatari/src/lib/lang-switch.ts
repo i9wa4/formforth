@@ -1,5 +1,6 @@
-import { getCollection } from 'astro:content';
 import { switchFor, twinMap, validatePairs } from './lang-pairs.mjs';
+import { getPages } from './get-pages';
+import { urlOf } from './pages.mjs';
 
 type Lang = 'ja' | 'en';
 type Page = { section: 'articles' | 'slides' | 'resume'; url: string; lang: Lang; pair?: string; draft: boolean };
@@ -8,7 +9,7 @@ type Page = { section: 'articles' | 'slides' | 'resume'; url: string; lang: Lang
 const resumeModules = import.meta.glob('../pages/resume/**/*.md', { eager: true }) as Record<string, { frontmatter: { lang?: Lang; pair?: string } }>;
 
 const loadPages = async (): Promise<Page[]> => {
-  const [articles, slides] = await Promise.all([getCollection('articles'), getCollection('slides')]);
+  const [articles, slides] = await Promise.all([getPages('articles', { drafts: true }), getPages('slides', { drafts: true })]);
   const resume = Object.entries(resumeModules).map(([file, module]): Page => ({
     section: 'resume',
     url: `/${file.replace('../pages/', '').replace(/\.md$/, '').replace(/\/?index$/, '')}/`.replace('//', '/'),
@@ -17,8 +18,8 @@ const loadPages = async (): Promise<Page[]> => {
     draft: false,
   }));
   return [
-    ...articles.map((entry): Page => ({ section: 'articles', url: `/articles/${entry.id}/`, lang: entry.data.lang, pair: entry.data.pair, draft: entry.data.draft })),
-    ...slides.map((entry): Page => ({ section: 'slides', url: `/slides/${entry.id}/`, lang: entry.data.lang, pair: entry.data.pair, draft: entry.data.draft })),
+    ...articles.map((entry): Page => ({ section: 'articles', url: urlOf(entry.id), lang: entry.data.lang, pair: entry.data.pair, draft: entry.data.draft })),
+    ...slides.map((entry): Page => ({ section: 'slides', url: urlOf(entry.id), lang: entry.data.lang, pair: entry.data.pair, draft: entry.data.draft })),
     ...resume,
   ];
 };

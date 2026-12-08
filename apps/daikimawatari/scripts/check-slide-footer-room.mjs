@@ -5,11 +5,12 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join } from 'node:path';
 import yaml from 'js-yaml';
+import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
 // Every slide of every published deck must end above its footer. The footer is new (main has none), and a slide
 // whose content reaches it would print text on text. This renders each slide in headless Chrome at 1280 x 720
 // and compares the lowest content (text, images, frames) with the top of the footer, in the same coordinates.
-// A slide that is too tall is shrunk by the deck chrome (src/content/slides/_chrome/global-bottom.vue, data-fit);
+// A slide that is too tall is shrunk by the deck chrome (src/content/_chrome/global-bottom.vue, data-fit);
 // this check fails when something still reaches the footer.
 // Chrome: set CHROME_BIN, or have google-chrome / chromium on the PATH (GitHub's ubuntu runners do).
 // Usage: node scripts/check-slide-footer-room.mjs [--slug <ja/deck>] [--table]
@@ -39,10 +40,9 @@ const args = process.argv.slice(2);
 const only = args.includes('--slug') ? args[args.indexOf('--slug') + 1] : undefined;
 const showTable = args.includes('--table');
 
-const sourceDir = join('src', 'content', 'slides');
-const slugs = readdirSync(sourceDir, { recursive: true }).map(String).filter((name) => name.endsWith('.md')).sort()
+const slugs = contentNames('slides').sort()
 	.filter((name) => {
-		const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(join(sourceDir, name), 'utf8'));
+		const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(contentFile('slides', name), 'utf8'));
 		return match && yaml.load(match[1])?.draft === false;
 	})
 	.map((name) => name.slice(0, -3).replaceAll('\\', '/'))
