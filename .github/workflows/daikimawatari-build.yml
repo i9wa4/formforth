@@ -31,6 +31,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+          # Two commits: on a pull request, the merge commit and its base, for the changed-files list below.
+          fetch-depth: 2
 
       - name: Set up pnpm
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
@@ -42,6 +44,12 @@ jobs:
         with:
           node-version: 22.22.0
 
+      - name: Decide whether the slide footer check runs
+        id: slides
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: node apps/daikimawatari/scripts/slide-check-needed.mjs
+
       - name: Install dependencies
         run: pnpm --dir apps/daikimawatari install --frozen-lockfile
 
@@ -50,3 +58,9 @@ jobs:
 
       - name: Check page contract
         run: pnpm --dir apps/daikimawatari check:page
+
+      # Headless Chrome over every slide, about 150 s. Skipped only on a pull request that cannot change a deck;
+      # the rule and its list of paths are in apps/daikimawatari/scripts/slide-check-needed.mjs. Pushes to main always run it.
+      - name: Check slide footer room
+        if: steps.slides.outputs.run == 'true'
+        run: pnpm --dir apps/daikimawatari check:slide-footer

@@ -84,7 +84,10 @@ pnpm --dir apps/formforth build
 pnpm --dir apps/workbench build
 pnpm --dir apps/daikimawatari build
 pnpm --dir apps/daikimawatari check:page
+pnpm --dir apps/daikimawatari check:slide-footer
 ```
+
+`check:slide-footer` (headless Chrome, about 150 s) is for changes that can affect a slide deck; CI skips it only for pull requests that change articles, article pages, resume pages or docs.
 
 Do not deploy, publish, use credentials, probe domains, or mutate production
 state as part of local validation.
