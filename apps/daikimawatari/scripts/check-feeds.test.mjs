@@ -95,8 +95,10 @@ test('RSS links appear only where a feed exists', () => {
   const link = (href) => `<link rel="alternate" type="application/rss+xml" title="t" href="${href}">`;
   const plain = `<head>${link('/ja/rss.xml')}</head><body></body>`;
   assert.deepEqual(feedLinkProblems('/ja/tags/ai/', plain, 'ja', undefined), []);
-  const withFeed = `<head>${link('/ja/rss.xml')}${link('/ja/tags/genda/rss.xml')}</head><body><a href="/ja/tags/genda/rss.xml">RSS</a></body>`;
+  const withFeed = `<head>${link('/ja/rss.xml')}${link('/ja/tags/genda/rss.xml')}</head><body><a href="/ja/tags/genda/rss.xml" aria-label="RSS"><svg aria-hidden="true"></svg></a></body>`;
   assert.deepEqual(feedLinkProblems('/ja/tags/genda/', withFeed, 'ja', '/ja/tags/genda/rss.xml'), []);
   assert.match(feedLinkProblems('/ja/tags/ai/', withFeed, 'ja', undefined).join('\n'), /feed links/);
+  const textOnly = `<head>${link('/ja/rss.xml')}${link('/ja/tags/genda/rss.xml')}</head><body><a href="/ja/tags/genda/rss.xml">RSS</a></body>`;
+  assert.match(feedLinkProblems('/ja/tags/genda/', textOnly, 'ja', '/ja/tags/genda/rss.xml').join('\n'), /visible RSS links/, 'a text-only link without the aria-label is not the icon link');
   assert.match(feedLinkProblems('/ja/tags/genda/', plain, 'ja', '/ja/tags/genda/rss.xml').join('\n'), /expected/);
 });

@@ -6,6 +6,7 @@ import { rowLabel } from '../../../../lib/site-text.mjs';
 import { feedTags } from '../../../../lib/feed-tags.mjs';
 import { tagFeedPath } from '../../../../lib/feeds.mjs';
 import { groupByTag, tagDescription, tagUrl } from '../../../../lib/tags.mjs';
+import { icons } from '../../../../lib/icons.mjs';
 
 // One page per tag and language: the articles and decks that carry the tag, newest first.
 export async function getStaticPaths() {
@@ -27,7 +28,8 @@ const feed = feedTags.includes(tag) ? { title: `Daiki Mawatari: ${tag} RSS`, hre
 <ContentPage title={tag} description={tagDescription(tag)} canonicalPath={tagUrl(lang, tag)} lang={lang} ogImagePath={false} extraFeed={feed}>
   <h1>{tag}</h1>
   <p class="lead">{tagDescription(tag)}</p>
-  {feed && <p class="rss"><a href={feed.href}>RSS</a></p>}
+  {/* The feed link: the icon alone, 24 px in a 44 px tap target, in the text colour (as on the top pages), shifted left by the 10 px around the icon so that its edge lines up with the text. Inline, so only the pages that have a feed carry it. */}
+  {feed && <p class="rss"><a href={feed.href} aria-label="RSS" style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin-left: -10px; color: inherit;"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d={icons.rss} /></svg></a></p>}
   <ul>
     {items.map((entry) => {
       const { section } = parseId(entry.id);
