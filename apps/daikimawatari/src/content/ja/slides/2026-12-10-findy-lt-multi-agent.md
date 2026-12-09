@@ -34,8 +34,8 @@ class: min-w-0 break-words
 
 ::left::
 
-- ターミナルにすべてを集約してAIに仕事をさせる
-  - 趣味というより本業
+- データエンジニア
+- （ここに働き方の一言：文面調整中）
 - 趣味：
   - dotfiles
   - Vim/Neovim
