@@ -21,7 +21,7 @@ const text = sectionText[lang];
       {tags.map(({ tag, count }) => (
         <li>
           <a class="title" href={tagUrl(lang, tag)}>{tag}</a>
-          <p class="meta">{countLabel(lang, count)}</p>
+          <p class="meta">{countLabel(count)}</p>
         </li>
       ))}
     </ul>

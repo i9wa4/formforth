@@ -18,7 +18,7 @@ const date = entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asi
   <a class="title" href={urlOf(entry.id)} lang={lang}>{entry.data.title}</a>
   <p class="meta">
     <time datetime={entry.data.publishedAt.toISOString()}>{date}</time>
-    {kind && <span class="kind" lang={lang}>{kind}</span>}
+    {kind && <span class="kind" lang="en">{kind}</span>}
     {entry.data.tags.length > 0 && <span class="tags">Tags: {entry.data.tags.map((tag, i) => <>{i > 0 && ', '}<a href={tagUrl(lang, tag)}>{tag}</a></>)}</span>}
   </p>
   {entry.data.description && <span class="desc" lang={lang}>{entry.data.description}</span>}

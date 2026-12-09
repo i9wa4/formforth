@@ -169,7 +169,7 @@ for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	} else assert.ok(rows.length >= 1 && rows.length <= site.latestCount, `${lang} top: up to the Latest count of rows`);
 	const dates = rows.map((row) => /<time datetime="([^"]+)"/.exec(row)[1]);
 	assert.deepEqual([...dates].sort().reverse(), dates, `${lang} top: newest first`);
-	const kinds = rows.map((row) => />(記事|スライド|Article|Slide)<\/span>/.exec(row)?.[1]);
+	const kinds = rows.map((row) => />(Article|Slide)<\/span>/.exec(row)?.[1]);
 	assert.ok(kinds.every(Boolean), `${lang} top: every row carries its type`);
 	for (const row of rows) assert.match(/<a\b[^>]*\bclass="title"[^>]*\bhref="([^"]+)"/.exec(row)?.[1] ?? '', new RegExp(`^/${lang}/(articles|slides)/`), `${lang} top: a row links to its own language`);
 	// The block ends with its rows: the bar already links to the two lists, and the tag list is reached from the lists, so there are no "All ..." links.
@@ -281,7 +281,7 @@ for (const lang of ['ja', 'en']) {
 	const file = join('dist', lang, 'tags', 'index.html');
 	if (!existsSync(file)) continue;
 	const page = readFileSync(file, 'utf8');
-	const heading = lang === 'ja' ? 'タグ一覧' : 'Tags';
+	const heading = 'Tags'; // English on both languages' pages
 	assert.match(page, new RegExp(`<html\\b[^>]*\\blang="${lang}"`), `/${lang}/tags/: language`);
 	assert.ok(page.includes(`<title>${heading} | Daiki Mawatari</title>`), `/${lang}/tags/: title`);
 	assert.match(page, new RegExp(`<h1\\b[^>]*>${heading}</h1>`), `/${lang}/tags/: heading`);
@@ -296,7 +296,7 @@ for (const lang of ['ja', 'en']) {
 	const tagDirs = readdirSync(join('dist', lang, 'tags'), { withFileTypes: true }).filter((item) => item.isDirectory()).map((item) => item.name).sort();
 	assert.deepEqual(rows.map((row) => row.tag).sort(), tagDirs, `/${lang}/tags/: lists exactly the tag pages`);
 	const counts = rows.map((row) => (readFileSync(join('dist', lang, 'tags', row.tag, 'index.html'), 'utf8').match(/<li\b[^>]*><time\b/g) ?? []).length);
-	assert.deepEqual(rows.map((row) => row.label), counts.map((count) => (lang === 'ja' ? `${count}件` : `${count} ${count === 1 ? 'item' : 'items'}`)), `/${lang}/tags/: the item counts`);
+	assert.deepEqual(rows.map((row) => row.label), counts.map((count) => `${count} ${count === 1 ? 'item' : 'items'}`), `/${lang}/tags/: the item counts`);
 	const order = rows.map((row, i) => ({ tag: row.tag, count: counts[i] }));
 	assert.deepEqual(order.map((row) => row.tag), [...order.map((row) => row.tag)].sort((a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0)), `/${lang}/tags/: A to Z by tag name`);
 	// The two list pages offer the tag list above their rows.

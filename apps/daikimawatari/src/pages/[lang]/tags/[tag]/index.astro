@@ -33,7 +33,7 @@ const feed = feedTags.includes(tag) ? { title: `Daiki Mawatari: ${tag} RSS`, hre
   <ul>
     {items.map((entry) => {
       const { section } = parseId(entry.id);
-      return <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <span class="kind" lang={lang}>{rowLabel[lang][section]}</span> <a href={urlOf(entry.id)} lang={lang}>{entry.data.title}</a><span class="desc" lang={lang}>{entry.data.description}</span></li>;
+      return <li><time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time> <span class="kind" lang="en">{rowLabel[section]}</span> <a href={urlOf(entry.id)} lang={lang}>{entry.data.title}</a><span class="desc" lang={lang}>{entry.data.description}</span></li>;
     })}
   </ul>
 </ContentPage>
