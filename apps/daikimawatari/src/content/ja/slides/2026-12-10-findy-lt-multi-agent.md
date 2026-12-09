@@ -129,7 +129,7 @@ Mawatari Daiki
 ```mermaid {class: 'deck-figure'}
 %%{init: {"flowchart": {"wrappingWidth": 200, "padding": 6}}}%%
 flowchart LR
-    H["人間<br/>issue を書く<br/>見た目が変わるときだけ「A」"] -->|"書く"| G["issue・PR"]
+    H["人間<br/>issue コメントを書く<br/>見た目が変わるときだけ「A」"] -->|"書く"| G["issue・PR"]
     G -->|"依頼"| T["チーム<br/>Draft PR → CI<br/>→ マージ → 本番確認"]
     T -->|"結果を書く"| G
     G -->|"読む"| H
