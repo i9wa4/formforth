@@ -1,5 +1,5 @@
 ---
-title: "自分の開発力を環境に依存させないために、マルチエージェント基盤を作った"
+title: "自分の開発力を環境に依存させないためにマルチエージェント基盤を作った"
 description: "[登壇資料] ファインディ感謝祭2026 LT"
 publishedAt: "2026-12-10"
 draft: false
@@ -16,7 +16,7 @@ htmlAttrs:
   data-link-theme: simple
 ---
 
-# 自分の開発力を環境に依存させないために、マルチエージェント基盤を作った
+# 自分の開発力を<br>環境に依存させないために<br>マルチエージェント基盤を<br>作った
 
 **基盤は tmux と Markdown と CLI だけ**
 
@@ -26,7 +26,7 @@ Mawatari Daiki
 
 ---
 
-## 昨日、この手元で起きたこと
+## 昨日この手元で起きたこと
 
 **2026-12-08 の1日（JST）**
 
@@ -36,7 +36,13 @@ Mawatari Daiki
 | 人間の判断                   | **143件**            |
 | 公開リポジトリでマージされたPR | **81件**（6リポジトリ） |
 | 閉じた issue                 | **25件**             |
-| 動いていたAIの役             | **23ペイン**（6チーム・3階層、2026-12-09 朝の時点） |
+| 動いていたAIの役             | **23ペイン**（2026-12-09 朝の時点で6チーム・3階層） |
+
+**AIどうしのメール 4,617通 → 人間の判断 143件（約32通に1件）**
+
+<style>
+.slidev-layout table td { padding-top: 4px; padding-bottom: 4px; }
+</style>
 
 夜20時から朝までに 3,558通。やることがなくなった4〜6時は 0通
 
@@ -44,39 +50,63 @@ Mawatari Daiki
 
 ---
 
-## 人間は窓口と話すだけ。チームは階層で率いる
+## 窓口の下で23のAIが動いている
 
-**3階層・6チーム・23ペイン。上の階層は下の階層の統括役とだけ話す**
+<div class="org" role="img" aria-label="人間が窓口と話してその下で6チーム23のAIが動いている図">
+<div class="top-row">
+<div class="human">人間</div>
+<div class="arrow">⇄</div>
+<div class="frame blue">
+<div class="lbl">統括</div>
+<div class="boxes"><div class="win">窓口</div><i class="mb co"></i></div>
+</div>
+</div>
+<div class="vlink"></div>
+<div class="frame purple">
+<div class="lbl">owner ごと</div>
+<div class="boxes"><i class="mb co"></i><i class="mb bu"></i><i class="mb rv"></i><i class="mb rv"></i><i class="mb ap"></i></div>
+</div>
+<div class="vlink"></div>
+<div class="repos-lbl">リポジトリごと ×4</div>
+<div class="repos">
+<div class="frame green"><div class="boxes"><i class="mb co"></i><i class="mb bu"></i><i class="mb bu"></i><i class="mb ap"></i></div></div>
+<div class="frame green"><div class="boxes"><i class="mb co"></i><i class="mb bu"></i><i class="mb bu"></i><i class="mb ap"></i></div></div>
+<div class="frame green"><div class="boxes"><i class="mb co"></i><i class="mb bu"></i><i class="mb bu"></i><i class="mb ap"></i></div></div>
+<div class="frame green"><div class="boxes"><i class="mb co"></i><i class="mb bu"></i><i class="mb bu"></i><i class="mb ap"></i></div></div>
+</div>
+</div>
 
-```mermaid {class: 'deck-figure'}
-%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 6}}}%%
-flowchart TD
-    H(["人間：「A」「C」と返す"]) <--> ROOT["<b>統括チーム</b><br/>messenger（窓口） / coordinator（全体）"]
-    ROOT <--> MID["<b>中間チーム</b><br/>coordinator（リポジトリ群） / builder<br/>review-lead / review-peer / approver"]
-    MID <--> REPO["<b>リポジトリのチーム ×4</b><br/>coordinator / builder / builder-alt / approver"]
-    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef root fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554
-    classDef mid fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
-    classDef repo fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class H human
-    class ROOT root
-    class MID mid
-    class REPO repo
-```
+<style>
+.org { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 22px; }
+.org .top-row { display: flex; align-items: center; gap: 14px; }
+.org .human { display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; border-radius: 50%; background: #fef3c7; border: 2px solid #d97706; color: #78350f; font-size: 18px; font-weight: 600; }
+.org .arrow { font-size: 26px; color: #334155; line-height: 1; }
+.org .frame { border-radius: 8px; padding: 6px 14px 12px; border: 2px solid; }
+.org .frame.blue { background: #eff6ff; border-color: #1d4ed8; border-width: 3px; }
+.org .frame.purple { background: #f5f3ff; border-color: #7c3aed; }
+.org .frame.green { background: #f0fdf4; border-color: #16a34a; padding: 14px 12px; }
+.org .lbl { font-size: 15px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+.org .boxes { display: flex; gap: 8px; align-items: center; }
+.org .mb { display: block; width: 38px; height: 38px; border-radius: 5px; }
+.org .win { display: flex; align-items: center; justify-content: center; width: 84px; height: 44px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 17px; font-weight: 600; }
+.org .co { background: #8b5cf6; }
+.org .bu { background: #4ade80; }
+.org .rv { background: #f472b6; }
+.org .ap { background: #fb923c; }
+.org .vlink { width: 3px; height: 26px; background: #475569; }
+.org .repos-lbl { font-size: 15px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+.org .repos { display: flex; gap: 14px; }
+</style>
 
 ---
 
-## なぜ分ける？ なぜ道具に頼らない？
+## なぜ分ける？ 文脈には上限があるから
 
-**文脈には上限がある**
+**必要な文脈を必要な瞬間に、必要な役にだけ渡す**
 
-- 1つのチャットに全部任せると、あふれる
-- だから役ごとに小さな文脈を持たせ、必要なことだけメールで渡す
-
-**特別な道具は、入れられない場所では止まる**
-
-- 似た道具は増えている。どれもよくできている
-- だから基盤は tmux と Markdown と CLI だけで作る
+- 1つのチャットに全部入れるとあふれる
+- 分けるのは速さのためではない。責務を分けるため
+- 人間が持つ文脈は窓口とのやりとりだけになる
 
 ---
 
@@ -88,7 +118,7 @@ flowchart TD
 | Markdown | メールと設定ファイル     |
 | CLI      | 送る・受け取る・返事する |
 
-- 送ると、相手の受信箱にファイルが1つ。受け取る側はそのIDに返事する
+- 送ると相手の受信箱にファイルが1つ。受け取る側はそのIDに返事する
 - モデルのAPIも常駐プロセスも使わない。各ペインのAIは差し替えられる
 - 人間の判断は原文で記録。会話があふれても、記録からそのまま続く
 
@@ -97,25 +127,27 @@ flowchart TD
 ## GitHub まわり：人間は issue と PR を見て「A」と返すだけ
 
 ```mermaid {class: 'deck-figure'}
-%%{init: {"flowchart": {"wrappingWidth": 150, "padding": 6}}}%%
+%%{init: {"flowchart": {"wrappingWidth": 200, "padding": 6}}}%%
 flowchart LR
-    I["issue"] --> T["チーム<br/>Draft PR<br/>→ CI"]
-    I -.->|"橋"| T
-    T --> R{"見た目が<br/>変わる？"}
-    R -->|"なし"| MG["マージ<br/>→ 本番確認"]
-    R -->|"あり：人間「A」"| MG
+    H["人間<br/>issue を書く<br/>見た目が変わるときだけ「A」"] --> I["issue"]
+    I --> T["チーム<br/>Draft PR → CI<br/>→ マージ → 本番確認"]
+    I -.->|"次"| T
+    T -->|"1行で報告"| H
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    class H human
 ```
 
 実線はいまある流れ。点線は計画中
 
-- 人もAIも、同じ issue・PR を見る。どこでも、どのAIでも使える
-- 次（計画中）：issue のコメントとメールをつなぐ橋。外出先でも、音声の対話でも、チームを率いる（方向）
+- 人もAIも同じ issue・PR を見る。どこでもどのAIでも使える
+- 次（計画中）：issue のコメントとメールをつなぐ橋。外出先でも音声の対話でも、チームを率いる（方向）
 
 ---
 
-## 認知負荷は下がり、タスクは回り続ける
+## 認知負荷は下がってタスクは回り続ける
 
 **基盤は tmux と Markdown と CLI。それだけで回る**
 
 - AIは差し替える。基盤と記録は手元に残る
 - 人間は窓口と話すだけ。PCの中の社長
+- 人間がするのは判断だけ
