@@ -133,6 +133,8 @@ flowchart LR
     I --> T["チーム<br/>Draft PR → CI<br/>→ マージ → 本番確認"]
     I -.->|"次"| T
     T -->|"1行で報告"| H
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    class H human
 ```
 
 実線はいまある流れ。点線は計画中
@@ -147,4 +149,5 @@ flowchart LR
 **基盤は tmux と Markdown と CLI。それだけで回る**
 
 - AIは差し替える。基盤と記録は手元に残る
+- 人間は窓口と話すだけ。PCの中の社長
 - 人間がするのは、判断だけ
