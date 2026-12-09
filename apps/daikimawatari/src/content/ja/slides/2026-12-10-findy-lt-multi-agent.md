@@ -125,16 +125,18 @@ class: min-w-0 break-words
 
 <div class="why">
 
+**コンテキストには上限がある。だから役ごとに分ける**
+
 - 1つの仕事だけなら分けると遅くなることもある
 - たくさんの仕事を並列で回すために分ける
 - 並列が効くのは責務を分けてから
-- 役ごとにコンテキストを分けると上限に収まりやすい
 - 会話とチェックリストは Markdown に出す
 
 </div>
 
 <style>
 .why li { font-size: 1.25em; line-height: 1.5; margin-top: 0.35em; }
+.why strong { font-size: 1.25em; }
 </style>
 
 ---
@@ -179,6 +181,7 @@ class: min-w-0 break-words
 </div>
 </div>
 <div class="tie">送受信の外側は Markdown：役目・ルール・スキル・記録</div>
+<div class="tie2">依頼には返事の義務がつく。返事がないものは数えて見える</div>
 </div>
 
 <style>
@@ -206,6 +209,7 @@ class: min-w-0 break-words
 .flow .rec { border: 2px dashed #64748b; border-radius: 8px; background: #f8fafc; padding: 6px 16px 8px; }
 .flow .r2 { font-size: 20px; line-height: 1.35; }
 .flow .tie { font-size: 22px; font-weight: 600; color: #4c1d95; }
+.flow .tie2 { font-size: 22px; font-weight: 600; color: #334155; margin-top: -6px; }
 </style>
 
 ---
@@ -236,7 +240,9 @@ flowchart LR
 **基盤は tmux と Markdown と CLI だけ**
 
 - AIを替えても役目とルールは同じメールで届く
+- ベンダーロックインしない。特別な道具がない場所でも動く
 - 人間は窓口と話すだけ。PCの中の社長
+- 認知負荷を下げてタスクを回し続ける
 
 **環境が変わっても、自分の役目・スキル・記録はそのまま残る**
 
