@@ -8,6 +8,7 @@ import { getLangSwitch } from '../../lib/lang-switch.ts';
 import { topDescription } from '../../lib/site-description.mjs';
 import { LANGS, rowLabel } from '../../lib/site-text.mjs';
 import { site } from '../../lib/site.mjs';
+import { icons } from '../../lib/icons.mjs';
 import { ogCardVersion } from '../../lib/og-version.mjs';
 import { ogPathForPage } from '../../lib/og-paths.mjs';
 
@@ -19,6 +20,9 @@ const latest = [...(await getPages('articles')), ...(await getPages('slides'))]
 	.filter((entry) => parseId(entry.id).lang === lang)
 	.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
 	.slice(0, site.latestCount);
+// The profile links: the site's links, then this language's feed. Each shows its icon alone; the label is its accessible name.
+const { rss } = site.profile;
+const profileLinks = [...site.links.map((link) => ({ ...link, rel: 'me' })), { url: `/${lang}/rss.xml`, label: rss.label, icon: rss.icon }];
 const title = site.name;
 const description = topDescription;
 const canonicalPath = `/${lang}/`;
@@ -55,8 +59,20 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 			<h1 id="profile-title">{site.name}</h1>
 			<p class="description">{description}</p>
 			<ul class="profile" aria-label="Profile">
-				{site.links.map((link) => <li><a href={link.url} rel="me">{link.label}</a></li>)}
-				<li><a href={`/${lang}/rss.xml`}>RSS</a></li>
+				{profileLinks.map((link) => (
+					<li>
+						<a href={link.url} rel={link.rel} aria-label={link.label}>
+							{link.image ? (
+								<picture>
+									<source media="(prefers-color-scheme: dark)" srcset={link.image.dark} />
+									<img src={link.image.light} alt="" width={Math.round((link.image.width * 24) / link.image.height)} height="24" />
+								</picture>
+							) : (
+								<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={icons[link.icon]} /></svg>
+							)}
+						</a>
+					</li>
+				))}
 			</ul>
 			<section class="latest" aria-labelledby="latest-title">
 				<h2 id="latest-title">Latest</h2>
@@ -111,14 +127,24 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 		color: inherit;
 		text-underline-offset: 0.2em;
 	}
-	/* The profile links and the feed: 18 px, with 44 px tap targets. */
+	/* The profile links and the feed: icons alone, 24 px in 44 px tap targets, in the text colour. */
 	.profile a {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		min-width: 44px;
 		min-height: 44px;
-		font-size: 1.125rem;
+	}
+	.profile img {
+		display: block;
+		height: 1.5rem;
+		width: auto;
+	}
+	.profile svg {
+		flex: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		fill: currentColor;
 	}
 	.latest {
 		margin-top: 3rem;

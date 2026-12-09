@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { icons } from './icons.mjs';
 
 const LANGS = ['ja', 'en'];
 const cache = new Map();
@@ -24,6 +25,16 @@ export const parseSite = (text) => {
 	if (!Number.isInteger(data.latestCount) || data.latestCount < 1) throw new Error('src/site.yaml: latestCount must be a whole number of at least 1');
 	if (!Array.isArray(data.links) || data.links.length === 0) throw new Error('src/site.yaml: links must be a non-empty list');
 	for (const [i, link] of data.links.entries()) for (const key of ['id', 'label', 'url']) requireString(link?.[key], `links[${i}].${key}`);
+	for (const [i, link] of data.links.entries()) {
+		if ((link.icon === undefined) === (link.image === undefined)) throw new Error(`src/site.yaml: links[${i}] needs exactly one of icon and image`);
+		if (link.icon !== undefined && !(link.icon in icons)) throw new Error(`src/site.yaml: links[${i}].icon must be one of ${Object.keys(icons).join(', ')}`);
+		if (link.image !== undefined) {
+			for (const key of ['light', 'dark']) if (!/^\/[^/\s]\S*\.png$/.test(requireString(link.image[key], `links[${i}].image.${key}`))) throw new Error(`src/site.yaml: links[${i}].image.${key} must be a site path to a .png file`);
+			for (const key of ['width', 'height']) if (!Number.isInteger(link.image[key]) || link.image[key] < 1) throw new Error(`src/site.yaml: links[${i}].image.${key} must be a whole number of pixels`);
+		}
+	}
+	requireString(data.profile?.rss?.label, 'profile.rss.label');
+	if (!(requireString(data.profile?.rss?.icon, 'profile.rss.icon') in icons)) throw new Error(`src/site.yaml: profile.rss.icon must be one of ${Object.keys(icons).join(', ')}`);
 	for (const key of ['articles', 'slides', 'tags']) requireString(data.descriptions?.[key], `descriptions.${key}`);
 	if (!requireString(data.descriptions?.tag, 'descriptions.tag').includes('{tag}')) throw new Error('src/site.yaml: descriptions.tag must contain {tag}');
 	for (const lang of LANGS) {
