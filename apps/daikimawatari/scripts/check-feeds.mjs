@@ -78,7 +78,7 @@ export const feedLinkProblems = (path, html, lang, tagFeedHref) => {
   const links = [...html.matchAll(/<link\b[^>]*type="application\/rss\+xml"[^>]*>/g)].map((m) => /href="([^"]+)"/.exec(m[0])?.[1]);
   const wanted = [`/${lang}/rss.xml`, ...(tagFeedHref ? [tagFeedHref] : [])].sort();
   if (JSON.stringify([...links].sort()) !== JSON.stringify(wanted)) problems.push(`${path}: feed links ${JSON.stringify(links)}, expected ${JSON.stringify(wanted)}`);
-  const visible = [...html.matchAll(/<a\b[^>]*href="([^"]*rss\.xml)"[^>]*>RSS<\/a>/g)].map((m) => m[1]);
+  const visible = [...html.matchAll(/<a\b(?=[^>]*\bhref="([^"]*rss\.xml)")(?=[^>]*\baria-label="RSS")[^>]*>/g)].map((m) => m[1]);
   if (tagFeedHref ? JSON.stringify(visible) !== JSON.stringify([tagFeedHref]) : visible.length > 0) problems.push(`${path}: visible RSS links ${JSON.stringify(visible)}, expected ${tagFeedHref ? JSON.stringify([tagFeedHref]) : 'none'}`);
   return problems;
 };
