@@ -135,26 +135,24 @@ class: min-w-0 break-words
 
 ## しくみ：入力するコンテキストをそろえるハーネス
 
-<div class="flow" role="img" aria-label="人間が窓口に話し、PanePalsが役目と共通ルールとスキル一覧と話せる相手と返事のしかたを足した1通のメールを、役ごとのペインに届ける図。メールは受信箱と送信済みにファイルで残る。別にAIが記録をMarkdownで書き、引き継ぎや再起動のあとも残すコンテキストとして再開のときに読む">
+<div class="flow" role="img" aria-label="人間が窓口に話し、PanePalsが役目とルールとスキルを足した1通のメールを、役ごとのペインに届ける図。別にAIがスキルに沿って記録をMarkdownで書く">
 <div class="row">
 <div class="human">人間</div>
 <div class="arr">⇄</div>
 <div class="win">窓口</div>
 <div class="arr">→</div>
 <div class="frame purple">
-<div class="lbl">PanePals：メールを運ぶ CLI</div>
+<div class="lbl">PanePals：メールを運ぶ</div>
 <div class="chips"><span>送る</span><span>受け取る</span><span>返事する</span></div>
 <div class="mail">
-<div class="mh">1通のメール（Markdown のファイル）</div>
+<div class="mh">1通のメール</div>
 <div class="add">
-<div class="al">PanePals がメールに足す</div>
-<div class="r"><b>役目</b><span>受け取る役ごと</span></div>
-<div class="r"><b>共通ルール</b><span>全員に同じもの</span></div>
-<div class="r"><b>スキル一覧</b><span>全員に同じもの</span></div>
-<div class="r"><b>話せる相手</b><span>受け取る役ごと</span></div>
-<div class="r"><b>返事のしかた</b><span>このメールのID付き</span></div>
+<div class="al">PanePalsが足す</div>
+<div class="r">役目</div>
+<div class="r">ルール</div>
+<div class="r">スキル</div>
 </div>
-<div class="r body"><b>本文</b><span>送り手が書いたまま</span></div>
+<div class="r body">本文</div>
 </div>
 </div>
 <div class="arr">→</div>
@@ -164,57 +162,44 @@ class: min-w-0 break-words
 <div class="role">builder</div>
 <div class="role">review-lead</div>
 <div class="role">approver</div>
-<div class="cap">1ペイン＝1つの役<br>中のAIは差し替えられる</div>
+<div class="cap">1ペイン＝1つの役</div>
 </div>
 </div>
 <div class="row2">
-<div class="frame green files"><span class="lbl">ファイル</span><span class="chip">受信箱</span><span class="chip">送信済み</span><span class="cap">送ると両方に残る</span></div>
+<div class="frame green files">受信箱・送信済み</div>
 <div class="rec">
 <div class="lbl">記録（Markdown）</div>
-<div class="r2">panepals-records スキル：記録はAIが書く決まり</div>
-<div class="r2">残すもの：依頼・決定・保留・証跡</div>
-<div class="r2">引き継ぎや再起動のあとも残すコンテキスト</div>
-<div class="r2">再開するときは記録を読んで続ける</div>
+<div class="r2">AIがスキルに沿って書く</div>
 </div>
 </div>
-<div class="tie">
-<div class="t1">送受信の外側は Markdown：役目・ルール・スキル・記録</div>
-<div class="t2">依頼には返事の義務がつく。返事がないものは数えて見える</div>
-<div class="t2">完了の確認は、依頼した側が基準と証拠で行う</div>
-</div>
+<div class="tie">送受信の外側は Markdown：役目・ルール・スキル・記録</div>
 </div>
 
 <style>
-.flow { width: 100%; margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #334155; }
-.flow .row { display: flex; align-items: center; gap: 8px; }
-.flow .row2 { display: flex; align-items: stretch; gap: 14px; }
-.flow .human { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #fef3c7; border: 2px solid #d97706; color: #78350f; font-size: 15px; font-weight: 600; flex: none; }
-.flow .win { display: flex; align-items: center; justify-content: center; width: 62px; height: 40px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; flex: none; }
-.flow .arr { font-size: 22px; line-height: 1; flex: none; }
-.flow .frame { border-radius: 8px; border: 2px solid; padding: 4px 11px 6px; }
+.flow { width: 100%; margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #334155; }
+.flow .row { display: flex; align-items: center; gap: 12px; }
+.flow .row2 { display: flex; align-items: stretch; gap: 16px; }
+.flow .human { display: flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; background: #fef3c7; border: 2px solid #d97706; color: #78350f; font-size: 20px; font-weight: 600; flex: none; }
+.flow .win { display: flex; align-items: center; justify-content: center; width: 78px; height: 50px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 20px; font-weight: 600; flex: none; }
+.flow .arr { font-size: 28px; line-height: 1; flex: none; }
+.flow .frame { border-radius: 8px; border: 2px solid; padding: 6px 14px 10px; }
 .flow .frame.purple { background: #f5f3ff; border-color: #7c3aed; }
-.flow .frame.blue { background: #eff6ff; border-color: #1d4ed8; width: 232px; flex: none; }
-.flow .frame.green { background: #f0fdf4; border-color: #16a34a; display: flex; align-items: center; gap: 8px; padding: 6px 12px; }
-.flow .lbl { font-size: 15px; font-weight: 600; }
-.flow .chips { display: flex; gap: 8px; margin: 2px 0 4px; }
-.flow .chips span, .flow .chip { font-size: 15px; background: #fff; border: 1.5px solid #7c3aed; border-radius: 14px; padding: 0 10px; }
-.flow .chip { border-color: #16a34a; }
-.flow .mail { background: #fff; border: 2px solid #475569; border-radius: 6px; padding: 3px 8px 4px; }
-.flow .mh { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
-.flow .add { border-left: 4px solid #7c3aed; padding-left: 7px; margin-bottom: 4px; }
-.flow .al { font-size: 15px; color: #6d28d9; font-weight: 600; }
-.flow .r { display: flex; justify-content: space-between; gap: 14px; font-size: 15px; line-height: 1.25; }
-.flow .r b { font-weight: 600; }
-.flow .r span { color: #475569; }
-.flow .body { background: #f1f5f9; padding: 0 5px; border-radius: 3px; }
-.flow .role { background: #fff; border: 1.5px solid #1d4ed8; border-radius: 5px; font-size: 15px; text-align: center; margin-top: 4px; line-height: 1.4; }
-.flow .cap { font-size: 15px; margin-top: 4px; line-height: 1.3; }
-.flow .files .cap { margin-top: 0; }
-.flow .rec { border: 2px dashed #64748b; border-radius: 8px; background: #f8fafc; padding: 4px 12px 5px; }
-.flow .r2 { font-size: 15px; line-height: 1.3; }
-.flow .tie { text-align: center; }
-.flow .t1 { font-size: 18px; font-weight: 600; color: #4c1d95; }
-.flow .t2 { font-size: 15px; line-height: 1.3; }
+.flow .frame.blue { background: #eff6ff; border-color: #1d4ed8; width: 220px; flex: none; }
+.flow .frame.green { background: #f0fdf4; border-color: #16a34a; display: flex; align-items: center; font-size: 20px; font-weight: 600; padding: 8px 16px; }
+.flow .lbl { font-size: 20px; font-weight: 600; }
+.flow .chips { display: flex; gap: 8px; margin: 4px 0 8px; }
+.flow .chips span { font-size: 20px; background: #fff; border: 1.5px solid #7c3aed; border-radius: 16px; padding: 0 10px; }
+.flow .mail { background: #fff; border: 2px solid #475569; border-radius: 6px; padding: 4px 10px 6px; }
+.flow .mh { font-size: 20px; font-weight: 600; margin-bottom: 2px; }
+.flow .add { border-left: 4px solid #7c3aed; padding-left: 8px; margin-bottom: 4px; }
+.flow .al { font-size: 16px; color: #6d28d9; font-weight: 600; }
+.flow .r { font-size: 20px; line-height: 1.35; font-weight: 600; }
+.flow .body { background: #f1f5f9; padding: 0 6px; border-radius: 3px; }
+.flow .role { background: #fff; border: 1.5px solid #1d4ed8; border-radius: 5px; font-size: 20px; text-align: center; margin-top: 5px; line-height: 1.4; }
+.flow .cap { font-size: 20px; margin-top: 6px; line-height: 1.3; }
+.flow .rec { border: 2px dashed #64748b; border-radius: 8px; background: #f8fafc; padding: 6px 16px 8px; }
+.flow .r2 { font-size: 20px; line-height: 1.35; }
+.flow .tie { font-size: 22px; font-weight: 600; color: #4c1d95; }
 </style>
 
 ---
@@ -244,9 +229,7 @@ flowchart LR
 
 **基盤は tmux と Markdown と CLI だけ**
 
-- AIを替えても、役目とルールは同じメールで届く
-- 役目・ルール・スキルは自分のMarkdownに書いてある
-- やりとりと記録は自分のマシンのファイルに残る
+- AIを替えても役目とルールは同じメールで届く
 - 人間は窓口と話すだけ。PCの中の社長
 
 **環境が変わっても、自分の役目・スキル・記録はそのまま残る**
