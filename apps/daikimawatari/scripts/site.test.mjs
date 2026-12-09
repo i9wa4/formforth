@@ -16,6 +16,9 @@ test('the real file loads, with the values the pages show today', () => {
 	assert.deepEqual([site.language.ja.name, site.language.en.name], ['日本語', 'English']);
 	assert.deepEqual(site.feeds.feedTags, ['genda']);
 	assert.equal(site.ui.en.sections.articles.title, 'Articles');
+	// The titles and the empty message of the lists are English on the Japanese pages too.
+	assert.deepEqual(site.ui.ja.sections, site.ui.en.sections);
+	assert.equal(site.ui.ja.empty, site.ui.en.empty);
 	assert.equal(site.descriptions.articles, 'Articles by Daiki Mawatari.');
 	assert.equal(site.descriptions.tags, 'Tags of the articles and slides by Daiki Mawatari.');
 	assert.equal(tagDescription('genda'), 'Articles and slides tagged genda.');
@@ -26,7 +29,7 @@ test('a missing or empty required value fails with the key named', () => {
 	assert.throws(() => parseSite(text.replace(/^name: .*$/m, 'name: ""')), /name must be a non-empty string/);
 	assert.throws(() => parseSite(text.replace(/^origin: .*$/m, 'origin: https://x.example/')), /origin must be https/);
 	assert.throws(() => parseSite(text.replace('short: en,', 'short: "",')), /language\.en\.short/);
-	assert.throws(() => parseSite(text.replace('empty: 準備中です。', 'empty: ""')), /ui\.ja\.empty/);
+	assert.throws(() => parseSite(text.replace('empty: Coming soon.', 'empty: ""')), /ui\.ja\.empty/);
 	assert.throws(() => parseSite(text.replace('feedTags: [genda]', 'feedTags: genda')), /feeds\.feedTags/);
 	assert.throws(() => parseSite(text.replace('tag: Articles and slides tagged {tag}.', 'tag: Tagged')), /must contain \{tag\}/);
 	assert.throws(() => parseSite(text.replace('slides: Slides by Daiki Mawatari.', 'slides: ""')), /descriptions\.slides/);

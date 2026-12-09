@@ -77,7 +77,7 @@ const ogImageUrl = `${site.origin}${ogPathForPage(canonicalPath)}?v=${ogCardVers
 			<section class="latest" aria-labelledby="latest-title">
 				<h2 id="latest-title">Latest</h2>
 				<ul>
-					{latest.map((entry) => <ContentRow entry={entry} lang={lang} kind={rowLabel[lang][parseId(entry.id).section]} />)}
+					{latest.map((entry) => <ContentRow entry={entry} lang={lang} kind={rowLabel[parseId(entry.id).section]} />)}
 				</ul>
 			</section>
 		</main>

@@ -33,14 +33,15 @@ descriptions:
   tags: Tags of the articles and slides by Daiki Mawatari.
   tag: Articles and slides tagged {tag}.
 
-# Text of the pages that are not content (tops and lists), per language. Titles and labels follow the page language.
+# Text of the pages that are not content (tops and lists), per language. The titles and the empty message are English on both languages' pages
+# (decided); only the resume page writes its title in Japanese on the Japanese side (src/pages/ja/resume/index.md).
 ui:
   ja:
     sections:
-      articles: { title: 記事一覧 }
-      slides: { title: スライド一覧 }
-      tags: { title: タグ一覧 }
-    empty: 準備中です。
+      articles: { title: Articles }
+      slides: { title: Slides }
+      tags: { title: Tags }
+    empty: Coming soon.
     nav: [{ label: Articles, path: /ja/articles/ }, { label: Slides, path: /ja/slides/ }, { label: Resume, path: /ja/resume/ }]
   en:
     sections:
