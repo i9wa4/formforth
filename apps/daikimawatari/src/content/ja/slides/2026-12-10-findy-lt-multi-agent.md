@@ -35,12 +35,10 @@ class: min-w-0 break-words
 ::left::
 
 - データエンジニア
-- （ここに働き方の一言：文面調整中）
+- ターミナルにすべてを集約してAIに仕事をさせる
 - 趣味：
   - dotfiles
-  - Vim/Neovim
-  - tmux
-  - Kitty
+  - Vim・Neovim
   - Nix
 
 ::right::
