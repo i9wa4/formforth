@@ -129,10 +129,11 @@ Mawatari Daiki
 ```mermaid {class: 'deck-figure'}
 %%{init: {"flowchart": {"wrappingWidth": 200, "padding": 6}}}%%
 flowchart LR
-    H["人間<br/>issue を書く<br/>見た目が変わるときだけ「A」"] --> I["issue"]
-    I --> T["チーム<br/>Draft PR → CI<br/>→ マージ → 本番確認"]
-    I -.->|"次"| T
-    T -->|"1行で報告"| H
+    H["人間<br/>issue を書く<br/>見た目が変わるときだけ「A」"] -->|"書く"| G["issue・PR"]
+    G -->|"依頼"| T["チーム<br/>Draft PR → CI<br/>→ マージ → 本番確認"]
+    T -->|"結果を書く"| G
+    G -->|"読む"| H
+    G -.->|"次"| T
     classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
     class H human
 ```
@@ -140,7 +141,7 @@ flowchart LR
 実線はいまある流れ。点線は計画中
 
 - 人もAIも同じ issue・PR を見る。どこでもどのAIでも使える
-- 次（計画中）：issue のコメントとメールをつなぐ橋。外出先でも音声の対話でも、チームを率いる（方向）
+- 次（計画中）：issue のコメントとメールをつなぐブリッジ。外出先でも音声の対話でも、チームを率いる（方向）
 
 ---
 
