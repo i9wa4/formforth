@@ -63,6 +63,16 @@ test('a description with <C-w> and & reaches readers as HTML text, a title stays
   assert.match(findFeedProblems({ '/ja/rss.xml': old }, { '/ja/rss.xml': 1 }).join('\n'), /unescaped < or &/);
 });
 
+test('two items in one feed with the same guid are reported, once per extra item, and distinct guids pass', () => {
+  assert.deepEqual(findFeedProblems({ '/ja/rss.xml': feed(item(1, 'same-1'), item(2, 'other-2')) }, { '/ja/rss.xml': 2 }), []);
+  const problems = findFeedProblems({ '/ja/rss.xml': feed(item(1, 'dup'), item(2, 'ok-2'), item(3, 'dup')) }, { '/ja/rss.xml': 3 });
+  assert.equal(problems.length, 1);
+  assert.match(problems[0], /\/ja\/rss\.xml: two items share the guid dup \(https:\/\/x\/1\/ and https:\/\/x\/3\/\)/);
+  // The same guid in two different feeds is fine: a tag feed repeats the all-content feed's guids.
+  const both = { '/ja/rss.xml': feed(item(1, 'old-1'), item(2)), '/ja/tags/g/rss.xml': feedAt('/ja/tags/g/rss.xml', item(1, 'old-1')) };
+  assert.deepEqual(findFeedProblems(both, { '/ja/rss.xml': 2, '/ja/tags/g/rss.xml': 1 }), []);
+});
+
 test('a missing item field is reported', () => {
   const broken = feed(item(1)).replace('<description>d &amp;amp; e</description>', '');
   assert.match(findFeedProblems({ '/ja/rss.xml': broken }, { '/ja/rss.xml': 1 }).join('\n'), /lacks description/);
