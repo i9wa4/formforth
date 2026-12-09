@@ -48,47 +48,20 @@ Mawatari Daiki
 
 **3階層・6チーム・23ペイン。上の階層は下の階層の統括役とだけ話す**
 
-```mermaid {scale: 0.36, class: 'deck-figure'}
-flowchart TD
-    H((人間)) <-->|"「A」「C」"| M
-    M["messenger<br/>窓口"] <--> RC["coordinator<br/>全体の統括"]
-    RC <--> OC
-    subgraph mid["中間チーム"]
-        OC["coordinator<br/>リポジトリ群の統括"] <--> OB["builder"]
-        OC <--> OL["review-lead"]
-        OL <--> OP["review-peer"]
-        OC <--> OA["approver"]
-    end
-    OC <--> C1 & C2 & C3 & C4
-    subgraph t1["リポジトリ1"]
-        C1["coordinator"] <--> B1["builder"] & D1["builder-alt"] & A1["approver"]
-    end
-    subgraph t2["リポジトリ2"]
-        C2["coordinator"] <--> B2["builder"] & D2["builder-alt"] & A2["approver"]
-    end
-    subgraph t3["リポジトリ3"]
-        C3["coordinator"] <--> B3["builder"] & D3["builder-alt"] & A3["approver"]
-    end
-    subgraph t4["リポジトリ4"]
-        C4["coordinator"] <--> B4["builder"] & D4["builder-alt"] & A4["approver"]
-    end
+```mermaid {class: 'deck-figure'}
+%%{init: {"flowchart": {"wrappingWidth": 250}}}%%
+flowchart LR
+    H((人間)) <-->|"「A」「C」"| ROOT["<b>統括チーム</b><br/>messenger（窓口）<br/>coordinator（全体）"]
+    ROOT <--> MID["<b>中間チーム</b><br/>coordinator（リポジトリ群）<br/>builder<br/>review-lead / review-peer<br/>approver"]
+    MID <--> REPO["<b>リポジトリのチーム ×4</b><br/>coordinator<br/>builder / builder-alt<br/>approver"]
     classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef interface fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef orchestration fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
-    classDef implementation fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef review fill:#fce7f3,stroke:#db2777,color:#831843
-    classDef approval fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef root fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554
+    classDef mid fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef repo fill:#dcfce7,stroke:#16a34a,color:#14532d
     class H human
-    class M interface
-    class RC,OC,C1,C2,C3,C4 orchestration
-    class OB,B1,B2,B3,B4,D1,D2,D3,D4 implementation
-    class OL,OP review
-    class OA,A1,A2,A3,A4 approval
-    style mid fill:#f8fafc,stroke:#94a3b8
-    style t1 fill:#f8fafc,stroke:#94a3b8
-    style t2 fill:#f8fafc,stroke:#94a3b8
-    style t3 fill:#f8fafc,stroke:#94a3b8
-    style t4 fill:#f8fafc,stroke:#94a3b8
+    class ROOT root
+    class MID mid
+    class REPO repo
 ```
 
 ---
@@ -123,26 +96,14 @@ flowchart TD
 
 ## GitHub まわり：人間は issue と PR を見て「A」と返すだけ
 
-```mermaid {scale: 0.37, class: 'deck-figure'}
+```mermaid {class: 'deck-figure'}
+%%{init: {"flowchart": {"wrappingWidth": 150, "padding": 6}}}%%
 flowchart LR
-    H((人間)) -->|"「A」"| M["窓口"]
-    M --> T["チーム<br/>統括 → 実装 → レビュー"]
-    I["issue"] --> T
-    T --> D["Draft PR"]
-    D --> CI["CI"]
-    CI -->|"緑"| R{"見た目が<br/>変わる？"}
-    R -->|"変わらない"| MG["チームがマージ"]
-    R -->|"変わる"| H
-    H -->|"「A」"| MG
-    MG --> L["本番の画面を確認"]
-    L -->|"1行で報告"| M
-    I -.->|"次：コメント"| B["橋（計画中）"]
-    B -.->|"メール"| T
-    T -.->|"返事"| B
-    B -.->|"コメント"| I
-    P["外出先のスマホ<br/>（コメントの新着通知）"] -.-> I
-    classDef plan stroke-dasharray: 5 5
-    class B,P plan
+    I["issue"] --> T["チーム<br/>Draft PR<br/>→ CI"]
+    I -.->|"橋"| T
+    T --> R{"見た目が<br/>変わる？"}
+    R -->|"なし"| MG["マージ<br/>→ 本番確認"]
+    R -->|"あり：人間「A」"| MG
 ```
 
 実線はいまある流れ。点線は計画中
