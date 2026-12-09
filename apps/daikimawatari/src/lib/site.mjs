@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from 'js-yaml';
+import { icons } from './icons.mjs';
 
 const LANGS = ['ja', 'en'];
 const cache = new Map();
@@ -23,7 +24,10 @@ export const parseSite = (text) => {
 	requireString(data.description, 'description');
 	if (!Number.isInteger(data.latestCount) || data.latestCount < 1) throw new Error('src/site.yaml: latestCount must be a whole number of at least 1');
 	if (!Array.isArray(data.links) || data.links.length === 0) throw new Error('src/site.yaml: links must be a non-empty list');
-	for (const [i, link] of data.links.entries()) for (const key of ['id', 'label', 'url']) requireString(link?.[key], `links[${i}].${key}`);
+	for (const [i, link] of data.links.entries()) for (const key of ['id', 'label', 'url', 'icon']) requireString(link?.[key], `links[${i}].${key}`);
+	for (const [i, link] of data.links.entries()) if (!(link.icon in icons)) throw new Error(`src/site.yaml: links[${i}].icon must be one of ${Object.keys(icons).join(', ')}`);
+	requireString(data.profile?.rss?.label, 'profile.rss.label');
+	if (!(requireString(data.profile?.rss?.icon, 'profile.rss.icon') in icons)) throw new Error(`src/site.yaml: profile.rss.icon must be one of ${Object.keys(icons).join(', ')}`);
 	for (const key of ['articles', 'slides', 'tags']) requireString(data.descriptions?.[key], `descriptions.${key}`);
 	if (!requireString(data.descriptions?.tag, 'descriptions.tag').includes('{tag}')) throw new Error('src/site.yaml: descriptions.tag must contain {tag}');
 	for (const lang of LANGS) {

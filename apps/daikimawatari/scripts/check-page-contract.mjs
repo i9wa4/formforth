@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import * as yaml from 'js-yaml';
 import { site } from '../src/lib/site.mjs';
+import { icons } from '../src/lib/icons.mjs';
 import { topDescription } from '../src/lib/site-description.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
@@ -65,7 +66,7 @@ const expectMeta = (attribute, name, content) => {
 
 const expectProfileLink = ({ href, text }) => {
 	const expression = new RegExp(
-		`<a\\b(?=[^>]*\\bhref="${escapeRegExp(href)}")(?=[^>]*\\brel="me")[^>]*>\\s*${escapeRegExp(text)}\\s*</a>`,
+		`<a\\b(?=[^>]*\\bhref="${escapeRegExp(href)}")(?=[^>]*\\brel="me")(?=[^>]*\\baria-label="${escapeRegExp(text)}")[^>]*>`,
 	);
 	assert.match(html, expression);
 };
@@ -78,7 +79,7 @@ assert.match(html, /<h1\b[^>]*>Daiki Mawatari<\/h1>/);
 // The Latest block (checked below) is left out of this count.
 const latestOf = (page) => /<section\b[^>]*\bclass="latest"[\s\S]*?<\/section>/.exec(page)?.[0] ?? '';
 assert.equal(((html.replace(latestOf(html), '')).match(/<a\b/g) ?? []).length, 8);
-assert.match(html, /<a\b[^>]*href="\/en\/rss\.xml"[^>]*>RSS<\/a>/);
+assert.match(html, /<a\b(?=[^>]*\bhref="\/en\/rss\.xml")(?=[^>]*\baria-label="RSS")[^>]*>/);
 expectMeta('name', 'description', description);
 // The RSS autodiscovery link the other pages have: exactly one, with the feed's title and path.
 assert.equal((html.match(/<link\b[^>]*\btype="application\/rss\+xml"[^>]*>/g) ?? []).length, 1);
@@ -131,9 +132,19 @@ assert.match(jaTop, /<a\b[^>]*href="\/en\/"[^>]*>en<span class="sr"[^>]*> \(<spa
 // The intro: from <main> to the end of the profile list (anything below it, such as a list of latest items, may differ).
 const mainOf = (page) => /<main\b[\s\S]*?<\/ul>/.exec(page)[0];
 assert.equal(mainOf(jaTop).replaceAll('/ja/', '/en/'), mainOf(html).replaceAll('/ja/', '/en/'), 'the two tops share one intro');
-const profileOf = (page) => [...mainOf(page).matchAll(/<li\b[^>]*><a href="([^"]+)"[^>]*>([^<]*)<\/a><\/li>/g)].map((m) => `${m[2]} ${m[1]}`);
+// A profile link is its icon alone (an inline SVG, hidden from assistive technology); its accessible name is its aria-label.
+const profileItems = (page) => [...mainOf(page).matchAll(/<li\b[^>]*><a\b([^>]*)>([\s\S]*?)<\/a><\/li>/g)].map((m) => ({ href: /\bhref="([^"]+)"/.exec(m[1])[1], name: /\baria-label="([^"]*)"/.exec(m[1])?.[1], inner: m[2] }));
+const profileOf = (page) => profileItems(page).map(({ href, name }) => `${name} ${href}`);
 for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	assert.deepEqual(profileOf(page), ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_', `RSS /${lang}/rss.xml`], `${lang} top: profile links and feed`);
+	// Each link has its icon: one inline SVG with the path of its own icon, aria-hidden, and no visible word (the accessible name is the aria-label checked above).
+	const iconIds = [...site.links.map((link) => link.icon), site.profile.rss.icon];
+	for (const [i, { inner }] of profileItems(page).entries()) {
+		assert.equal((inner.match(/<svg\b/g) ?? []).length, 1, `${lang} top: profile link ${i} has one icon`);
+		assert.match(inner, /<svg\b(?=[^>]*\baria-hidden="true")(?=[^>]*\bviewBox="0 0 24 24")[^>]*>/, `${lang} top: profile link ${i} icon is aria-hidden`);
+		assert.ok(inner.includes(`<path d="${icons[iconIds[i]]}"`), `${lang} top: profile link ${i} shows the ${iconIds[i]} icon`);
+		assert.equal(inner.replace(/<svg\b[\s\S]*?<\/svg>/, '').trim(), '', `${lang} top: profile link ${i} shows no word`);
+	}
 }
 // The Latest block on each language top: up to the Latest count (latestCount in src/site.yaml) of the newest items of that language, articles and slides together, newest first, each with
 // its type. The block has no "All ..." links.

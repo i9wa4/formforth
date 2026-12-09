@@ -7,11 +7,16 @@ description: Building data platforms and developer tools, and managing a data te
 # How many of the newest items (articles and slides together) the Latest block on each top page shows. The page and its check both read this.
 latestCount: 3
 
-# The profile links, in the order the bar shows them: GitHub, LinkedIn, X.
+# The profile links on the tops, in the order shown: GitHub, LinkedIn, X. icon is a key of src/lib/icons.mjs; label is the accessible name.
 links:
-  - { id: github, label: GitHub, url: "https://github.com/i9wa4" }
-  - { id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/daikimawatari/" }
-  - { id: x, label: X, url: "https://x.com/i9wa4_" }
+  - { id: github, label: GitHub, url: "https://github.com/i9wa4", icon: github }
+  - { id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/daikimawatari/", icon: linkedin }
+  - { id: x, label: X, url: "https://x.com/i9wa4_", icon: x }
+
+# The profile links show their icon alone; label is the link's accessible name (aria-label). rss is the feed link after them (its address is the
+# language's own feed).
+profile:
+  rss: { label: RSS, icon: rss }
 
 # short: the visible code in the language switch; name: the language's own name, the accessible name and the switch text today.
 language:

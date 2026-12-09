@@ -104,7 +104,7 @@ if (process.argv[1]?.endsWith('check-feeds.mjs')) {
     }
     const top = readFileSync(join('dist', lang, 'index.html'), 'utf8');
     problems.push(...feedLinkProblems(`/${lang}/`, top, lang, undefined).filter((p) => !p.includes('visible RSS')));
-    if (!new RegExp(`<a\\b[^>]*href="/${lang}/rss\\.xml"[^>]*>RSS</a>`).test(top)) problems.push(`/${lang}/: the visible RSS link to the all-content feed is missing`);
+    if (!new RegExp(`<a\\b(?=[^>]*\\bhref="/${lang}/rss\\.xml")(?=[^>]*\\baria-label="RSS")[^>]*>`).test(top)) problems.push(`/${lang}/: the RSS link (icon, named RSS) to the all-content feed is missing`);
   }
   assert.deepEqual(problems, [], `Feed problems:\n${problems.join('\n')}`);
   console.log(`Feed check passed: ${Object.keys(feeds).length} feeds (${Object.entries(expected).map(([p, n]) => `${p} ${n}`).join(', ')}), one guid per item across feeds, RSS links only where a feed exists.`);
