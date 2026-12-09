@@ -135,16 +135,72 @@ class: min-w-0 break-words
 
 ## しくみ：入力するコンテキストをそろえるハーネス
 
-| 部品     | 責務                     |
-| -------- | ------------------------ |
-| tmux     | AIエージェントの作業場所 |
-| Markdown | メールと設定ファイル     |
-| CLI      | 送る・受け取る・返事する |
+<div class="flow" role="img" aria-label="人間が窓口に話し、PanePalsが役目と共通ルールとスキル一覧と話せる相手と返事のしかたを足した1通のメールを、役ごとのペインに届ける図。メールは受信箱と送信済みにファイルで残る">
+<div class="row">
+<div class="human">人間</div>
+<div class="arr">⇄</div>
+<div class="win">窓口</div>
+<div class="arr">→</div>
+<div class="frame purple">
+<div class="lbl">PanePals：メールを運ぶ CLI</div>
+<div class="chips"><span>送る</span><span>受け取る</span><span>返事する</span></div>
+<div class="mail">
+<div class="mh">1通のメール（Markdown のファイル）</div>
+<div class="add">
+<div class="al">PanePals がメールに足す</div>
+<div class="r"><b>役目</b><span>受け取る役ごと</span></div>
+<div class="r"><b>共通ルール</b><span>全員に同じもの</span></div>
+<div class="r"><b>スキル一覧</b><span>全員に同じもの</span></div>
+<div class="r"><b>話せる相手</b><span>受け取る役ごと</span></div>
+<div class="r"><b>返事のしかた</b><span>このメールのID付き</span></div>
+</div>
+<div class="r body"><b>本文</b><span>送り手が書いたまま</span></div>
+</div>
+</div>
+<div class="arr">→</div>
+<div class="frame blue">
+<div class="lbl">tmux のペイン</div>
+<div class="role">coordinator</div>
+<div class="role">builder</div>
+<div class="role">review-lead</div>
+<div class="role">approver</div>
+<div class="cap">1ペイン＝1つの役。中のAIは差し替えられる</div>
+</div>
+</div>
+<div class="files">
+<div class="frame green"><span class="lbl">ファイル</span><span class="chip">受信箱</span><span class="chip">送信済み</span><span class="cap">送ると両方に残る</span></div>
+<div class="rec">記録はAIが書く決まり</div>
+</div>
+</div>
 
-- メールに役目・共通ルール・スキル一覧・返事のしかたを載せて渡す
-- 送ると相手の受信箱にファイルが1つ。受け取る側はそのIDに返事する
-- モデルのAPIを使わず、常駐プロセスなしで動く。各ペインのAIは差し替えられる
-- 人間の判断は担当のAIが原文で記録する。会話があふれたら記録を読み直して続ける
+<style>
+.flow { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #334155; }
+.flow .row { display: flex; align-items: center; gap: 8px; }
+.flow .human { display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; border-radius: 50%; background: #fef3c7; border: 2px solid #d97706; color: #78350f; font-size: 14px; font-weight: 600; flex: none; }
+.flow .win { display: flex; align-items: center; justify-content: center; width: 58px; height: 38px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; flex: none; }
+.flow .arr { font-size: 20px; line-height: 1; flex: none; }
+.flow .frame { border-radius: 8px; border: 2px solid; padding: 5px 9px 8px; }
+.flow .frame.purple { background: #f5f3ff; border-color: #7c3aed; }
+.flow .frame.blue { background: #eff6ff; border-color: #1d4ed8; width: 150px; flex: none; }
+.flow .frame.green { background: #f0fdf4; border-color: #16a34a; display: flex; align-items: center; gap: 8px; padding: 4px 10px; }
+.flow .lbl { font-size: 14px; font-weight: 600; }
+.flow .chips { display: flex; gap: 6px; margin: 3px 0 5px; }
+.flow .chips span, .flow .chip { font-size: 14px; background: #fff; border: 1.5px solid #7c3aed; border-radius: 12px; padding: 0 8px; }
+.flow .chip { border-color: #16a34a; }
+.flow .mail { background: #fff; border: 2px solid #475569; border-radius: 6px; padding: 3px 7px 5px; }
+.flow .mh { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.flow .add { border-left: 4px solid #7c3aed; padding-left: 6px; margin-bottom: 3px; }
+.flow .al { font-size: 14px; color: #6d28d9; font-weight: 600; }
+.flow .r { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; line-height: 1.35; }
+.flow .r b { font-weight: 600; }
+.flow .r span { color: #475569; }
+.flow .body { background: #f1f5f9; padding: 0 4px; border-radius: 3px; }
+.flow .role { background: #fff; border: 1.5px solid #1d4ed8; border-radius: 5px; font-size: 14px; text-align: center; margin-top: 4px; line-height: 1.5; }
+.flow .cap { font-size: 14px; margin-top: 4px; line-height: 1.35; }
+.flow .files { display: flex; align-items: center; gap: 12px; }
+.flow .files .cap { margin-top: 0; }
+.flow .rec { font-size: 14px; border: 2px dashed #94a3b8; border-radius: 8px; padding: 4px 10px; }
+</style>
 
 ---
 
