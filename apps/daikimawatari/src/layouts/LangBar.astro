@@ -22,15 +22,15 @@ const otherHidden = other.kind === 'list' ? other.label : language[other.lang].n
 const otherHiddenLang = other.kind === 'list' ? 'ja' : other.lang;
 const order = ['ja', 'en'] as const;
 const path = Astro.url.pathname;
-// The page's own section is marked: the section list or anything under it.
-const here = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+// The page's own section is marked as the current page: its list or anything under it (the tag pages belong to no section).
+const here = (href: string) => (path.startsWith(href) ? 'page' : undefined);
 ---
 
 <div class:list={['bar', { wide }]}>
   <nav class="langbar" aria-label="Site">
-    {home ? <span class="home" aria-current="page">{site.name}</span> : <a class="home" href={`/${current}/`}>{site.name}</a>}
+    {home ? <span class="home" aria-current="page" data-text={site.name}>{site.name}</span> : <a class="home" href={`/${current}/`} data-text={site.name}>{site.name}</a>}
     <ul class="sections">
-      {topNav[current].map(([label, href]) => <li><a href={href} lang="en" aria-current={here(href)}>{label}</a></li>)}
+      {topNav[current].map(([label, href]) => <li><a href={href} lang="en" aria-current={here(href)} data-text={label}>{label}</a></li>)}
     </ul>
     <span class="nb-lang" role="group" aria-label="Language">
       {order.map((code, index) => (
@@ -50,7 +50,15 @@ const here = (href: string) => (path === href ? 'page' : path.startsWith(href) ?
   .bar.wide { width: min(100% - 2rem, 52rem); }
   .langbar { display: flex; align-items: center; gap: 0; min-height: 44px; font-size: 1rem; line-height: 1.2; border-bottom: 1px solid var(--rule); }
   .langbar a, .langbar .home { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; color: inherit; text-underline-offset: .2em; white-space: nowrap; }
-  .langbar .home { justify-content: flex-start; padding-right: .5rem; }
+  .langbar .home { align-items: flex-start; padding-right: .5rem; }
+  /* The name and the section links (not the language switch): the current one is bold without an underline, the others are underlined.
+     A hidden bold copy of the label (data-text) reserves the bold width, so no item moves between states. */
+  .langbar .home, .sections a { flex-direction: column; justify-content: center; }
+  .langbar .home::after, .sections a::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+  .langbar .home[aria-current], .sections a[aria-current] { font-weight: 700; text-decoration: none; }
+  @media (hover: hover) {
+    .langbar .home:hover:not([aria-current]), .sections a:hover:not([aria-current]) { text-decoration-thickness: .125em; }
+  }
   /* A gap between the section links, so Articles, Slides and Resume do not read as one word. */
   .sections a { padding-inline: .5rem; }
   .sections { display: flex; margin: 0 0 0 .25rem; padding: 0; list-style: none; }
