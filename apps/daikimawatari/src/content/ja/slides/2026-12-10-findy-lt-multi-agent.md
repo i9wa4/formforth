@@ -135,7 +135,7 @@ class: min-w-0 break-words
 
 ## しくみ：入力するコンテキストをそろえるハーネス
 
-<div class="flow" role="img" aria-label="人間が窓口に話し、PanePalsが役目と共通ルールとスキル一覧と話せる相手と返事のしかたを足した1通のメールを、役ごとのペインに届ける図。メールは受信箱と送信済みにファイルで残る">
+<div class="flow" role="img" aria-label="人間が窓口に話し、PanePalsが役目と共通ルールとスキル一覧と話せる相手と返事のしかたを足した1通のメールを、役ごとのペインに届ける図。メールは受信箱と送信済みにファイルで残る。別にAIが記録をMarkdownで書き、引き継ぎや再起動のあとも残すコンテキストとして再開のときに読む">
 <div class="row">
 <div class="human">人間</div>
 <div class="arr">⇄</div>
@@ -164,42 +164,57 @@ class: min-w-0 break-words
 <div class="role">builder</div>
 <div class="role">review-lead</div>
 <div class="role">approver</div>
-<div class="cap">1ペイン＝1つの役。中のAIは差し替えられる</div>
+<div class="cap">1ペイン＝1つの役<br>中のAIは差し替えられる</div>
 </div>
 </div>
-<div class="files">
-<div class="frame green"><span class="lbl">ファイル</span><span class="chip">受信箱</span><span class="chip">送信済み</span><span class="cap">送ると両方に残る</span></div>
-<div class="rec">記録はAIが書く決まり</div>
+<div class="row2">
+<div class="frame green files"><span class="lbl">ファイル</span><span class="chip">受信箱</span><span class="chip">送信済み</span><span class="cap">送ると両方に残る</span></div>
+<div class="rec">
+<div class="lbl">記録（Markdown）</div>
+<div class="r2">panepals-records スキル：記録はAIが書く決まり</div>
+<div class="r2">残すもの：依頼・決定・保留・証跡</div>
+<div class="r2">引き継ぎや再起動のあとも残すコンテキスト</div>
+<div class="r2">再開するときは記録を読んで続ける</div>
+</div>
+</div>
+<div class="tie">
+<div class="t1">送受信の外側は Markdown：役目・ルール・スキル・記録</div>
+<div class="t2">依頼には返事の義務がつく。返事がないものは数えて見える</div>
+<div class="t2">完了の確認は、依頼した側が基準と証拠で行う</div>
 </div>
 </div>
 
 <style>
-.flow { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; color: #334155; }
+.flow { width: 100%; margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #334155; }
 .flow .row { display: flex; align-items: center; gap: 8px; }
-.flow .human { display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; border-radius: 50%; background: #fef3c7; border: 2px solid #d97706; color: #78350f; font-size: 14px; font-weight: 600; flex: none; }
-.flow .win { display: flex; align-items: center; justify-content: center; width: 58px; height: 38px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 600; flex: none; }
-.flow .arr { font-size: 20px; line-height: 1; flex: none; }
-.flow .frame { border-radius: 8px; border: 2px solid; padding: 5px 9px 8px; }
+.flow .row2 { display: flex; align-items: stretch; gap: 14px; }
+.flow .human { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: #fef3c7; border: 2px solid #d97706; color: #78350f; font-size: 15px; font-weight: 600; flex: none; }
+.flow .win { display: flex; align-items: center; justify-content: center; width: 62px; height: 40px; border-radius: 6px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; flex: none; }
+.flow .arr { font-size: 22px; line-height: 1; flex: none; }
+.flow .frame { border-radius: 8px; border: 2px solid; padding: 4px 11px 6px; }
 .flow .frame.purple { background: #f5f3ff; border-color: #7c3aed; }
-.flow .frame.blue { background: #eff6ff; border-color: #1d4ed8; width: 150px; flex: none; }
-.flow .frame.green { background: #f0fdf4; border-color: #16a34a; display: flex; align-items: center; gap: 8px; padding: 4px 10px; }
-.flow .lbl { font-size: 14px; font-weight: 600; }
-.flow .chips { display: flex; gap: 6px; margin: 3px 0 5px; }
-.flow .chips span, .flow .chip { font-size: 14px; background: #fff; border: 1.5px solid #7c3aed; border-radius: 12px; padding: 0 8px; }
+.flow .frame.blue { background: #eff6ff; border-color: #1d4ed8; width: 232px; flex: none; }
+.flow .frame.green { background: #f0fdf4; border-color: #16a34a; display: flex; align-items: center; gap: 8px; padding: 6px 12px; }
+.flow .lbl { font-size: 15px; font-weight: 600; }
+.flow .chips { display: flex; gap: 8px; margin: 2px 0 4px; }
+.flow .chips span, .flow .chip { font-size: 15px; background: #fff; border: 1.5px solid #7c3aed; border-radius: 14px; padding: 0 10px; }
 .flow .chip { border-color: #16a34a; }
-.flow .mail { background: #fff; border: 2px solid #475569; border-radius: 6px; padding: 3px 7px 5px; }
-.flow .mh { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
-.flow .add { border-left: 4px solid #7c3aed; padding-left: 6px; margin-bottom: 3px; }
-.flow .al { font-size: 14px; color: #6d28d9; font-weight: 600; }
-.flow .r { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; line-height: 1.35; }
+.flow .mail { background: #fff; border: 2px solid #475569; border-radius: 6px; padding: 3px 8px 4px; }
+.flow .mh { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.flow .add { border-left: 4px solid #7c3aed; padding-left: 7px; margin-bottom: 4px; }
+.flow .al { font-size: 15px; color: #6d28d9; font-weight: 600; }
+.flow .r { display: flex; justify-content: space-between; gap: 14px; font-size: 15px; line-height: 1.25; }
 .flow .r b { font-weight: 600; }
 .flow .r span { color: #475569; }
-.flow .body { background: #f1f5f9; padding: 0 4px; border-radius: 3px; }
-.flow .role { background: #fff; border: 1.5px solid #1d4ed8; border-radius: 5px; font-size: 14px; text-align: center; margin-top: 4px; line-height: 1.5; }
-.flow .cap { font-size: 14px; margin-top: 4px; line-height: 1.35; }
-.flow .files { display: flex; align-items: center; gap: 12px; }
+.flow .body { background: #f1f5f9; padding: 0 5px; border-radius: 3px; }
+.flow .role { background: #fff; border: 1.5px solid #1d4ed8; border-radius: 5px; font-size: 15px; text-align: center; margin-top: 4px; line-height: 1.4; }
+.flow .cap { font-size: 15px; margin-top: 4px; line-height: 1.3; }
 .flow .files .cap { margin-top: 0; }
-.flow .rec { font-size: 14px; border: 2px dashed #94a3b8; border-radius: 8px; padding: 4px 10px; }
+.flow .rec { border: 2px dashed #64748b; border-radius: 8px; background: #f8fafc; padding: 4px 12px 5px; }
+.flow .r2 { font-size: 15px; line-height: 1.3; }
+.flow .tie { text-align: center; }
+.flow .t1 { font-size: 18px; font-weight: 600; color: #4c1d95; }
+.flow .t2 { font-size: 15px; line-height: 1.3; }
 </style>
 
 ---
