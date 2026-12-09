@@ -22,8 +22,8 @@ const otherHidden = other.kind === 'list' ? other.label : language[other.lang].n
 const otherHiddenLang = other.kind === 'list' ? 'ja' : other.lang;
 const order = ['ja', 'en'] as const;
 const path = Astro.url.pathname;
-// The page's own section is marked as the current page: its list or anything under it (the tag pages belong to no section).
-const here = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+// The page's own section is marked: the list itself is the current page; a page under it is "true" (the tag pages belong to no section).
+const here = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
 
 <div class:list={['bar', { wide }]}>
