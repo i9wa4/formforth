@@ -148,10 +148,27 @@ flowchart LR
 
 ---
 
-## 認知負荷は下がってタスクは回り続ける
+## 差し替わるのはAI。残るのは自分のファイル
 
 **基盤は tmux と Markdown と CLI だけ**
 
-- AIは差し替える。基盤と記録は手元に残る
+- AIを替えても、役目とルールは同じメールで届く
+- 役目・ルール・スキルは自分のMarkdownに書いてある
+- やりとりと記録は自分のマシンのファイルに残る
 - 人間は窓口と話すだけ。PCの中の社長
-- 人間がするのはほぼ判断だけ
+
+**環境が変わっても、自分の役目・スキル・記録はそのまま残る**
+
+<a class="repo-card" href="https://github.com/i9wa4/tmux-panepals">
+<span class="name">i9wa4/tmux-panepals</span>
+<span class="desc">A toolkit for autonomous AI agents to collaborate as pen pals in tmux.</span>
+<span class="url">github.com/i9wa4/tmux-panepals</span>
+</a>
+
+<style>
+.repo-card { display: block; width: fit-content; max-width: 100%; margin-top: 14px; padding: 8px 16px 10px; border-radius: 8px; border: 2px solid #1d4ed8; background: #eff6ff; text-decoration: none; }
+.repo-card span { display: block; overflow-wrap: anywhere; }
+.repo-card .name { font-size: 20px; font-weight: 600; color: #1d4ed8; }
+.repo-card .desc { font-size: 16px; color: #334155; }
+.repo-card .url { font-size: 15px; color: #475569; }
+</style>
