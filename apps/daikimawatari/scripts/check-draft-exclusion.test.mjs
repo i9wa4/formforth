@@ -16,7 +16,7 @@ let originalIndex;
 let originalRss;
 
 before(() => {
-  for (const relative of ['dist/index.html', 'dist/ja/index.html', 'dist/en/index.html', 'dist/ja/articles/index.html', 'dist/ja/rss.xml', 'dist/en/rss.xml']) {
+  for (const relative of ['dist/index.html', 'dist/ja/index.html', 'dist/en/index.html', 'dist/ja/articles/index.html', 'dist/ja/rss.xml', 'dist/en/rss.xml', ...['dist', 'public'].flatMap((root) => ['Black', 'White'].map((colour) => `${root}/brand/linkedin/InBug-${colour}.png`))]) {
     const target = join(fixture, relative);
     mkdirSync(dirname(target), { recursive: true });
     copyFileSync(join(app, relative), target);

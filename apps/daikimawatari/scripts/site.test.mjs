@@ -9,7 +9,9 @@ test('the real file loads, with the values the pages show today', () => {
 	assert.equal(site.name, 'Daiki Mawatari');
 	assert.equal(site.origin, 'https://daikimawatari.formforth.com');
 	assert.deepEqual(site.links.map((link) => link.id), ['github', 'linkedin', 'x']);
-	assert.deepEqual(site.links.map((link) => link.icon), ['github', 'linkedin', 'x']);
+	assert.deepEqual(site.links.map((link) => link.icon), ['github', undefined, 'x']);
+	assert.equal(site.links[1].image.light, '/brand/linkedin/InBug-Black.png');
+	assert.equal(site.links[1].image.dark, '/brand/linkedin/InBug-White.png');
 	assert.equal(site.profile.rss.icon, 'rss');
 	assert.deepEqual([site.language.ja.name, site.language.en.name], ['日本語', 'English']);
 	assert.deepEqual(site.feeds.feedTags, ['genda']);
@@ -31,8 +33,12 @@ test('a missing or empty required value fails with the key named', () => {
 	assert.throws(() => parseSite('- a\n- b'), /top level must be a mapping/);
 });
 
-test('a profile link needs an icon of src/lib/icons.mjs', () => {
+test('a profile link needs an icon of src/lib/icons.mjs or a local image', () => {
 	assert.throws(() => parseSite(text.replace('icon: github }', 'icon: nope }')), /links\[0\]\.icon/);
+	assert.throws(() => parseSite(text.replace('icon: github }', 'icon: github, image: { light: /a.png, dark: /b.png, width: 1, height: 1 } }')), /exactly one of icon and image/);
+	assert.throws(() => parseSite(text.replace('icon: github }', '}')), /exactly one of icon and image/);
+	assert.throws(() => parseSite(text.replace('dark: /brand/linkedin/InBug-White.png', 'dark: https://x.example/w.png')), /image\.dark/);
+	assert.throws(() => parseSite(text.replace('width: 840', 'width: wide')), /image\.width/);
 	assert.throws(() => parseSite(text.replace('rss: { label: RSS, icon: rss }', 'rss: { label: RSS, icon: nope }')), /profile\.rss\.icon/);
 });
 

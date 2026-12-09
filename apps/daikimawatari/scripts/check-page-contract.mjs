@@ -137,13 +137,22 @@ const profileItems = (page) => [...mainOf(page).matchAll(/<li\b[^>]*><a\b([^>]*)
 const profileOf = (page) => profileItems(page).map(({ href, name }) => `${name} ${href}`);
 for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	assert.deepEqual(profileOf(page), ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_', `RSS /${lang}/rss.xml`], `${lang} top: profile links and feed`);
-	// Each link has its icon: one inline SVG with the path of its own icon, aria-hidden, and no visible word (the accessible name is the aria-label checked above).
-	const iconIds = [...site.links.map((link) => link.icon), site.profile.rss.icon];
+	// Each link has its icon, and no visible word (the accessible name is the aria-label checked above). An icon link has one inline SVG with the path of
+	// its own icon, aria-hidden. An image link (LinkedIn's own logo) has no SVG: a picture with a local dark-theme source and a local img with alt="" of
+	// the pixel size site.yaml gives, both files byte for byte the ones in public/.
+	const shown = [...site.links, { icon: site.profile.rss.icon }];
 	for (const [i, { inner }] of profileItems(page).entries()) {
-		assert.equal((inner.match(/<svg\b/g) ?? []).length, 1, `${lang} top: profile link ${i} has one icon`);
-		assert.match(inner, /<svg\b(?=[^>]*\baria-hidden="true")(?=[^>]*\bviewBox="0 0 24 24")[^>]*>/, `${lang} top: profile link ${i} icon is aria-hidden`);
-		assert.ok(inner.includes(`<path d="${icons[iconIds[i]]}"`), `${lang} top: profile link ${i} shows the ${iconIds[i]} icon`);
-		assert.equal(inner.replace(/<svg\b[\s\S]*?<\/svg>/, '').trim(), '', `${lang} top: profile link ${i} shows no word`);
+		const { icon, image } = shown[i];
+		if (image) {
+			assert.equal((inner.match(/<svg\b/g) ?? []).length, 0, `${lang} top: profile link ${i} is an image, not an SVG`);
+			assert.match(inner, new RegExp(`^\\s*<picture\\b[^>]*>\\s*<source\\b(?=[^>]*\\bmedia="\\(prefers-color-scheme: dark\\)")(?=[^>]*\\bsrcset="${escapeRegExp(image.dark)}")[^>]*>\\s*<img\\b(?=[^>]*\\bsrc="${escapeRegExp(image.light)}")(?=[^>]*\\balt="")[^>]*>\\s*</picture>\\s*$`), `${lang} top: profile link ${i} is its picture, light source and dark source, alt=""`);
+			for (const file of [image.light, image.dark]) assert.deepEqual(readFileSync(join('dist', file)), readFileSync(join('public', file)), `${lang} top: ${file} is the file in public/`);
+		} else {
+			assert.equal((inner.match(/<svg\b/g) ?? []).length, 1, `${lang} top: profile link ${i} has one icon`);
+			assert.match(inner, /<svg\b(?=[^>]*\baria-hidden="true")(?=[^>]*\bviewBox="0 0 24 24")[^>]*>/, `${lang} top: profile link ${i} icon is aria-hidden`);
+			assert.ok(inner.includes(`<path d="${icons[icon]}"`), `${lang} top: profile link ${i} shows the ${icon} icon`);
+			assert.equal(inner.replace(/<svg\b[\s\S]*?<\/svg>/, '').trim(), '', `${lang} top: profile link ${i} shows no word`);
+		}
 	}
 }
 // The Latest block on each language top: up to the Latest count (latestCount in src/site.yaml) of the newest items of that language, articles and slides together, newest first, each with
