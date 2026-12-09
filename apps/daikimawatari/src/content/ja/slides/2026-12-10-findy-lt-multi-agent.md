@@ -25,6 +25,29 @@ Mawatari Daiki
 2026-12-10 ファインディ感謝祭2026
 
 ---
+layout: two-cols-header
+layoutClass: "gap-x-8"
+class: min-w-0 break-words
+---
+
+## uma-chan | Daiki Mawatari
+
+::left::
+
+- ターミナルにすべてを集約してAIに仕事をさせる
+  - 趣味というより本業
+- 趣味：
+  - dotfiles
+  - Vim/Neovim
+  - tmux
+  - Kitty
+  - Nix
+
+::right::
+
+<figure style="margin:0"><img src="../assets/common/icon_hhkb3.png" alt="X: @i9wa4_ | GitHub: @i9wa4"><figcaption style="font-size:0.7em;text-align:left">X: <a href="https://x.com/i9wa4_">@i9wa4_</a> | GitHub: <a href="https://github.com/i9wa4">@i9wa4</a></figcaption></figure>
+
+---
 
 ## 昨日この手元で起きたこと
 
