@@ -8,7 +8,7 @@ description: Building data platforms and developer tools, and managing a data te
 latestCount: 3
 
 # The profile links on the tops, in the order shown: GitHub, LinkedIn, X. label is the accessible name. A link shows either icon (a key of
-# src/lib/icons.mjs, an inline SVG) or image (a local picture: light for the light theme, dark for the dark theme; see public/brand/linkedin/README.md).
+# src/lib/icons.mjs, an inline SVG) or image (a local picture: light for the light theme, dark for the dark theme; see brand/linkedin.md).
 links:
   - { id: github, label: GitHub, url: "https://github.com/i9wa4", icon: github }
   - { id: linkedin, label: LinkedIn, url: "https://www.linkedin.com/in/daikimawatari/", image: { light: /brand/linkedin/InBug-Black.png, dark: /brand/linkedin/InBug-White.png, width: 840, height: 779 } }

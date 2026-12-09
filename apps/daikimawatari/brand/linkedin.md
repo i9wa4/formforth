@@ -1,6 +1,6 @@
 # LinkedIn logo
 
-InBug-Black.png and InBug-White.png are the official LinkedIn "[in] Logo" assets, used unmodified (the files of in-logo.zip, byte for byte).
+InBug-Black.png and InBug-White.png (in public/brand/linkedin/) are the official LinkedIn "[in] Logo" assets, used unmodified (the files of in-logo.zip, byte for byte).
 
 - Source: <https://brand.linkedin.com/downloads> (in-logo.zip)
 - Downloaded: 2026-12-09
