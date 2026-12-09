@@ -52,7 +52,10 @@ export const findFeedProblems = (feeds, expected) => {
     if (language !== path.split('/')[1]) problems.push(`${path}: the channel language is ${JSON.stringify(language)}, expected ${JSON.stringify(path.split('/')[1])}`);
     const items = itemsOf(xml);
     if (path in expected && items.length !== expected[path]) problems.push(`${path}: ${items.length} items, expected ${expected[path]}`);
+    const itemOfGuid = new Map(); // guid -> link of the first item that has it, to catch two items sharing one guid
     for (const item of items) {
+      if (item.guid && itemOfGuid.has(item.guid)) problems.push(`${path}: two items share the guid ${item.guid} (${itemOfGuid.get(item.guid)} and ${item.link})`);
+      else if (item.guid) itemOfGuid.set(item.guid, item.link);
       for (const name of ['title', 'link', 'guid', 'description', 'pubDate']) if (!item[name]) problems.push(`${path}: an item lacks ${name} (${item.link ?? item.title})`);
       // A reader decodes the description once and reads it as HTML: a bare "<" or "&" would be taken as a tag or an entity.
       if (item.description && /<|&(?!(?:amp|lt|gt|quot|apos|#\d+);)/.test(decodeXml(item.description))) problems.push(`${path}: the description of ${item.link} has an unescaped < or & for HTML readers`);
