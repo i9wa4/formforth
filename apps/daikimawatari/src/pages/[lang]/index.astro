@@ -14,12 +14,11 @@ import { ogPathForPage } from '../../lib/og-paths.mjs';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 
 const { lang } = Astro.params as { lang: 'ja' | 'en' };
-// The latest items of this language, articles and slides together, newest first.
-const LATEST_COUNT = 5;
+// The latest items of this language, articles and slides together, newest first; how many comes from site.yaml.
 const latest = [...(await getPages('articles')), ...(await getPages('slides'))]
 	.filter((entry) => parseId(entry.id).lang === lang)
 	.sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
-	.slice(0, LATEST_COUNT);
+	.slice(0, site.latestCount);
 const title = site.name;
 const description = topDescription;
 const canonicalPath = `/${lang}/`;

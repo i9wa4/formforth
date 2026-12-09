@@ -21,6 +21,7 @@ export const parseSite = (text) => {
 	requireString(data.name, 'name');
 	if (!/^https:\/\/[^/]+$/.test(requireString(data.origin, 'origin'))) throw new Error('src/site.yaml: origin must be https://<host> with no trailing slash');
 	requireString(data.description, 'description');
+	if (!Number.isInteger(data.latestCount) || data.latestCount < 1) throw new Error('src/site.yaml: latestCount must be a whole number of at least 1');
 	if (!Array.isArray(data.links) || data.links.length === 0) throw new Error('src/site.yaml: links must be a non-empty list');
 	for (const [i, link] of data.links.entries()) for (const key of ['id', 'label', 'url']) requireString(link?.[key], `links[${i}].${key}`);
 	for (const key of ['articles', 'slides', 'tags']) requireString(data.descriptions?.[key], `descriptions.${key}`);
