@@ -49,11 +49,11 @@ Mawatari Daiki
 **3階層・6チーム・23ペイン。上の階層は下の階層の統括役とだけ話す**
 
 ```mermaid {class: 'deck-figure'}
-%%{init: {"flowchart": {"wrappingWidth": 250}}}%%
-flowchart LR
-    H((人間)) <-->|"「A」「C」"| ROOT["<b>統括チーム</b><br/>messenger（窓口）<br/>coordinator（全体）"]
-    ROOT <--> MID["<b>中間チーム</b><br/>coordinator（リポジトリ群）<br/>builder<br/>review-lead / review-peer<br/>approver"]
-    MID <--> REPO["<b>リポジトリのチーム ×4</b><br/>coordinator<br/>builder / builder-alt<br/>approver"]
+%%{init: {"flowchart": {"wrappingWidth": 600, "padding": 6}}}%%
+flowchart TD
+    H(["人間：「A」「C」と返す"]) <--> ROOT["<b>統括チーム</b><br/>messenger（窓口） / coordinator（全体）"]
+    ROOT <--> MID["<b>中間チーム</b><br/>coordinator（リポジトリ群） / builder<br/>review-lead / review-peer / approver"]
+    MID <--> REPO["<b>リポジトリのチーム ×4</b><br/>coordinator / builder / builder-alt / approver"]
     classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef root fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#172554
     classDef mid fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
