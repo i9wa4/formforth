@@ -15,6 +15,7 @@ test('the real file loads, with the values the pages show today', () => {
 	assert.equal(site.descriptions.articles, 'Articles by Daiki Mawatari.');
 	assert.equal(site.descriptions.tags, 'Tags of the articles and slides by Daiki Mawatari.');
 	assert.equal(tagDescription('genda'), 'Articles and slides tagged genda.');
+	assert.ok(Number.isInteger(site.latestCount) && site.latestCount >= 1);
 });
 
 test('a missing or empty required value fails with the key named', () => {
@@ -26,4 +27,9 @@ test('a missing or empty required value fails with the key named', () => {
 	assert.throws(() => parseSite(text.replace('tag: Articles and slides tagged {tag}.', 'tag: Tagged')), /must contain \{tag\}/);
 	assert.throws(() => parseSite(text.replace('slides: Slides by Daiki Mawatari.', 'slides: ""')), /descriptions\.slides/);
 	assert.throws(() => parseSite('- a\n- b'), /top level must be a mapping/);
+});
+
+test('the Latest count must be a whole number of at least 1', () => {
+	assert.throws(() => parseSite(text.replace(/^latestCount: .*$/m, 'latestCount: 0')), /latestCount/);
+	assert.throws(() => parseSite(text.replace(/^latestCount: .*$/m, 'latestCount: three')), /latestCount/);
 });

@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import * as yaml from 'js-yaml';
+import { site } from '../src/lib/site.mjs';
 import { topDescription } from '../src/lib/site-description.mjs';
 import { contentFile, contentNames } from '../src/lib/content-files.mjs';
 
@@ -134,18 +135,18 @@ const profileOf = (page) => [...mainOf(page).matchAll(/<li\b[^>]*><a href="([^"]
 for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	assert.deepEqual(profileOf(page), ['GitHub https://github.com/i9wa4', 'LinkedIn https://www.linkedin.com/in/daikimawatari/', 'X https://x.com/i9wa4_', `RSS /${lang}/rss.xml`], `${lang} top: profile links and feed`);
 }
-// The Latest block on each language top: up to three of the newest items of that language, articles and slides together, newest first, each with
+// The Latest block on each language top: up to the Latest count (latestCount in src/site.yaml) of the newest items of that language, articles and slides together, newest first, each with
 // its type. The block has no "All ..." links.
 for (const [lang, page] of [['ja', jaTop], ['en', html]]) {
 	const block = latestOf(page);
 	assert.match(block, /<h2\b[^>]*>Latest<\/h2>/, `${lang} top: Latest heading`);
 	const rows = block.split('<li').slice(1);
-	// Three rows, or every item when the language has fewer; the count comes from the two lists.
+	// The Latest count of rows, or every item when the language has fewer; the count comes from the two lists.
 	const listPages = ['articles', 'slides'].map((section) => join('dist', lang, section, 'index.html'));
 	if (listPages.every((file) => existsSync(file))) {
 		const listed = listPages.reduce((sum, file) => sum + (readFileSync(file, 'utf8').match(/<time\b/g) ?? []).length, 0);
-		assert.equal(rows.length, Math.min(3, listed), `${lang} top: the latest rows`);
-	} else assert.ok(rows.length >= 1 && rows.length <= 3, `${lang} top: up to three latest rows`);
+		assert.equal(rows.length, Math.min(site.latestCount, listed), `${lang} top: the latest rows`);
+	} else assert.ok(rows.length >= 1 && rows.length <= site.latestCount, `${lang} top: up to the Latest count of rows`);
 	const dates = rows.map((row) => /<time datetime="([^"]+)"/.exec(row)[1]);
 	assert.deepEqual([...dates].sort().reverse(), dates, `${lang} top: newest first`);
 	const kinds = rows.map((row) => />(記事|スライド|Article|Slide)<\/span>/.exec(row)?.[1]);

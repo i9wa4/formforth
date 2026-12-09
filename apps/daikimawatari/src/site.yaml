@@ -4,6 +4,9 @@ origin: https://daikimawatari.formforth.com
 # The top pages' description (meta, og and twitter descriptions, and the line under the name).
 description: Building data platforms and developer tools, and managing a data team.
 
+# How many of the newest items (articles and slides together) the Latest block on each top page shows. The page and its check both read this.
+latestCount: 3
+
 # The profile links, in the order the bar shows them: GitHub, LinkedIn, X.
 links:
   - { id: github, label: GitHub, url: "https://github.com/i9wa4" }
