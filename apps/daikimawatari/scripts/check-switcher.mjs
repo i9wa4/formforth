@@ -35,6 +35,12 @@ for (const file of pages) {
   const sections = [...bar.matchAll(/<li[^>]*><a href="([^"]+)" lang="en"[^>]*>([^<]*)<\/a><\/li>/g)].map((m) => `${m[2]} ${m[1]}`);
   assert.deepEqual(sections, [`Articles /${lang}/articles/`, `Slides /${lang}/slides/`, `Resume /${lang}/resume/`], `${path}: section links, in the order Articles, Slides, Resume`);
 
+  // The current item of the bar: the name on the language top, Articles, Slides or Resume on its list or index page (aria-current="page") and on every page under it ("true"), nothing on the tag pages.
+  const links = bar.slice(0, bar.indexOf('<span class="nb-lang"'));
+  const marked = [...links.matchAll(/<(?:a|span)\b[^>]*\baria-current="([^"]*)"[^>]*>([^<]*)</g)].map((m) => `${m[2]}=${m[1]}`);
+  const expectedMark = path === `/${lang}/` ? ['Daiki Mawatari=page'] : ['Articles', 'Slides', 'Resume'].filter((label) => path.startsWith(`/${lang}/${label.toLowerCase()}/`)).map((label) => `${label}=${path === `/${lang}/${label.toLowerCase()}/` ? 'page' : 'true'}`);
+  assert.deepEqual(marked, expectedMark, `${path}: the bar marks its current item (aria-current="page" on the list itself, "true" under it), and none on the tag pages`);
+
   // The language group: visible "ja / en", the current language bold with aria-current, the hidden text carries the name.
   const start = bar.indexOf('<span class="nb-lang" role="group" aria-label="Language"');
   assert.ok(start >= 0, `${path}: the language group is missing`);
