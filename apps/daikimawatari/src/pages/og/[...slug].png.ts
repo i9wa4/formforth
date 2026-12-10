@@ -24,7 +24,7 @@ export const getStaticPaths = (async () => {
     }
   }
   for (const section of ['articles', 'slides'] as const) {
-    for (const entry of await getPages(section)) cards.set(urlOf(entry.id), { title: entry.data.title, description: entry.data.description, image: entry.data.image });
+    for (const entry of await getPages(section, { unlisted: true })) cards.set(urlOf(entry.id), { title: entry.data.title, description: entry.data.description, image: entry.data.image });
   }
   for (const [file, module] of Object.entries(resumeModules)) {
     const path = `/${file.replace('../', '').replace(/\.md$/, '').replace(/(^|\/)index$/, '')}/`.replace('//', '/');

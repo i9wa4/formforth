@@ -86,7 +86,8 @@ export const feedLinkProblems = (path, html, lang, tagFeedHref) => {
 if (process.argv[1]?.endsWith('check-feeds.mjs')) {
   const items = ['articles', 'slides'].flatMap((section) => contentNames(section).flatMap((name) => {
     const data = yaml.load(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(contentFile(section, name), 'utf8'))[1]);
-    return data.draft === false ? [{ lang: name.split('/')[0], tags: data.tags ?? [], draft: false }] : [];
+    // A page with `listed: false` is in no feed and no tag page, so it does not count here.
+    return data.draft === false && data.listed !== false ? [{ lang: name.split('/')[0], tags: data.tags ?? [], draft: false }] : [];
   }));
   const groups = groupByTag(items);
   assert.deepEqual(feedTagProblems(feedTags, groups), [], 'A listed feed tag has no items');

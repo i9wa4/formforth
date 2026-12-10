@@ -35,6 +35,7 @@ assert.ok(slugs.length > 0, 'Expected built article pages');
 
 // The built article pages must equal the number of source articles with `draft: false`,
 // counted from the Markdown itself rather than from the build output.
+// A page with `listed: false` is built too (listed: false only keeps it out of the lists, tags, feeds and switcher), so it counts here.
 const publishedSources = contentNames('articles')
 	.filter((name) => yaml.load(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(contentFile('articles', name), 'utf8'))?.[1] ?? '')?.draft === false);
 assert.equal(slugs.length, publishedSources.length, 'built article pages must equal draft:false source articles');

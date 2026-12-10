@@ -59,6 +59,8 @@ for (const name of contentNames('slides').sort()) {
   const ogImageUrl = `${origin}${ogPngPath('slides', slug)}?v=${ogCardVersion()}`;
   const head = [
     `<meta name="description" content="${escapeAttribute(metadata.description)}">`,
+    // listed: false keeps the deck at its URL but out of the lists, tag pages, feeds and search results.
+    ...(metadata.listed === false ? ['<meta name="robots" content="noindex">'] : []),
     `<link rel="canonical" href="${origin}${deckPath}">`,
     `<link rel="alternate" type="application/rss+xml" title="${site.name} RSS" href="/${slug.split('/')[0]}/rss.xml">`,
     // Same title card and tags as the articles; the image URL comes from the content id (the deck's language and file name).

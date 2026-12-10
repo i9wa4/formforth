@@ -221,6 +221,31 @@ const draftArticleSlugs = contentNames('articles')
 		return published ? null : slug;
 	})
 	.filter((slug) => slug !== null);
+// Published articles with `listed: false`: built at their URL (with noindex) but in no list, tag page, Latest, feed or language switcher.
+const unlistedArticleSlugs = contentNames('articles')
+	.filter((file) => file.endsWith('.md'))
+	.filter((file) => {
+		const metadata = yaml.load(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(readFileSync(contentFile('articles', file), 'utf8'))?.[1] ?? '');
+		return metadata?.draft === false && metadata.listed === false;
+	})
+	.map((file) => file.slice(0, -3).replaceAll('\\', '/').toLowerCase().replace(/\/index$/, ''));
+
+for (const slug of unlistedArticleSlugs) {
+	const [lang, ...name] = slug.split('/');
+	const articleUrl = `/${lang}/articles/${name.join('/')}/`;
+	const detailFile = join('dist', lang, 'articles', ...name, 'index.html');
+	assert.equal(existsSync(detailFile), true, `Unlisted article has no page at its URL: ${articleUrl}`);
+	assert.match(readFileSync(detailFile, 'utf8'), /<meta name="robots" content="noindex"/, `Unlisted article must carry noindex: ${articleUrl}`);
+	const everywhere = [
+		['the list', articleIndexHtml],
+		['Latest', readFileSync(join('dist', lang, 'index.html'), 'utf8')],
+		['RSS', rssXml],
+		...(existsSync(join('dist', lang, 'tags')) ? readdirSync(join('dist', lang, 'tags'), { recursive: true }) : []).map(String).filter((file) => file.endsWith('index.html') || file.endsWith('rss.xml')).map((file) => [`tag file ${file}`, readFileSync(join('dist', lang, 'tags', file), 'utf8')]),
+	];
+	for (const [where, text] of everywhere) {
+		assert.equal(text.includes(articleUrl), false, `Unlisted article appears in ${where}: ${articleUrl}`);
+	}
+}
 
 for (const slug of draftArticleSlugs) {
 	const [lang, ...name] = slug.split('/');

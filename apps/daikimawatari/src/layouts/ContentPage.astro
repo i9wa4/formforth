@@ -14,11 +14,13 @@ interface Props {
   // The card of the page (default: /og/<page path>.png). `false` means the page has no card (the tag pages).
   ogImagePath?: string | false;
   lang?: 'ja' | 'en';
+  // true for a page with `listed: false`: search engines are asked not to index it.
+  noindex?: boolean;
   // A second feed this page offers (a tag with a feed of its own): its title and path.
   extraFeed?: { title: string; href: string };
 }
 
-const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath, extraFeed } = Astro.props;
+const { title, description, canonicalPath, lang = 'ja', ogType = 'website', ogImagePath, extraFeed, noindex = false } = Astro.props;
 const cardPath = ogImagePath === undefined ? ogPathForPage(canonicalPath) : ogImagePath;
 const origin = site.origin;
 const canonicalUrl = new URL(canonicalPath, origin).href;
@@ -32,6 +34,7 @@ const sw = await getLangSwitch(canonicalPath, lang);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     {sw.alternates && Object.entries(sw.alternates).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
     <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href={`/${lang}/rss.xml`} />
