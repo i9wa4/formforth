@@ -4,7 +4,7 @@ import { parseId, urlOf } from './pages.mjs';
 import { tagTwins } from './tags.mjs';
 
 type Lang = 'ja' | 'en';
-type Page = { section: 'articles' | 'slides' | 'resume'; url: string; lang: Lang; pair?: string; draft: boolean; tags?: string[] };
+type Page = { section: 'articles' | 'slides' | 'resume'; url: string; lang: Lang; pair?: string; draft: boolean; listed?: boolean; tags?: string[] };
 
 // Résumé pages are plain Markdown pages, so their frontmatter is read from the files themselves.
 const resumeModules = import.meta.glob('../pages/{ja,en}/resume/**/*.md', { eager: true }) as Record<string, { frontmatter: { lang?: Lang; pair?: string } }>;
@@ -18,11 +18,9 @@ const loadPages = async (): Promise<Page[]> => {
     pair: module.frontmatter.pair,
     draft: false,
   }));
-  // A published page with `listed: false` is left out, so the switcher never links to it (a draft stays in, for the pair messages).
-  const inSwitcher = (entry: { data: { draft: boolean; listed: boolean } }) => entry.data.draft || entry.data.listed;
   return [
-    ...articles.filter(inSwitcher).map((entry): Page => ({ section: 'articles', url: urlOf(entry.id), lang: parseId(entry.id).lang, pair: entry.data.pair, draft: entry.data.draft, tags: entry.data.tags })),
-    ...slides.filter(inSwitcher).map((entry): Page => ({ section: 'slides', url: urlOf(entry.id), lang: parseId(entry.id).lang, pair: entry.data.pair, draft: entry.data.draft, tags: entry.data.tags })),
+    ...articles.map((entry): Page => ({ section: 'articles', url: urlOf(entry.id), lang: parseId(entry.id).lang, pair: entry.data.pair, draft: entry.data.draft, listed: entry.data.listed, tags: entry.data.tags })),
+    ...slides.map((entry): Page => ({ section: 'slides', url: urlOf(entry.id), lang: parseId(entry.id).lang, pair: entry.data.pair, draft: entry.data.draft, listed: entry.data.listed, tags: entry.data.tags })),
     ...resume,
   ];
 };

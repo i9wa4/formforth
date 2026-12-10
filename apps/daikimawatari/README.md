@@ -102,7 +102,7 @@ page, appear on the section index, and enter the feed of their language (`/ja/rs
 `listed` defaults to `true`. It only matters for an entry with `draft: false`:
 
 - `listed: true`: the page is in the section lists, the tag pages, Latest, the feeds and the language switcher.
-- `listed: false`: the page is still built at its URL and has `<meta name="robots" content="noindex">`, but it is in none of those places.
+- `listed: false`: the page is still built at its URL and has `<meta name="robots" content="noindex">`, but it is in none of those places. It keeps its OG card, so a shared link still has a preview, and it links only the tags that have a tag page.
 - `draft: true` wins: a draft has no page, whatever `listed` says.
 
 Articles may also set an optional `image`. It becomes a dimmed background of the

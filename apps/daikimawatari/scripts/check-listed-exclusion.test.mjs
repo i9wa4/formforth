@@ -61,6 +61,15 @@ for (const [name, setup, expected] of [
   });
 }
 
+test('listed: false linking a tag page that is not built fails', () => {
+  reset();
+  source('draft: false\nlisted: false');
+  page('<meta name="robots" content="noindex"><a href="/ja/tags/never-built/">never-built</a>');
+  const result = runGuard();
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Unlisted article links to a tag page that is not built: \/ja\/tags\/never-built\//);
+});
+
 test('draft: true with listed: false and no page passes (draft wins)', () => {
   reset();
   source('draft: true\nlisted: false');

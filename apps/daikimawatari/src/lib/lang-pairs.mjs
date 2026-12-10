@@ -1,15 +1,18 @@
 // Language switcher logic, kept free of Astro so node --test can import it.
 //
-// A "page" here is { section, url, lang, pair, draft }:
+// A "page" here is { section, url, lang, pair, draft, listed }:
 //   section  'articles' | 'slides' | 'resume'
 //   url      the page path with a trailing slash
 //   lang     'ja' | 'en'
 //   pair     optional frontmatter key shared by the two language versions of one page
 //   draft    true when the page is not published
+//   listed   false for a published page that is left out of the lists and the switcher (default true)
 //
 // Pairing rule: a published page that DECLARES a key needs exactly one other published page with the
 // same key, in the same section and in the other language. A page without a key has no twin and the
 // switcher links to the other language's list page. A draft never counts as a twin.
+// Pairs are validated over every published page, listed or not. A page with `listed: false` is never linked by the switcher, so a pair
+// of one listed and one unlisted page is allowed: the listed page links to its language's list page, as a page without a twin does.
 
 import { site } from './site.mjs';
 
@@ -71,7 +74,7 @@ export const validatePairs = (pages) => {
 export const twinMap = (pages) => {
   const twins = new Map();
   const byKey = new Map();
-  for (const page of pages.filter((p) => !p.draft && p.pair !== undefined)) byKey.set(page.pair, [...(byKey.get(page.pair) ?? []), page]);
+  for (const page of pages.filter((p) => !p.draft && p.listed !== false && p.pair !== undefined)) byKey.set(page.pair, [...(byKey.get(page.pair) ?? []), page]);
   for (const members of byKey.values()) {
     if (members.length !== 2) continue;
     twins.set(members[0].url, members[1].url);

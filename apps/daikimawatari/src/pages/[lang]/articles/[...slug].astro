@@ -4,7 +4,7 @@ import ContentPage from '../../../layouts/ContentPage.astro';
 import { ogPngPath } from '../../../lib/og-paths.mjs';
 import { getPages } from '../../../lib/get-pages';
 import { parseId, routeId, urlOf } from '../../../lib/pages.mjs';
-import { tagUrl } from '../../../lib/tags.mjs';
+import { groupByTag, tagUrl } from '../../../lib/tags.mjs';
 
 export async function getStaticPaths() {
   const entries = await getPages('articles', { unlisted: true });
@@ -13,6 +13,12 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const lang = parseId(entry.id).lang;
+// Tag pages are built from listed pages only. A page with `listed: false` links just the tags that have a tag page, never a missing one.
+const pageTags = entry.data.listed
+  ? undefined
+  : groupByTag([...(await getPages('articles')), ...(await getPages('slides'))].map((other) => ({ lang: parseId(other.id).lang, tags: other.data.tags, draft: other.data.draft }))).get(lang);
+const shownTags = pageTags === undefined && entry.data.listed ? entry.data.tags : entry.data.tags.filter((tag) => pageTags?.has(tag));
 ---
 
 <ContentPage title={entry.data.title} description={entry.data.description} lang={parseId(entry.id).lang} canonicalPath={urlOf(entry.id)} ogType="article" noindex={!entry.data.listed} ogImagePath={ogPngPath('articles', routeId(entry.id))}>
@@ -20,7 +26,7 @@ const { Content } = await render(entry);
     <h1>{entry.data.title}</h1>
     <p class="lead">{entry.data.description}</p>
     <time datetime={entry.data.publishedAt.toISOString()}>{entry.data.publishedAt.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })}</time>
-    {entry.data.tags.length > 0 && <p>Tags: {entry.data.tags.map((tag, index) => <>{index > 0 && ', '}<a href={tagUrl(parseId(entry.id).lang, tag)}>{tag}</a></>)}</p>}
+    {shownTags.length > 0 && <p>Tags: {shownTags.map((tag, index) => <>{index > 0 && ', '}<a href={tagUrl(lang, tag)}>{tag}</a></>)}</p>}
     <Content />
   </article>
 </ContentPage>

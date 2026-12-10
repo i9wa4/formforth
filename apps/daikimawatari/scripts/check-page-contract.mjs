@@ -242,6 +242,10 @@ for (const slug of unlistedArticleSlugs) {
 		['RSS', rssXml],
 		...(existsSync(join('dist', lang, 'tags')) ? readdirSync(join('dist', lang, 'tags'), { recursive: true }) : []).map(String).filter((file) => file.endsWith('index.html') || file.endsWith('rss.xml')).map((file) => [`tag file ${file}`, readFileSync(join('dist', lang, 'tags', file), 'utf8')]),
 	];
+	// Tag pages come from listed pages only, so every tag link on the unlisted page must point at a tag page that was built.
+	for (const [, tagUrl] of readFileSync(detailFile, 'utf8').matchAll(/<a\b[^>]*\bhref="(\/(?:ja|en)\/tags\/[^"/]+\/)"/g)) {
+		assert.equal(existsSync(join('dist', ...tagUrl.split('/').filter(Boolean), 'index.html')), true, `Unlisted article links to a tag page that is not built: ${tagUrl}`);
+	}
 	for (const [where, text] of everywhere) {
 		assert.equal(text.includes(articleUrl), false, `Unlisted article appears in ${where}: ${articleUrl}`);
 	}

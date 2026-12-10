@@ -13,6 +13,12 @@ test('a draft does not create a tag page', () => {
   assert.equal(tagPageUrls(items).includes('/ja/tags/secret/'), false);
 });
 
+test('a page with listed: false does not create a tag page or count in a tag', () => {
+  const withUnlisted = [...items, { lang: 'ja', tags: ['hidden', 'ai'], draft: false, listed: false }];
+  assert.equal(tagPageUrls(withUnlisted).includes('/ja/tags/hidden/'), false);
+  assert.equal(groupByTag(withUnlisted).get('ja').get('ai').length, 2);
+});
+
 test('items are grouped under their tag in their language', () => {
   assert.equal(groupByTag(items).get('ja').get('ai').length, 2);
   assert.equal(groupByTag(items).get('en').get('ai').length, 1);
