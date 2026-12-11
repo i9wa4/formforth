@@ -61,9 +61,10 @@ for (const variable of themeVariables) {
 	assert.ok(siteCss.includes(variable) || siteHtml.includes(variable), `Expected the site build to define ${variable}`);
 }
 
-// Every source deck must have a built deck at the same path, and no other deck folder may exist.
-// A deck source is <lang>/<name>.md and its built deck is dist/<lang>/slides/<name>/.
-const builtDecks = decks.map((name) => name.slice(0, -'.md'.length));
+// Every published source deck must have a built deck at the same path, and no other deck folder may exist.
+// A deck source is <lang>/<name>.md and its built deck is dist/<lang>/slides/<name>/. A draft deck is not built.
+const isDraft = (name) => /^draft:\s*true\s*(#.*)?$/m.test(readFileSync(contentFile('slides', name), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '');
+const builtDecks = decks.filter((name) => !isDraft(name)).map((name) => name.slice(0, -'.md'.length));
 const deckDirs = ['ja', 'en'].flatMap((lang) => readdirSync(join('dist', lang, 'slides'), { recursive: true }).map(String)
 	.filter((name) => name.endsWith('/index.html') && name.split('/').length === 2)
 	.map((name) => `${lang}/${name.slice(0, -'/index.html'.length)}`)).sort();
