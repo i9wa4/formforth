@@ -22,7 +22,7 @@ I was named a Databricks MVP in 2026. I also write technical articles, give talk
 
 ## 2. Core Skills
 
-- Management: team management, project management, hiring, 1:1s, code review, technical handoff
+- Management: team management, project management, hiring, 1:1s, code review
 - Data platforms: Databricks, Snowflake, BigQuery, dbt Core, dbt platform, Airflow (MWAA)
 - MLOps and AI: DataRobot, Snowpark ML, Databricks Notebooks, Jupyter Kernel, MCP, AI coding agents
 - Cloud and IaC: AWS, Google Cloud, Azure, Terraform, HCP Terraform, CloudFormation
