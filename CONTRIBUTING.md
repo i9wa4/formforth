@@ -104,7 +104,7 @@ pnpm --dir apps/formforth install --frozen-lockfile
 ```
 
 Run `nix fmt` to format Nix, shell, Markdown, and JSON files. Run
-`nix flake check` to run the same hooks as CI. Hooks skip `zenn/`, Slidev decks
+`nix flake check` to run the same hooks as CI, including a check that fails on Markdown that `mdfmt` would change. The installed hook also runs in linked worktrees. Hooks skip `zenn/`, Slidev decks
 under `slides/`, and font data. The shell does not use credentials or deploy
 anything. Wrangler stays pinned in each app's `package.json`; use that app's
 `pnpm exec wrangler` when needed.
