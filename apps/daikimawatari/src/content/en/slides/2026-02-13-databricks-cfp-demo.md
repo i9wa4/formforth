@@ -3,7 +3,7 @@ title: "From `jupyter execute` to Production"
 description: "[Demo Slides] Data + AI Summit 2026 Call for Presentation - Speaking Sample\n\nConference: Data + AI Summit 2026\n\nCFP Statement: \"The world's largest event for the data, analytics and AI community wants to hear from you. Data + AI Summit is the perfect showcase for your brilliant insights and know-how and a platform for emerging trends and challenges.\""
 publishedAt: "2026-02-13"
 draft: false
-tags: ["genda", "databricks"]
+tags: ["databricks"]
 author: "Mawatari Daiki"
 sourceUrl: "https://i9wa4.github.io/slides/2026-02-13-databricks-cfp-demo.html"
 sourcePath: "slides/2026-02-13-databricks-cfp-demo.qmd"
