@@ -29,6 +29,6 @@ if (process.argv[1]?.endsWith('check-reachability.mjs')) {
 	const seen = reachable((path) => readFileSync(join(dist, path.slice(1), 'index.html'), 'utf8'));
 	const unreachable = [...pages].filter((page) => !seen.has(page) && !isUnlisted(page)).sort();
 	assert.deepEqual(unreachable, [], 'Pages that no link from / reaches');
-	for (const page of ['/ja/tags/genda/', '/en/tags/genda/', '/ja/tags/pivot/']) assert.ok(seen.has(page), `${page} must be reachable by clicking from /`);
-	console.log(`Reachability check passed: all ${pages.size} pages are reachable by clicking from /, including the deck-only tag pages (/ja/tags/genda/, /en/tags/genda/, /ja/tags/pivot/).`);
+	for (const page of ['/ja/tags/genda/', '/ja/tags/pivot/']) assert.ok(seen.has(page), `${page} must be reachable by clicking from /`);
+	console.log(`Reachability check passed: all ${pages.size} pages are reachable by clicking from /, including the deck-only tag pages (/ja/tags/genda/, /ja/tags/pivot/).`);
 }

@@ -1,6 +1,6 @@
 ---
 title: "Agent Skills で作業を設計する"
-description: "[登壇資料] GENDA 社内勉強会 2026-05-28"
+description: "[登壇資料] 2026-05-28 GENDA 社内勉強会"
 publishedAt: "2026-05-28"
 draft: false
 tags:
