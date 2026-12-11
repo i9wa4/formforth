@@ -14,21 +14,20 @@ Databricks MVP 2026 | Data Science Team Manager | Data Engineer | MLOps Engineer
 
 ## 1. Professional Summary
 
-I joined GENDA in November 2024. In the Data Management Department, I managed the Data Engineering Team from April through September 2026 and have managed the Data Science Team since October 2026.
+I have worked in software development since 2016 and in data engineering and MLOps since 2022. I currently manage the Data Science Team at GENDA.
 
-Drawing on over 10 years of software engineering experience, I work across data engineering and MLOps to help data scientists focus on analysis and model development. I take a hands-on role in designing and building data platforms and development environments, as well as running machine learning systems in production. My responsibilities also include defining requirements with business teams, managing projects, hiring, and leading teams.
+At GENDA, I have built data platforms for the group companies and improved the development and operating environment for machine learning. After managing the Data Engineering Team, I moved to my current role. Alongside project management, hiring, and 1:1s, I also design and build data platforms and machine learning systems.
 
-At GENDA, I have helped build data marts and dashboards, connect business systems and external data to the analytics platform, and improve the machine learning development environment. I created jupyter-databricks-kernel, an open-source tool that lets data scientists develop Databricks notebooks with local editors and AI tools. I share insights from this work through articles and talks and was named a Databricks MVP for 2026. Alongside my role at GENDA, I help improve PIVOT’s data platform as an independent contractor.
+I was named a Databricks MVP in 2026. I also write technical articles, give talks, and develop open-source software. As a contractor, I improve PIVOT's data platform.
 
 ## 2. Core Skills
 
+- Management: team management, project management, hiring, 1:1s, code review, technical handoff
 - Data platforms: Databricks, Snowflake, BigQuery, dbt Core, dbt platform, Airflow (MWAA)
-- Cloud platforms: AWS, Google Cloud, Azure
-- Infrastructure as code: Terraform, HCP Terraform, CloudFormation
-- MLOps and AI: DataRobot, Snowpark ML, Databricks Notebooks, Jupyter Kernel, MCP, AI coding agent workflow
-- Development tools: Git, GitHub, CI/CD, Dependabot, Renovate, Docker, Nix, mise
+- MLOps and AI: DataRobot, Snowpark ML, Databricks Notebooks, Jupyter Kernel, MCP, AI coding agents
+- Cloud and IaC: AWS, Google Cloud, Azure, Terraform, HCP Terraform, CloudFormation
+- Development environment: Git, GitHub, CI/CD, Dependabot, Renovate, Docker, Nix, mise
 - Programming languages: Python, Go, SQL, C, C++, Shell Script
-- Team leadership: data team management, code review, hiring, 1:1s, technical handoff
 
 ## 3. Professional Experience
 
@@ -38,11 +37,13 @@ At GENDA, I have helped build data marts and dashboards, connect business system
 
 Nov 2024 - Present | Full-time
 
-- I reviewed aggregation logic for business dashboards, developed dbt data marts, and implemented a job to generate and deliver a daily report. The team connected business-system and external data to the analytics platform and included it in data marts and a daily dashboard. I also worked on phased dbt repository consolidation and reorganized Databricks job configuration.
-- I set up code checks, CI/CD, and a review-based release process for machine learning development, and contributed to a workflow for testing training and inference code in Databricks notebooks. I also created the open-source [jupyter-databricks-kernel](https://github.com/i9wa4/jupyter-databricks-kernel) so data scientists could develop notebooks with local editors and AI tools.
-- I brought the initial configuration into a shared repository for the team's AI-assisted analysis development. I advocated keeping reusable analysis know-how as version-controlled skills and added repository checks. I proposed moving development from Dev Containers to individual local environments, prepared setup guidance, and requested testing. I then updated the guidance and configuration, announced the removal of the Dev Container configuration, and maintained dependencies.
-- I managed the Data Engineering Team from April through September 2026 and have managed the Data Science Team since October. Across these roles, I have handled progress checks, 1:1s, reviews, hiring interviews, and regular team meetings, and shared working practices and review guidance.
-- I share data development and operations practices through articles and talks and was selected as a Databricks MVP in 2026.
+I develop and operate the data platforms and machine learning systems of the GENDA group, which expands its business through M&A.
+
+- I managed the Data Engineering Team from April to September 2026 and have managed the Data Science Team since October 2026. I handle project progress checks, task assignment, 1:1s, code review, and hiring.
+- I automated the daily generation and delivery of sales reports for the karaoke business and set up daily and monthly reports on missing data. I also worked on shared dbt models and reviewed the aggregation logic of dashboards.
+- With the team, I built the data platform for the currency exchange machine business and set up a dedicated Databricks environment. I am now developing a pipeline that automates the calculation and delivery of exchange rates.
+- With the team, I migrated the machine learning development environment from AWS ECS to Databricks. This removed the container build that every code change used to require and made it possible to verify training and inference code in notebooks.
+- I developed the open-source [jupyter-databricks-kernel](https://github.com/i9wa4/jupyter-databricks-kernel), which runs notebooks on Databricks from local editors and AI tools. For the team's analysis and development environment, I set up code checks, CI/CD, and dependency management.
 
 ### 3.2. PIVOT Inc. | Freelance Data Engineer
 
@@ -50,14 +51,10 @@ Nov 2024 - Present | Full-time
 
 Jun 2025 - Present | Contract
 
-- Build and optimize BigQuery and dbt models for KPI reporting, referral
-  analytics, GA4 / ULIZA tracking, and model performance.
-- Reworked OOM-prone window-function-heavy logic into a JOIN-based design and
-  reduced a major model runtime from 51-90 minutes to a few minutes.
-- Implemented incremental all-period user tracking with GA4 identity resolution
-  from anonymous visit through login.
-- Improved BigQuery MERGE efficiency through stable merge keys, partitioning,
-  and clustering.
+- I develop and improve the BigQuery and dbt models used for KPI reports, referral analysis, and GA4 and ULIZA tracking.
+- I changed window-function-heavy processing that failed from running out of memory into a JOIN-based design, cutting the run time of a major model from 51-90 minutes to a few minutes.
+- I improved user identification and tracking in GA4 and implemented an incremental model that follows users over their full history, from anonymous visits to after login.
+- I reviewed merge keys, partitioning, and clustering to improve BigQuery MERGE processing.
 
 ### 3.3. hacomono Inc. | Data Engineer
 
@@ -65,15 +62,10 @@ Jun 2025 - Present | Contract
 
 Apr 2024 - Oct 2024 | Full-time
 
-- Served as solo data engineer owning customer and internal DWH transfer
-  operations, infrastructure / IaC changes, and delivery support across
-  BigQuery, Embulk, AWS, Google Cloud, Terraform, and Terragrunt.
-- Improved batch transfer stability using RDS metrics, transfer logs, and
-  Embulk tuning.
-- Moved BigQuery permissions from manual grants toward Terraform-managed
-  dataset-level access control.
-- Validated RDS MySQL to BigQuery real-time transfer with Google Cloud
-  Datastream and documented failure / recovery behavior.
+- As the only data engineer, I handled data transfer for customer-facing and internal DWHs using BigQuery and Embulk, infrastructure operations on AWS and Google Cloud, configuration changes with Terraform and Terragrunt, and data delivery.
+- I investigated RDS metrics and transfer logs and tuned the Embulk configuration to stabilize batch transfers.
+- I moved BigQuery access control from manual grants to dataset-level management with Terraform.
+- I validated real-time transfer from RDS MySQL to BigQuery with Datastream and documented its behavior during failures and recovery.
 
 ### 3.4. CNS HOKKAIDO Co., Ltd. | Data Engineer / MLOps Engineer
 
@@ -81,15 +73,10 @@ Apr 2024 - Oct 2024 | Full-time
 
 Apr 2022 - Mar 2024 | Full-time
 
-- Migrated 50 customer-behavior prediction workflows from on-premises
-  infrastructure to AWS, Snowflake, and DataRobot.
-- Led dbt Core migration from Snowflake Python API and Jupyter Notebook
-  workflows to improve dependency visibility, readability, and maintainability.
-- Investigated migration from DataRobot to Snowpark ML for cost, performance,
-  and security; led a small validation team.
-- Improved parallel execution for Bayesian retail customer-count prediction
-  across roughly 200 stores, completing processing in about 2 days against a
-  4-day requirement.
+- I migrated 50 customer behavior prediction workflows from on-premises infrastructure to AWS, Snowflake, and DataRobot.
+- I migrated processing built on the Snowflake Python API and Jupyter Notebook to dbt Core, which made dependencies between models visible and improved code readability and maintainability.
+- I led a small team that evaluated a migration from DataRobot to Snowpark ML, comparing cost, performance, and security.
+- I improved the parallel execution of a Bayesian visitor count forecast covering about 200 stores, so processing finished in about 2 days against a requirement of 4 days or less.
 
 ### 3.5. Shinko Shoji LSI Design Center Co., Ltd. | Embedded Software Engineer
 
@@ -97,14 +84,9 @@ Apr 2022 - Mar 2024 | Full-time
 
 Aug 2018 - Mar 2022 | Full-time
 
-- Developed automotive and industrial embedded firmware for traction-control
-  updates, sprayer inverter control, and operation controllers across
-  requirements, design, implementation, and testing.
-- Worked with C / assembler, Renesas and GHS embedded toolchains, RH850 / RL78
-  microcontrollers, QAC, and winAMS.
-- Automated formatting for 30+ test specification documents across 5 engineers;
-  used Python for customer-facing analysis materials and delivered CAN
-  communication lectures.
+- I handled requirements, design, implementation, and testing of automotive and industrial firmware. I developed an update function for traction control, inverter control for a sprayer, and an operation controller.
+- I used C, assembler, Renesas and GHS toolchains, RH850, RL78, QAC, and winAMS.
+- I automated the formatting of more than 30 test specifications used by 5 people. I also created customer-facing analysis materials in Python and taught a course on CAN communication.
 
 ### 3.6. Okuma Corporation | Windows Application Engineer
 
@@ -112,11 +94,7 @@ Aug 2018 - Mar 2022 | Full-time
 
 Apr 2016 - Jul 2018 | Full-time
 
-- Worked on Windows CAD / CAM applications for CNC machine tools, including UI
-  requirements, testing, user inquiries, defect handling, and performance
-  tuning.
-- Built a foundation in quality assurance, domain understanding, and
-  user-facing software maintenance.
+- I handled UI requirements, testing, user inquiries, defect fixes, and performance improvements for a Windows CAD/CAM application for CNC machine tools.
 
 ## 4. Education
 
@@ -156,7 +134,7 @@ Apr 2016 - Jul 2018 | Full-time
 
 - August 12, 2026: Databricks MVP 2026
   - [Databricks MVP 2026 Credential](https://credentials.databricks.com/a6c07ff2-6101-474c-8d4a-941d78794199)
-  - [GENDA Data Management Department Manager Daiki Mawatari Selected for Databricks MVP 2026](https://zenn.dev/genda_jp/articles/cca9cbba54d06f)
-- March 24, 2026: JEDAI Order 2026 Knight, Databricks Japan User Community
-  - [JEDAI Order 2026 Award Recipients | Databricks User Groups](https://usergroups.databricks.com/v0/forum/databricks-japan-user-group-27/topic/jedai-order-2026-受賞者一覧-118/)
-  - [GENDA Data Management Department Manager Daiki Mawatari Selected for JEDAI Order 2026](https://zenn.dev/genda_jp/articles/e3f6da7d2224c1)
+  - [GENDA official announcement](https://zenn.dev/genda_jp/articles/cca9cbba54d06f)
+- March 24, 2026: JEDAI Order 2026 Knight
+  - [JEDAI Order 2026 Award Recipients](https://usergroups.databricks.com/v0/forum/databricks-japan-user-group-27/topic/jedai-order-2026-受賞者一覧-118/)
+  - [GENDA official announcement](https://zenn.dev/genda_jp/articles/e3f6da7d2224c1)
