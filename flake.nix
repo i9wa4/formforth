@@ -47,11 +47,21 @@
         let
           ghWorkflowFiles = "^\\.github/workflows/.*\\.(yml|yaml)$";
           markdownFormatterHook = pkgs.writeShellScript "markdown-formatter-pre-commit" ''
+            mdfmt="${inputs.markdown-formatter.packages.${system}.default}/bin/mdfmt"
+
+            # nix flake check runs in a sandbox: check there, and fix locally.
             if [ -n "$NIX_BUILD_TOP" ]; then
-              exit 0
+              status=0
+              for file in "$@"; do
+                "$mdfmt" "$file" | cmp -s - "$file" || {
+                  echo "mdfmt would change: $file" >&2
+                  status=1
+                }
+              done
+              exit "$status"
             fi
 
-            exec "${inputs.markdown-formatter.packages.${system}.default}/bin/mdfmt" --write "$@"
+            exec "$mdfmt" --write "$@"
           '';
           rumdlConfig = pkgs.writeText "rumdl.toml" ''
             [global]
@@ -71,12 +81,31 @@
               shellHook = ''
                 ${config.pre-commit.installationScript}
                 # Use the shared hooks directory from both root and linked worktrees.
+                # The hooks point at the config in the main checkout by absolute path,
+                # so they also run in linked worktrees, which have no config file.
+                # They are installed again when the hook file is missing.
                 (
                   git="${config.pre-commit.settings.gitPackage}/bin/git"
                   if "$git" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
                     if dir=$("$git" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
                       case "$dir" in
-                        /*) "$git" config --local core.hooksPath "$dir/hooks" ;;
+                        /*)
+                          root=$(dirname "$dir")
+                          config="$root/.pre-commit-config.yaml"
+                          if [ -e "$config" ]; then
+                            if [ ! -x "$dir/hooks/pre-commit" ]; then
+                              "$git" config --local --unset-all core.hooksPath || true
+                              (cd "$root" && ${config.pre-commit.settings.package}/bin/pre-commit install --overwrite -t pre-commit -t pre-push)
+                            fi
+                            for hook in "$dir/hooks/pre-commit" "$dir/hooks/pre-push"; do
+                              if [ -f "$hook" ] && grep -qF -- "--config=.pre-commit-config.yaml" "$hook"; then
+                                content=$(cat "$hook")
+                                printf '%s\n' "''${content/--config=.pre-commit-config.yaml/--config=$config}" > "$hook"
+                              fi
+                            done
+                          fi
+                          "$git" config --local core.hooksPath "$dir/hooks"
+                          ;;
                         *) echo "warning: Git hooks directory is not absolute; core.hooksPath unchanged" >&2 ;;
                       esac
                     else
