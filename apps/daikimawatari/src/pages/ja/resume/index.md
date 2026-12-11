@@ -21,7 +21,7 @@ GENDAではグループ各社のデータ基盤を開発し、機械学習の開
 
 ## 2. コアスキル
 
-- マネジメント：チーム運営、プロジェクト管理、採用、1on1、コードレビュー、技術移譲
+- マネジメント：チーム運営、プロジェクト管理、採用、1on1、コードレビュー
 - データ基盤：Databricks、Snowflake、BigQuery、dbt Core、dbt platform、Airflow（MWAA）
 - MLOps・AI：DataRobot、Snowpark ML、Databricks Notebooks、Jupyter Kernel、MCP、AIコーディングエージェント
 - クラウド・IaC：AWS、Google Cloud、Azure、Terraform、HCP Terraform、CloudFormation
