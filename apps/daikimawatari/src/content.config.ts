@@ -8,7 +8,11 @@ const schema = z.object({
   description: z.string(),
   publishedAt: z.coerce.date(),
   tags: z.array(z.string()).default([]),
+  // draft: true (the default) builds no page at all. draft: false builds the page at its URL.
   draft: z.boolean().default(true),
+  // listed: true (the default) puts a published page in the lists, tag pages, Latest, the feeds and the language switcher.
+  // listed: false still builds the page at its URL but keeps it out of all of those and marks it noindex. draft wins over listed.
+  listed: z.boolean().default(true),
   // Shared by the two language versions of one page; see src/lib/lang-pairs.mjs.
   pair: z.string().min(1).optional(),
   image: z.string()

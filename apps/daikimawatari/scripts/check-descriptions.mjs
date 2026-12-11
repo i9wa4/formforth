@@ -36,7 +36,8 @@ const entriesOf = (section) => {
 	return contentNames(section).sort().flatMap((name) => {
 		const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(contentFile(section, name), 'utf8'));
 		const data = match ? yaml.load(match[1]) : null;
-		if (!data || data.draft !== false) return [];
+		// The lists show only published, listed pages (a page with `listed: false` is in no list, so it has no row to check).
+		if (!data || data.draft !== false || data.listed === false) return [];
 		assert.ok(typeof data.description === 'string' && normalise(data.description) !== '', `${section}/${name}: a published page needs a description`);
 		return [{ id: name.slice(0, -3).replaceAll('\\', '/'), description: data.description }];
 	});

@@ -102,3 +102,30 @@ test('a tag page without a twin falls back to the other language top; one with a
   assert.equal(sw.other.href, '/en/tags/ai/');
   assert.equal(sw.other.kind, 'twin');
 });
+
+// A page with `listed: false` is validated like any published page but never linked by the switcher.
+const enUnlisted = { ...en, listed: false };
+const jaUnlisted = { ...ja, listed: false };
+
+test('a pair of one listed and one unlisted page is allowed', () => {
+  assert.deepEqual(validatePairs([ja, enUnlisted]), []);
+  assert.deepEqual(validatePairs([jaUnlisted, en]), []);
+});
+
+test('the listed side of a mixed pair has no twin link: the switcher shows the list page', () => {
+  const twins = twinMap([ja, enUnlisted]);
+  assert.equal(twins.size, 0);
+  const sw = switchFor(ja.url, 'ja', twins);
+  assert.equal(sw.other.kind, 'list');
+  assert.equal(sw.alternates, null);
+});
+
+test('a pair of two unlisted pages is still validated', () => {
+  assert.deepEqual(validatePairs([jaUnlisted, enUnlisted]), []);
+  assert.match(validatePairs([jaUnlisted, { ...jaUnlisted, url: '/ja/articles/b/' }]).join('\n'), /joins two ja pages/);
+  assert.match(validatePairs([{ ...jaUnlisted, pair: ' ' }]).join('\n'), /Empty pair key/);
+});
+
+test('an unlisted page whose twin is missing fails with the missing-twin message', () => {
+  assert.match(validatePairs([jaUnlisted]).join('\n'), /Pair "k" declared by \/ja\/articles\/a\/ has no published twin/);
+});

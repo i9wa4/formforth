@@ -8,11 +8,11 @@ export const tagUrl = (lang, tag) => {
   return `/${lang}/tags/${tag}/`;
 };
 
-// items: [{ lang, tags, draft }] (published items only count). Returns Map<lang, Map<tag, items[]>>.
+// items: [{ lang, tags, draft, listed }] (published, listed items only count; `listed` defaults to true). Returns Map<lang, Map<tag, items[]>>.
 export const groupByTag = (items) => {
   const byLang = new Map();
   for (const item of items) {
-    if (item.draft) continue;
+    if (item.draft || item.listed === false) continue;
     for (const tag of item.tags ?? []) {
       tagUrl(item.lang, tag); // fails the build on a tag that cannot be a URL
       const tags = byLang.get(item.lang) ?? new Map();
