@@ -1,13 +1,13 @@
 ---
-title: "自分の開発力を環境に依存させないためにマルチエージェント基盤を作った"
-description: "[登壇資料] ファインディ感謝祭2026 LT"
+title: "【登壇せず】自分の開発力を環境に依存させないためにマルチエージェント基盤を作った"
+description: "ファインディ感謝祭2026 LT 用に作った資料（登壇せず）"
 publishedAt: "2026-12-10"
-draft: false
+draft: true
 author: "Mawatari Daiki"
 theme: default
 addons:
   - ../_chrome
-footer: "[2026-12-10 ファインディ感謝祭2026 - connpass](https://findy.connpass.com/event/412829/)"
+footer: "[2026-12-10 ファインディ感謝祭2026 - connpass](https://findy.connpass.com/event/412829/)（登壇せず）"
 titleTemplate: '%s | Daiki Mawatari'
 colorSchema: light
 routerMode: hash

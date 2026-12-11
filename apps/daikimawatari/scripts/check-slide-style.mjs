@@ -49,7 +49,6 @@ const pinned = {
 	'ja/2026-09-15-claude-code-databricks': 'simple',
 	'ja/2026-10-15-terminal-night-3-tmux': 'simple',
 	'ja/2026-11-04-entaar-meetup-postman': 'simple',
-	'ja/2026-12-10-findy-lt-multi-agent': 'simple',
 	'en/2026-02-13-databricks-cfp-demo': 'simple',
 };
 // Pin problems of the published decks: `themes` maps slug to the theme the deck picks.
