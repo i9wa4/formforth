@@ -3,8 +3,6 @@ layout: ../../../layouts/ResumePage.astro
 title: "株式会社GENDA"
 categories:
   - "正社員"
-description: |
-  データマートとダッシュボード、データ連携、機械学習の開発環境を整備しました。AI を活用した開発手法の検証にも取り組み、2026年からはチーム運営を担当しています。
 period: "2024/11 - 現在"
 ---
 
