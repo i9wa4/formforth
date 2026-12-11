@@ -1,6 +1,6 @@
 ---
 title: "マルチエージェントオーケストレーション入門"
-description: "[登壇資料] GENDA 社内勉強会 2026-03-05"
+description: "[登壇資料] 2026-03-05 GENDA 社内勉強会"
 publishedAt: "2026-03-05"
 draft: false
 tags: ["genda"]
