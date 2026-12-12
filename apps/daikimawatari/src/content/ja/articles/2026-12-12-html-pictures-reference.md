@@ -11,7 +11,7 @@ tags:
 
 ## 1. はじめに
 
-技術記事やスライドに図を入れるとき、描画ツールで画像を作って貼るのが普通です。でも、ちょっとした箱と矢印や棒グラフなら、HTML と CSS、インライン SVG、Mermaid だけで描けます。テキストなので差分が読めて、あとから直すのも簡単です。文字は選択でき、ダークモードにも追従させられます。
+技術記事やスライドに図を入れるとき、描画ツールで画像を作って貼るのが普通です。でも、ちょっとした箱と矢印や棒グラフなら、HTML と CSS、インライン SVG、Mermaid だけで描けます。テキストなので差分が読めて、あとから直すのも簡単です。文字は選択でき、ダークモードにも追従させられます。文章だけでは読み手が頭の中で組み立てるしかない構造も、図にして見せれば読む負担を減らせます。
 
 この記事はそうした「画像ファイルなしで描ける図」を種類ごとにたくさん並べたリファレンスです。上から順に読む必要はありません。描きたい図に近いものを探して、ソースをコピーして使ってください。
 
@@ -2470,6 +2470,173 @@ SVG の点線をずらし続けると、データが流れているように見�
 
 </details>
 
+### 11.6. スイッチで図の状態を切り替える
+
+チェックボックスをスイッチの形にして、オンのときだけ図の色や文字を変えます。親の要素に `:has(input:checked)` を付けて切り替えています。
+
+<style>
+.hp-switch { margin: 1rem 0; font-size: .9rem; }
+.hp-switch label { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; }
+.hp-switch input { appearance: none; position: relative; width: 2.5rem; height: 1.4rem; margin: 0; border-radius: 1rem; background: color-mix(in srgb, currentColor 25%, transparent); cursor: pointer; transition: background .2s; }
+.hp-switch input::before { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; transition: translate .2s; }
+.hp-switch input:checked { background: #ef4444; }
+.hp-switch input:checked::before { translate: 1.1rem 0; }
+.hp-switch input:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-switch .sys { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0 .5rem; }
+.hp-switch .box { padding: .4rem .8rem; border: 2px solid #10b981; border-radius: .4rem; background: color-mix(in srgb, #10b981 15%, transparent); }
+.hp-switch .standby { opacity: .5; border-style: dashed; }
+.hp-switch:has(input:checked) .primary { border-color: #ef4444; background: color-mix(in srgb, #ef4444 15%, transparent); text-decoration: line-through; }
+.hp-switch:has(input:checked) .standby { opacity: 1; border-style: solid; }
+.hp-switch .ng, .hp-switch:has(input:checked) .ok { display: none; }
+.hp-switch:has(input:checked) .ng { display: inline; }
+.hp-switch p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .hp-switch input, .hp-switch input::before { transition: none; } }
+</style>
+<div class="hp-switch">
+  <label><input type="checkbox">障害を起こす</label>
+  <div class="sys"><span class="box">アプリ</span><span>→</span><span class="box primary">プライマリ DB</span><span class="box standby">レプリカ DB</span></div>
+  <p><span class="ok">通常：アプリはプライマリ DB に書き込みます。</span><span class="ng">障害：プライマリ DB が止まり、レプリカ DB に切り替えました。</span></p>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-switch { margin: 1rem 0; font-size: .9rem; }
+.hp-switch label { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; }
+.hp-switch input { appearance: none; position: relative; width: 2.5rem; height: 1.4rem; margin: 0; border-radius: 1rem; background: color-mix(in srgb, currentColor 25%, transparent); cursor: pointer; transition: background .2s; }
+.hp-switch input::before { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; transition: translate .2s; }
+.hp-switch input:checked { background: #ef4444; }
+.hp-switch input:checked::before { translate: 1.1rem 0; }
+.hp-switch input:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-switch .sys { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0 .5rem; }
+.hp-switch .box { padding: .4rem .8rem; border: 2px solid #10b981; border-radius: .4rem; background: color-mix(in srgb, #10b981 15%, transparent); }
+.hp-switch .standby { opacity: .5; border-style: dashed; }
+.hp-switch:has(input:checked) .primary { border-color: #ef4444; background: color-mix(in srgb, #ef4444 15%, transparent); text-decoration: line-through; }
+.hp-switch:has(input:checked) .standby { opacity: 1; border-style: solid; }
+.hp-switch .ng, .hp-switch:has(input:checked) .ok { display: none; }
+.hp-switch:has(input:checked) .ng { display: inline; }
+.hp-switch p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .hp-switch input, .hp-switch input::before { transition: none; } }
+</style>
+<div class="hp-switch">
+  <label><input type="checkbox">障害を起こす</label>
+  <div class="sys"><span class="box">アプリ</span><span>→</span><span class="box primary">プライマリ DB</span><span class="box standby">レプリカ DB</span></div>
+  <p><span class="ok">通常：アプリはプライマリ DB に書き込みます。</span><span class="ng">障害：プライマリ DB が止まり、レプリカ DB に切り替えました。</span></p>
+</div>
+```
+
+</details>
+
+### 11.7. 関係する箱を強調する
+
+左の箱にマウスを乗せるか、Tab キーで選ぶと、関係する右の箱だけが濃く残ります。`:has(.from-a:is(:hover, :focus))` のように、関係ごとに 1 行ずつ書いています。
+
+<style>
+.hp-rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-rel .col { display: grid; gap: .5rem; align-content: start; }
+.hp-rel span { padding: .4rem .6rem; border: 2px solid var(--c, currentColor); border-radius: .4rem; transition: opacity .2s; }
+.hp-rel .src { --c: #3b82f6; cursor: pointer; }
+.hp-rel .src:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-rel .out { --c: #8b5cf6; }
+.hp-rel:has(.src:is(:hover, :focus)) .out { opacity: .25; }
+.hp-rel:has(.from-a:is(:hover, :focus)) .to-a,
+.hp-rel:has(.from-s:is(:hover, :focus)) .to-s,
+.hp-rel:has(.from-r:is(:hover, :focus)) .to-r { opacity: 1; background: color-mix(in srgb, #8b5cf6 18%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hp-rel span { transition: none; } }
+</style>
+<div class="hp-rel" aria-label="記事は一覧、フィード、タグ、OGP 画像に出ます。スライドは一覧、タグ、OGP 画像に出ます。経歴は OGP 画像に出ます">
+  <div class="col">
+    <span class="src from-a" tabindex="0">記事</span>
+    <span class="src from-s" tabindex="0">スライド</span>
+    <span class="src from-r" tabindex="0">経歴</span>
+  </div>
+  <div class="col">
+    <span class="out to-a to-s">一覧</span>
+    <span class="out to-a">フィード</span>
+    <span class="out to-a to-s">タグ</span>
+    <span class="out to-a to-s to-r">OGP 画像</span>
+  </div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-rel .col { display: grid; gap: .5rem; align-content: start; }
+.hp-rel span { padding: .4rem .6rem; border: 2px solid var(--c, currentColor); border-radius: .4rem; transition: opacity .2s; }
+.hp-rel .src { --c: #3b82f6; cursor: pointer; }
+.hp-rel .src:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-rel .out { --c: #8b5cf6; }
+.hp-rel:has(.src:is(:hover, :focus)) .out { opacity: .25; }
+.hp-rel:has(.from-a:is(:hover, :focus)) .to-a,
+.hp-rel:has(.from-s:is(:hover, :focus)) .to-s,
+.hp-rel:has(.from-r:is(:hover, :focus)) .to-r { opacity: 1; background: color-mix(in srgb, #8b5cf6 18%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hp-rel span { transition: none; } }
+</style>
+<div class="hp-rel" aria-label="記事は一覧、フィード、タグ、OGP 画像に出ます。スライドは一覧、タグ、OGP 画像に出ます。経歴は OGP 画像に出ます">
+  <div class="col">
+    <span class="src from-a" tabindex="0">記事</span>
+    <span class="src from-s" tabindex="0">スライド</span>
+    <span class="src from-r" tabindex="0">経歴</span>
+  </div>
+  <div class="col">
+    <span class="out to-a to-s">一覧</span>
+    <span class="out to-a">フィード</span>
+    <span class="out to-a to-s">タグ</span>
+    <span class="out to-a to-s to-r">OGP 画像</span>
+  </div>
+</div>
+```
+
+</details>
+
+### 11.8. 線に沿って動く点
+
+CSS の `offset-path` に線と同じ `path()` を書くと、点がその線に沿って動きます。SVG の中の要素なので、図が縮んでも点は線から外れません。
+
+<style>
+.hp-move { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-move .line { fill: none; stroke: color-mix(in srgb, currentColor 40%, transparent); stroke-width: 2; stroke-dasharray: 5 5; }
+.hp-move rect { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-move text { fill: currentColor; font-size: 14px; text-anchor: middle; }
+.hp-move .dot { fill: #f59e0b; offset-path: path("M60 90 C110 10, 210 10, 260 90"); animation: hp-move 3s linear infinite; }
+@keyframes hp-move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hp-move .dot { animation: none; offset-distance: 50%; } }
+</style>
+<svg class="hp-move" viewBox="0 0 320 130" role="img" aria-label="送信元から宛先へ、弧を描く線に沿ってデータの点が動く図">
+  <path class="line" d="M60 90 C110 10, 210 10, 260 90"/>
+  <rect x="10" y="90" width="100" height="34" rx="8"/><text x="60" y="112">送信元</text>
+  <rect x="210" y="90" width="100" height="34" rx="8"/><text x="260" y="112">宛先</text>
+  <circle class="dot" r="7"/>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-move { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-move .line { fill: none; stroke: color-mix(in srgb, currentColor 40%, transparent); stroke-width: 2; stroke-dasharray: 5 5; }
+.hp-move rect { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-move text { fill: currentColor; font-size: 14px; text-anchor: middle; }
+.hp-move .dot { fill: #f59e0b; offset-path: path("M60 90 C110 10, 210 10, 260 90"); animation: hp-move 3s linear infinite; }
+@keyframes hp-move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hp-move .dot { animation: none; offset-distance: 50%; } }
+</style>
+<svg class="hp-move" viewBox="0 0 320 130" role="img" aria-label="送信元から宛先へ、弧を描く線に沿ってデータの点が動く図">
+  <path class="line" d="M60 90 C110 10, 210 10, 260 90"/>
+  <rect x="10" y="90" width="100" height="34" rx="8"/><text x="60" y="112">送信元</text>
+  <rect x="210" y="90" width="100" height="34" rx="8"/><text x="260" y="112">宛先</text>
+  <circle class="dot" r="7"/>
+</svg>
+```
+
+</details>
+
 スライドでは：Slidev には `v-click` があり、クリックごとに要素を順に出せます。スライドの「動き」は CSS のアニメーションよりこちらが向いています。タブ（11.5）はクリックしないと中身が見えないので、発表よりもあとで読む資料に向いています。
 
 ## 12. Mermaid のほかの図
@@ -2827,6 +2994,7 @@ C4Context
 - Mermaid の図はページを開いたあとにブラウザで描かれます。RSS リーダーや一部の外部サービスでは、ソースのまま表示されます。
 - 記事の Markdown の中では HTML の途中に空行を入れると、そこで HTML が終わったとみなされます。HTML の例には空行を入れないようにします。
 - アニメーションは動きを減らす設定の人には止めます（`prefers-reduced-motion`）。
+- `:hover` で変わる図（11.3、11.7）は、タッチ画面やスクリーンに映したスライドでは変化が見えません。キーボードでも選べるよう、`:focus` にも同じ変化を付けておきます。
 
 ## 14. まとめ
 
@@ -2837,3 +3005,11 @@ C4Context
 - 斜めの線や自由な形が要るなら SVG。
 
 どれもテキストなので、記事と同じリポジトリで管理でき、あとから直せます。図を画像にする前に、まずはこの記事の例から近いものを探してみてください。
+
+## 15. 参考にしたページ
+
+- Mermaid の書き方（[特性要因図](https://mermaid.js.org/syntax/ishikawa.html)、[ファイルツリー](https://mermaid.js.org/syntax/treeView.html)、[ユースケース図](https://mermaid.js.org/syntax/usecase.html)、[構文図](https://mermaid.js.org/syntax/railroad.html)、[ベン図](https://mermaid.js.org/syntax/venn.html)、[C4 図](https://mermaid.js.org/syntax/c4.html)）：12 節の図の書き方。
+- [Slidev の LaTeX](https://sli.dev/features/latex)：スライドで数式を書く方法。
+- [Zenn の html-embed で CSS アニメーションを試した記事](https://zenn.dev/mavericks/articles/zenn-html-embed-css-animation)：関係する部分をマウスで強調する図と、スイッチで状態を変える図（11.6、11.7）の着想。
+- [Zenn の html-embed をいろいろ試した記事](https://zenn.dev/sora_kumo/articles/html-embed-test)：チェックボックスで障害の状態に切り替える図（11.6）の着想。
+- [衛星のビームを CSS アニメーションで描いた記事](https://zenn.dev/syu_tan/articles/002_zenn_satellite_beam)：SVG の図の中で物を CSS で動かす考え方（11.8）。
