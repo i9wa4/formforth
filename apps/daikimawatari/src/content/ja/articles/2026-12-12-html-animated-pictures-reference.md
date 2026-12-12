@@ -30,6 +30,46 @@ tags:
 - [6. うまくいかないこと](#6-うまくいかないこと)
 - [7. 参考にしたページ](#7-参考にしたページ)
 
+<details>
+<summary>すべての図の一覧</summary>
+
+- 3. 動きで見せる図
+  - [3.1. 流れる点線](#31-流れる点線)
+  - [3.2. 状態を示す点滅](#32-状態を示す点滅)
+  - [3.3. 線に沿って動く点](#33-線に沿って動く点)
+  - [3.4. リクエストが流れる構成図](#34-リクエストが流れる構成図)
+  - [3.5. 値まで数え上がるメーター](#35-値まで数え上がるメーター)
+  - [3.6. 順に現れる手順](#36-順に現れる手順)
+  - [3.7. スクロールに合わせて進むタイムライン](#37-スクロールに合わせて進むタイムライン)
+  - [3.8. 順に入れ替わるデプロイ](#38-順に入れ替わるデプロイ)
+  - [3.9. 順番に振り分けるロードバランサー](#39-順番に振り分けるロードバランサー)
+  - [3.10. 届くまでの時間の違い](#310-届くまでの時間の違い)
+  - [3.11. CI のパイプラインの進み方](#311-ci-のパイプラインの進み方)
+  - [3.12. ターミナルに打ち込むコマンド](#312-ターミナルに打ち込むコマンド)
+  - [3.13. ブルーグリーンの切り替え](#313-ブルーグリーンの切り替え)
+  - [3.14. キャッシュのヒットとミス](#314-キャッシュのヒットとミス)
+  - [3.15. キューがたまって捌ける](#315-キューがたまって捌ける)
+  - [3.16. リトライと指数バックオフ](#316-リトライと指数バックオフ)
+  - [3.17. サーキットブレーカーの状態](#317-サーキットブレーカーの状態)
+  - [3.18. トークンバケットのレート制限](#318-トークンバケットのレート制限)
+  - [3.19. Git のブランチとマージ](#319-git-のブランチとマージ)
+  - [3.20. DNS の名前解決](#320-dns-の名前解決)
+  - [3.21. 障害が広がる順番](#321-障害が広がる順番)
+  - [3.22. コードの行を順に強調する](#322-コードの行を順に強調する)
+- 4. 操作で見せる図
+  - [4.1. マウスを乗せると説明が出る](#41-マウスを乗せると説明が出る)
+  - [4.2. 開いて見る答え](#42-開いて見る答え)
+  - [4.3. タブで切り替える](#43-タブで切り替える)
+  - [4.4. スイッチで図の状態を切り替える](#44-スイッチで図の状態を切り替える)
+  - [4.5. 関係する箱を強調する](#45-関係する箱を強調する)
+  - [4.6. 関係が光る ER 図](#46-関係が光る-er-図)
+  - [4.7. 読み込み元が光るファイルツリー](#47-読み込み元が光るファイルツリー)
+  - [4.8. 行と列が光る比較表](#48-行と列が光る比較表)
+  - [4.9. つまみで動かして比べるビフォー・アフター](#49-つまみで動かして比べるビフォーアフター)
+  - [4.10. 手で進めるステップ図（スクリプトなし）](#410-手で進めるステップ図スクリプトなし)
+
+</details>
+
 ## 2. 手で進める図：dotfiles の変更が Mac に届くまで
 
 dotfiles を書き換えても、その変更はすぐには Mac に届きません。flake.nix、flake.lock、/nix/store の世代を順に通ります。[i9wa4/dotfiles](https://github.com/i9wa4/dotfiles) の `nix run '.#update'` と `nix run '.#switch'` を例に、変更がどこで止まり、どこで初めて Mac に効くのかを 1 ステップずつ追う図です。各ステップで、そのステップに関係しない部分を薄くしています。
@@ -201,7 +241,7 @@ dotfiles を書き換えても、その変更はすぐには Mac に届きませ
 
 ## 3. 動きで見せる図
 
-流れ、順番、変化を、CSS のアニメーションで見せる図です。どれも動きを減らす設定では止まります。
+流れ、順番、変化を、CSS のアニメーションで見せる図です。どれも動きを減らす設定では止まります。3.11 からはそれぞれの図の下にスライドでの使い方と気をつけることを添えています。
 
 ### 3.1. 流れる点線
 
@@ -695,6 +735,746 @@ CSS の `offset-path` に線と同じ `path()` を書くと、点がその線に
 
 </details>
 
+### 3.11. CI のパイプラインの進み方
+
+build、test、deploy が順に緑になっていきます。下の実行は test で赤になり、deploy まで進みません。どこで止まったかを見せたいときに使います。
+
+<style>
+.hp-ci { margin: 1rem 0; font-size: .85rem; }
+.hp-ci .run { display: grid; grid-template-columns: 3rem repeat(3, minmax(0, 1fr)); gap: .4rem; align-items: center; margin-bottom: .4rem; }
+.hp-ci .st { padding: .35rem .25rem; text-align: center; border: 2px solid var(--bd); border-radius: .4rem; background: color-mix(in srgb, var(--bd) 15%, transparent); }
+.hp-ci .ok { --bd: #10b981; }
+.hp-ci .ok::after { content: " ✓"; }
+.hp-ci .ng { --bd: #ef4444; }
+.hp-ci .ng::after { content: " ✗"; }
+.hp-ci .skip { --bd: color-mix(in srgb, currentColor 35%, transparent); border-style: dashed; background: none; opacity: .6; }
+.hp-ci .skip::after { content: "（未実行）"; font-size: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-ci .s1 { animation: hp-ci-1 6s infinite; }
+  .hp-ci .s2 { animation: hp-ci-2 6s infinite; }
+  .hp-ci .s3 { animation: hp-ci-3 6s infinite; }
+}
+@keyframes hp-ci-1 { 0%, 15% { filter: grayscale(1); opacity: .4; } 17%, 100% { filter: none; opacity: 1; } }
+@keyframes hp-ci-2 { 0%, 40% { filter: grayscale(1); opacity: .4; } 42%, 100% { filter: none; opacity: 1; } }
+@keyframes hp-ci-3 { 0%, 65% { filter: grayscale(1); opacity: .4; } 67%, 100% { filter: none; opacity: 1; } }
+</style>
+<div class="hp-ci" role="img" aria-label="build、test、deploy の順に進むパイプライン。#41 は3つとも成功し、#42 は test で失敗して deploy は実行されない">
+  <div class="run"><b>#41</b><span class="st ok s1">build</span><span class="st ok s2">test</span><span class="st ok s3">deploy</span></div>
+  <div class="run"><b>#42</b><span class="st ok s1">build</span><span class="st ng s2">test</span><span class="st skip">deploy</span></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-ci { margin: 1rem 0; font-size: .85rem; }
+.hp-ci .run { display: grid; grid-template-columns: 3rem repeat(3, minmax(0, 1fr)); gap: .4rem; align-items: center; margin-bottom: .4rem; }
+.hp-ci .st { padding: .35rem .25rem; text-align: center; border: 2px solid var(--bd); border-radius: .4rem; background: color-mix(in srgb, var(--bd) 15%, transparent); }
+.hp-ci .ok { --bd: #10b981; }
+.hp-ci .ok::after { content: " ✓"; }
+.hp-ci .ng { --bd: #ef4444; }
+.hp-ci .ng::after { content: " ✗"; }
+.hp-ci .skip { --bd: color-mix(in srgb, currentColor 35%, transparent); border-style: dashed; background: none; opacity: .6; }
+.hp-ci .skip::after { content: "（未実行）"; font-size: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-ci .s1 { animation: hp-ci-1 6s infinite; }
+  .hp-ci .s2 { animation: hp-ci-2 6s infinite; }
+  .hp-ci .s3 { animation: hp-ci-3 6s infinite; }
+}
+@keyframes hp-ci-1 { 0%, 15% { filter: grayscale(1); opacity: .4; } 17%, 100% { filter: none; opacity: 1; } }
+@keyframes hp-ci-2 { 0%, 40% { filter: grayscale(1); opacity: .4; } 42%, 100% { filter: none; opacity: 1; } }
+@keyframes hp-ci-3 { 0%, 65% { filter: grayscale(1); opacity: .4; } 67%, 100% { filter: none; opacity: 1; } }
+</style>
+<div class="hp-ci" role="img" aria-label="build、test、deploy の順に進むパイプライン。#41 は3つとも成功し、#42 は test で失敗して deploy は実行されない">
+  <div class="run"><b>#41</b><span class="st ok s1">build</span><span class="st ok s2">test</span><span class="st ok s3">deploy</span></div>
+  <div class="run"><b>#42</b><span class="st ok s1">build</span><span class="st ng s2">test</span><span class="st skip">deploy</span></div>
+</div>
+```
+
+</details>
+
+- スライドでは：1 段だけ大きく見せ、`v-click` で段を 1 つずつ緑にすると、話しながら進められます。
+- 気をつけること：動きを減らす設定では最後の状態（#41 は成功、#42 は test で失敗）で止まります。色だけに頼らないよう、✓ と ✗ と「未実行」を文字でも出しています。
+
+### 3.12. ターミナルに打ち込むコマンド
+
+コマンドが 1 文字ずつ打ち込まれ、そのあとに結果が 1 行ずつ出ます。CLI の使い方を説明するときに使います。
+
+<style>
+.hp-type { margin: 1rem 0; padding: .75rem 1rem; border-radius: .5rem; background: #1c1917; color: #e7e5e4; font-family: ui-monospace, monospace; font-size: .85rem; line-height: 1.7; }
+.hp-type .cmd { display: inline-block; overflow: hidden; white-space: nowrap; width: 10ch; vertical-align: bottom; }
+.hp-type .ok { color: #34d399; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-type .cmd { animation: hp-type-c 7s infinite; }
+  .hp-type .o1 { animation: hp-type-1 7s infinite; }
+  .hp-type .o2 { animation: hp-type-2 7s infinite; }
+  .hp-type .o3 { animation: hp-type-3 7s infinite; }
+  .hp-type .o4 { animation: hp-type-4 7s infinite; }
+}
+@keyframes hp-type-c { 0% { width: 0; animation-timing-function: steps(10, end); } 25%, 100% { width: 10ch; } }
+@keyframes hp-type-1 { 0%, 32% { opacity: 0; } 33%, 100% { opacity: 1; } }
+@keyframes hp-type-2 { 0%, 41% { opacity: 0; } 42%, 100% { opacity: 1; } }
+@keyframes hp-type-3 { 0%, 50% { opacity: 0; } 51%, 100% { opacity: 1; } }
+@keyframes hp-type-4 { 0%, 62% { opacity: 0; } 63%, 100% { opacity: 1; } }
+</style>
+<div class="hp-type" role="img" aria-label="ターミナルで npm test を実行すると、3件のテストが通り、最後に 3 passed と表示される">
+  <div><span class="cmd">$ npm test</span></div>
+  <div class="o1"><span class="ok">✓</span> parses the config file (12 ms)</div>
+  <div class="o2"><span class="ok">✓</span> rejects an empty name (3 ms)</div>
+  <div class="o3"><span class="ok">✓</span> writes the report (41 ms)</div>
+  <div class="o4">Tests: <span class="ok">3 passed</span>, 3 total</div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-type { margin: 1rem 0; padding: .75rem 1rem; border-radius: .5rem; background: #1c1917; color: #e7e5e4; font-family: ui-monospace, monospace; font-size: .85rem; line-height: 1.7; }
+.hp-type .cmd { display: inline-block; overflow: hidden; white-space: nowrap; width: 10ch; vertical-align: bottom; }
+.hp-type .ok { color: #34d399; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-type .cmd { animation: hp-type-c 7s infinite; }
+  .hp-type .o1 { animation: hp-type-1 7s infinite; }
+  .hp-type .o2 { animation: hp-type-2 7s infinite; }
+  .hp-type .o3 { animation: hp-type-3 7s infinite; }
+  .hp-type .o4 { animation: hp-type-4 7s infinite; }
+}
+@keyframes hp-type-c { 0% { width: 0; animation-timing-function: steps(10, end); } 25%, 100% { width: 10ch; } }
+@keyframes hp-type-1 { 0%, 32% { opacity: 0; } 33%, 100% { opacity: 1; } }
+@keyframes hp-type-2 { 0%, 41% { opacity: 0; } 42%, 100% { opacity: 1; } }
+@keyframes hp-type-3 { 0%, 50% { opacity: 0; } 51%, 100% { opacity: 1; } }
+@keyframes hp-type-4 { 0%, 62% { opacity: 0; } 63%, 100% { opacity: 1; } }
+</style>
+<div class="hp-type" role="img" aria-label="ターミナルで npm test を実行すると、3件のテストが通り、最後に 3 passed と表示される">
+  <div><span class="cmd">$ npm test</span></div>
+  <div class="o1"><span class="ok">✓</span> parses the config file (12 ms)</div>
+  <div class="o2"><span class="ok">✓</span> rejects an empty name (3 ms)</div>
+  <div class="o3"><span class="ok">✓</span> writes the report (41 ms)</div>
+  <div class="o4">Tests: <span class="ok">3 passed</span>, 3 total</div>
+</div>
+```
+
+</details>
+
+- スライドでは：結果まで出た状態で見せ、話すときに 1 行ずつ指すほうが伝わります。
+- 気をつけること：文字の幅（`ch`）でコマンドを隠しているので、等幅のフォントでないと途中で切れます。コマンドを変えたら、`10ch` と `steps(10)` を文字数に合わせます。
+
+### 3.13. ブルーグリーンの切り替え
+
+ルーターがリクエストを送る先が今のバージョンのブルーから新しいバージョンのグリーンに切り替わります。ブルーは止めずに残すので、問題があればすぐ戻せます。
+
+<style>
+.hp-bg { display: block; width: min(100%, 26rem); margin: 1rem auto; font-size: 13px; }
+.hp-bg rect { stroke-width: 2; }
+.hp-bg .lb { fill: color-mix(in srgb, currentColor 8%, transparent); stroke: currentColor; }
+.hp-bg .blue { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; }
+.hp-bg .green { fill: color-mix(in srgb, #10b981 18%, transparent); stroke: #10b981; }
+.hp-bg text { fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+.hp-bg .line { fill: none; stroke-width: 3; stroke-dasharray: 6 5; }
+.hp-bg .to-blue { stroke: #3b82f6; opacity: .2; }
+.hp-bg .to-green { stroke: #10b981; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-bg .to-blue { animation: hp-bg-b 8s infinite; }
+  .hp-bg .to-green { animation: hp-bg-g 8s infinite; }
+  .hp-bg .line { animation-name: hp-bg-b, hp-bg-flow; }
+  .hp-bg .to-green { animation-name: hp-bg-g, hp-bg-flow; }
+  .hp-bg .line { animation-duration: 8s, 1s; animation-iteration-count: infinite; animation-timing-function: step-end, linear; }
+}
+@keyframes hp-bg-b { 0% { opacity: 1; } 45%, 100% { opacity: .2; } }
+@keyframes hp-bg-g { 0% { opacity: .2; } 45%, 100% { opacity: 1; } }
+@keyframes hp-bg-flow { to { stroke-dashoffset: -11; } }
+</style>
+<svg class="hp-bg" viewBox="0 0 360 160" role="img" aria-label="ルーターがリクエストを送る先がブルー（v1）からグリーン（v2）に切り替わる。ブルーは待機したまま残る">
+  <rect class="lb" x="10" y="60" width="80" height="40" rx="8"/><text x="50" y="80">ルーター</text>
+  <path class="line to-blue" d="M90 80 C150 80 160 35 230 35"/>
+  <path class="line to-green" d="M90 80 C150 80 160 125 230 125"/>
+  <rect class="blue" x="230" y="12" width="120" height="46" rx="8"/><text x="290" y="28">ブルー（v1）</text><text x="290" y="46" font-size="11">待機、すぐ戻せる</text>
+  <rect class="green" x="230" y="102" width="120" height="46" rx="8"/><text x="290" y="118">グリーン（v2）</text><text x="290" y="136" font-size="11">いま受けている</text>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-bg { display: block; width: min(100%, 26rem); margin: 1rem auto; font-size: 13px; }
+.hp-bg rect { stroke-width: 2; }
+.hp-bg .lb { fill: color-mix(in srgb, currentColor 8%, transparent); stroke: currentColor; }
+.hp-bg .blue { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; }
+.hp-bg .green { fill: color-mix(in srgb, #10b981 18%, transparent); stroke: #10b981; }
+.hp-bg text { fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+.hp-bg .line { fill: none; stroke-width: 3; stroke-dasharray: 6 5; }
+.hp-bg .to-blue { stroke: #3b82f6; opacity: .2; }
+.hp-bg .to-green { stroke: #10b981; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-bg .to-blue { animation: hp-bg-b 8s infinite; }
+  .hp-bg .to-green { animation: hp-bg-g 8s infinite; }
+  .hp-bg .line { animation-name: hp-bg-b, hp-bg-flow; }
+  .hp-bg .to-green { animation-name: hp-bg-g, hp-bg-flow; }
+  .hp-bg .line { animation-duration: 8s, 1s; animation-iteration-count: infinite; animation-timing-function: step-end, linear; }
+}
+@keyframes hp-bg-b { 0% { opacity: 1; } 45%, 100% { opacity: .2; } }
+@keyframes hp-bg-g { 0% { opacity: .2; } 45%, 100% { opacity: 1; } }
+@keyframes hp-bg-flow { to { stroke-dashoffset: -11; } }
+</style>
+<svg class="hp-bg" viewBox="0 0 360 160" role="img" aria-label="ルーターがリクエストを送る先がブルー（v1）からグリーン（v2）に切り替わる。ブルーは待機したまま残る">
+  <rect class="lb" x="10" y="60" width="80" height="40" rx="8"/><text x="50" y="80">ルーター</text>
+  <path class="line to-blue" d="M90 80 C150 80 160 35 230 35"/>
+  <path class="line to-green" d="M90 80 C150 80 160 125 230 125"/>
+  <rect class="blue" x="230" y="12" width="120" height="46" rx="8"/><text x="290" y="28">ブルー（v1）</text><text x="290" y="46" font-size="11">待機、すぐ戻せる</text>
+  <rect class="green" x="230" y="102" width="120" height="46" rx="8"/><text x="290" y="118">グリーン（v2）</text><text x="290" y="136" font-size="11">いま受けている</text>
+</svg>
+```
+
+</details>
+
+- スライドでは：切り替える前と後の 2 枚に分けると、どこが変わったかを口で説明しやすくなります。
+- 気をつけること：動きを減らす設定では切り替えたあとの状態（グリーンが受け、ブルーが待機）で止まります。線の色だけで送る先を示さないよう、箱にも「いま受けている」と書いています。
+
+### 3.14. キャッシュのヒットとミス
+
+1 回目はキャッシュになく、DB まで取りに行って、結果をキャッシュに入れます。2 回目はキャッシュから返すので、すぐに戻ります。時間は説明のための例の値です。
+
+<style>
+.hp-cache { display: block; width: min(100%, 26rem); margin: 1rem auto; font-size: 12px; }
+.hp-cache rect { fill: color-mix(in srgb, #3b82f6 15%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-cache text { fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+.hp-cache .lane { stroke: color-mix(in srgb, currentColor 30%, transparent); stroke-width: 2; }
+.hp-cache .note { text-anchor: start; font-size: 11px; }
+.hp-cache .dot { fill: #f59e0b; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-cache .miss { offset-path: path("M70 40 L170 40 L290 40 L170 40 L70 40"); animation: hp-cache-m 5s linear infinite; }
+  .hp-cache .hit { offset-path: path("M70 120 L170 120 L70 120"); animation: hp-cache-h 5s linear infinite; }
+}
+@keyframes hp-cache-m { 0% { offset-distance: 0%; opacity: 1; } 80% { offset-distance: 100%; opacity: 1; } 81%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes hp-cache-h { 0% { offset-distance: 0%; opacity: 1; } 22% { offset-distance: 100%; opacity: 1; } 23%, 100% { offset-distance: 100%; opacity: 0; } }
+</style>
+<svg class="hp-cache" viewBox="0 0 360 170" role="img" aria-label="1回目はキャッシュにないので DB まで行き、結果をキャッシュに入れて 48 ミリ秒で返る。2回目はキャッシュから 2 ミリ秒で返る（例の値）">
+  <line class="lane" x1="70" y1="40" x2="290" y2="40"/><line class="lane" x1="70" y1="120" x2="170" y2="120"/>
+  <rect x="20" y="22" width="60" height="36" rx="6"/><text x="50" y="40">アプリ</text>
+  <rect x="140" y="22" width="70" height="36" rx="6"/><text x="175" y="40">キャッシュ</text>
+  <rect x="260" y="22" width="60" height="36" rx="6"/><text x="290" y="40">DB</text>
+  <text class="note" x="20" y="76">1 回目：ミス。DB まで行き、キャッシュに入れる（48 ms）</text>
+  <rect x="20" y="102" width="60" height="36" rx="6"/><text x="50" y="120">アプリ</text>
+  <rect x="140" y="102" width="70" height="36" rx="6"/><text x="175" y="120">キャッシュ</text>
+  <text class="note" x="20" y="156">2 回目：ヒット。キャッシュから返す（2 ms）</text>
+  <circle class="dot miss" r="6"/><circle class="dot hit" r="6"/>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-cache { display: block; width: min(100%, 26rem); margin: 1rem auto; font-size: 12px; }
+.hp-cache rect { fill: color-mix(in srgb, #3b82f6 15%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-cache text { fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+.hp-cache .lane { stroke: color-mix(in srgb, currentColor 30%, transparent); stroke-width: 2; }
+.hp-cache .note { text-anchor: start; font-size: 11px; }
+.hp-cache .dot { fill: #f59e0b; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-cache .miss { offset-path: path("M70 40 L170 40 L290 40 L170 40 L70 40"); animation: hp-cache-m 5s linear infinite; }
+  .hp-cache .hit { offset-path: path("M70 120 L170 120 L70 120"); animation: hp-cache-h 5s linear infinite; }
+}
+@keyframes hp-cache-m { 0% { offset-distance: 0%; opacity: 1; } 80% { offset-distance: 100%; opacity: 1; } 81%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes hp-cache-h { 0% { offset-distance: 0%; opacity: 1; } 22% { offset-distance: 100%; opacity: 1; } 23%, 100% { offset-distance: 100%; opacity: 0; } }
+</style>
+<svg class="hp-cache" viewBox="0 0 360 170" role="img" aria-label="1回目はキャッシュにないので DB まで行き、結果をキャッシュに入れて 48 ミリ秒で返る。2回目はキャッシュから 2 ミリ秒で返る（例の値）">
+  <line class="lane" x1="70" y1="40" x2="290" y2="40"/><line class="lane" x1="70" y1="120" x2="170" y2="120"/>
+  <rect x="20" y="22" width="60" height="36" rx="6"/><text x="50" y="40">アプリ</text>
+  <rect x="140" y="22" width="70" height="36" rx="6"/><text x="175" y="40">キャッシュ</text>
+  <rect x="260" y="22" width="60" height="36" rx="6"/><text x="290" y="40">DB</text>
+  <text class="note" x="20" y="76">1 回目：ミス。DB まで行き、キャッシュに入れる（48 ms）</text>
+  <rect x="20" y="102" width="60" height="36" rx="6"/><text x="50" y="120">アプリ</text>
+  <rect x="140" y="102" width="70" height="36" rx="6"/><text x="175" y="120">キャッシュ</text>
+  <text class="note" x="20" y="156">2 回目：ヒット。キャッシュから返す（2 ms）</text>
+  <circle class="dot miss" r="6"/><circle class="dot hit" r="6"/>
+</svg>
+```
+
+</details>
+
+- スライドでは：ミスとヒットを 2 枚に分け、それぞれの時間を大きな数字で添えると、差が伝わります。
+- 気をつけること：点の速さは時間の比に合わせていません。動きを減らす設定では点を出さず、図の中の文で何が起きるかを読めるようにしています。`offset-path` はこのサイトを Chrome で開いて確認しました。
+
+### 3.15. キューがたまって捌ける
+
+アクセスが急に増えるとキューに仕事がたまり、ワーカーを増やすと減っていく様子を、棒を順に伸ばして見せます。数は説明のための例の値です。
+
+<style>
+.hp-queue { margin: 1rem 0; font-size: .8rem; }
+.hp-queue .bars { display: flex; align-items: flex-end; gap: .35rem; height: 8rem; padding-bottom: .25rem; border-bottom: 2px solid currentColor; }
+.hp-queue .bar { flex: 1; height: calc(var(--v) * 1%); border-radius: .25rem .25rem 0 0; background: #3b82f6; transform-origin: bottom; }
+.hp-queue .after { background: #10b981; }
+.hp-queue .x { display: flex; gap: .35rem; margin-top: .25rem; font-variant-numeric: tabular-nums; }
+.hp-queue .x span { flex: 1; text-align: center; }
+.hp-queue p { margin: .4rem 0 0; }
+.hp-queue .k { display: inline-block; width: .8rem; height: .8rem; margin-right: .25rem; border-radius: .2rem; vertical-align: middle; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-queue .bar { animation: hp-queue 6s infinite; animation-delay: calc(var(--i) * .35s - 6s); }
+}
+@keyframes hp-queue { 0%, 8% { transform: scaleY(0); } 14%, 100% { transform: scaleY(1); } }
+</style>
+<div class="hp-queue" role="img" aria-label="キューにたまった仕事の数が 10 時から 2、6、12、18 と増え、10時15分にワーカーを 1 台から 3 台に増やすと 14、8、3 と減る（例の値）">
+  <div class="bars">
+    <span class="bar" style="--v: 11; --i: 0"></span><span class="bar" style="--v: 33; --i: 1"></span><span class="bar" style="--v: 66; --i: 2"></span><span class="bar" style="--v: 100; --i: 3"></span>
+    <span class="bar after" style="--v: 77; --i: 4"></span><span class="bar after" style="--v: 44; --i: 5"></span><span class="bar after" style="--v: 16; --i: 6"></span>
+  </div>
+  <div class="x"><span>10:00</span><span>:05</span><span>:10</span><span>:15</span><span>:20</span><span>:25</span><span>:30</span></div>
+  <p><span class="k" style="background: #3b82f6"></span>ワーカー 1 台　<span class="k" style="background: #10b981"></span>10:15 から 3 台</p>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-queue { margin: 1rem 0; font-size: .8rem; }
+.hp-queue .bars { display: flex; align-items: flex-end; gap: .35rem; height: 8rem; padding-bottom: .25rem; border-bottom: 2px solid currentColor; }
+.hp-queue .bar { flex: 1; height: calc(var(--v) * 1%); border-radius: .25rem .25rem 0 0; background: #3b82f6; transform-origin: bottom; }
+.hp-queue .after { background: #10b981; }
+.hp-queue .x { display: flex; gap: .35rem; margin-top: .25rem; font-variant-numeric: tabular-nums; }
+.hp-queue .x span { flex: 1; text-align: center; }
+.hp-queue p { margin: .4rem 0 0; }
+.hp-queue .k { display: inline-block; width: .8rem; height: .8rem; margin-right: .25rem; border-radius: .2rem; vertical-align: middle; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-queue .bar { animation: hp-queue 6s infinite; animation-delay: calc(var(--i) * .35s - 6s); }
+}
+@keyframes hp-queue { 0%, 8% { transform: scaleY(0); } 14%, 100% { transform: scaleY(1); } }
+</style>
+<div class="hp-queue" role="img" aria-label="キューにたまった仕事の数が 10 時から 2、6、12、18 と増え、10時15分にワーカーを 1 台から 3 台に増やすと 14、8、3 と減る（例の値）">
+  <div class="bars">
+    <span class="bar" style="--v: 11; --i: 0"></span><span class="bar" style="--v: 33; --i: 1"></span><span class="bar" style="--v: 66; --i: 2"></span><span class="bar" style="--v: 100; --i: 3"></span>
+    <span class="bar after" style="--v: 77; --i: 4"></span><span class="bar after" style="--v: 44; --i: 5"></span><span class="bar after" style="--v: 16; --i: 6"></span>
+  </div>
+  <div class="x"><span>10:00</span><span>:05</span><span>:10</span><span>:15</span><span>:20</span><span>:25</span><span>:30</span></div>
+  <p><span class="k" style="background: #3b82f6"></span>ワーカー 1 台　<span class="k" style="background: #10b981"></span>10:15 から 3 台</p>
+</div>
+```
+
+</details>
+
+- スライドでは：棒グラフとして止まった状態で見せても伝わります。増やした時点を矢印で指すと、話の焦点が合います。
+- 気をつけること：動きを減らす設定ではすべての棒が伸びた状態で止まります。棒の色だけでなく、下の凡例に台数を書いています。
+
+### 3.16. リトライと指数バックオフ
+
+失敗したら待って試し直し、待つ時間を 1 秒、2 秒、4 秒、8 秒と倍にしていきます。試した時刻を時間の軸の上に順に打っていきます。
+
+<style>
+.hp-backoff { position: relative; height: 4.5rem; margin: 1rem .75rem 0; font-size: .75rem; }
+.hp-backoff .axis { position: absolute; left: 0; right: 0; top: 1.5rem; border-top: 2px solid currentColor; }
+.hp-backoff .try { position: absolute; top: 1.5rem; left: calc(var(--t) / 16 * 100%); translate: -50% -50%; width: .9rem; height: .9rem; border-radius: 50%; background: #ef4444; }
+.hp-backoff .try.ok { background: #10b981; }
+.hp-backoff .w { position: absolute; top: 0; left: calc(var(--t) / 16 * 100%); translate: -50% 0; white-space: nowrap; opacity: .75; }
+.hp-backoff-key { margin: 0 .75rem 1rem; font-size: .75rem; }
+.hp-backoff-key i { display: inline-block; width: .7rem; height: .7rem; margin: 0 .2rem 0 .6rem; border-radius: 50%; vertical-align: middle; }
+.hp-backoff .try i { position: absolute; top: 1.2rem; left: 50%; translate: -50% 0; white-space: nowrap; font-style: normal; opacity: .75; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-backoff .try { animation: hp-backoff 8s infinite; animation-delay: calc(var(--t) / 16 * 5s - 8s); }
+}
+@keyframes hp-backoff { 0%, 2% { opacity: 0; scale: .3; } 6%, 100% { opacity: 1; scale: 1; } }
+</style>
+<div class="hp-backoff" role="img" aria-label="0秒、1秒、3秒、7秒に試して失敗し、待ち時間を 1、2、4、8 秒と倍にして、15秒に試して成功する">
+  <div class="axis"></div>
+  <span class="w" style="--t: 2">2 秒待つ</span><span class="w" style="--t: 5">4 秒</span><span class="w" style="--t: 11">8 秒</span>
+  <span class="try" style="--t: 0"><i>0 秒</i></span>
+  <span class="try" style="--t: 1"><i>1</i></span>
+  <span class="try" style="--t: 3"><i>3</i></span>
+  <span class="try" style="--t: 7"><i>7</i></span>
+  <span class="try ok" style="--t: 15"><i>15 秒</i></span>
+</div>
+<p class="hp-backoff-key" aria-hidden="true"><i style="background: #ef4444"></i>失敗<i style="background: #10b981"></i>成功（0 秒と 1 秒の間は 1 秒待つ）</p>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-backoff { position: relative; height: 4.5rem; margin: 1rem .75rem 0; font-size: .75rem; }
+.hp-backoff .axis { position: absolute; left: 0; right: 0; top: 1.5rem; border-top: 2px solid currentColor; }
+.hp-backoff .try { position: absolute; top: 1.5rem; left: calc(var(--t) / 16 * 100%); translate: -50% -50%; width: .9rem; height: .9rem; border-radius: 50%; background: #ef4444; }
+.hp-backoff .try.ok { background: #10b981; }
+.hp-backoff .w { position: absolute; top: 0; left: calc(var(--t) / 16 * 100%); translate: -50% 0; white-space: nowrap; opacity: .75; }
+.hp-backoff-key { margin: 0 .75rem 1rem; font-size: .75rem; }
+.hp-backoff-key i { display: inline-block; width: .7rem; height: .7rem; margin: 0 .2rem 0 .6rem; border-radius: 50%; vertical-align: middle; }
+.hp-backoff .try i { position: absolute; top: 1.2rem; left: 50%; translate: -50% 0; white-space: nowrap; font-style: normal; opacity: .75; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-backoff .try { animation: hp-backoff 8s infinite; animation-delay: calc(var(--t) / 16 * 5s - 8s); }
+}
+@keyframes hp-backoff { 0%, 2% { opacity: 0; scale: .3; } 6%, 100% { opacity: 1; scale: 1; } }
+</style>
+<div class="hp-backoff" role="img" aria-label="0秒、1秒、3秒、7秒に試して失敗し、待ち時間を 1、2、4、8 秒と倍にして、15秒に試して成功する">
+  <div class="axis"></div>
+  <span class="w" style="--t: 2">2 秒待つ</span><span class="w" style="--t: 5">4 秒</span><span class="w" style="--t: 11">8 秒</span>
+  <span class="try" style="--t: 0"><i>0 秒</i></span>
+  <span class="try" style="--t: 1"><i>1</i></span>
+  <span class="try" style="--t: 3"><i>3</i></span>
+  <span class="try" style="--t: 7"><i>7</i></span>
+  <span class="try ok" style="--t: 15"><i>15 秒</i></span>
+</div>
+<p class="hp-backoff-key" aria-hidden="true"><i style="background: #ef4444"></i>失敗<i style="background: #10b981"></i>成功（0 秒と 1 秒の間は 1 秒待つ）</p>
+```
+
+</details>
+
+- スライドでは：点が増えるのを見せるより、待ち時間（1、2、4、8 秒）を点の間に書いた止まった図のほうが、スライドでは読み取りやすくなります。
+- 気をつけること：動きを減らす設定では5 回の試行がすべて並んだ状態で止まります。点の位置は時刻に比例させていますが、アニメーションの速さは実際の秒数とは合わせていません。
+
+### 3.17. サーキットブレーカーの状態
+
+サーキットブレーカーの 3 つの状態を順に光らせ、それぞれで何をするかと、次の状態に移る条件を添えます。半開で試した 1 件が失敗すると、開に戻ります。
+
+<style>
+.hp-cb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 1rem 0 .5rem; font-size: .8rem; }
+.hp-cb .s { position: relative; padding: .5rem; text-align: center; border: 2px solid currentColor; border-radius: .5rem; }
+.hp-cb .s b { display: block; font-size: .9rem; }
+.hp-cb .s:not(:last-child)::after { content: "→"; position: absolute; right: -1.35rem; top: 50%; translate: 0 -50%; font-size: 1.1rem; }
+.hp-cb-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 0 0 1rem; font-size: .75rem; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-cb .s { animation: hp-cb 9s infinite; }
+  .hp-cb .s2 { animation-delay: -6s; }
+  .hp-cb .s3 { animation-delay: -3s; }
+}
+@keyframes hp-cb { 0%, 33% { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 22%, transparent); } 34%, 100% { border-color: currentColor; background: none; } }
+</style>
+<div class="hp-cb" role="img" aria-label="閉はリクエストを通常どおり通し、失敗が続くと開になる。開はすぐに失敗を返し、30秒たつと半開になる。半開は1件だけ試し、成功すると閉に戻り、失敗すると開に戻る">
+  <div class="s s1"><b>閉</b>通常どおり通す</div>
+  <div class="s s2"><b>開</b>すぐ失敗を返す</div>
+  <div class="s s3"><b>半開</b>1 件だけ試す</div>
+</div>
+<div class="hp-cb-why" aria-hidden="true"><span>失敗が続くと開へ</span><span>30 秒たつと半開へ</span><span>成功で閉、失敗で開へ</span></div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-cb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 1rem 0 .5rem; font-size: .8rem; }
+.hp-cb .s { position: relative; padding: .5rem; text-align: center; border: 2px solid currentColor; border-radius: .5rem; }
+.hp-cb .s b { display: block; font-size: .9rem; }
+.hp-cb .s:not(:last-child)::after { content: "→"; position: absolute; right: -1.35rem; top: 50%; translate: 0 -50%; font-size: 1.1rem; }
+.hp-cb-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 0 0 1rem; font-size: .75rem; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-cb .s { animation: hp-cb 9s infinite; }
+  .hp-cb .s2 { animation-delay: -6s; }
+  .hp-cb .s3 { animation-delay: -3s; }
+}
+@keyframes hp-cb { 0%, 33% { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 22%, transparent); } 34%, 100% { border-color: currentColor; background: none; } }
+</style>
+<div class="hp-cb" role="img" aria-label="閉はリクエストを通常どおり通し、失敗が続くと開になる。開はすぐに失敗を返し、30秒たつと半開になる。半開は1件だけ試し、成功すると閉に戻り、失敗すると開に戻る">
+  <div class="s s1"><b>閉</b>通常どおり通す</div>
+  <div class="s s2"><b>開</b>すぐ失敗を返す</div>
+  <div class="s s3"><b>半開</b>1 件だけ試す</div>
+</div>
+<div class="hp-cb-why" aria-hidden="true"><span>失敗が続くと開へ</span><span>30 秒たつと半開へ</span><span>成功で閉、失敗で開へ</span></div>
+```
+
+</details>
+
+- スライドでは：状態ごとに 1 枚ずつ光る箱を変えて見せると、`v-click` と同じ順番で話せます。
+- 気をつけること：動きを減らす設定ではどの箱も光らない状態で止まります。移る条件は箱の下に文で書いているので、光らなくても読めます。30 秒は説明のための例の値です。
+
+### 3.18. トークンバケットのレート制限
+
+トークンは一定の速さでたまり、リクエストは 1 件ごとに 1 つ使います。まとめて来るとバケットが空になり、その間のリクエストは 429 で断られます。
+
+<style>
+.hp-bucket { display: grid; grid-template-columns: 5rem 1fr; gap: .75rem; align-items: end; margin: 1rem 0; font-size: .8rem; }
+.hp-bucket .tank { position: relative; height: 7rem; border: 2px solid currentColor; border-top: none; border-radius: 0 0 .5rem .5rem; overflow: hidden; }
+.hp-bucket .level { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: color-mix(in srgb, #3b82f6 40%, transparent); }
+.hp-bucket .tank span { position: absolute; inset: auto 0 .3rem; text-align: center; }
+.hp-bucket .log { margin: 0; padding-left: 1.2rem; }
+.hp-bucket .log .no { color: light-dark(#b91c1c, #fca5a5); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-bucket .level { animation: hp-bucket 8s linear infinite; }
+}
+@keyframes hp-bucket { 0%, 10% { height: 100%; } 16% { height: 0%; } 30% { height: 0%; } 100% { height: 100%; } }
+</style>
+<div class="hp-bucket" role="img" aria-label="容量5のバケット。5件まとめて来るとトークンが空になり、6件目は 429 で断られる。トークンは1秒に1つずつたまり、5秒で満タンに戻る">
+  <div class="tank"><div class="level"></div><span>最大 5</span></div>
+  <ol class="log">
+    <li>1〜5 件目：トークンを 1 つずつ使って通る</li>
+    <li class="no">6 件目：トークンがなく 429 で断る</li>
+    <li>1 秒に 1 つずつたまり、5 秒で満タンに戻る</li>
+  </ol>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-bucket { display: grid; grid-template-columns: 5rem 1fr; gap: .75rem; align-items: end; margin: 1rem 0; font-size: .8rem; }
+.hp-bucket .tank { position: relative; height: 7rem; border: 2px solid currentColor; border-top: none; border-radius: 0 0 .5rem .5rem; overflow: hidden; }
+.hp-bucket .level { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: color-mix(in srgb, #3b82f6 40%, transparent); }
+.hp-bucket .tank span { position: absolute; inset: auto 0 .3rem; text-align: center; }
+.hp-bucket .log { margin: 0; padding-left: 1.2rem; }
+.hp-bucket .log .no { color: light-dark(#b91c1c, #fca5a5); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-bucket .level { animation: hp-bucket 8s linear infinite; }
+}
+@keyframes hp-bucket { 0%, 10% { height: 100%; } 16% { height: 0%; } 30% { height: 0%; } 100% { height: 100%; } }
+</style>
+<div class="hp-bucket" role="img" aria-label="容量5のバケット。5件まとめて来るとトークンが空になり、6件目は 429 で断られる。トークンは1秒に1つずつたまり、5秒で満タンに戻る">
+  <div class="tank"><div class="level"></div><span>最大 5</span></div>
+  <ol class="log">
+    <li>1〜5 件目：トークンを 1 つずつ使って通る</li>
+    <li class="no">6 件目：トークンがなく 429 で断る</li>
+    <li>1 秒に 1 つずつたまり、5 秒で満タンに戻る</li>
+  </ol>
+</div>
+```
+
+</details>
+
+- スライドでは：バケットの絵と右の 3 行は、止まった状態でもスライド 1 枚で伝わります。
+- 気をつけること：動きを減らす設定では満タンの状態で止まり、右の 3 行で流れを読めるようにしています。容量と速さは説明のための例の値です。
+
+### 3.19. Git のブランチとマージ
+
+main から feature ブランチが分かれ、コミットを重ねてから main に戻ってくる線を、順に引いていきます。線の長さを `pathLength` でそろえて、`stroke-dashoffset` で描いています。
+
+<style>
+.hp-git { display: block; width: min(100%, 26rem); margin: 1rem auto; font-size: 12px; }
+.hp-git path { fill: none; stroke-width: 3; }
+.hp-git .main { stroke: #3b82f6; }
+.hp-git .feat { stroke: #10b981; stroke-dasharray: 1; }
+.hp-git circle { stroke: var(--bg, #fff); stroke-width: 2; }
+.hp-git .m { fill: #3b82f6; }
+.hp-git .f { fill: #10b981; }
+.hp-git .merge { fill: #f59e0b; }
+.hp-git text { fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-git .feat { animation: hp-git-draw 7s infinite; }
+  .hp-git .f, .hp-git .merge { animation: hp-git-dot 7s infinite; }
+  .hp-git .f2 { animation-name: hp-git-dot2; }
+  .hp-git .merge { animation-name: hp-git-dot3; }
+}
+@keyframes hp-git-draw { 0%, 5% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes hp-git-dot { 0%, 20% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes hp-git-dot2 { 0%, 38% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@keyframes hp-git-dot3 { 0%, 60% { opacity: 0; } 62%, 100% { opacity: 1; } }
+</style>
+<svg class="hp-git" viewBox="0 0 360 120" role="img" aria-label="main から feature ブランチが分かれ、2つのコミットを重ねてから main にマージされる">
+  <path class="main" d="M20 90 H340"/>
+  <path class="feat" pathLength="1" d="M80 90 C110 90 110 40 140 40 H220 C250 40 250 90 280 90"/>
+  <circle class="m" cx="40" cy="90" r="7"/><circle class="m" cx="80" cy="90" r="7"/><circle class="m" cx="200" cy="90" r="7"/>
+  <circle class="f" cx="150" cy="40" r="7"/><circle class="f f2" cx="210" cy="40" r="7"/><circle class="merge" cx="280" cy="90" r="8"/>
+  <text x="20" y="112">main</text><text x="140" y="20">feature</text><text x="262" y="112">マージ</text>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-git { display: block; width: min(100%, 26rem); margin: 1rem auto; font-size: 12px; }
+.hp-git path { fill: none; stroke-width: 3; }
+.hp-git .main { stroke: #3b82f6; }
+.hp-git .feat { stroke: #10b981; stroke-dasharray: 1; }
+.hp-git circle { stroke: var(--bg, #fff); stroke-width: 2; }
+.hp-git .m { fill: #3b82f6; }
+.hp-git .f { fill: #10b981; }
+.hp-git .merge { fill: #f59e0b; }
+.hp-git text { fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-git .feat { animation: hp-git-draw 7s infinite; }
+  .hp-git .f, .hp-git .merge { animation: hp-git-dot 7s infinite; }
+  .hp-git .f2 { animation-name: hp-git-dot2; }
+  .hp-git .merge { animation-name: hp-git-dot3; }
+}
+@keyframes hp-git-draw { 0%, 5% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes hp-git-dot { 0%, 20% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes hp-git-dot2 { 0%, 38% { opacity: 0; } 40%, 100% { opacity: 1; } }
+@keyframes hp-git-dot3 { 0%, 60% { opacity: 0; } 62%, 100% { opacity: 1; } }
+</style>
+<svg class="hp-git" viewBox="0 0 360 120" role="img" aria-label="main から feature ブランチが分かれ、2つのコミットを重ねてから main にマージされる">
+  <path class="main" d="M20 90 H340"/>
+  <path class="feat" pathLength="1" d="M80 90 C110 90 110 40 140 40 H220 C250 40 250 90 280 90"/>
+  <circle class="m" cx="40" cy="90" r="7"/><circle class="m" cx="80" cy="90" r="7"/><circle class="m" cx="200" cy="90" r="7"/>
+  <circle class="f" cx="150" cy="40" r="7"/><circle class="f f2" cx="210" cy="40" r="7"/><circle class="merge" cx="280" cy="90" r="8"/>
+  <text x="20" y="112">main</text><text x="140" y="20">feature</text><text x="262" y="112">マージ</text>
+</svg>
+```
+
+</details>
+
+- スライドでは：線が引かれる動きよりも、ブランチの図を 1 枚見せて、コミットを `v-click` で順に出すほうが、話と合わせやすくなります。
+- 気をつけること：動きを減らす設定ではマージまで描き終わった状態で止まります。`pathLength="1"` を付けると、線の長さを測らずに `stroke-dasharray: 1` で描けます。
+
+### 3.20. DNS の名前解決
+
+リゾルバーがルート、TLD、権威サーバーの順に問い合わせ、最後に IP アドレスを返すまでを、矢印を順に光らせて見せます。
+
+<style>
+.hp-dns { margin: 1rem 0; font-size: .8rem; }
+.hp-dns ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+.hp-dns li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; align-items: center; padding: .35rem .5rem; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: .4rem; }
+.hp-dns li b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #3b82f6; color: #fff; }
+.hp-dns code { font-size: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-dns li { animation: hp-dns 8s infinite; }
+  .hp-dns li:nth-child(2) { animation-delay: -6s; }
+  .hp-dns li:nth-child(3) { animation-delay: -4s; }
+  .hp-dns li:nth-child(4) { animation-delay: -2s; }
+}
+@keyframes hp-dns { 0%, 25% { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 18%, transparent); } 26%, 100% { border-color: color-mix(in srgb, currentColor 25%, transparent); background: none; } }
+</style>
+<div class="hp-dns" role="img" aria-label="リゾルバーがルートサーバーに聞いて .com の担当を知り、TLD サーバーに聞いて example.com の担当を知り、権威サーバーから 203.0.113.10 を受け取って返す">
+  <ol>
+    <li><b>1</b><span>リゾルバー → ルート：<code>.com</code> の担当はどこか</span></li>
+    <li><b>2</b><span>リゾルバー → TLD（<code>.com</code>）：<code>example.com</code> の担当はどこか</span></li>
+    <li><b>3</b><span>リゾルバー → 権威サーバー：<code>www.example.com</code> の IP は何か</span></li>
+    <li><b>4</b><span>リゾルバー → ブラウザ：<code>203.0.113.10</code> を返す</span></li>
+  </ol>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-dns { margin: 1rem 0; font-size: .8rem; }
+.hp-dns ol { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
+.hp-dns li { display: grid; grid-template-columns: 1.6rem 1fr; gap: .5rem; align-items: center; padding: .35rem .5rem; border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: .4rem; }
+.hp-dns li b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #3b82f6; color: #fff; }
+.hp-dns code { font-size: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-dns li { animation: hp-dns 8s infinite; }
+  .hp-dns li:nth-child(2) { animation-delay: -6s; }
+  .hp-dns li:nth-child(3) { animation-delay: -4s; }
+  .hp-dns li:nth-child(4) { animation-delay: -2s; }
+}
+@keyframes hp-dns { 0%, 25% { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 18%, transparent); } 26%, 100% { border-color: color-mix(in srgb, currentColor 25%, transparent); background: none; } }
+</style>
+<div class="hp-dns" role="img" aria-label="リゾルバーがルートサーバーに聞いて .com の担当を知り、TLD サーバーに聞いて example.com の担当を知り、権威サーバーから 203.0.113.10 を受け取って返す">
+  <ol>
+    <li><b>1</b><span>リゾルバー → ルート：<code>.com</code> の担当はどこか</span></li>
+    <li><b>2</b><span>リゾルバー → TLD（<code>.com</code>）：<code>example.com</code> の担当はどこか</span></li>
+    <li><b>3</b><span>リゾルバー → 権威サーバー：<code>www.example.com</code> の IP は何か</span></li>
+    <li><b>4</b><span>リゾルバー → ブラウザ：<code>203.0.113.10</code> を返す</span></li>
+  </ol>
+</div>
+```
+
+</details>
+
+- スライドでは：4 行の番号付きリストなので、スライドでは `v-click` で 1 行ずつ出せば同じ順番で話せます。
+- 気をつけること：動きを減らす設定ではどの行も光らない状態で止まります。キャッシュがあると途中を飛ばしますが、この図では最初の問い合わせだけを描いています。IP アドレスは例示用の範囲のものです。
+
+### 3.21. 障害が広がる順番
+
+DB が止まると、それに頼るサービスが順に赤くなっていきます。どこから壊れ、どこまで影響が届くかを、障害の振り返りで見せるときに使います。
+
+<style>
+.hp-cascade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; align-items: center; margin: 1rem 0; font-size: .8rem; text-align: center; }
+.hp-cascade span { position: relative; padding: .5rem .25rem; border: 2px solid #ef4444; border-radius: .4rem; background: color-mix(in srgb, #ef4444 18%, transparent); }
+.hp-cascade span:not(:first-child)::before { content: "←"; position: absolute; left: -.55rem; top: 50%; translate: -50% -50%; }
+.hp-cascade small { display: block; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-cascade span { animation: hp-cascade 8s infinite; }
+  .hp-cascade span:nth-child(1) { animation-name: hp-cascade-1; }
+  .hp-cascade span:nth-child(2) { animation-name: hp-cascade-2; }
+  .hp-cascade span:nth-child(3) { animation-name: hp-cascade-3; }
+  .hp-cascade span:nth-child(4) { animation-name: hp-cascade-4; }
+}
+@keyframes hp-cascade-1 { 0%, 10% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 12%, 100% { border-color: #ef4444; } }
+@keyframes hp-cascade-2 { 0%, 25% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 27%, 100% { border-color: #ef4444; } }
+@keyframes hp-cascade-3 { 0%, 40% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 42%, 100% { border-color: #ef4444; } }
+@keyframes hp-cascade-4 { 0%, 55% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 57%, 100% { border-color: #ef4444; } }
+</style>
+<div class="hp-cascade" role="img" aria-label="DB が止まり、DB を使う注文 API、注文 API を使うカート画面、カート画面を使うアプリの順に失敗が広がる">
+  <span>DB<small>停止</small></span><span>注文 API<small>タイムアウト</small></span><span>カート画面<small>エラー表示</small></span><span>アプリ<small>購入できない</small></span>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-cascade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; align-items: center; margin: 1rem 0; font-size: .8rem; text-align: center; }
+.hp-cascade span { position: relative; padding: .5rem .25rem; border: 2px solid #ef4444; border-radius: .4rem; background: color-mix(in srgb, #ef4444 18%, transparent); }
+.hp-cascade span:not(:first-child)::before { content: "←"; position: absolute; left: -.55rem; top: 50%; translate: -50% -50%; }
+.hp-cascade small { display: block; opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-cascade span { animation: hp-cascade 8s infinite; }
+  .hp-cascade span:nth-child(1) { animation-name: hp-cascade-1; }
+  .hp-cascade span:nth-child(2) { animation-name: hp-cascade-2; }
+  .hp-cascade span:nth-child(3) { animation-name: hp-cascade-3; }
+  .hp-cascade span:nth-child(4) { animation-name: hp-cascade-4; }
+}
+@keyframes hp-cascade-1 { 0%, 10% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 12%, 100% { border-color: #ef4444; } }
+@keyframes hp-cascade-2 { 0%, 25% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 27%, 100% { border-color: #ef4444; } }
+@keyframes hp-cascade-3 { 0%, 40% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 42%, 100% { border-color: #ef4444; } }
+@keyframes hp-cascade-4 { 0%, 55% { border-color: #10b981; background: color-mix(in srgb, #10b981 15%, transparent); } 57%, 100% { border-color: #ef4444; } }
+</style>
+<div class="hp-cascade" role="img" aria-label="DB が止まり、DB を使う注文 API、注文 API を使うカート画面、カート画面を使うアプリの順に失敗が広がる">
+  <span>DB<small>停止</small></span><span>注文 API<small>タイムアウト</small></span><span>カート画面<small>エラー表示</small></span><span>アプリ<small>購入できない</small></span>
+</div>
+```
+
+</details>
+
+- スライドでは：左から順に `v-click` で赤くしていくと、振り返りの時系列と合わせて話せます。
+- 気をつけること：動きを減らす設定ではすべてが赤くなった最後の状態で止まります。色だけでなく、箱の中に何が起きたかを書いています。
+
+### 3.22. コードの行を順に強調する
+
+関数の中で、説明している行に帯を順に動かします。行の横の番号は止まっていても残るので、本文から「2 の行」のように指せます。
+
+<style>
+.hp-walk { position: relative; margin: 1rem 0; padding: .6rem 0; border-radius: .5rem; background: color-mix(in srgb, currentColor 6%, transparent); font-family: ui-monospace, monospace; font-size: .8rem; line-height: 1.8; }
+.hp-walk div { position: relative; z-index: 1; padding: 0 .75rem 0 2.2rem; white-space: pre; overflow-x: auto; }
+.hp-walk div[data-n]::before { content: attr(data-n); position: absolute; left: .6rem; color: #f59e0b; font-weight: 700; }
+.hp-walk .band { position: absolute; left: 0; right: 0; top: .6rem; height: 1.8em; background: color-mix(in srgb, #f59e0b 22%, transparent); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-walk .band { opacity: 1; animation: hp-walk 8s infinite; }
+}
+@keyframes hp-walk { 0%, 24% { translate: 0 1.8em; } 25%, 49% { translate: 0 3.6em; } 50%, 74% { translate: 0 5.4em; } 75%, 100% { translate: 0 7.2em; } }
+</style>
+<div class="hp-walk" role="img" aria-label="fetchUser 関数の説明。1 でキャッシュを見る、2 でなければ API を呼ぶ、3 で結果をキャッシュに入れる、4 で結果を返す">
+  <span class="band"></span>
+  <div>async function fetchUser(id) {</div>
+  <div data-n="1">  const hit = cache.get(id);</div>
+  <div data-n="2">  const user = hit ?? await api.getUser(id);</div>
+  <div data-n="3">  if (!hit) cache.set(id, user);</div>
+  <div data-n="4">  return user;</div>
+  <div>}</div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-walk { position: relative; margin: 1rem 0; padding: .6rem 0; border-radius: .5rem; background: color-mix(in srgb, currentColor 6%, transparent); font-family: ui-monospace, monospace; font-size: .8rem; line-height: 1.8; }
+.hp-walk div { position: relative; z-index: 1; padding: 0 .75rem 0 2.2rem; white-space: pre; overflow-x: auto; }
+.hp-walk div[data-n]::before { content: attr(data-n); position: absolute; left: .6rem; color: #f59e0b; font-weight: 700; }
+.hp-walk .band { position: absolute; left: 0; right: 0; top: .6rem; height: 1.8em; background: color-mix(in srgb, #f59e0b 22%, transparent); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hp-walk .band { opacity: 1; animation: hp-walk 8s infinite; }
+}
+@keyframes hp-walk { 0%, 24% { translate: 0 1.8em; } 25%, 49% { translate: 0 3.6em; } 50%, 74% { translate: 0 5.4em; } 75%, 100% { translate: 0 7.2em; } }
+</style>
+<div class="hp-walk" role="img" aria-label="fetchUser 関数の説明。1 でキャッシュを見る、2 でなければ API を呼ぶ、3 で結果をキャッシュに入れる、4 で結果を返す">
+  <span class="band"></span>
+  <div>async function fetchUser(id) {</div>
+  <div data-n="1">  const hit = cache.get(id);</div>
+  <div data-n="2">  const user = hit ?? await api.getUser(id);</div>
+  <div data-n="3">  if (!hit) cache.set(id, user);</div>
+  <div data-n="4">  return user;</div>
+  <div>}</div>
+</div>
+```
+
+</details>
+
+- スライドでは：Slidev のコードブロックには、行を順に強調する書き方（`{2|3|4}`）があるので、スライドではそちらを使うほうが簡単です。
+- 気をつけること：帯の位置は行の高さ（`line-height: 1.8`）から決めているので、行の高さを変えたら `1.8em` の倍数も合わせます。動きを減らす設定では帯を出さず、番号だけを残します。
+
 ## 4. 操作で見せる図
 
 マウスを乗せる、Tab キーで選ぶ、クリックするといった操作で、図の一部を光らせたり切り替えたりします。スクリプトは使っていません。
@@ -1100,6 +1880,110 @@ CSS の `offset-path` に線と同じ `path()` を書くと、点がその線に
 ```
 
 </details>
+
+### 4.9. つまみで動かして比べるビフォー・アフター
+
+右下のつまみを左右にドラッグすると、変更前と変更後の画面の境目が動きます。CSS の `resize` だけで作っていて、スクリプトは使っていません。
+
+<style>
+.hp-ba { position: relative; margin: 1rem 0; border: 2px solid currentColor; border-radius: .5rem; overflow: hidden; container-type: inline-size; font-size: .8rem; }
+.hp-ba .ui { display: grid; gap: .4rem; width: 100cqw; padding: 1.9rem .75rem .75rem; box-sizing: border-box; }
+.hp-ba .after { grid-template-columns: repeat(3, minmax(0, 1fr)); background: color-mix(in srgb, #10b981 10%, transparent); }
+.hp-ba .after span { padding: 1rem .25rem; text-align: center; border-radius: .4rem; background: color-mix(in srgb, #10b981 30%, transparent); }
+.hp-ba .before-wrap { position: absolute; inset: 0 auto 0 0; width: 50%; min-width: 2rem; max-width: 100%; overflow: hidden; resize: horizontal; border-right: 3px solid #f59e0b; background: var(--background, Canvas); }
+.hp-ba .before { height: 100%; background: color-mix(in srgb, #ef4444 8%, transparent); }
+.hp-ba .before span { padding: .15rem .4rem; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.hp-ba .tag { position: absolute; top: .3rem; padding: 0 .4rem; border-radius: .3rem; background: #1c1917; color: #fff; font-size: .7rem; }
+</style>
+<div class="hp-ba" role="img" aria-label="変更前は商品が縦に並ぶ細い一覧、変更後は3列のカード。境目のつまみをドラッグして比べられる">
+  <div class="ui after"><span>商品 A</span><span>商品 B</span><span>商品 C</span><span>商品 D</span><span>商品 E</span><span>商品 F</span></div>
+  <span class="tag" style="right: .4rem">変更後</span>
+  <div class="before-wrap"><div class="ui before"><span>商品 A</span><span>商品 B</span><span>商品 C</span><span>商品 D</span><span>商品 E</span><span>商品 F</span></div><span class="tag" style="left: .4rem">変更前</span></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-ba { position: relative; margin: 1rem 0; border: 2px solid currentColor; border-radius: .5rem; overflow: hidden; container-type: inline-size; font-size: .8rem; }
+.hp-ba .ui { display: grid; gap: .4rem; width: 100cqw; padding: 1.9rem .75rem .75rem; box-sizing: border-box; }
+.hp-ba .after { grid-template-columns: repeat(3, minmax(0, 1fr)); background: color-mix(in srgb, #10b981 10%, transparent); }
+.hp-ba .after span { padding: 1rem .25rem; text-align: center; border-radius: .4rem; background: color-mix(in srgb, #10b981 30%, transparent); }
+.hp-ba .before-wrap { position: absolute; inset: 0 auto 0 0; width: 50%; min-width: 2rem; max-width: 100%; overflow: hidden; resize: horizontal; border-right: 3px solid #f59e0b; background: var(--background, Canvas); }
+.hp-ba .before { height: 100%; background: color-mix(in srgb, #ef4444 8%, transparent); }
+.hp-ba .before span { padding: .15rem .4rem; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.hp-ba .tag { position: absolute; top: .3rem; padding: 0 .4rem; border-radius: .3rem; background: #1c1917; color: #fff; font-size: .7rem; }
+</style>
+<div class="hp-ba" role="img" aria-label="変更前は商品が縦に並ぶ細い一覧、変更後は3列のカード。境目のつまみをドラッグして比べられる">
+  <div class="ui after"><span>商品 A</span><span>商品 B</span><span>商品 C</span><span>商品 D</span><span>商品 E</span><span>商品 F</span></div>
+  <span class="tag" style="right: .4rem">変更後</span>
+  <div class="before-wrap"><div class="ui before"><span>商品 A</span><span>商品 B</span><span>商品 C</span><span>商品 D</span><span>商品 E</span><span>商品 F</span></div><span class="tag" style="left: .4rem">変更前</span></div>
+</div>
+```
+
+</details>
+
+- スライドでは：つまみを動かせないので、変更前と変更後を 2 枚に分けるか、並べて見せます。
+- 気をつけること：`resize` のつまみはマウスでつかむ前提です。このサイトを Chrome で開いて確認しました。タッチ画面では試していません。キーボードでは動かせないので、境目が半分の状態でも両方が見えるようにしています。
+
+### 4.10. 手で進めるステップ図（スクリプトなし）
+
+番号を選ぶと、プルリクエストがマージされるまでのどの段階かが光り、下の説明が替わります。`:has()` とラジオボタンだけで作っていて、2 節の図と違ってスクリプトを使いません。
+
+<style>
+.hp-step { margin: 1rem 0; font-size: .85rem; }
+.hp-step fieldset { display: flex; gap: .4rem; margin: 0 0 .6rem; padding: 0; border: 0; }
+.hp-step label { padding: .3rem .7rem; border: 1px solid currentColor; border-radius: 1rem; cursor: pointer; }
+.hp-step input { position: absolute; opacity: 0; }
+.hp-step label:has(input:checked) { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+.hp-step label:has(input:focus-visible) { outline: 2px solid #f59e0b; outline-offset: 2px; }
+.hp-step .lane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; text-align: center; }
+.hp-step .lane span { padding: .45rem .2rem; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: .4rem; transition: background-color .3s, border-color .3s; }
+.hp-step .say p { display: none; margin: .5rem 0 0; }
+.hp-step:has(#hp-step-1:checked) .lane span:nth-child(1), .hp-step:has(#hp-step-2:checked) .lane span:nth-child(2), .hp-step:has(#hp-step-3:checked) .lane span:nth-child(3), .hp-step:has(#hp-step-4:checked) .lane span:nth-child(4) { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 22%, transparent); }
+.hp-step:has(#hp-step-1:checked) .say p:nth-child(1), .hp-step:has(#hp-step-2:checked) .say p:nth-child(2), .hp-step:has(#hp-step-3:checked) .say p:nth-child(3), .hp-step:has(#hp-step-4:checked) .say p:nth-child(4) { display: block; }
+@media (prefers-reduced-motion: reduce) { .hp-step .lane span { transition: none; } }
+</style>
+<div class="hp-step">
+  <fieldset><legend class="sr" style="position: absolute; clip-path: inset(50%)">段階を選ぶ</legend>
+    <label><input type="radio" name="hp-step" id="hp-step-1" checked>1</label><label><input type="radio" name="hp-step" id="hp-step-2">2</label><label><input type="radio" name="hp-step" id="hp-step-3">3</label><label><input type="radio" name="hp-step" id="hp-step-4">4</label>
+  </fieldset>
+  <div class="lane" aria-hidden="true"><span>作成</span><span>レビュー</span><span>CI</span><span>マージ</span></div>
+  <div class="say" aria-live="polite"><p>1. ブランチを切ってプルリクエストを作ります。</p><p>2. レビュアーが差分を読み、コメントを付けます。</p><p>3. CI のチェックがすべて緑になるのを待ちます。</p><p>4. 最新の main に対して問題がないことを確かめて、マージします。</p></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-step { margin: 1rem 0; font-size: .85rem; }
+.hp-step fieldset { display: flex; gap: .4rem; margin: 0 0 .6rem; padding: 0; border: 0; }
+.hp-step label { padding: .3rem .7rem; border: 1px solid currentColor; border-radius: 1rem; cursor: pointer; }
+.hp-step input { position: absolute; opacity: 0; }
+.hp-step label:has(input:checked) { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+.hp-step label:has(input:focus-visible) { outline: 2px solid #f59e0b; outline-offset: 2px; }
+.hp-step .lane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; text-align: center; }
+.hp-step .lane span { padding: .45rem .2rem; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: .4rem; transition: background-color .3s, border-color .3s; }
+.hp-step .say p { display: none; margin: .5rem 0 0; }
+.hp-step:has(#hp-step-1:checked) .lane span:nth-child(1), .hp-step:has(#hp-step-2:checked) .lane span:nth-child(2), .hp-step:has(#hp-step-3:checked) .lane span:nth-child(3), .hp-step:has(#hp-step-4:checked) .lane span:nth-child(4) { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 22%, transparent); }
+.hp-step:has(#hp-step-1:checked) .say p:nth-child(1), .hp-step:has(#hp-step-2:checked) .say p:nth-child(2), .hp-step:has(#hp-step-3:checked) .say p:nth-child(3), .hp-step:has(#hp-step-4:checked) .say p:nth-child(4) { display: block; }
+@media (prefers-reduced-motion: reduce) { .hp-step .lane span { transition: none; } }
+</style>
+<div class="hp-step">
+  <fieldset><legend class="sr" style="position: absolute; clip-path: inset(50%)">段階を選ぶ</legend>
+    <label><input type="radio" name="hp-step" id="hp-step-1" checked>1</label><label><input type="radio" name="hp-step" id="hp-step-2">2</label><label><input type="radio" name="hp-step" id="hp-step-3">3</label><label><input type="radio" name="hp-step" id="hp-step-4">4</label>
+  </fieldset>
+  <div class="lane" aria-hidden="true"><span>作成</span><span>レビュー</span><span>CI</span><span>マージ</span></div>
+  <div class="say" aria-live="polite"><p>1. ブランチを切ってプルリクエストを作ります。</p><p>2. レビュアーが差分を読み、コメントを付けます。</p><p>3. CI のチェックがすべて緑になるのを待ちます。</p><p>4. 最新の main に対して問題がないことを確かめて、マージします。</p></div>
+</div>
+```
+
+</details>
+
+- スライドでは：4 段階を `v-click` で順に光らせるほうが向いています。ラジオボタンは、あとで読む資料で読者が自分で進めるときに使います。
+- 気をつけること：スクリプトを使わないので、スクリプトが動かない環境でも動きます。ラジオボタンの `name` と `id` は、同じページの中でほかの図と重ならない名前にします。
 
 ## 5. スライドで使うとき
 
