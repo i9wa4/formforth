@@ -17,7 +17,7 @@ dotfiles を書き換えても、その変更はすぐには Mac に届きませ
 
 ## 2. 動く図
 
-「再生」で順に進み、「進む」「戻る」で1ステップずつ動かせます。動きを減らす設定のときは自動では進まず、切り替えも一瞬で済ませます。世代の番号と rev の値は例です。
+「再生」で順に進み、「進む」「戻る」で1ステップずつ動かせます。動きを減らす設定のときは自動では進まず、切り替えも一瞬で済ませます。図は入力のうち nixpkgs だけを追います。世代の番号と rev の値は例です。
 
 <style>
 .ff-flow { --ff-acc: light-dark(#b45309, #fbbf24); --ff-acc-bg: light-dark(#fef3c7, #422006); --ff-new: light-dark(#047857, #34d399); --ff-new-bg: light-dark(#d1fae5, #052e1f); --ff-box: light-dark(#f5f5f4, #262626); --ff-line: light-dark(#a8a29e, #525252); margin: 1.5rem 0; }
@@ -112,7 +112,7 @@ dotfiles を書き換えても、その変更はすぐには Mac に届きませ
   <ol class="ff-steps">
     <li>変更前の状態です。flake.nix は「nixpkgs-unstable を使う」と書いているだけで、実際にどのコミットを使うかは flake.lock の rev が決めます。Mac の <code>system</code> は世代 49 を指しています。</li>
     <li>nix/ のモジュールを書き換えます。ファイルが変わるだけで、Mac の設定はまだ何も変わりません。</li>
-    <li><code>nix run '.#update'</code> を実行すると、flake.lock の rev が新しいコミットに変わります。flake.nix は変わりません。update は有効化をしないので、Mac もまだ変わりません。</li>
+    <li><code>nix run '.#update'</code> を実行すると、flake.lock の nixpkgs の rev が新しいコミットに変わります。flake.nix の nixpkgs の行（nixpkgs-unstable）は変わりません。この dotfiles の update はほかのピンもいくつか書き換えますが、この図では nixpkgs だけを追います。update は有効化をしないので、Mac もまだ変わりません。</li>
     <li><code>nix run '.#switch'</code> を実行すると、<code>darwin-rebuild switch</code> が flake.nix、flake.lock、モジュールから新しいシステムを組み立て、世代 50 として /nix/store に置きます。</li>
     <li><code>system</code> のリンクが世代 49 から 50 に付け替わり、ここで初めて Mac の設定が変わります。世代 49 は消えずに残ります。</li>
     <li>switch が成功したあと、1日より前に作った世代を消します。この例では 47 と 48 が消えます。今使っている 50 と、1日以内に作った 49 は残ります。</li>
