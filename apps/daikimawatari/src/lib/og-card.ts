@@ -25,16 +25,19 @@ export const DESCRIPTION_LINES = 2;
 // Markdown code marks in a front matter title or description are not shown on the card.
 const plain = (text: string) => text.replaceAll('`', '');
 
+// The part of a description the card shows: one paragraph (line breaks and runs of spaces become one space), at most two lines.
+export const cardDescription = (rawDescription?: string) =>
+  rawDescription ? visibleText(plain(rawDescription).replace(/\s+/g, ' ').trim(), DESCRIPTION_SIZE, DESCRIPTION_LINES) : '';
+
 export async function buildOgSvg(slug: string, rawTitle: string, rawDescription?: string, imagePath?: string): Promise<string> {
   const title = plain(rawTitle);
-  const description = rawDescription ? plain(rawDescription) : undefined;
   // Fail the build rather than render a missing-glyph box for a character outside the bundled subset.
   assertTitleCovered(slug, title, coverage);
   // Long titles step down in size and, as a last resort, end in an ellipsis (see og-title.mjs); the ellipsis needs a glyph too.
   const fitted = fitTitle(title);
   if (fitted.text !== title) assertTitleCovered(slug, fitted.text, coverage);
   // The same for the description, but only for the part the card shows.
-  const shownDescription = description ? visibleText(description.replace(/\s+/g, ' ').trim(), DESCRIPTION_SIZE, DESCRIPTION_LINES) : '';
+  const shownDescription = cardDescription(rawDescription);
   if (shownDescription) assertTitleCovered(slug, shownDescription, coverage);
 
   const background = imagePath
