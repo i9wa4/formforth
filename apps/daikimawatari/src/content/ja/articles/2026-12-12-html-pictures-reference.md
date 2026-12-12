@@ -255,6 +255,53 @@ tags:
 
 </details>
 
+### 3.6. ハブと周りのサービス
+
+API ゲートウェイを中心に、つながるサービスを円の上に並べます。位置は `sin()` と `cos()` に角度を渡して計算しています。
+
+<style>
+.hp-hub { position: relative; width: min(100%, 22rem); aspect-ratio: 1; margin: 1rem auto; font-size: .8rem; }
+.hp-hub::before { content: ""; position: absolute; inset: 12%; border: 1px dashed color-mix(in srgb, currentColor 40%, transparent); border-radius: 50%; }
+.hp-hub span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: .35rem .6rem; border: 2px solid #3b82f6; border-radius: .4rem; background: color-mix(in srgb, #3b82f6 15%, transparent); white-space: nowrap; }
+@supports (left: calc(cos(0deg) * 1%)) { .hp-hub .svc { left: calc(50% + cos(var(--a)) * 38%); top: calc(50% + sin(var(--a)) * 38%); } }
+@supports not (left: calc(cos(0deg) * 1%)) { .hp-hub { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; aspect-ratio: auto; } .hp-hub::before { display: none; } .hp-hub span { position: static; translate: none; } }
+.hp-hub .core { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 20%, transparent); font-weight: 700; }
+</style>
+<div class="hp-hub" role="img" aria-label="API ゲートウェイを中心に、認証、決済、通知、検索、在庫、配送の6つのサービスが周りに並ぶ図">
+  <span class="core">API ゲートウェイ</span>
+  <span class="svc" style="--a: -90deg">認証</span>
+  <span class="svc" style="--a: -30deg">決済</span>
+  <span class="svc" style="--a: 30deg">通知</span>
+  <span class="svc" style="--a: 90deg">検索</span>
+  <span class="svc" style="--a: 150deg">在庫</span>
+  <span class="svc" style="--a: 210deg">配送</span>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-hub { position: relative; width: min(100%, 22rem); aspect-ratio: 1; margin: 1rem auto; font-size: .8rem; }
+.hp-hub::before { content: ""; position: absolute; inset: 12%; border: 1px dashed color-mix(in srgb, currentColor 40%, transparent); border-radius: 50%; }
+.hp-hub span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: .35rem .6rem; border: 2px solid #3b82f6; border-radius: .4rem; background: color-mix(in srgb, #3b82f6 15%, transparent); white-space: nowrap; }
+@supports (left: calc(cos(0deg) * 1%)) { .hp-hub .svc { left: calc(50% + cos(var(--a)) * 38%); top: calc(50% + sin(var(--a)) * 38%); } }
+@supports not (left: calc(cos(0deg) * 1%)) { .hp-hub { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; aspect-ratio: auto; } .hp-hub::before { display: none; } .hp-hub span { position: static; translate: none; } }
+.hp-hub .core { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 20%, transparent); font-weight: 700; }
+</style>
+<div class="hp-hub" role="img" aria-label="API ゲートウェイを中心に、認証、決済、通知、検索、在庫、配送の6つのサービスが周りに並ぶ図">
+  <span class="core">API ゲートウェイ</span>
+  <span class="svc" style="--a: -90deg">認証</span>
+  <span class="svc" style="--a: -30deg">決済</span>
+  <span class="svc" style="--a: 30deg">通知</span>
+  <span class="svc" style="--a: 90deg">検索</span>
+  <span class="svc" style="--a: 150deg">在庫</span>
+  <span class="svc" style="--a: 210deg">配送</span>
+</div>
+```
+
+</details>
+
 スライドでは：どれもそのまま使えます。スライドは横幅に余裕があるので、3.3 の SVG は大きく表示すると見やすいです。
 
 ## 4. 流れと順番
@@ -446,6 +493,49 @@ Mermaid の見た目を細かく変えたいときや、箱の中に長い説明
   <span class="step" style="grid-row: 3; grid-column: 4">③ 出荷</span>
   <span class="step" style="grid-row: 1; grid-column: 5">④ 受取</span>
 </div>
+```
+
+</details>
+
+### 4.6. 待ち時間を書いたリクエストの経路
+
+ブラウザから DB までの経路に、区間ごとの待ち時間を添えます。狭い画面では縦に並べ、矢印も下向きに替えています。
+
+<style>
+.hp-path { display: flex; align-items: center; gap: .5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-path .node { flex: 1; padding: .5rem; text-align: center; border: 2px solid currentColor; border-radius: .5rem; }
+.hp-path .node small { display: block; margin-top: .2rem; padding: .05rem .4rem; border-radius: 1rem; background: color-mix(in srgb, #f59e0b 25%, transparent); font-variant-numeric: tabular-nums; }
+.hp-path .arrow::before { content: "→"; font-size: 1.25rem; }
+.hp-path-total { margin: 0 0 1rem; text-align: right; font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 36rem) { .hp-path { flex-direction: column; align-items: stretch; } .hp-path .arrow { text-align: center; } .hp-path .arrow::before { content: "↓"; } }
+</style>
+<div class="hp-path" role="img" aria-label="ブラウザから CDN まで 12 ミリ秒、CDN からアプリまで 48 ミリ秒、アプリから DB まで 9 ミリ秒。合計 69 ミリ秒">
+  <span class="node">ブラウザ</span><span class="arrow" aria-hidden="true"></span>
+  <span class="node">CDN<small>12 ms</small></span><span class="arrow" aria-hidden="true"></span>
+  <span class="node">アプリ<small>48 ms</small></span><span class="arrow" aria-hidden="true"></span>
+  <span class="node">DB<small>9 ms</small></span>
+</div>
+<p class="hp-path-total">合計 69 ms</p>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-path { display: flex; align-items: center; gap: .5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-path .node { flex: 1; padding: .5rem; text-align: center; border: 2px solid currentColor; border-radius: .5rem; }
+.hp-path .node small { display: block; margin-top: .2rem; padding: .05rem .4rem; border-radius: 1rem; background: color-mix(in srgb, #f59e0b 25%, transparent); font-variant-numeric: tabular-nums; }
+.hp-path .arrow::before { content: "→"; font-size: 1.25rem; }
+.hp-path-total { margin: 0 0 1rem; text-align: right; font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 36rem) { .hp-path { flex-direction: column; align-items: stretch; } .hp-path .arrow { text-align: center; } .hp-path .arrow::before { content: "↓"; } }
+</style>
+<div class="hp-path" role="img" aria-label="ブラウザから CDN まで 12 ミリ秒、CDN からアプリまで 48 ミリ秒、アプリから DB まで 9 ミリ秒。合計 69 ミリ秒">
+  <span class="node">ブラウザ</span><span class="arrow" aria-hidden="true"></span>
+  <span class="node">CDN<small>12 ms</small></span><span class="arrow" aria-hidden="true"></span>
+  <span class="node">アプリ<small>48 ms</small></span><span class="arrow" aria-hidden="true"></span>
+  <span class="node">DB<small>9 ms</small></span>
+</div>
+<p class="hp-path-total">合計 69 ms</p>
 ```
 
 </details>
@@ -813,7 +903,105 @@ erDiagram
 
 </details>
 
-スライドでは：ツリーとレイヤー図は文字を大きく表示できるので、スライドに向いています。入れ子の箱は段が深くなると窮屈になるので、二段までがおすすめです。
+### 5.9. 関係が光る ER 図
+
+テーブルにマウスを乗せるか Tab キーで選ぶと、つながるキーの列が光り、関係のないテーブルは薄くなります。
+
+<style>
+.hp-er { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; font-size: .8rem; }
+.hp-er .t { border: 2px solid #3b82f6; border-radius: .4rem; overflow: hidden; transition: opacity .2s; }
+.hp-er .t:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+.hp-er b { display: block; padding: .3rem .5rem; background: color-mix(in srgb, #3b82f6 25%, transparent); }
+.hp-er span { display: block; padding: .2rem .5rem; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.hp-er:has(.users:is(:hover, :focus)) .k-user,
+.hp-er:has(.orders:is(:hover, :focus)) :is(.k-user, .k-order),
+.hp-er:has(.items:is(:hover, :focus)) .k-order { background: color-mix(in srgb, #f59e0b 30%, transparent); font-weight: 700; }
+.hp-er:has(.users:is(:hover, :focus)) .items, .hp-er:has(.items:is(:hover, :focus)) .users { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .hp-er .t { transition: none; } }
+</style>
+<div class="hp-er" role="group" aria-label="users、orders、items の3つのテーブル。orders.user_id は users.id を、items.order_id は orders.id を参照する">
+  <div class="t users" tabindex="0"><b>users</b><span class="k-user">id (PK)</span><span>name</span></div>
+  <div class="t orders" tabindex="0"><b>orders</b><span class="k-order">id (PK)</span><span class="k-user">user_id → users</span><span>ordered_at</span></div>
+  <div class="t items" tabindex="0"><b>items</b><span>id (PK)</span><span class="k-order">order_id → orders</span><span>price</span></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-er { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; font-size: .8rem; }
+.hp-er .t { border: 2px solid #3b82f6; border-radius: .4rem; overflow: hidden; transition: opacity .2s; }
+.hp-er .t:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; }
+.hp-er b { display: block; padding: .3rem .5rem; background: color-mix(in srgb, #3b82f6 25%, transparent); }
+.hp-er span { display: block; padding: .2rem .5rem; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.hp-er:has(.users:is(:hover, :focus)) .k-user,
+.hp-er:has(.orders:is(:hover, :focus)) :is(.k-user, .k-order),
+.hp-er:has(.items:is(:hover, :focus)) .k-order { background: color-mix(in srgb, #f59e0b 30%, transparent); font-weight: 700; }
+.hp-er:has(.users:is(:hover, :focus)) .items, .hp-er:has(.items:is(:hover, :focus)) .users { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .hp-er .t { transition: none; } }
+</style>
+<div class="hp-er" role="group" aria-label="users、orders、items の3つのテーブル。orders.user_id は users.id を、items.order_id は orders.id を参照する">
+  <div class="t users" tabindex="0"><b>users</b><span class="k-user">id (PK)</span><span>name</span></div>
+  <div class="t orders" tabindex="0"><b>orders</b><span class="k-order">id (PK)</span><span class="k-user">user_id → users</span><span>ordered_at</span></div>
+  <div class="t items" tabindex="0"><b>items</b><span>id (PK)</span><span class="k-order">order_id → orders</span><span>price</span></div>
+</div>
+```
+
+</details>
+
+### 5.10. 読み込み元が光るファイルツリー
+
+共通のファイルにマウスを乗せるか Tab キーで選ぶと、そのファイルを読み込んでいるファイルが光ります。変更の影響を説明するときに使えます。
+
+<style>
+.hp-deps { margin: 1rem 0; padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, currentColor 5%, transparent); font-family: ui-monospace, monospace; font-size: .85rem; line-height: 1.9; }
+.hp-deps div { padding-left: calc(var(--d, 0) * 1.25rem); }
+.hp-deps span { padding: .1rem .35rem; border-radius: .3rem; }
+.hp-deps .lib { border: 1px dashed #3b82f6; cursor: pointer; }
+.hp-deps .lib:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+.hp-deps:has(.lib-date:is(:hover, :focus)) .uses-date,
+.hp-deps:has(.lib-api:is(:hover, :focus)) .uses-api { background: color-mix(in srgb, #10b981 30%, transparent); font-weight: 700; }
+</style>
+<div class="hp-deps" role="group" aria-label="date.ts は index.ts と feed.ts が、api.ts は index.ts と post.ts が読み込んでいるファイルツリー">
+  <div>src/</div>
+  <div style="--d: 1">lib/</div>
+  <div style="--d: 2"><span class="lib lib-date" tabindex="0">date.ts</span></div>
+  <div style="--d: 2"><span class="lib lib-api" tabindex="0">api.ts</span></div>
+  <div style="--d: 1">pages/</div>
+  <div style="--d: 2"><span class="uses-date uses-api">index.ts</span></div>
+  <div style="--d: 2"><span class="uses-api">post.ts</span></div>
+  <div style="--d: 1"><span class="uses-date">feed.ts</span></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-deps { margin: 1rem 0; padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, currentColor 5%, transparent); font-family: ui-monospace, monospace; font-size: .85rem; line-height: 1.9; }
+.hp-deps div { padding-left: calc(var(--d, 0) * 1.25rem); }
+.hp-deps span { padding: .1rem .35rem; border-radius: .3rem; }
+.hp-deps .lib { border: 1px dashed #3b82f6; cursor: pointer; }
+.hp-deps .lib:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+.hp-deps:has(.lib-date:is(:hover, :focus)) .uses-date,
+.hp-deps:has(.lib-api:is(:hover, :focus)) .uses-api { background: color-mix(in srgb, #10b981 30%, transparent); font-weight: 700; }
+</style>
+<div class="hp-deps" role="group" aria-label="date.ts は index.ts と feed.ts が、api.ts は index.ts と post.ts が読み込んでいるファイルツリー">
+  <div>src/</div>
+  <div style="--d: 1">lib/</div>
+  <div style="--d: 2"><span class="lib lib-date" tabindex="0">date.ts</span></div>
+  <div style="--d: 2"><span class="lib lib-api" tabindex="0">api.ts</span></div>
+  <div style="--d: 1">pages/</div>
+  <div style="--d: 2"><span class="uses-date uses-api">index.ts</span></div>
+  <div style="--d: 2"><span class="uses-api">post.ts</span></div>
+  <div style="--d: 1"><span class="uses-date">feed.ts</span></div>
+</div>
+```
+
+</details>
+
+スライドでは：ツリーとレイヤー図は文字を大きく表示できるので、スライドに向いています。入れ子の箱は段が深くなると窮屈になるので、二段までがおすすめです。5.9 と 5.10 の光る図は、スライドではマウスを当てないので、光らない状態で見せることになります。
 
 ## 6. データのグラフ
 
@@ -1431,6 +1619,45 @@ radar-beta
 
 </details>
 
+### 6.14. 速くなった倍率を添えたベンチマーク
+
+変更前と変更後の時間を棒で比べ、何倍速くなったかをバッジで添えます。数字は `tabular-nums` で桁をそろえ、棒の色は `light-dark()` でモードごとに決めています。
+
+<style>
+.hp-bench { margin: 1rem 0; font-size: .85rem; }
+.hp-bench .row { display: grid; grid-template-columns: 4rem 1fr 4.5rem; gap: .5rem; align-items: center; margin-bottom: .4rem; }
+.hp-bench .track { height: 1.1rem; border-radius: .3rem; background: color-mix(in srgb, currentColor 10%, transparent); }
+.hp-bench .fill { display: block; height: 100%; width: var(--w); border-radius: .3rem; background: var(--c); }
+.hp-bench .ms { text-align: right; font-variant-numeric: tabular-nums; }
+.hp-bench .badge { display: inline-block; margin-top: .25rem; padding: .15rem .6rem; border-radius: 1rem; font-weight: 700; color: light-dark(#065f46, #a7f3d0); background: light-dark(#d1fae5, #064e3b); }
+</style>
+<div class="hp-bench" role="img" aria-label="テストの起動時間。変更前は 2,480 ミリ秒、変更後は 610 ミリ秒で、約 4.1 倍速い">
+  <div class="row"><span>変更前</span><span class="track"><span class="fill" style="--w: 100%; --c: light-dark(#9ca3af, #6b7280)"></span></span><span class="ms">2,480 ms</span></div>
+  <div class="row"><span>変更後</span><span class="track"><span class="fill" style="--w: 24.6%; --c: light-dark(#2563eb, #60a5fa)"></span></span><span class="ms">610 ms</span></div>
+  <span class="badge">約 4.1 倍速い</span>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-bench { margin: 1rem 0; font-size: .85rem; }
+.hp-bench .row { display: grid; grid-template-columns: 4rem 1fr 4.5rem; gap: .5rem; align-items: center; margin-bottom: .4rem; }
+.hp-bench .track { height: 1.1rem; border-radius: .3rem; background: color-mix(in srgb, currentColor 10%, transparent); }
+.hp-bench .fill { display: block; height: 100%; width: var(--w); border-radius: .3rem; background: var(--c); }
+.hp-bench .ms { text-align: right; font-variant-numeric: tabular-nums; }
+.hp-bench .badge { display: inline-block; margin-top: .25rem; padding: .15rem .6rem; border-radius: 1rem; font-weight: 700; color: light-dark(#065f46, #a7f3d0); background: light-dark(#d1fae5, #064e3b); }
+</style>
+<div class="hp-bench" role="img" aria-label="テストの起動時間。変更前は 2,480 ミリ秒、変更後は 610 ミリ秒で、約 4.1 倍速い">
+  <div class="row"><span>変更前</span><span class="track"><span class="fill" style="--w: 100%; --c: light-dark(#9ca3af, #6b7280)"></span></span><span class="ms">2,480 ms</span></div>
+  <div class="row"><span>変更後</span><span class="track"><span class="fill" style="--w: 24.6%; --c: light-dark(#2563eb, #60a5fa)"></span></span><span class="ms">610 ms</span></div>
+  <span class="badge">約 4.1 倍速い</span>
+</div>
+```
+
+</details>
+
 スライドでは：CSS の棒グラフとドーナツは、文字も含めて大きさを自由に決められるので、スライドでも見やすいです。Mermaid のグラフは手早く描けますが、文字が小さくなりがちです。6.7 から 6.13 も CSS と SVG だけで描いているので、大きさを自由に決められます。
 
 ## 7. 時間
@@ -1744,7 +1971,62 @@ Markdown の表も図の代わりになります。色や記号を足すと、�
 
 </details>
 
-スライドでは：比較表は行を 3〜5 行に絞ると、スライドでも読めます。ビフォー・アフターはスライド 1 枚で伝える形としてよく使います。
+### 8.4. 行と列が光る比較表
+
+おすすめの列に色を付け、列の幅も決めた比較表です。行にマウスを乗せるとその行が、見出しにマウスを乗せるか Tab キーで選ぶとその列が光ります。
+
+<style>
+.hp-cmp { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: .85rem; }
+.hp-cmp th, .hp-cmp td { padding: .45rem .5rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); text-align: center; }
+.hp-cmp thead th { background: color-mix(in srgb, #3b82f6 25%, transparent); }
+.hp-cmp th:first-child, .hp-cmp td:first-child { text-align: left; }
+.hp-cmp .rec { background: color-mix(in srgb, #10b981 14%, transparent); }
+.hp-cmp thead th[tabindex] { cursor: pointer; }
+.hp-cmp tbody tr:hover td, .hp-cmp tbody tr:hover th { background: color-mix(in srgb, #f59e0b 22%, transparent); }
+.hp-cmp:has(thead th:nth-child(2):is(:hover, :focus)) :is(td, th):nth-child(2),
+.hp-cmp:has(thead th:nth-child(3):is(:hover, :focus)) :is(td, th):nth-child(3),
+.hp-cmp:has(thead th:nth-child(4):is(:hover, :focus)) :is(td, th):nth-child(4) { background: color-mix(in srgb, #f59e0b 22%, transparent); }
+</style>
+<table class="hp-cmp">
+  <colgroup><col style="width: 28%"><col style="width: 24%"><col style="width: 24%"><col style="width: 24%"></colgroup>
+  <thead><tr><th>観点</th><th tabindex="0" class="rec">静的サイト</th><th tabindex="0">SSR</th><th tabindex="0">SPA</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">初回の表示</th><td class="rec">◎</td><td>○</td><td>△</td></tr>
+    <tr><th scope="row">サーバー費用</th><td class="rec">◎</td><td>△</td><td>○</td></tr>
+    <tr><th scope="row">更新の反映</th><td class="rec">△</td><td>◎</td><td>◎</td></tr>
+  </tbody>
+</table>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-cmp { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: .85rem; }
+.hp-cmp th, .hp-cmp td { padding: .45rem .5rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); text-align: center; }
+.hp-cmp thead th { background: color-mix(in srgb, #3b82f6 25%, transparent); }
+.hp-cmp th:first-child, .hp-cmp td:first-child { text-align: left; }
+.hp-cmp .rec { background: color-mix(in srgb, #10b981 14%, transparent); }
+.hp-cmp thead th[tabindex] { cursor: pointer; }
+.hp-cmp tbody tr:hover td, .hp-cmp tbody tr:hover th { background: color-mix(in srgb, #f59e0b 22%, transparent); }
+.hp-cmp:has(thead th:nth-child(2):is(:hover, :focus)) :is(td, th):nth-child(2),
+.hp-cmp:has(thead th:nth-child(3):is(:hover, :focus)) :is(td, th):nth-child(3),
+.hp-cmp:has(thead th:nth-child(4):is(:hover, :focus)) :is(td, th):nth-child(4) { background: color-mix(in srgb, #f59e0b 22%, transparent); }
+</style>
+<table class="hp-cmp">
+  <colgroup><col style="width: 28%"><col style="width: 24%"><col style="width: 24%"><col style="width: 24%"></colgroup>
+  <thead><tr><th>観点</th><th tabindex="0" class="rec">静的サイト</th><th tabindex="0">SSR</th><th tabindex="0">SPA</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">初回の表示</th><td class="rec">◎</td><td>○</td><td>△</td></tr>
+    <tr><th scope="row">サーバー費用</th><td class="rec">◎</td><td>△</td><td>○</td></tr>
+    <tr><th scope="row">更新の反映</th><td class="rec">△</td><td>◎</td><td>◎</td></tr>
+  </tbody>
+</table>
+```
+
+</details>
+
+スライドでは：比較表は行を 3〜5 行に絞ると、スライドでも読めます。8.4 の表も、スライドでは光らない状態で見せることになります。ビフォー・アフターはスライド 1 枚で伝える形としてよく使います。
 
 ## 9. 強調と注釈
 
@@ -2637,7 +2919,386 @@ CSS の `offset-path` に線と同じ `path()` を書くと、点がその線に
 
 </details>
 
-スライドでは：Slidev には `v-click` があり、クリックごとに要素を順に出せます。スライドの「動き」は CSS のアニメーションよりこちらが向いています。タブ（11.5）はクリックしないと中身が見えないので、発表よりも、あとで読む資料に向いています。
+### 11.9. リクエストが流れる構成図
+
+非同期の処理で、リクエストがどの順に進むかを点の動きで見せます。点は区間ごとに順番に動き、スイッチで止められます。動きを減らす設定では点を出さず、下の番号付きの説明だけで読めるようにしています。
+
+<style>
+.hp-req { margin: 1rem 0; font-size: .85rem; }
+.hp-req svg { display: block; width: min(100%, 26rem); margin: 0 auto; }
+.hp-req rect { fill: color-mix(in srgb, #3b82f6 15%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-req text { fill: currentColor; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.hp-req .wire { fill: none; stroke: color-mix(in srgb, currentColor 45%, transparent); stroke-width: 2; }
+.hp-req marker path { fill: color-mix(in srgb, currentColor 45%, transparent); }
+.hp-req .dot { fill: #f59e0b; opacity: 0; animation: hp-req 4s linear infinite; }
+.hp-req .d1 { offset-path: path("M90 38 L140 38"); }
+.hp-req .d2 { offset-path: path("M220 38 L270 38"); animation-delay: 1s; }
+.hp-req .d3 { offset-path: path("M310 56 L310 100"); animation-delay: 2s; }
+.hp-req .d4 { offset-path: path("M270 118 L220 118"); animation-delay: 3s; }
+@keyframes hp-req { 0% { offset-distance: 0%; opacity: 1; } 22% { offset-distance: 100%; opacity: 1; } 25%, 100% { offset-distance: 100%; opacity: 0; } }
+.hp-req:has(input:checked) .dot { animation-play-state: paused; }
+.hp-req label { display: inline-flex; gap: .4rem; align-items: center; cursor: pointer; }
+.hp-req ol { margin: .5rem 0 0; padding-left: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .hp-req .dot, .hp-req label { display: none; } }
+</style>
+<div class="hp-req">
+  <svg viewBox="0 0 360 150" role="img" aria-label="ブラウザから API、API からキュー、キューからワーカー、ワーカーから DB へ順に進む構成図">
+    <defs><marker id="hp-req-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect x="10" y="20" width="80" height="36" rx="8"/><text x="50" y="38">ブラウザ</text>
+    <rect x="140" y="20" width="80" height="36" rx="8"/><text x="180" y="38">API</text>
+    <rect x="270" y="20" width="80" height="36" rx="8"/><text x="310" y="38">キュー</text>
+    <rect x="270" y="100" width="80" height="36" rx="8"/><text x="310" y="118">ワーカー</text>
+    <rect x="140" y="100" width="80" height="36" rx="8"/><text x="180" y="118">DB</text>
+    <path class="wire" d="M90 38 L140 38" marker-end="url(#hp-req-head)"/>
+    <path class="wire" d="M220 38 L270 38" marker-end="url(#hp-req-head)"/>
+    <path class="wire" d="M310 56 L310 100" marker-end="url(#hp-req-head)"/>
+    <path class="wire" d="M270 118 L220 118" marker-end="url(#hp-req-head)"/>
+    <circle class="dot d1" r="6"/><circle class="dot d2" r="6"/><circle class="dot d3" r="6"/><circle class="dot d4" r="6"/>
+  </svg>
+  <label><input type="checkbox">動きを止める</label>
+  <ol><li>ブラウザが API にリクエストを送る</li><li>API がジョブをキューに積み、すぐに応答する</li><li>ワーカーがキューからジョブを取り出す</li><li>ワーカーが結果を DB に書く</li></ol>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-req { margin: 1rem 0; font-size: .85rem; }
+.hp-req svg { display: block; width: min(100%, 26rem); margin: 0 auto; }
+.hp-req rect { fill: color-mix(in srgb, #3b82f6 15%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-req text { fill: currentColor; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.hp-req .wire { fill: none; stroke: color-mix(in srgb, currentColor 45%, transparent); stroke-width: 2; }
+.hp-req marker path { fill: color-mix(in srgb, currentColor 45%, transparent); }
+.hp-req .dot { fill: #f59e0b; opacity: 0; animation: hp-req 4s linear infinite; }
+.hp-req .d1 { offset-path: path("M90 38 L140 38"); }
+.hp-req .d2 { offset-path: path("M220 38 L270 38"); animation-delay: 1s; }
+.hp-req .d3 { offset-path: path("M310 56 L310 100"); animation-delay: 2s; }
+.hp-req .d4 { offset-path: path("M270 118 L220 118"); animation-delay: 3s; }
+@keyframes hp-req { 0% { offset-distance: 0%; opacity: 1; } 22% { offset-distance: 100%; opacity: 1; } 25%, 100% { offset-distance: 100%; opacity: 0; } }
+.hp-req:has(input:checked) .dot { animation-play-state: paused; }
+.hp-req label { display: inline-flex; gap: .4rem; align-items: center; cursor: pointer; }
+.hp-req ol { margin: .5rem 0 0; padding-left: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .hp-req .dot, .hp-req label { display: none; } }
+</style>
+<div class="hp-req">
+  <svg viewBox="0 0 360 150" role="img" aria-label="ブラウザから API、API からキュー、キューからワーカー、ワーカーから DB へ順に進む構成図">
+    <defs><marker id="hp-req-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+    <rect x="10" y="20" width="80" height="36" rx="8"/><text x="50" y="38">ブラウザ</text>
+    <rect x="140" y="20" width="80" height="36" rx="8"/><text x="180" y="38">API</text>
+    <rect x="270" y="20" width="80" height="36" rx="8"/><text x="310" y="38">キュー</text>
+    <rect x="270" y="100" width="80" height="36" rx="8"/><text x="310" y="118">ワーカー</text>
+    <rect x="140" y="100" width="80" height="36" rx="8"/><text x="180" y="118">DB</text>
+    <path class="wire" d="M90 38 L140 38" marker-end="url(#hp-req-head)"/>
+    <path class="wire" d="M220 38 L270 38" marker-end="url(#hp-req-head)"/>
+    <path class="wire" d="M310 56 L310 100" marker-end="url(#hp-req-head)"/>
+    <path class="wire" d="M270 118 L220 118" marker-end="url(#hp-req-head)"/>
+    <circle class="dot d1" r="6"/><circle class="dot d2" r="6"/><circle class="dot d3" r="6"/><circle class="dot d4" r="6"/>
+  </svg>
+  <label><input type="checkbox">動きを止める</label>
+  <ol><li>ブラウザが API にリクエストを送る</li><li>API がジョブをキューに積み、すぐに応答する</li><li>ワーカーがキューからジョブを取り出す</li><li>ワーカーが結果を DB に書く</li></ol>
+</div>
+```
+
+</details>
+
+### 11.10. 値まで数え上がるメーター
+
+`@property` で型を登録した CSS 変数は、アニメーションで数を変えられます。テストのカバレッジが 0% から 72% まで数え上がり、棒も一緒に伸びます。
+
+<style>
+@property --hp-cover { syntax: "<integer>"; inherits: true; initial-value: 0; }
+.hp-cover { --hp-cover: 72; margin: 1rem 0; font-size: .9rem; animation: hp-cover 1.6s ease-out both; counter-reset: hp-cover var(--hp-cover); }
+@keyframes hp-cover { from { --hp-cover: 0; } }
+.hp-cover .num::after { content: counter(hp-cover) "%"; font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hp-cover .bar { height: .75rem; margin-top: .25rem; border-radius: .4rem; background: color-mix(in srgb, currentColor 12%, transparent); }
+.hp-cover .bar span { display: block; height: 100%; width: calc(var(--hp-cover) * 1%); border-radius: .4rem; background: #10b981; }
+@media (prefers-reduced-motion: reduce) { .hp-cover { animation: none; } }
+</style>
+<div class="hp-cover" role="img" aria-label="テストのカバレッジ 72%">
+  <span>テストのカバレッジ</span> <span class="num"></span>
+  <div class="bar"><span></span></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+@property --hp-cover { syntax: "<integer>"; inherits: true; initial-value: 0; }
+.hp-cover { --hp-cover: 72; margin: 1rem 0; font-size: .9rem; animation: hp-cover 1.6s ease-out both; counter-reset: hp-cover var(--hp-cover); }
+@keyframes hp-cover { from { --hp-cover: 0; } }
+.hp-cover .num::after { content: counter(hp-cover) "%"; font-size: 1.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hp-cover .bar { height: .75rem; margin-top: .25rem; border-radius: .4rem; background: color-mix(in srgb, currentColor 12%, transparent); }
+.hp-cover .bar span { display: block; height: 100%; width: calc(var(--hp-cover) * 1%); border-radius: .4rem; background: #10b981; }
+@media (prefers-reduced-motion: reduce) { .hp-cover { animation: none; } }
+</style>
+<div class="hp-cover" role="img" aria-label="テストのカバレッジ 72%">
+  <span>テストのカバレッジ</span> <span class="num"></span>
+  <div class="bar"><span></span></div>
+</div>
+```
+
+</details>
+
+### 11.11. 順に現れる手順
+
+手順を 1 つずつ表示します。遅れの時間は各項目に書いた `--i` に掛けて決めています。
+
+<style>
+.hp-seq { margin: 1rem 0; padding-left: 1.5rem; }
+.hp-seq li { margin: .35rem 0; animation: hp-seq .5s ease-out both; animation-delay: calc(var(--i) * .6s); }
+@keyframes hp-seq { from { opacity: 0; translate: 0 .5rem; } }
+@media (prefers-reduced-motion: reduce) { .hp-seq li { animation: none; } }
+</style>
+<ol class="hp-seq" aria-label="障害が起きたときの手順">
+  <li style="--i: 0">アラートを確認し、影響の範囲を見る</li>
+  <li style="--i: 1">直前のデプロイを戻す</li>
+  <li style="--i: 2">エラー率が下がったことを確かめる</li>
+  <li style="--i: 3">原因を調べ、ふりかえりに書く</li>
+</ol>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-seq { margin: 1rem 0; padding-left: 1.5rem; }
+.hp-seq li { margin: .35rem 0; animation: hp-seq .5s ease-out both; animation-delay: calc(var(--i) * .6s); }
+@keyframes hp-seq { from { opacity: 0; translate: 0 .5rem; } }
+@media (prefers-reduced-motion: reduce) { .hp-seq li { animation: none; } }
+</style>
+<ol class="hp-seq" aria-label="障害が起きたときの手順">
+  <li style="--i: 0">アラートを確認し、影響の範囲を見る</li>
+  <li style="--i: 1">直前のデプロイを戻す</li>
+  <li style="--i: 2">エラー率が下がったことを確かめる</li>
+  <li style="--i: 3">原因を調べ、ふりかえりに書く</li>
+</ol>
+```
+
+</details>
+
+### 11.12. スクロールに合わせて進むタイムライン
+
+`animation-timeline: view()` を使うと、項目が画面に入るのに合わせて色が付きます。対応していないブラウザでは `@supports` の中の指定が効かず、最初からすべて表示されます。
+
+<style>
+.hp-scroll { margin: 1rem 0; padding-left: 1.25rem; border-left: 3px solid color-mix(in srgb, currentColor 20%, transparent); list-style: none; }
+.hp-scroll li { position: relative; margin: 0 0 1rem; }
+.hp-scroll li::before { content: ""; position: absolute; left: -1.75rem; top: .3rem; width: .8rem; height: .8rem; border-radius: 50%; background: #8b5cf6; }
+.hp-scroll b { display: block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hp-scroll li { animation: hp-scroll linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    @keyframes hp-scroll { from { opacity: .25; } to { opacity: 1; } }
+  }
+}
+</style>
+<ol class="hp-scroll" aria-label="データベース移行の経過">
+  <li><b>1 週目</b>新しい DB を用意し、書き込みを両方に流す</li>
+  <li><b>2 週目</b>古いデータを新しい DB に写す</li>
+  <li><b>3 週目</b>読み込みを新しい DB に切り替える</li>
+  <li><b>4 週目</b>古い DB への書き込みを止める</li>
+</ol>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-scroll { margin: 1rem 0; padding-left: 1.25rem; border-left: 3px solid color-mix(in srgb, currentColor 20%, transparent); list-style: none; }
+.hp-scroll li { position: relative; margin: 0 0 1rem; }
+.hp-scroll li::before { content: ""; position: absolute; left: -1.75rem; top: .3rem; width: .8rem; height: .8rem; border-radius: 50%; background: #8b5cf6; }
+.hp-scroll b { display: block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hp-scroll li { animation: hp-scroll linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    @keyframes hp-scroll { from { opacity: .25; } to { opacity: 1; } }
+  }
+}
+</style>
+<ol class="hp-scroll" aria-label="データベース移行の経過">
+  <li><b>1 週目</b>新しい DB を用意し、書き込みを両方に流す</li>
+  <li><b>2 週目</b>古いデータを新しい DB に写す</li>
+  <li><b>3 週目</b>読み込みを新しい DB に切り替える</li>
+  <li><b>4 週目</b>古い DB への書き込みを止める</li>
+</ol>
+```
+
+</details>
+
+### 11.13. 順に入れ替わるデプロイ
+
+ローリングデプロイで、サーバーが 1 台ずつ新しいバージョンに替わる様子と、新しいバージョンの割合の棒を同じ時間で動かします。動きを減らす設定では半分まで進んだ途中の状態で止めています。
+
+<style>
+.hp-roll { margin: 1rem 0; font-size: .85rem; }
+.hp-roll .servers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.hp-roll .s { position: relative; padding: .5rem 0; text-align: center; border: 2px solid #9ca3af; border-radius: .4rem; }
+.hp-roll .s1 { animation: hp-roll1 6s step-end infinite; } .hp-roll .s2 { animation: hp-roll2 6s step-end infinite; }
+.hp-roll .s3 { animation: hp-roll3 6s step-end infinite; } .hp-roll .s4 { animation: hp-roll4 6s step-end infinite; }
+@keyframes hp-roll1 { 0% { border-color: #9ca3af; } 16.6%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+@keyframes hp-roll2 { 0% { border-color: #9ca3af; } 33.3%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+@keyframes hp-roll3 { 0% { border-color: #9ca3af; } 50%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+@keyframes hp-roll4 { 0% { border-color: #9ca3af; } 66.6%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+.hp-roll .bar { height: .8rem; margin-top: .6rem; border-radius: .4rem; background: color-mix(in srgb, currentColor 12%, transparent); }
+.hp-roll .bar span { display: block; height: 100%; width: 0; border-radius: .4rem; background: #10b981; animation: hp-rollbar 6s step-end infinite; }
+@keyframes hp-rollbar { 0% { width: 0; } 16.6% { width: 25%; } 33.3% { width: 50%; } 50% { width: 75%; } 66.6%, 100% { width: 100%; } }
+.hp-roll p { margin: .3rem 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hp-roll .s, .hp-roll .bar span { animation: none; }
+  .hp-roll .s1, .hp-roll .s2 { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); }
+  .hp-roll .bar span { width: 50%; }
+}
+</style>
+<div class="hp-roll" role="img" aria-label="4台のサーバーが1台ずつ v1 から v2 に替わり、v2 の割合が 25% ずつ増えて 100% になるローリングデプロイ">
+  <div class="servers"><span class="s s1">#1</span><span class="s s2">#2</span><span class="s s3">#3</span><span class="s s4">#4</span></div>
+  <div class="bar"><span></span></div>
+  <p>灰色が v1、緑が v2。棒は v2 で動いているサーバーの割合です。</p>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-roll { margin: 1rem 0; font-size: .85rem; }
+.hp-roll .servers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.hp-roll .s { position: relative; padding: .5rem 0; text-align: center; border: 2px solid #9ca3af; border-radius: .4rem; }
+.hp-roll .s1 { animation: hp-roll1 6s step-end infinite; } .hp-roll .s2 { animation: hp-roll2 6s step-end infinite; }
+.hp-roll .s3 { animation: hp-roll3 6s step-end infinite; } .hp-roll .s4 { animation: hp-roll4 6s step-end infinite; }
+@keyframes hp-roll1 { 0% { border-color: #9ca3af; } 16.6%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+@keyframes hp-roll2 { 0% { border-color: #9ca3af; } 33.3%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+@keyframes hp-roll3 { 0% { border-color: #9ca3af; } 50%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+@keyframes hp-roll4 { 0% { border-color: #9ca3af; } 66.6%, 100% { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); } }
+.hp-roll .bar { height: .8rem; margin-top: .6rem; border-radius: .4rem; background: color-mix(in srgb, currentColor 12%, transparent); }
+.hp-roll .bar span { display: block; height: 100%; width: 0; border-radius: .4rem; background: #10b981; animation: hp-rollbar 6s step-end infinite; }
+@keyframes hp-rollbar { 0% { width: 0; } 16.6% { width: 25%; } 33.3% { width: 50%; } 50% { width: 75%; } 66.6%, 100% { width: 100%; } }
+.hp-roll p { margin: .3rem 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .hp-roll .s, .hp-roll .bar span { animation: none; }
+  .hp-roll .s1, .hp-roll .s2 { border-color: #10b981; background: color-mix(in srgb, #10b981 18%, transparent); }
+  .hp-roll .bar span { width: 50%; }
+}
+</style>
+<div class="hp-roll" role="img" aria-label="4台のサーバーが1台ずつ v1 から v2 に替わり、v2 の割合が 25% ずつ増えて 100% になるローリングデプロイ">
+  <div class="servers"><span class="s s1">#1</span><span class="s s2">#2</span><span class="s s3">#3</span><span class="s s4">#4</span></div>
+  <div class="bar"><span></span></div>
+  <p>灰色が v1、緑が v2。棒は v2 で動いているサーバーの割合です。</p>
+</div>
+```
+
+</details>
+
+### 11.14. 順番に振り分けるロードバランサー
+
+ラウンドロビンの振り分けを、向きを変える矢印で見せます。矢印は SVG の線を `rotate` で回し、向いた先のサーバーに色を付けています。
+
+<style>
+.hp-rr { display: block; width: min(100%, 24rem); margin: 1rem auto; }
+.hp-rr rect { fill: color-mix(in srgb, #3b82f6 15%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-rr text { fill: currentColor; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.hp-rr .ptr { stroke: #f59e0b; stroke-width: 3; transform-box: view-box; transform-origin: 100px 90px; animation: hp-rr 3s step-end infinite; }
+.hp-rr marker path { fill: #f59e0b; }
+@keyframes hp-rr { 0% { rotate: -20.6deg; } 33.3% { rotate: 0deg; } 66.6% { rotate: 20.6deg; } }
+.hp-rr .sv { animation: hp-rr-on 3s step-end infinite; }
+.hp-rr .sv2 { animation-delay: 1s; } .hp-rr .sv3 { animation-delay: 2s; }
+@keyframes hp-rr-on { 0% { fill: color-mix(in srgb, #f59e0b 35%, transparent); } 33.3%, 100% { fill: color-mix(in srgb, #3b82f6 15%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .hp-rr .ptr, .hp-rr .sv { animation: none; } }
+</style>
+<svg class="hp-rr" viewBox="0 0 320 180" role="img" aria-label="ロードバランサーがリクエストをサーバー1、2、3の順に振り分ける図">
+  <defs><marker id="hp-rr-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect x="10" y="70" width="90" height="40" rx="8"/><text x="55" y="90">LB</text>
+  <rect class="sv sv1" x="230" y="12" width="80" height="36" rx="8"/><text x="270" y="30">サーバー 1</text>
+  <rect class="sv sv2" x="230" y="72" width="80" height="36" rx="8"/><text x="270" y="90">サーバー 2</text>
+  <rect class="sv sv3" x="230" y="132" width="80" height="36" rx="8"/><text x="270" y="150">サーバー 3</text>
+  <line class="ptr" x1="100" y1="90" x2="215" y2="90" marker-end="url(#hp-rr-head)"/>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-rr { display: block; width: min(100%, 24rem); margin: 1rem auto; }
+.hp-rr rect { fill: color-mix(in srgb, #3b82f6 15%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-rr text { fill: currentColor; font-size: 13px; text-anchor: middle; dominant-baseline: central; }
+.hp-rr .ptr { stroke: #f59e0b; stroke-width: 3; transform-box: view-box; transform-origin: 100px 90px; animation: hp-rr 3s step-end infinite; }
+.hp-rr marker path { fill: #f59e0b; }
+@keyframes hp-rr { 0% { rotate: -20.6deg; } 33.3% { rotate: 0deg; } 66.6% { rotate: 20.6deg; } }
+.hp-rr .sv { animation: hp-rr-on 3s step-end infinite; }
+.hp-rr .sv2 { animation-delay: 1s; } .hp-rr .sv3 { animation-delay: 2s; }
+@keyframes hp-rr-on { 0% { fill: color-mix(in srgb, #f59e0b 35%, transparent); } 33.3%, 100% { fill: color-mix(in srgb, #3b82f6 15%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .hp-rr .ptr, .hp-rr .sv { animation: none; } }
+</style>
+<svg class="hp-rr" viewBox="0 0 320 180" role="img" aria-label="ロードバランサーがリクエストをサーバー1、2、3の順に振り分ける図">
+  <defs><marker id="hp-rr-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <rect x="10" y="70" width="90" height="40" rx="8"/><text x="55" y="90">LB</text>
+  <rect class="sv sv1" x="230" y="12" width="80" height="36" rx="8"/><text x="270" y="30">サーバー 1</text>
+  <rect class="sv sv2" x="230" y="72" width="80" height="36" rx="8"/><text x="270" y="90">サーバー 2</text>
+  <rect class="sv sv3" x="230" y="132" width="80" height="36" rx="8"/><text x="270" y="150">サーバー 3</text>
+  <line class="ptr" x1="100" y1="90" x2="215" y2="90" marker-end="url(#hp-rr-head)"/>
+</svg>
+```
+
+</details>
+
+### 11.15. 届くまでの時間の違い
+
+東京から 3 つの地域へ同時に信号を送り、往復にかかる時間の違いを、点が戻ってくる順番で見せます。点の速さは時間の比に合わせていません。時間は説明のための例の値です。
+
+<style>
+.hp-rtt { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-rtt .line { stroke: color-mix(in srgb, currentColor 35%, transparent); stroke-width: 2; }
+.hp-rtt text { fill: currentColor; font-size: 12px; dominant-baseline: central; }
+.hp-rtt circle.end { fill: #3b82f6; }
+.hp-rtt .p { fill: #f59e0b; animation: 4s linear infinite; }
+.hp-rtt .p1 { offset-path: path("M70 30 H140"); animation-name: hp-rtt1; }
+.hp-rtt .p2 { offset-path: path("M70 80 H210"); animation-name: hp-rtt2; }
+.hp-rtt .p3 { offset-path: path("M70 130 H290"); animation-name: hp-rtt3; }
+@keyframes hp-rtt1 { 0% { offset-distance: 0%; } 5% { offset-distance: 100%; } 10%, 100% { offset-distance: 0%; } }
+@keyframes hp-rtt2 { 0% { offset-distance: 0%; } 18% { offset-distance: 100%; } 36%, 100% { offset-distance: 0%; } }
+@keyframes hp-rtt3 { 0% { offset-distance: 0%; } 45% { offset-distance: 100%; } 90%, 100% { offset-distance: 0%; } }
+@media (prefers-reduced-motion: reduce) { .hp-rtt .p { display: none; } }
+</style>
+<svg class="hp-rtt" viewBox="0 0 360 160" role="img" aria-label="東京から大阪までの往復は 10 ミリ秒、シンガポールまでは 70 ミリ秒、フランクフルトまでは 230 ミリ秒（例の値）">
+  <text x="10" y="80">東京</text>
+  <line class="line" x1="70" y1="30" x2="140" y2="30"/><circle class="end" cx="140" cy="30" r="5"/><text x="150" y="30">大阪 10 ms</text>
+  <line class="line" x1="70" y1="80" x2="210" y2="80"/><circle class="end" cx="210" cy="80" r="5"/><text x="220" y="80">シンガポール 70 ms</text>
+  <line class="line" x1="70" y1="130" x2="290" y2="130"/><circle class="end" cx="290" cy="130" r="5"/><text x="232" y="150">フランクフルト 230 ms</text>
+  <circle class="p p1" r="5"/><circle class="p p2" r="5"/><circle class="p p3" r="5"/>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-rtt { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-rtt .line { stroke: color-mix(in srgb, currentColor 35%, transparent); stroke-width: 2; }
+.hp-rtt text { fill: currentColor; font-size: 12px; dominant-baseline: central; }
+.hp-rtt circle.end { fill: #3b82f6; }
+.hp-rtt .p { fill: #f59e0b; animation: 4s linear infinite; }
+.hp-rtt .p1 { offset-path: path("M70 30 H140"); animation-name: hp-rtt1; }
+.hp-rtt .p2 { offset-path: path("M70 80 H210"); animation-name: hp-rtt2; }
+.hp-rtt .p3 { offset-path: path("M70 130 H290"); animation-name: hp-rtt3; }
+@keyframes hp-rtt1 { 0% { offset-distance: 0%; } 5% { offset-distance: 100%; } 10%, 100% { offset-distance: 0%; } }
+@keyframes hp-rtt2 { 0% { offset-distance: 0%; } 18% { offset-distance: 100%; } 36%, 100% { offset-distance: 0%; } }
+@keyframes hp-rtt3 { 0% { offset-distance: 0%; } 45% { offset-distance: 100%; } 90%, 100% { offset-distance: 0%; } }
+@media (prefers-reduced-motion: reduce) { .hp-rtt .p { display: none; } }
+</style>
+<svg class="hp-rtt" viewBox="0 0 360 160" role="img" aria-label="東京から大阪までの往復は 10 ミリ秒、シンガポールまでは 70 ミリ秒、フランクフルトまでは 230 ミリ秒（例の値）">
+  <text x="10" y="80">東京</text>
+  <line class="line" x1="70" y1="30" x2="140" y2="30"/><circle class="end" cx="140" cy="30" r="5"/><text x="150" y="30">大阪 10 ms</text>
+  <line class="line" x1="70" y1="80" x2="210" y2="80"/><circle class="end" cx="210" cy="80" r="5"/><text x="220" y="80">シンガポール 70 ms</text>
+  <line class="line" x1="70" y1="130" x2="290" y2="130"/><circle class="end" cx="290" cy="130" r="5"/><text x="232" y="150">フランクフルト 230 ms</text>
+  <circle class="p p1" r="5"/><circle class="p p2" r="5"/><circle class="p p3" r="5"/>
+</svg>
+```
+
+</details>
+
+スライドでは：Slidev には `v-click` があり、クリックごとに要素を順に出せます。スライドの「動き」は CSS のアニメーションよりこちらが向いています。タブ（11.5）はクリックしないと中身が見えないので、発表よりも、あとで読む資料に向いています。11.9 から 11.15 の動く図は、止まった状態でも意味が通るように作っています。スライドで順番に説明したいときは、`v-click` で 1 つずつ出す方が話と合わせやすくなります。
 
 ## 12. Mermaid のほかの図
 
@@ -2992,6 +3653,8 @@ C4Context
 - Mermaid の図はページを開いたあとにブラウザで描かれます。RSS リーダーや一部の外部サービスでは、ソースのまま表示されます。
 - 記事の Markdown の中では HTML の途中に空行を入れると、そこで HTML が終わったとみなされます。HTML の例には空行を入れないようにします。
 - アニメーションは動きを減らす設定の人には止めます（`prefers-reduced-motion`）。
+- `animation-timeline`（11.12）、`@property`（11.10）、`sin()` と `cos()`（3.6）は、このサイトを Chrome で開いて確認しました。ほかのブラウザでは試していません。対応していないブラウザでは、11.12 は `@supports` で囲んでいるので最初からすべて表示されます。11.10 は数え上がらずに 72% を表示し、3.6 は `@supports` で円の代わりに横に並べて表示します。
+- 11.10 のように、ページを開いたときに一度だけ動く図は、ページの下の方にあると、読者が見る前に動き終わっています。
 - `:hover` で変わる図（11.3、11.7）は、スクリーンに映したスライドでは変化が見えず、タッチ画面ではタップしたときしか変わりません。キーボードやタップでも見えるよう、`:focus` にも同じ変化を付けておきます。
 
 ## 14. まとめ
@@ -3008,6 +3671,7 @@ C4Context
 
 - Mermaid の公式ドキュメント（[特性要因図](https://mermaid.js.org/syntax/ishikawa.html)、[ファイルツリー](https://mermaid.js.org/syntax/treeView.html)、[ユースケース図](https://mermaid.js.org/syntax/usecase.html)、[構文図](https://mermaid.js.org/syntax/railroad.html)、[ベン図](https://mermaid.js.org/syntax/venn.html)、[C4 図](https://mermaid.js.org/syntax/c4.html)）：12 節の図と、13 節で触れたベン図の書き方。
 - [Slidev の LaTeX](https://sli.dev/features/latex)：スライドで数式を書く方法。
-- [Zenn の html-embed で CSS アニメーションを試した記事](https://zenn.dev/mavericks/articles/zenn-html-embed-css-animation)：スイッチで状態を変える図（11.6）と、関係する部分をマウスで強調する図（11.7）の着想。
-- [Zenn の html-embed をいろいろ試した記事](https://zenn.dev/sora_kumo/articles/html-embed-test)：チェックボックスで障害の状態に切り替える図（11.6）の着想。
-- [衛星のビームを CSS アニメーションで描いた記事](https://zenn.dev/syu_tan/articles/002_zenn_satellite_beam)：SVG の図の中の要素を CSS で動かす考え方（11.8）。
+- [Zenn の html-embed で CSS アニメーションを試した記事](https://zenn.dev/mavericks/articles/zenn-html-embed-css-animation)：スイッチで状態を変える図（11.6）、関係する部分を光らせる図（5.9、5.10、8.4、11.7）、`sin()` と `cos()` による配置（3.6）、`@property` で数を動かす図（11.10）、順に現れる手順（11.11）、スクロールに合わせた動き（11.12）の着想。
+- [Zenn の html-embed をいろいろ試した記事](https://zenn.dev/sora_kumo/articles/html-embed-test)：チェックボックスで障害の状態に切り替える図（11.6）、待ち時間を書いた経路（4.6）、リクエストが流れる構成図（11.9）、倍率を添えたベンチマーク（6.14）、`light-dark()` で色を決める方法の着想。
+- [衛星のビームを CSS アニメーションで描いた記事](https://zenn.dev/syu_tan/articles/002_zenn_satellite_beam)：SVG の図の中の要素を CSS で動かす考え方（11.8）、順に入れ替わるデプロイ（11.13）、向きを変える矢印（11.14）、届くまでの時間の違い（11.15）の着想。
+- [Zenn の html-embed で表を整えた記事](https://zenn.dev/aiforall/articles/1da930529e4452)：列の幅と色を決めた比較表（8.4）の着想。
