@@ -263,7 +263,8 @@ API ゲートウェイを中心に、つながるサービスを円の上に並�
 .hp-hub { position: relative; width: min(100%, 22rem); aspect-ratio: 1; margin: 1rem auto; font-size: .8rem; }
 .hp-hub::before { content: ""; position: absolute; inset: 12%; border: 1px dashed color-mix(in srgb, currentColor 40%, transparent); border-radius: 50%; }
 .hp-hub span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: .35rem .6rem; border: 2px solid #3b82f6; border-radius: .4rem; background: color-mix(in srgb, #3b82f6 15%, transparent); white-space: nowrap; }
-.hp-hub .svc { left: calc(50% + cos(var(--a)) * 38%); top: calc(50% + sin(var(--a)) * 38%); }
+@supports (left: calc(cos(0deg) * 1%)) { .hp-hub .svc { left: calc(50% + cos(var(--a)) * 38%); top: calc(50% + sin(var(--a)) * 38%); } }
+@supports not (left: calc(cos(0deg) * 1%)) { .hp-hub { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; aspect-ratio: auto; } .hp-hub::before { display: none; } .hp-hub span { position: static; translate: none; } }
 .hp-hub .core { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 20%, transparent); font-weight: 700; }
 </style>
 <div class="hp-hub" role="img" aria-label="API ゲートウェイを中心に、認証、決済、通知、検索、在庫、配送の6つのサービスが周りに並ぶ図">
@@ -284,7 +285,8 @@ API ゲートウェイを中心に、つながるサービスを円の上に並�
 .hp-hub { position: relative; width: min(100%, 22rem); aspect-ratio: 1; margin: 1rem auto; font-size: .8rem; }
 .hp-hub::before { content: ""; position: absolute; inset: 12%; border: 1px dashed color-mix(in srgb, currentColor 40%, transparent); border-radius: 50%; }
 .hp-hub span { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: .35rem .6rem; border: 2px solid #3b82f6; border-radius: .4rem; background: color-mix(in srgb, #3b82f6 15%, transparent); white-space: nowrap; }
-.hp-hub .svc { left: calc(50% + cos(var(--a)) * 38%); top: calc(50% + sin(var(--a)) * 38%); }
+@supports (left: calc(cos(0deg) * 1%)) { .hp-hub .svc { left: calc(50% + cos(var(--a)) * 38%); top: calc(50% + sin(var(--a)) * 38%); } }
+@supports not (left: calc(cos(0deg) * 1%)) { .hp-hub { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; aspect-ratio: auto; } .hp-hub::before { display: none; } .hp-hub span { position: static; translate: none; } }
 .hp-hub .core { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 20%, transparent); font-weight: 700; }
 </style>
 <div class="hp-hub" role="img" aria-label="API ゲートウェイを中心に、認証、決済、通知、検索、在庫、配送の6つのサービスが周りに並ぶ図">
@@ -3651,7 +3653,7 @@ C4Context
 - Mermaid の図はページを開いたあとにブラウザで描かれます。RSS リーダーや一部の外部サービスでは、ソースのまま表示されます。
 - 記事の Markdown の中では HTML の途中に空行を入れると、そこで HTML が終わったとみなされます。HTML の例には空行を入れないようにします。
 - アニメーションは動きを減らす設定の人には止めます（`prefers-reduced-motion`）。
-- `animation-timeline`（11.12）、`@property`（11.10）、`sin()` と `cos()`（3.6）は、このサイトを Chrome で開いて確認しました。ほかのブラウザでは試していません。11.12 は `@supports` で囲んでいるので、対応していないブラウザでは最初からすべて表示されます。
+- `animation-timeline`（11.12）、`@property`（11.10）、`sin()` と `cos()`（3.6）は、このサイトを Chrome で開いて確認しました。ほかのブラウザでは試していません。対応していないブラウザでは、11.12 は `@supports` で囲んでいるので最初からすべて表示されます。11.10 は数え上がらずに 72% を表示し、3.6 は `@supports` で円の代わりに横に並べて表示します。
 - 11.10 のように、ページを開いたときに一度だけ動く図は、ページの下の方にあると、読者が見る前に動き終わっています。
 - `:hover` で変わる図（11.3、11.7）は、スクリーンに映したスライドでは変化が見えず、タッチ画面ではタップしたときしか変わりません。キーボードやタップでも見えるよう、`:focus` にも同じ変化を付けておきます。
 
