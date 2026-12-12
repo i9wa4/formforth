@@ -1121,7 +1121,7 @@ build、test、deploy が順に緑になっていきます。下の実行は tes
 </details>
 
 - スライドでは：点が増えるのを見せるより、待ち時間（1、2、4、8 秒）を点の間に書いた止まった図のほうが、スライドでは読み取りやすくなります。
-- 気をつけること：動きを減らす設定では5 回の試行がすべて並んだ状態で止まります。点の位置は時刻に比例させていますが、アニメーションの速さは実際の秒数とは合わせていません。
+- 気をつけること：動きを減らす設定では 5 回の試行がすべて並んだ状態で止まります。点の位置は時刻に比例させていますが、アニメーションの速さは実際の秒数とは合わせていません。
 
 ### 3.17. サーキットブレーカーの状態
 
@@ -1242,7 +1242,7 @@ main から feature ブランチが分かれ、コミットを重ねてから ma
 .hp-git path { fill: none; stroke-width: 3; }
 .hp-git .main { stroke: #3b82f6; }
 .hp-git .feat { stroke: #10b981; stroke-dasharray: 1; }
-.hp-git circle { stroke: var(--bg, #fff); stroke-width: 2; }
+.hp-git circle { stroke: var(--background, Canvas); stroke-width: 2; }
 .hp-git .m { fill: #3b82f6; }
 .hp-git .f { fill: #10b981; }
 .hp-git .merge { fill: #f59e0b; }
@@ -1275,7 +1275,7 @@ main から feature ブランチが分かれ、コミットを重ねてから ma
 .hp-git path { fill: none; stroke-width: 3; }
 .hp-git .main { stroke: #3b82f6; }
 .hp-git .feat { stroke: #10b981; stroke-dasharray: 1; }
-.hp-git circle { stroke: var(--bg, #fff); stroke-width: 2; }
+.hp-git circle { stroke: var(--background, Canvas); stroke-width: 2; }
 .hp-git .m { fill: #3b82f6; }
 .hp-git .f { fill: #10b981; }
 .hp-git .merge { fill: #f59e0b; }
@@ -1946,7 +1946,7 @@ DB が止まると、それに頼るサービスが順に赤くなっていき�
 @media (prefers-reduced-motion: reduce) { .hp-step .lane span { transition: none; } }
 </style>
 <div class="hp-step">
-  <fieldset><legend class="sr" style="position: absolute; clip-path: inset(50%)">段階を選ぶ</legend>
+  <fieldset><legend style="position: absolute; clip-path: inset(50%)">段階を選ぶ</legend>
     <label><input type="radio" name="hp-step" id="hp-step-1" checked>1</label><label><input type="radio" name="hp-step" id="hp-step-2">2</label><label><input type="radio" name="hp-step" id="hp-step-3">3</label><label><input type="radio" name="hp-step" id="hp-step-4">4</label>
   </fieldset>
   <div class="lane" aria-hidden="true"><span>作成</span><span>レビュー</span><span>CI</span><span>マージ</span></div>
@@ -1972,7 +1972,7 @@ DB が止まると、それに頼るサービスが順に赤くなっていき�
 @media (prefers-reduced-motion: reduce) { .hp-step .lane span { transition: none; } }
 </style>
 <div class="hp-step">
-  <fieldset><legend class="sr" style="position: absolute; clip-path: inset(50%)">段階を選ぶ</legend>
+  <fieldset><legend style="position: absolute; clip-path: inset(50%)">段階を選ぶ</legend>
     <label><input type="radio" name="hp-step" id="hp-step-1" checked>1</label><label><input type="radio" name="hp-step" id="hp-step-2">2</label><label><input type="radio" name="hp-step" id="hp-step-3">3</label><label><input type="radio" name="hp-step" id="hp-step-4">4</label>
   </fieldset>
   <div class="lane" aria-hidden="true"><span>作成</span><span>レビュー</span><span>CI</span><span>マージ</span></div>
