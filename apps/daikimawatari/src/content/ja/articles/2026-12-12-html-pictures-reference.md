@@ -1,6 +1,6 @@
 ---
 title: "画像ファイルを使わずに描く図のリファレンス：HTML・CSS・SVG・Mermaid"
-description: "技術記事やスライドで使える図を HTML、CSS、SVG、Mermaid だけで描いた作例集です。どの例にもソースを付けています。"
+description: "技術記事やスライドで使える図を、HTML と CSS、インライン SVG、Mermaid だけで描いた例を種類ごとにたくさん並べたリファレンスです。それぞれの例にソースを付けています。"
 publishedAt: "2026-12-12T16:00:00+09:00"
 draft: false
 listed: true
