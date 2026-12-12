@@ -11,7 +11,7 @@ tags:
 
 ## 1. はじめに
 
-技術記事やスライドに図を入れるとき、描画ツールで画像を作って貼るのが普通です。でも、ちょっとした箱と矢印や棒グラフなら、HTML と CSS、インライン SVG、Mermaid だけで描けます。テキストなので差分が読めて、あとから直すのも簡単です。文字は選択でき、ダークモードにも追従させられます。
+技術記事やスライドに図を入れるとき、描画ツールで画像を作って貼るのが普通です。でも、ちょっとした箱と矢印や棒グラフなら、HTML と CSS、インライン SVG、Mermaid だけで描けます。テキストなので差分が読めて、あとから直すのも簡単です。文字は選択でき、ダークモードにも追従させられます。文章だけだと読み手が頭の中で組み立てるしかない構造を図にして見せれば、読む負担を減らせます。
 
 この記事はそうした「画像ファイルなしで描ける図」を種類ごとにたくさん並べたリファレンスです。上から順に読む必要はありません。描きたい図に近いものを探して、ソースをコピーして使ってください。
 
@@ -21,7 +21,7 @@ tags:
 
 ## 2. 前提：Astro のサイトで書けるもの
 
-この記事の例は、Astro（7.4）で作ったこのサイトで書いて、表示を確かめたものです。記事は Markdown で書き、HTML はそのまま出力されます。ほかのツールやサービスでは、同じソースでも表示が変わることがあります。書けるものと気をつけることをまとめておきます。
+この記事の例は Astro（7.4）で作ったこのサイトで書いて、表示を確かめたものです。記事は Markdown で書き、HTML はそのまま出力されます。ほかのツールやサービスでは、同じソースでも表示が変わることがあります。
 
 - 生の HTML、インライン SVG、`<style>` ブロックがそのまま使えます。
 - `<style>` はページ全体に効きます。この記事では例ごとに `hp-` で始まるクラスを付けて、その中だけに効くように書いています。
@@ -159,7 +159,7 @@ tags:
 
 ### 3.4. 番号付きのステップ
 
-手順の説明には丸数字と線でつないだステップが読みやすいです。`counter()` で番号を自動で振ります。
+手順の説明には丸数字を線でつないだステップが読みやすいです。`counter()` で番号を自動で振ります。
 
 <style>
 .hp-steps { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: hp-step; }
@@ -170,7 +170,7 @@ tags:
 .hp-steps small { opacity: .75; }
 </style>
 <ol class="hp-steps" aria-label="導入の手順">
-  <li><b>インストール</b><small>パッケージを入れる</small></li>
+  <li><b>導入</b><small>パッケージを入れる</small></li>
   <li><b>設定</b><small>設定ファイルを書く</small></li>
   <li><b>実行</b><small>コマンドを動かす</small></li>
   <li><b>確認</b><small>結果を見る</small></li>
@@ -189,11 +189,68 @@ tags:
 .hp-steps small { opacity: .75; }
 </style>
 <ol class="hp-steps" aria-label="導入の手順">
-  <li><b>インストール</b><small>パッケージを入れる</small></li>
+  <li><b>導入</b><small>パッケージを入れる</small></li>
   <li><b>設定</b><small>設定ファイルを書く</small></li>
   <li><b>実行</b><small>コマンドを動かす</small></li>
   <li><b>確認</b><small>結果を見る</small></li>
 </ol>
+```
+
+</details>
+
+### 3.5. 円を描いて回るサイクル
+
+繰り返す流れは円に沿った矢印で描きます。SVG の `path` の円弧（`A`）に矢じりを付けています。
+
+<style>
+.hp-cycle { display: block; width: min(100%, 20rem); margin: 1rem auto; }
+.hp-cycle .arcs path { fill: none; stroke: currentColor; stroke-width: 2; }
+.hp-cycle marker path { fill: currentColor; stroke: none; }
+.hp-cycle rect { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-cycle text { fill: currentColor; font-size: 15px; text-anchor: middle; dominant-baseline: central; }
+.hp-cycle .hub { font-size: 13px; opacity: .75; }
+</style>
+<svg class="hp-cycle" viewBox="0 0 320 320" role="img" aria-label="計画、実行、評価、改善を順に回り、また計画に戻るサイクルの図">
+  <defs><marker id="hp-cycle-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <g class="arcs">
+    <path d="M197.6 56.6 A110 110 0 0 1 263.4 122.4" marker-end="url(#hp-cycle-head)"/>
+    <path d="M263.4 197.6 A110 110 0 0 1 197.6 263.4" marker-end="url(#hp-cycle-head)"/>
+    <path d="M122.4 263.4 A110 110 0 0 1 56.6 197.6" marker-end="url(#hp-cycle-head)"/>
+    <path d="M56.6 122.4 A110 110 0 0 1 122.4 56.6" marker-end="url(#hp-cycle-head)"/>
+  </g>
+  <rect x="120" y="32" width="80" height="36" rx="8"/><text x="160" y="50">計画</text>
+  <rect x="230" y="142" width="80" height="36" rx="8"/><text x="270" y="160">実行</text>
+  <rect x="120" y="252" width="80" height="36" rx="8"/><text x="160" y="270">評価</text>
+  <rect x="10" y="142" width="80" height="36" rx="8"/><text x="50" y="160">改善</text>
+  <text class="hub" x="160" y="160">繰り返す</text>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-cycle { display: block; width: min(100%, 20rem); margin: 1rem auto; }
+.hp-cycle .arcs path { fill: none; stroke: currentColor; stroke-width: 2; }
+.hp-cycle marker path { fill: currentColor; stroke: none; }
+.hp-cycle rect { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-cycle text { fill: currentColor; font-size: 15px; text-anchor: middle; dominant-baseline: central; }
+.hp-cycle .hub { font-size: 13px; opacity: .75; }
+</style>
+<svg class="hp-cycle" viewBox="0 0 320 320" role="img" aria-label="計画、実行、評価、改善を順に回り、また計画に戻るサイクルの図">
+  <defs><marker id="hp-cycle-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <g class="arcs">
+    <path d="M197.6 56.6 A110 110 0 0 1 263.4 122.4" marker-end="url(#hp-cycle-head)"/>
+    <path d="M263.4 197.6 A110 110 0 0 1 197.6 263.4" marker-end="url(#hp-cycle-head)"/>
+    <path d="M122.4 263.4 A110 110 0 0 1 56.6 197.6" marker-end="url(#hp-cycle-head)"/>
+    <path d="M56.6 122.4 A110 110 0 0 1 122.4 56.6" marker-end="url(#hp-cycle-head)"/>
+  </g>
+  <rect x="120" y="32" width="80" height="36" rx="8"/><text x="160" y="50">計画</text>
+  <rect x="230" y="142" width="80" height="36" rx="8"/><text x="270" y="160">実行</text>
+  <rect x="120" y="252" width="80" height="36" rx="8"/><text x="160" y="270">評価</text>
+  <rect x="10" y="142" width="80" height="36" rx="8"/><text x="50" y="160">改善</text>
+  <text class="hub" x="160" y="160">繰り返す</text>
+</svg>
 ```
 
 </details>
@@ -350,7 +407,50 @@ Mermaid の見た目を細かく変えたいときや、箱の中に長い説明
 
 </details>
 
-スライドでは：Slidev も Mermaid に対応していて、同じソースが使えます。ただし Mermaid の図は大きさを細かく決めにくいので、スライドでは文字が小さくならないよう、箱の数を絞るのがおすすめです。
+### 4.5. スイムレーン
+
+だれがどの順で動くかを、横の帯（レーン）に分けて描きます。grid の行をレーン、列を順番に見立てています。
+
+<style>
+.hp-lanes { display: grid; grid-template-columns: 3.5rem repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, 3.25rem); margin: 1rem 0; font-size: .85rem; }
+.hp-lanes .row { grid-column: 1 / -1; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.hp-lanes .row:nth-of-type(even) { background: color-mix(in srgb, currentColor 6%, transparent); }
+.hp-lanes .lane { grid-column: 1; align-self: center; padding-left: .25rem; font-weight: 700; }
+.hp-lanes .step { align-self: center; justify-self: center; text-align: center; padding: .3rem .4rem; border: 2px solid #10b981; border-radius: .4rem; background: color-mix(in srgb, #10b981 18%, transparent); }
+</style>
+<div class="hp-lanes" role="img" aria-label="顧客、店舗、倉庫の3つのレーンに分けた流れ。1 顧客が注文し、2 店舗が受け付け、3 倉庫が出荷し、4 顧客が受け取る">
+  <span class="row" style="grid-row: 1"></span><span class="row" style="grid-row: 2"></span><span class="row" style="grid-row: 3"></span>
+  <span class="lane" style="grid-row: 1">顧客</span><span class="lane" style="grid-row: 2">店舗</span><span class="lane" style="grid-row: 3">倉庫</span>
+  <span class="step" style="grid-row: 1; grid-column: 2">① 注文</span>
+  <span class="step" style="grid-row: 2; grid-column: 3">② 受付</span>
+  <span class="step" style="grid-row: 3; grid-column: 4">③ 出荷</span>
+  <span class="step" style="grid-row: 1; grid-column: 5">④ 受取</span>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-lanes { display: grid; grid-template-columns: 3.5rem repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, 3.25rem); margin: 1rem 0; font-size: .85rem; }
+.hp-lanes .row { grid-column: 1 / -1; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.hp-lanes .row:nth-of-type(even) { background: color-mix(in srgb, currentColor 6%, transparent); }
+.hp-lanes .lane { grid-column: 1; align-self: center; padding-left: .25rem; font-weight: 700; }
+.hp-lanes .step { align-self: center; justify-self: center; text-align: center; padding: .3rem .4rem; border: 2px solid #10b981; border-radius: .4rem; background: color-mix(in srgb, #10b981 18%, transparent); }
+</style>
+<div class="hp-lanes" role="img" aria-label="顧客、店舗、倉庫の3つのレーンに分けた流れ。1 顧客が注文し、2 店舗が受け付け、3 倉庫が出荷し、4 顧客が受け取る">
+  <span class="row" style="grid-row: 1"></span><span class="row" style="grid-row: 2"></span><span class="row" style="grid-row: 3"></span>
+  <span class="lane" style="grid-row: 1">顧客</span><span class="lane" style="grid-row: 2">店舗</span><span class="lane" style="grid-row: 3">倉庫</span>
+  <span class="step" style="grid-row: 1; grid-column: 2">① 注文</span>
+  <span class="step" style="grid-row: 2; grid-column: 3">② 受付</span>
+  <span class="step" style="grid-row: 3; grid-column: 4">③ 出荷</span>
+  <span class="step" style="grid-row: 1; grid-column: 5">④ 受取</span>
+</div>
+```
+
+</details>
+
+スライドでは：Slidev も Mermaid に対応していて、同じソースが使えます。ただし Mermaid の図は大きさを細かく決めにくいので、文字が小さくならないよう、箱の数を絞るのがおすすめです。4.5 のスイムレーンは HTML なので、大きさを自由に決められます。
 
 ## 5. 構造
 
@@ -588,11 +688,136 @@ erDiagram
 
 </details>
 
-スライドでは：ツリーとレイヤー図は文字が大きく読めるので、スライドに向いています。入れ子の箱は段が深くなると窮屈になるので、二段までがおすすめです。
+### 5.6. ピラミッド
+
+段を積み、全体を `clip-path` で三角形に切り抜きます。上ほど細くなるので、上の段の言葉は短くします。
+
+<style>
+.hp-pyramid { display: grid; grid-template-rows: repeat(3, 3rem); width: min(100%, 24rem); margin: 1rem auto; clip-path: polygon(50% 0, 100% 100%, 0 100%); text-align: center; font-weight: 700; }
+.hp-pyramid span { display: grid; place-items: center; }
+.hp-pyramid span:nth-child(1) { background: color-mix(in srgb, #3b82f6 45%, transparent); padding-top: 1rem; }
+.hp-pyramid span:nth-child(2) { background: color-mix(in srgb, #3b82f6 30%, transparent); }
+.hp-pyramid span:nth-child(3) { background: color-mix(in srgb, #3b82f6 18%, transparent); }
+</style>
+<div class="hp-pyramid" role="img" aria-label="上から目的、方針、作業の3段のピラミッド">
+  <span>目的</span><span>方針</span><span>作業</span>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-pyramid { display: grid; grid-template-rows: repeat(3, 3rem); width: min(100%, 24rem); margin: 1rem auto; clip-path: polygon(50% 0, 100% 100%, 0 100%); text-align: center; font-weight: 700; }
+.hp-pyramid span { display: grid; place-items: center; }
+.hp-pyramid span:nth-child(1) { background: color-mix(in srgb, #3b82f6 45%, transparent); padding-top: 1rem; }
+.hp-pyramid span:nth-child(2) { background: color-mix(in srgb, #3b82f6 30%, transparent); }
+.hp-pyramid span:nth-child(3) { background: color-mix(in srgb, #3b82f6 18%, transparent); }
+</style>
+<div class="hp-pyramid" role="img" aria-label="上から目的、方針、作業の3段のピラミッド">
+  <span>目的</span><span>方針</span><span>作業</span>
+</div>
+```
+
+</details>
+
+### 5.7. ベン図
+
+半透明の円を重ねると、重なった部分が濃くなります。円と文字の位置は `%` で決めています。
+
+<style>
+.hp-venn { position: relative; width: min(100%, 22rem); aspect-ratio: 10 / 9; margin: 1rem auto; font-size: .9rem; font-weight: 700; }
+.hp-venn i { position: absolute; width: 55%; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.hp-venn b { position: absolute; translate: -50% -50%; white-space: nowrap; }
+</style>
+<div class="hp-venn" role="img" aria-label="デザイン、技術、ビジネスの3つの円が重なるベン図。3つすべてが重なる中央がプロダクト">
+  <i style="--c: #3b82f6; left: 8%; top: 0"></i>
+  <i style="--c: #10b981; left: 37%; top: 0"></i>
+  <i style="--c: #f59e0b; left: 22.5%; top: 38.9%"></i>
+  <b style="left: 24%; top: 24%">デザイン</b>
+  <b style="left: 76%; top: 24%">技術</b>
+  <b style="left: 50%; top: 82%">ビジネス</b>
+  <b style="left: 50%; top: 50%; font-size: .75rem">プロダクト</b>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-venn { position: relative; width: min(100%, 22rem); aspect-ratio: 10 / 9; margin: 1rem auto; font-size: .9rem; font-weight: 700; }
+.hp-venn i { position: absolute; width: 55%; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.hp-venn b { position: absolute; translate: -50% -50%; white-space: nowrap; }
+</style>
+<div class="hp-venn" role="img" aria-label="デザイン、技術、ビジネスの3つの円が重なるベン図。3つすべてが重なる中央がプロダクト">
+  <i style="--c: #3b82f6; left: 8%; top: 0"></i>
+  <i style="--c: #10b981; left: 37%; top: 0"></i>
+  <i style="--c: #f59e0b; left: 22.5%; top: 38.9%"></i>
+  <b style="left: 24%; top: 24%">デザイン</b>
+  <b style="left: 76%; top: 24%">技術</b>
+  <b style="left: 50%; top: 82%">ビジネス</b>
+  <b style="left: 50%; top: 50%; font-size: .75rem">プロダクト</b>
+</div>
+```
+
+</details>
+
+### 5.8. 組織図
+
+上の箱から下の箱へ、線を枝分かれさせます。線は疑似要素の枠線で描いています。
+
+<style>
+.hp-org { margin: 1rem 0; text-align: center; font-size: .9rem; }
+.hp-org .box { display: inline-block; padding: .4rem .8rem; border: 2px solid currentColor; border-radius: .4rem; }
+.hp-org .top { position: relative; margin-bottom: 1rem; }
+.hp-org .top::after { content: ""; position: absolute; left: 50%; top: 100%; height: 1rem; border-left: 2px solid currentColor; }
+.hp-org .row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 1rem; }
+.hp-org .row::before { content: ""; position: absolute; top: 0; left: calc(100% / 6); right: calc(100% / 6); border-top: 2px solid currentColor; }
+.hp-org .row > div { position: relative; }
+.hp-org .row > div::before { content: ""; position: absolute; left: 50%; top: -1rem; height: 1rem; border-left: 2px solid currentColor; }
+.hp-org small { display: block; margin-top: .3rem; opacity: .75; }
+</style>
+<div class="hp-org" role="img" aria-label="代表の下に開発、営業、管理の3つのチームがある組織図">
+  <div class="top"><span class="box">代表</span></div>
+  <div class="row">
+    <div><span class="box">開発</span><small>5人</small></div>
+    <div><span class="box">営業</span><small>3人</small></div>
+    <div><span class="box">管理</span><small>2人</small></div>
+  </div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-org { margin: 1rem 0; text-align: center; font-size: .9rem; }
+.hp-org .box { display: inline-block; padding: .4rem .8rem; border: 2px solid currentColor; border-radius: .4rem; }
+.hp-org .top { position: relative; margin-bottom: 1rem; }
+.hp-org .top::after { content: ""; position: absolute; left: 50%; top: 100%; height: 1rem; border-left: 2px solid currentColor; }
+.hp-org .row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: 1rem; }
+.hp-org .row::before { content: ""; position: absolute; top: 0; left: calc(100% / 6); right: calc(100% / 6); border-top: 2px solid currentColor; }
+.hp-org .row > div { position: relative; }
+.hp-org .row > div::before { content: ""; position: absolute; left: 50%; top: -1rem; height: 1rem; border-left: 2px solid currentColor; }
+.hp-org small { display: block; margin-top: .3rem; opacity: .75; }
+</style>
+<div class="hp-org" role="img" aria-label="代表の下に開発、営業、管理の3つのチームがある組織図">
+  <div class="top"><span class="box">代表</span></div>
+  <div class="row">
+    <div><span class="box">開発</span><small>5人</small></div>
+    <div><span class="box">営業</span><small>3人</small></div>
+    <div><span class="box">管理</span><small>2人</small></div>
+  </div>
+</div>
+```
+
+</details>
+
+スライドでは：ツリーとレイヤー図は文字を大きく表示できるので、スライドに向いています。入れ子の箱は段が深くなると窮屈になるので、二段までがおすすめです。
 
 ## 6. データのグラフ
 
-数値の大小を見せる図です。数が少なければ、グラフ用のライブラリは要りません。
+数値の大小を見せる図です。データの数が少なければ、グラフ用のライブラリは要りません。
 
 ### 6.1. 横棒グラフ
 
@@ -965,7 +1190,248 @@ radar-beta
 
 </details>
 
-スライドでは：CSS の棒グラフとドーナツは、文字も含めて大きさを自由に決められるので、スライドでも見やすいです。Mermaid のグラフは手早く描けますが、スライドでは文字が小さくなりがちです。
+### 6.7. 100% 積み上げ棒グラフ
+
+内訳の割合を、1 本の棒を区切って見せます。区切りの幅は `flex-basis` に割合をそのまま書きます。
+
+<style>
+.hp-stack { display: grid; grid-template-columns: 4rem 1fr; gap: .4rem .5rem; align-items: center; margin: 1rem 0; font-size: .8rem; }
+.hp-stack .bar { display: flex; height: 1.75rem; border-radius: .3rem; overflow: hidden; }
+.hp-stack .bar span { display: grid; place-items: center; background: color-mix(in srgb, var(--c) 40%, transparent); }
+.hp-stack .key { grid-column: 2; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.hp-stack .key span::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-right: .3rem; vertical-align: -.1rem; border-radius: .15rem; background: color-mix(in srgb, var(--c) 40%, transparent); }
+</style>
+<div class="hp-stack" role="img" aria-label="閲覧した端末の割合。2025年はスマートフォン55%、PC35%、その他10%。2026年はスマートフォン65%、PC28%、その他7%">
+  <span>2025年</span><div class="bar"><span style="--c: #3b82f6; flex-basis: 55%">55%</span><span style="--c: #10b981; flex-basis: 35%">35%</span><span style="--c: #f59e0b; flex-basis: 10%">10%</span></div>
+  <span>2026年</span><div class="bar"><span style="--c: #3b82f6; flex-basis: 65%">65%</span><span style="--c: #10b981; flex-basis: 28%">28%</span><span style="--c: #f59e0b; flex-basis: 7%">7%</span></div>
+  <div class="key"><span style="--c: #3b82f6">スマートフォン</span><span style="--c: #10b981">PC</span><span style="--c: #f59e0b">その他</span></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-stack { display: grid; grid-template-columns: 4rem 1fr; gap: .4rem .5rem; align-items: center; margin: 1rem 0; font-size: .8rem; }
+.hp-stack .bar { display: flex; height: 1.75rem; border-radius: .3rem; overflow: hidden; }
+.hp-stack .bar span { display: grid; place-items: center; background: color-mix(in srgb, var(--c) 40%, transparent); }
+.hp-stack .key { grid-column: 2; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.hp-stack .key span::before { content: ""; display: inline-block; width: .75rem; height: .75rem; margin-right: .3rem; vertical-align: -.1rem; border-radius: .15rem; background: color-mix(in srgb, var(--c) 40%, transparent); }
+</style>
+<div class="hp-stack" role="img" aria-label="閲覧した端末の割合。2025年はスマートフォン55%、PC35%、その他10%。2026年はスマートフォン65%、PC28%、その他7%">
+  <span>2025年</span><div class="bar"><span style="--c: #3b82f6; flex-basis: 55%">55%</span><span style="--c: #10b981; flex-basis: 35%">35%</span><span style="--c: #f59e0b; flex-basis: 10%">10%</span></div>
+  <span>2026年</span><div class="bar"><span style="--c: #3b82f6; flex-basis: 65%">65%</span><span style="--c: #10b981; flex-basis: 28%">28%</span><span style="--c: #f59e0b; flex-basis: 7%">7%</span></div>
+  <div class="key"><span style="--c: #3b82f6">スマートフォン</span><span style="--c: #10b981">PC</span><span style="--c: #f59e0b">その他</span></div>
+</div>
+```
+
+</details>
+
+### 6.8. ワッフルチャート
+
+10 × 10 のマスのうち、割合の数だけ塗ります。塗るマスは `:nth-child(-n + 37)` で選んでいます。
+
+<style>
+.hp-waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(100%, 12rem); margin: 1rem auto .25rem; }
+.hp-waffle i { aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, currentColor 12%, transparent); }
+.hp-waffle i:nth-child(-n + 37) { background: #8b5cf6; }
+.hp-waffle-note { text-align: center; font-size: .85rem; margin: 0 0 1rem; }
+</style>
+<div class="hp-waffle" role="img" aria-label="100マスのうち37マスを塗ったワッフルチャート。37%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="hp-waffle-note">テストを自動化した割合：37%</p>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(100%, 12rem); margin: 1rem auto .25rem; }
+.hp-waffle i { aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, currentColor 12%, transparent); }
+.hp-waffle i:nth-child(-n + 37) { background: #8b5cf6; }
+.hp-waffle-note { text-align: center; font-size: .85rem; margin: 0 0 1rem; }
+</style>
+<div class="hp-waffle" role="img" aria-label="100マスのうち37マスを塗ったワッフルチャート。37%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<p class="hp-waffle-note">テストを自動化した割合：37%</p>
+```
+
+</details>
+
+### 6.9. 半円のゲージ
+
+`conic-gradient()` で半円を塗り、`mask` で内側をくり抜きます。値は CSS 変数 `--v`（0〜100）で渡します。
+
+<style>
+.hp-gauge { --v: 72; position: relative; width: min(100%, 14rem); aspect-ratio: 2 / 1; margin: 1rem auto; border-radius: 14rem 14rem 0 0; background: conic-gradient(from 270deg at 50% 100%, #10b981 calc(var(--v) * 1.8deg), color-mix(in srgb, currentColor 15%, transparent) 0 180deg, transparent 0); mask: radial-gradient(circle at 50% 100%, transparent 58%, #000 59%); }
+.hp-gauge-value { text-align: center; margin: -2.25rem 0 1rem; font-size: 1.5rem; font-weight: 700; }
+</style>
+<div class="hp-gauge" role="img" aria-label="半円のゲージ。72%"></div>
+<p class="hp-gauge-value">72%</p>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-gauge { --v: 72; position: relative; width: min(100%, 14rem); aspect-ratio: 2 / 1; margin: 1rem auto; border-radius: 14rem 14rem 0 0; background: conic-gradient(from 270deg at 50% 100%, #10b981 calc(var(--v) * 1.8deg), color-mix(in srgb, currentColor 15%, transparent) 0 180deg, transparent 0); mask: radial-gradient(circle at 50% 100%, transparent 58%, #000 59%); }
+.hp-gauge-value { text-align: center; margin: -2.25rem 0 1rem; font-size: 1.5rem; font-weight: 700; }
+</style>
+<div class="hp-gauge" role="img" aria-label="半円のゲージ。72%"></div>
+<p class="hp-gauge-value">72%</p>
+```
+
+</details>
+
+### 6.10. ファネル
+
+段ごとに幅を狭めた帯を中央にそろえ、`clip-path` で台形に切ります。帯の幅は値の大小の目安で、値に比例させてはいません。
+
+<style>
+.hp-funnel { display: grid; justify-items: center; gap: 3px; margin: 1rem 0; font-size: .85rem; }
+.hp-funnel span { width: var(--w); padding: .5rem 0; text-align: center; background: color-mix(in srgb, #ef4444 var(--p), transparent); clip-path: polygon(0 0, 100% 0, calc(100% - .75rem) 100%, .75rem 100%); }
+</style>
+<div class="hp-funnel" role="img" aria-label="訪問10,000人、会員登録3,000人、購入600人のファネル">
+  <span style="--w: 100%; --p: 18%">訪問 10,000 人</span>
+  <span style="--w: 75%; --p: 30%">会員登録 3,000 人</span>
+  <span style="--w: 50%; --p: 45%">購入 600 人</span>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-funnel { display: grid; justify-items: center; gap: 3px; margin: 1rem 0; font-size: .85rem; }
+.hp-funnel span { width: var(--w); padding: .5rem 0; text-align: center; background: color-mix(in srgb, #ef4444 var(--p), transparent); clip-path: polygon(0 0, 100% 0, calc(100% - .75rem) 100%, .75rem 100%); }
+</style>
+<div class="hp-funnel" role="img" aria-label="訪問10,000人、会員登録3,000人、購入600人のファネル">
+  <span style="--w: 100%; --p: 18%">訪問 10,000 人</span>
+  <span style="--w: 75%; --p: 30%">会員登録 3,000 人</span>
+  <span style="--w: 50%; --p: 45%">購入 600 人</span>
+</div>
+```
+
+</details>
+
+### 6.11. 散布図
+
+点の位置で 2 つの量の関係を見せます。SVG の `circle` を座標どおりに置き、軸は `line` で引いています。
+
+<style>
+.hp-scatter { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-scatter line { stroke: currentColor; stroke-width: 1; opacity: .5; }
+.hp-scatter circle { fill: color-mix(in srgb, #3b82f6 55%, transparent); stroke: #3b82f6; }
+.hp-scatter text { fill: currentColor; font-size: 12px; }
+</style>
+<svg class="hp-scatter" viewBox="0 0 320 220" role="img" aria-label="記事の長さと読まれた時間の散布図。長い記事ほど読まれた時間も長い傾向がある">
+  <line x1="40" y1="190" x2="310" y2="190"/><line x1="40" y1="10" x2="40" y2="190"/>
+  <text x="175" y="214" text-anchor="middle">記事の長さ</text>
+  <text x="14" y="100" text-anchor="middle" transform="rotate(-90 14 100)">読まれた時間</text>
+  <circle cx="70" cy="170" r="5"/><circle cx="95" cy="150" r="5"/><circle cx="120" cy="160" r="5"/><circle cx="140" cy="128" r="5"/>
+  <circle cx="165" cy="120" r="5"/><circle cx="190" cy="96" r="5"/><circle cx="210" cy="110" r="5"/><circle cx="235" cy="72" r="5"/>
+  <circle cx="260" cy="64" r="5"/><circle cx="285" cy="40" r="5"/>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-scatter { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-scatter line { stroke: currentColor; stroke-width: 1; opacity: .5; }
+.hp-scatter circle { fill: color-mix(in srgb, #3b82f6 55%, transparent); stroke: #3b82f6; }
+.hp-scatter text { fill: currentColor; font-size: 12px; }
+</style>
+<svg class="hp-scatter" viewBox="0 0 320 220" role="img" aria-label="記事の長さと読まれた時間の散布図。長い記事ほど読まれた時間も長い傾向がある">
+  <line x1="40" y1="190" x2="310" y2="190"/><line x1="40" y1="10" x2="40" y2="190"/>
+  <text x="175" y="214" text-anchor="middle">記事の長さ</text>
+  <text x="14" y="100" text-anchor="middle" transform="rotate(-90 14 100)">読まれた時間</text>
+  <circle cx="70" cy="170" r="5"/><circle cx="95" cy="150" r="5"/><circle cx="120" cy="160" r="5"/><circle cx="140" cy="128" r="5"/>
+  <circle cx="165" cy="120" r="5"/><circle cx="190" cy="96" r="5"/><circle cx="210" cy="110" r="5"/><circle cx="235" cy="72" r="5"/>
+  <circle cx="260" cy="64" r="5"/><circle cx="285" cy="40" r="5"/>
+</svg>
+```
+
+</details>
+
+### 6.12. ダンベルチャート
+
+2 つの時点の値を線でつなぎ、変化の向きと大きさを見せます。点の位置は `left` に `%` で書きます。
+
+<style>
+.hp-dumbbell { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem .5rem; align-items: center; margin: 1rem 0; font-size: .85rem; }
+.hp-dumbbell .track { position: relative; height: 1rem; }
+.hp-dumbbell .track::before { content: ""; position: absolute; top: 50%; left: min(var(--a), var(--b)); right: calc(100% - max(var(--a), var(--b))); translate: 0 -50%; border-top: 3px solid color-mix(in srgb, currentColor 30%, transparent); }
+.hp-dumbbell i { position: absolute; top: 50%; width: .8rem; height: .8rem; border-radius: 50%; translate: -50% -50%; }
+.hp-dumbbell .before { left: var(--a); background: color-mix(in srgb, currentColor 45%, transparent); }
+.hp-dumbbell .after { left: var(--b); background: #10b981; }
+.hp-dumbbell .key { grid-column: 2; font-size: .8rem; opacity: .8; }
+</style>
+<div class="hp-dumbbell" role="img" aria-label="改善前と改善後の処理時間。ビルドは80秒から30秒、テストは60秒から45秒、デプロイは40秒から20秒">
+  <span>ビルド</span><div class="track" style="--a: 80%; --b: 30%"><i class="before"></i><i class="after"></i></div>
+  <span>テスト</span><div class="track" style="--a: 60%; --b: 45%"><i class="before"></i><i class="after"></i></div>
+  <span>デプロイ</span><div class="track" style="--a: 40%; --b: 20%"><i class="before"></i><i class="after"></i></div>
+  <span class="key">灰色が改善前、緑が改善後（右ほど遅い）</span>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-dumbbell { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem .5rem; align-items: center; margin: 1rem 0; font-size: .85rem; }
+.hp-dumbbell .track { position: relative; height: 1rem; }
+.hp-dumbbell .track::before { content: ""; position: absolute; top: 50%; left: min(var(--a), var(--b)); right: calc(100% - max(var(--a), var(--b))); translate: 0 -50%; border-top: 3px solid color-mix(in srgb, currentColor 30%, transparent); }
+.hp-dumbbell i { position: absolute; top: 50%; width: .8rem; height: .8rem; border-radius: 50%; translate: -50% -50%; }
+.hp-dumbbell .before { left: var(--a); background: color-mix(in srgb, currentColor 45%, transparent); }
+.hp-dumbbell .after { left: var(--b); background: #10b981; }
+.hp-dumbbell .key { grid-column: 2; font-size: .8rem; opacity: .8; }
+</style>
+<div class="hp-dumbbell" role="img" aria-label="改善前と改善後の処理時間。ビルドは80秒から30秒、テストは60秒から45秒、デプロイは40秒から20秒">
+  <span>ビルド</span><div class="track" style="--a: 80%; --b: 30%"><i class="before"></i><i class="after"></i></div>
+  <span>テスト</span><div class="track" style="--a: 60%; --b: 45%"><i class="before"></i><i class="after"></i></div>
+  <span>デプロイ</span><div class="track" style="--a: 40%; --b: 20%"><i class="before"></i><i class="after"></i></div>
+  <span class="key">灰色が改善前、緑が改善後（右ほど遅い）</span>
+</div>
+```
+
+</details>
+
+### 6.13. 予定と実績の棒
+
+実績を塗りつぶし、予定を斜線で描き分けます。斜線は `repeating-linear-gradient()` で作っています。
+
+<style>
+.hp-plan { display: grid; grid-template-columns: 3.5rem 1fr; gap: .4rem .5rem; align-items: center; margin: 1rem 0; font-size: .85rem; }
+.hp-plan .bar { display: flex; height: 1.4rem; }
+.hp-plan .done { width: var(--d); background: #3b82f6; border-radius: .25rem 0 0 .25rem; }
+.hp-plan .todo { width: var(--t); border: 1px solid #3b82f6; border-left: 0; border-radius: 0 .25rem .25rem 0; background: repeating-linear-gradient(45deg, color-mix(in srgb, #3b82f6 35%, transparent) 0 4px, transparent 4px 9px); }
+</style>
+<div class="hp-plan" role="img" aria-label="月ごとの記事数。4月は実績6本、5月は実績4本と予定3本、6月は予定8本">
+  <span>4月</span><div class="bar"><span class="done" style="--d: 60%"></span></div>
+  <span>5月</span><div class="bar"><span class="done" style="--d: 40%"></span><span class="todo" style="--t: 30%"></span></div>
+  <span>6月</span><div class="bar"><span class="todo" style="--t: 80%; border-left: 1px solid #3b82f6; border-radius: .25rem"></span></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-plan { display: grid; grid-template-columns: 3.5rem 1fr; gap: .4rem .5rem; align-items: center; margin: 1rem 0; font-size: .85rem; }
+.hp-plan .bar { display: flex; height: 1.4rem; }
+.hp-plan .done { width: var(--d); background: #3b82f6; border-radius: .25rem 0 0 .25rem; }
+.hp-plan .todo { width: var(--t); border: 1px solid #3b82f6; border-left: 0; border-radius: 0 .25rem .25rem 0; background: repeating-linear-gradient(45deg, color-mix(in srgb, #3b82f6 35%, transparent) 0 4px, transparent 4px 9px); }
+</style>
+<div class="hp-plan" role="img" aria-label="月ごとの記事数。4月は実績6本、5月は実績4本と予定3本、6月は予定8本">
+  <span>4月</span><div class="bar"><span class="done" style="--d: 60%"></span></div>
+  <span>5月</span><div class="bar"><span class="done" style="--d: 40%"></span><span class="todo" style="--t: 30%"></span></div>
+  <span>6月</span><div class="bar"><span class="todo" style="--t: 80%; border-left: 1px solid #3b82f6; border-radius: .25rem"></span></div>
+</div>
+```
+
+</details>
+
+スライドでは：CSS の棒グラフとドーナツは、文字も含めて大きさを自由に決められるので、スライドでも見やすいです。Mermaid のグラフは手早く描けますが、文字が小さくなりがちです。6.7 から 6.13 も CSS と SVG だけで描いているので、大きさを自由に決められます。
 
 ## 7. 時間
 
@@ -1126,6 +1592,35 @@ gitGraph
     checkout main
     merge feature
     commit id: "release"
+```
+
+</details>
+
+### 7.4. カレンダーのヒートマップ
+
+1 マスを 1 日にして、7 行の grid に週ごとに並べます。`grid-auto-flow: column` で縦に詰めていくのがこつです。
+
+<style>
+.hp-cal { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; width: min(100%, 16rem); margin: 1rem auto .25rem; }
+.hp-cal i { aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, #10b981 var(--p, 0%), color-mix(in srgb, currentColor 10%, transparent)); }
+.hp-cal .l1 { --p: 30%; } .hp-cal .l2 { --p: 55%; } .hp-cal .l3 { --p: 80%; } .hp-cal .l4 { --p: 100%; }
+.hp-cal-note { text-align: center; font-size: .85rem; margin: 0 0 1rem; }
+</style>
+<div class="hp-cal" role="img" aria-label="10週間の毎日の作業量を5段階の濃さで示したカレンダー"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l4"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i></div>
+<p class="hp-cal-note">10 週間の作業量（濃いほど多い）</p>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-cal { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; width: min(100%, 16rem); margin: 1rem auto .25rem; }
+.hp-cal i { aspect-ratio: 1; border-radius: 2px; background: color-mix(in srgb, #10b981 var(--p, 0%), color-mix(in srgb, currentColor 10%, transparent)); }
+.hp-cal .l1 { --p: 30%; } .hp-cal .l2 { --p: 55%; } .hp-cal .l3 { --p: 80%; } .hp-cal .l4 { --p: 100%; }
+.hp-cal-note { text-align: center; font-size: .85rem; margin: 0 0 1rem; }
+</style>
+<div class="hp-cal" role="img" aria-label="10週間の毎日の作業量を5段階の濃さで示したカレンダー"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l4"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l4"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l4"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l4"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l4"></i><i class="l1"></i><i class="l0"></i></div>
+<p class="hp-cal-note">10 週間の作業量（濃いほど多い）</p>
 ```
 
 </details>
@@ -1395,7 +1890,102 @@ Markdown の表も図の代わりになります。色や記号を足すと、�
 
 </details>
 
-スライドでは：注意書きとバッジはそのまま使えます。番号を打つ図はスクリーンショットの上に重ねても使えます（`<img>` を `.hp-pins` の中に置く）。
+### 9.5. 蛍光ペンの線
+
+文の一部に、下半分だけ色を引きます。`linear-gradient()` で背景の下 4 割を塗っています。
+
+<style>
+.hp-marker mark { color: inherit; background: linear-gradient(transparent 60%, color-mix(in srgb, #facc15 55%, transparent) 60%); }
+</style>
+<p class="hp-marker">設定は 1 ファイルだけです。<mark>ほかのファイルは書き換えません</mark>。</p>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-marker mark { color: inherit; background: linear-gradient(transparent 60%, color-mix(in srgb, #facc15 55%, transparent) 60%); }
+</style>
+<p class="hp-marker">設定は 1 ファイルだけです。<mark>ほかのファイルは書き換えません</mark>。</p>
+```
+
+</details>
+
+### 9.6. 数式
+
+数式は MathML で書けます。いまの主なブラウザなら `<math>` 要素をそのまま表示できます。
+
+<math display="block" class="hp-math" aria-label="x は、2a 分の、マイナス b プラスマイナス ルート b の2乗 マイナス 4ac">
+  <mi>x</mi><mo>=</mo>
+  <mfrac>
+    <mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow>
+    <mrow><mn>2</mn><mi>a</mi></mrow>
+  </mfrac>
+</math>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<math display="block" class="hp-math" aria-label="x は、2a 分の、マイナス b プラスマイナス ルート b の2乗 マイナス 4ac">
+  <mi>x</mi><mo>=</mo>
+  <mfrac>
+    <mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow>
+    <mrow><mn>2</mn><mi>a</mi></mrow>
+  </mfrac>
+</math>
+```
+
+</details>
+
+### 9.7. 曲線に沿った文字
+
+SVG の `textPath` を使うと、文字を線に沿って並べられます。矢印に名前を付けるときに便利です。
+
+<style>
+.hp-curve { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-curve .line { fill: none; stroke: currentColor; stroke-width: 2; }
+.hp-curve marker path { fill: currentColor; stroke: none; }
+.hp-curve text { fill: currentColor; font-size: 14px; }
+.hp-curve rect { fill: color-mix(in srgb, #8b5cf6 18%, transparent); stroke: #8b5cf6; stroke-width: 2; }
+</style>
+<svg class="hp-curve" viewBox="0 0 320 150" role="img" aria-label="アプリから API へ、上に弧を描く矢印。矢印に沿って「リクエストを送る」と書いてある">
+  <defs>
+    <marker id="hp-curve-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+    <path id="hp-curve-path" d="M60 100 Q160 0 260 100"/>
+  </defs>
+  <rect x="10" y="100" width="100" height="36" rx="8"/><text x="60" y="123" text-anchor="middle">アプリ</text>
+  <rect x="210" y="100" width="100" height="36" rx="8"/><text x="260" y="123" text-anchor="middle">API</text>
+  <use href="#hp-curve-path" class="line" marker-end="url(#hp-curve-head)"/>
+  <text dy="-6"><textPath href="#hp-curve-path" startOffset="50%" text-anchor="middle">リクエストを送る</textPath></text>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-curve { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-curve .line { fill: none; stroke: currentColor; stroke-width: 2; }
+.hp-curve marker path { fill: currentColor; stroke: none; }
+.hp-curve text { fill: currentColor; font-size: 14px; }
+.hp-curve rect { fill: color-mix(in srgb, #8b5cf6 18%, transparent); stroke: #8b5cf6; stroke-width: 2; }
+</style>
+<svg class="hp-curve" viewBox="0 0 320 150" role="img" aria-label="アプリから API へ、上に弧を描く矢印。矢印に沿って「リクエストを送る」と書いてある">
+  <defs>
+    <marker id="hp-curve-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker>
+    <path id="hp-curve-path" d="M60 100 Q160 0 260 100"/>
+  </defs>
+  <rect x="10" y="100" width="100" height="36" rx="8"/><text x="60" y="123" text-anchor="middle">アプリ</text>
+  <rect x="210" y="100" width="100" height="36" rx="8"/><text x="260" y="123" text-anchor="middle">API</text>
+  <use href="#hp-curve-path" class="line" marker-end="url(#hp-curve-head)"/>
+  <text dy="-6"><textPath href="#hp-curve-path" startOffset="50%" text-anchor="middle">リクエストを送る</textPath></text>
+</svg>
+```
+
+</details>
+
+スライドでは：注意書きとバッジはそのまま使えます。`<img>` を `.hp-pins` の中に置けば、番号を打つ図はスクリーンショットの上に重ねても使えます。数式は Slidev なら KaTeX が入っているので `$...$` でも書けます。
 
 ## 10. レイアウト
 
@@ -1580,7 +2170,106 @@ done in 8.1s</pre>
 
 </details>
 
-スライドでは：どれもそのまま使えます。Slidev には二段組み用のレイアウト（`two-cols`）もあります。
+### 10.6. 記号で描くテキストの図
+
+`<pre>` に記号を並べると、等幅フォントのまま図になります。このサイトでは `┌` や `─` のような罫線の文字の幅がそろわず、線がずれたので、`+`、`-`、`|` で描き、箱の中も英数字にしています。
+
+<style>
+.hp-ascii { overflow-x: auto; padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, currentColor 6%, transparent); line-height: 1.25; font-size: .85rem; }
+</style>
+<pre class="hp-ascii" role="img" aria-label="browser から api、api から db へ矢印がつながる図">
++---------+     +---------+     +---------+
+| browser | --> |   api   | --> |   db    |
++---------+     +---------+     +---------+
+</pre>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-ascii { overflow-x: auto; padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, currentColor 6%, transparent); line-height: 1.25; font-size: .85rem; }
+</style>
+<pre class="hp-ascii" role="img" aria-label="browser から api、api から db へ矢印がつながる図">
++---------+     +---------+     +---------+
+| browser | --> |   api   | --> |   db    |
++---------+     +---------+     +---------+
+</pre>
+```
+
+</details>
+
+### 10.7. 数字を大きく見せるカード
+
+伝えたい数字を大きく置き、その下に短い説明を付けます。スライドの 1 枚目によく使う形です。
+
+<style>
+.hp-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin: 1rem 0; }
+.hp-kpi div { padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, currentColor 6%, transparent); }
+.hp-kpi b { display: block; font-size: 2rem; line-height: 1.2; color: #3b82f6; }
+.hp-kpi small { opacity: .8; }
+</style>
+<div class="hp-kpi" role="img" aria-label="ビルド時間はマイナス62%、記事は48本、デプロイは1日3回">
+  <div><b>−62%</b><small>ビルド時間</small></div>
+  <div><b>48</b><small>公開した記事</small></div>
+  <div><b>3 回/日</b><small>デプロイ</small></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin: 1rem 0; }
+.hp-kpi div { padding: .75rem 1rem; border-radius: .5rem; background: color-mix(in srgb, currentColor 6%, transparent); }
+.hp-kpi b { display: block; font-size: 2rem; line-height: 1.2; color: #3b82f6; }
+.hp-kpi small { opacity: .8; }
+</style>
+<div class="hp-kpi" role="img" aria-label="ビルド時間はマイナス62%、記事は48本、デプロイは1日3回">
+  <div><b>−62%</b><small>ビルド時間</small></div>
+  <div><b>48</b><small>公開した記事</small></div>
+  <div><b>3 回/日</b><small>デプロイ</small></div>
+</div>
+```
+
+</details>
+
+### 10.8. 付箋のボード
+
+ふりかえりの KPT のように、列ごとに付箋を貼った形にします。少し傾けると付箋らしく見えます。
+
+<style>
+.hp-kpt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-kpt h4 { margin: 0 0 .4rem; font-size: .9rem; text-align: center; }
+.hp-kpt p { margin: 0 0 .5rem; padding: .5rem; color: #1f2937; background: var(--c); box-shadow: 0 1px 3px rgb(0 0 0 / .25); rotate: -1deg; }
+.hp-kpt p:nth-of-type(even) { rotate: 1.5deg; }
+</style>
+<div class="hp-kpt" role="img" aria-label="KPT のボード。Keep は毎日のデプロイと小さい PR、Problem はテストが遅い、Try はテストの並列化">
+  <div style="--c: #bbf7d0"><h4>Keep</h4><p>毎日デプロイした</p><p>PR を小さくした</p></div>
+  <div style="--c: #fecaca"><h4>Problem</h4><p>テストが遅い</p></div>
+  <div style="--c: #bfdbfe"><h4>Try</h4><p>テストを並列にする</p></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-kpt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-kpt h4 { margin: 0 0 .4rem; font-size: .9rem; text-align: center; }
+.hp-kpt p { margin: 0 0 .5rem; padding: .5rem; color: #1f2937; background: var(--c); box-shadow: 0 1px 3px rgb(0 0 0 / .25); rotate: -1deg; }
+.hp-kpt p:nth-of-type(even) { rotate: 1.5deg; }
+</style>
+<div class="hp-kpt" role="img" aria-label="KPT のボード。Keep は毎日のデプロイと小さい PR、Problem はテストが遅い、Try はテストの並列化">
+  <div style="--c: #bbf7d0"><h4>Keep</h4><p>毎日デプロイした</p><p>PR を小さくした</p></div>
+  <div style="--c: #fecaca"><h4>Problem</h4><p>テストが遅い</p></div>
+  <div style="--c: #bfdbfe"><h4>Try</h4><p>テストを並列にする</p></div>
+</div>
+```
+
+</details>
+
+スライドでは：どれもそのまま使えます。Slidev には二段組み用のレイアウト（`two-cols`）もあります。数字を大きく見せるカード（10.7）は、スライド 1 枚に 1 つだけ置くと伝わりやすくなります。
 
 ## 11. 動きと操作
 
@@ -1658,7 +2347,7 @@ SVG の点線をずらし続けると、データが流れているように見�
 
 ### 11.3. マウスを乗せると説明が出る
 
-`:hover` と `:focus-within` で、箱に乗せたときだけ説明を出します。キーボードでも出るよう、箱に `tabindex="0"` を付けます。
+`:hover` と `:focus-within` で、マウスを箱に乗せたときだけ説明を出します。キーボードでも出るよう、箱に `tabindex="0"` を付けます。
 
 <style>
 .hp-hover { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
@@ -1728,7 +2417,227 @@ SVG の点線をずらし続けると、データが流れているように見�
 
 </details>
 
-スライドでは：Slidev には `v-click` があり、クリックごとに要素を順に出せます。スライドの「動き」は CSS のアニメーションよりこちらが向いています。
+### 11.5. タブで切り替える
+
+ラジオボタンと `:has()` を組み合わせると、JavaScript なしでタブを切り替えられます。キーボードでも矢印キーで選べます。
+
+<style>
+.hp-tabs { margin: 1rem 0; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: .5rem; overflow: hidden; }
+.hp-tabs .bar { display: flex; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.hp-tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.hp-tabs label { flex: 1; padding: .5rem; text-align: center; cursor: pointer; font-size: .9rem; }
+.hp-tabs label:has(input:checked) { font-weight: 700; box-shadow: inset 0 -3px #3b82f6; }
+.hp-tabs label:has(input:focus-visible) { outline: 2px solid #3b82f6; outline-offset: -2px; }
+.hp-tabs .panel { display: none; padding: .75rem 1rem; }
+.hp-tabs:has(.t1:checked) .p1, .hp-tabs:has(.t2:checked) .p2, .hp-tabs:has(.t3:checked) .p3 { display: block; }
+</style>
+<div class="hp-tabs">
+  <div class="bar" role="radiogroup" aria-label="パッケージマネージャー">
+    <label><input type="radio" name="hp-tabs" class="t1" checked>npm</label>
+    <label><input type="radio" name="hp-tabs" class="t2">pnpm</label>
+    <label><input type="radio" name="hp-tabs" class="t3">yarn</label>
+  </div>
+  <div class="panel p1"><code>npm install</code></div>
+  <div class="panel p2"><code>pnpm install</code></div>
+  <div class="panel p3"><code>yarn install</code></div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-tabs { margin: 1rem 0; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: .5rem; overflow: hidden; }
+.hp-tabs .bar { display: flex; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.hp-tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.hp-tabs label { flex: 1; padding: .5rem; text-align: center; cursor: pointer; font-size: .9rem; }
+.hp-tabs label:has(input:checked) { font-weight: 700; box-shadow: inset 0 -3px #3b82f6; }
+.hp-tabs label:has(input:focus-visible) { outline: 2px solid #3b82f6; outline-offset: -2px; }
+.hp-tabs .panel { display: none; padding: .75rem 1rem; }
+.hp-tabs:has(.t1:checked) .p1, .hp-tabs:has(.t2:checked) .p2, .hp-tabs:has(.t3:checked) .p3 { display: block; }
+</style>
+<div class="hp-tabs">
+  <div class="bar" role="radiogroup" aria-label="パッケージマネージャー">
+    <label><input type="radio" name="hp-tabs" class="t1" checked>npm</label>
+    <label><input type="radio" name="hp-tabs" class="t2">pnpm</label>
+    <label><input type="radio" name="hp-tabs" class="t3">yarn</label>
+  </div>
+  <div class="panel p1"><code>npm install</code></div>
+  <div class="panel p2"><code>pnpm install</code></div>
+  <div class="panel p3"><code>yarn install</code></div>
+</div>
+```
+
+</details>
+
+### 11.6. スイッチで図の状態を切り替える
+
+チェックボックスをスイッチの形にして、オンのときだけ図の色や文字を変えます。親の要素に `:has(input:checked)` を付けて切り替えています。
+
+<style>
+.hp-switch { margin: 1rem 0; font-size: .9rem; }
+.hp-switch label { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; }
+.hp-switch input { appearance: none; position: relative; width: 2.5rem; height: 1.4rem; margin: 0; border-radius: 1rem; background: color-mix(in srgb, currentColor 25%, transparent); cursor: pointer; transition: background .2s; }
+.hp-switch input::before { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; transition: translate .2s; }
+.hp-switch input:checked { background: #ef4444; }
+.hp-switch input:checked::before { translate: 1.1rem 0; }
+.hp-switch input:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-switch .sys { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0 .5rem; }
+.hp-switch .box { padding: .4rem .8rem; border: 2px solid #10b981; border-radius: .4rem; background: color-mix(in srgb, #10b981 15%, transparent); }
+.hp-switch .standby { opacity: .5; border-style: dashed; }
+.hp-switch:has(input:checked) .primary { border-color: #ef4444; background: color-mix(in srgb, #ef4444 15%, transparent); text-decoration: line-through; }
+.hp-switch:has(input:checked) .standby { opacity: 1; border-style: solid; }
+.hp-switch .ng, .hp-switch:has(input:checked) .ok { display: none; }
+.hp-switch:has(input:checked) .ng { display: inline; }
+.hp-switch p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .hp-switch input, .hp-switch input::before { transition: none; } }
+</style>
+<div class="hp-switch">
+  <label><input type="checkbox">障害を起こす</label>
+  <div class="sys"><span class="box">アプリ</span><span>→</span><span class="box primary">プライマリ DB</span><span class="box standby">レプリカ DB</span></div>
+  <p><span class="ok">通常：アプリはプライマリ DB に書き込みます。</span><span class="ng">障害：プライマリ DB が止まり、レプリカ DB に切り替えました。</span></p>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-switch { margin: 1rem 0; font-size: .9rem; }
+.hp-switch label { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; }
+.hp-switch input { appearance: none; position: relative; width: 2.5rem; height: 1.4rem; margin: 0; border-radius: 1rem; background: color-mix(in srgb, currentColor 25%, transparent); cursor: pointer; transition: background .2s; }
+.hp-switch input::before { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; transition: translate .2s; }
+.hp-switch input:checked { background: #ef4444; }
+.hp-switch input:checked::before { translate: 1.1rem 0; }
+.hp-switch input:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-switch .sys { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0 .5rem; }
+.hp-switch .box { padding: .4rem .8rem; border: 2px solid #10b981; border-radius: .4rem; background: color-mix(in srgb, #10b981 15%, transparent); }
+.hp-switch .standby { opacity: .5; border-style: dashed; }
+.hp-switch:has(input:checked) .primary { border-color: #ef4444; background: color-mix(in srgb, #ef4444 15%, transparent); text-decoration: line-through; }
+.hp-switch:has(input:checked) .standby { opacity: 1; border-style: solid; }
+.hp-switch .ng, .hp-switch:has(input:checked) .ok { display: none; }
+.hp-switch:has(input:checked) .ng { display: inline; }
+.hp-switch p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .hp-switch input, .hp-switch input::before { transition: none; } }
+</style>
+<div class="hp-switch">
+  <label><input type="checkbox">障害を起こす</label>
+  <div class="sys"><span class="box">アプリ</span><span>→</span><span class="box primary">プライマリ DB</span><span class="box standby">レプリカ DB</span></div>
+  <p><span class="ok">通常：アプリはプライマリ DB に書き込みます。</span><span class="ng">障害：プライマリ DB が止まり、レプリカ DB に切り替えました。</span></p>
+</div>
+```
+
+</details>
+
+### 11.7. 関係する箱を強調する
+
+左の箱にマウスを乗せるか、Tab キーで選ぶと、関係する右の箱だけが濃く残ります。`:has(.from-a:is(:hover, :focus))` のように、関係ごとに 1 行ずつ書いています。
+
+<style>
+.hp-rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-rel .col { display: grid; gap: .5rem; align-content: start; }
+.hp-rel span { padding: .4rem .6rem; border: 2px solid var(--c, currentColor); border-radius: .4rem; transition: opacity .2s; }
+.hp-rel .src { --c: #3b82f6; cursor: pointer; }
+.hp-rel .src:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-rel .out { --c: #8b5cf6; }
+.hp-rel:has(.src:is(:hover, :focus)) .out { opacity: .25; }
+.hp-rel:has(.from-a:is(:hover, :focus)) .to-a,
+.hp-rel:has(.from-s:is(:hover, :focus)) .to-s,
+.hp-rel:has(.from-r:is(:hover, :focus)) .to-r { opacity: 1; background: color-mix(in srgb, #8b5cf6 18%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hp-rel span { transition: none; } }
+</style>
+<div class="hp-rel" role="group" aria-label="記事は一覧、フィード、タグ、OGP 画像に出ます。スライドは一覧、タグ、OGP 画像に出ます。経歴は OGP 画像に出ます">
+  <div class="col">
+    <span class="src from-a" tabindex="0">記事</span>
+    <span class="src from-s" tabindex="0">スライド</span>
+    <span class="src from-r" tabindex="0">経歴</span>
+  </div>
+  <div class="col">
+    <span class="out to-a to-s">一覧</span>
+    <span class="out to-a">フィード</span>
+    <span class="out to-a to-s">タグ</span>
+    <span class="out to-a to-s to-r">OGP 画像</span>
+  </div>
+</div>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-rel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.5rem; margin: 1rem 0; font-size: .85rem; }
+.hp-rel .col { display: grid; gap: .5rem; align-content: start; }
+.hp-rel span { padding: .4rem .6rem; border: 2px solid var(--c, currentColor); border-radius: .4rem; transition: opacity .2s; }
+.hp-rel .src { --c: #3b82f6; cursor: pointer; }
+.hp-rel .src:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
+.hp-rel .out { --c: #8b5cf6; }
+.hp-rel:has(.src:is(:hover, :focus)) .out { opacity: .25; }
+.hp-rel:has(.from-a:is(:hover, :focus)) .to-a,
+.hp-rel:has(.from-s:is(:hover, :focus)) .to-s,
+.hp-rel:has(.from-r:is(:hover, :focus)) .to-r { opacity: 1; background: color-mix(in srgb, #8b5cf6 18%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hp-rel span { transition: none; } }
+</style>
+<div class="hp-rel" role="group" aria-label="記事は一覧、フィード、タグ、OGP 画像に出ます。スライドは一覧、タグ、OGP 画像に出ます。経歴は OGP 画像に出ます">
+  <div class="col">
+    <span class="src from-a" tabindex="0">記事</span>
+    <span class="src from-s" tabindex="0">スライド</span>
+    <span class="src from-r" tabindex="0">経歴</span>
+  </div>
+  <div class="col">
+    <span class="out to-a to-s">一覧</span>
+    <span class="out to-a">フィード</span>
+    <span class="out to-a to-s">タグ</span>
+    <span class="out to-a to-s to-r">OGP 画像</span>
+  </div>
+</div>
+```
+
+</details>
+
+### 11.8. 線に沿って動く点
+
+CSS の `offset-path` に線と同じ `path()` を書くと、点がその線に沿って動きます。SVG の中の要素なので、図が縮んでも点は線から外れません。
+
+<style>
+.hp-move { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-move .line { fill: none; stroke: color-mix(in srgb, currentColor 40%, transparent); stroke-width: 2; stroke-dasharray: 5 5; }
+.hp-move rect { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-move text { fill: currentColor; font-size: 14px; text-anchor: middle; }
+.hp-move .dot { fill: #f59e0b; offset-path: path("M60 90 C110 10, 210 10, 260 90"); animation: hp-move 3s linear infinite; }
+@keyframes hp-move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hp-move .dot { animation: none; offset-distance: 50%; } }
+</style>
+<svg class="hp-move" viewBox="0 0 320 130" role="img" aria-label="送信元から宛先へ、弧を描く線に沿ってデータの点が動く図">
+  <path class="line" d="M60 90 C110 10, 210 10, 260 90"/>
+  <rect x="10" y="90" width="100" height="34" rx="8"/><text x="60" y="112">送信元</text>
+  <rect x="210" y="90" width="100" height="34" rx="8"/><text x="260" y="112">宛先</text>
+  <circle class="dot" r="7"/>
+</svg>
+
+<details>
+<summary>ソース</summary>
+
+```html
+<style>
+.hp-move { display: block; width: min(100%, 26rem); margin: 1rem auto; }
+.hp-move .line { fill: none; stroke: color-mix(in srgb, currentColor 40%, transparent); stroke-width: 2; stroke-dasharray: 5 5; }
+.hp-move rect { fill: color-mix(in srgb, #3b82f6 18%, transparent); stroke: #3b82f6; stroke-width: 2; }
+.hp-move text { fill: currentColor; font-size: 14px; text-anchor: middle; }
+.hp-move .dot { fill: #f59e0b; offset-path: path("M60 90 C110 10, 210 10, 260 90"); animation: hp-move 3s linear infinite; }
+@keyframes hp-move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hp-move .dot { animation: none; offset-distance: 50%; } }
+</style>
+<svg class="hp-move" viewBox="0 0 320 130" role="img" aria-label="送信元から宛先へ、弧を描く線に沿ってデータの点が動く図">
+  <path class="line" d="M60 90 C110 10, 210 10, 260 90"/>
+  <rect x="10" y="90" width="100" height="34" rx="8"/><text x="60" y="112">送信元</text>
+  <rect x="210" y="90" width="100" height="34" rx="8"/><text x="260" y="112">宛先</text>
+  <circle class="dot" r="7"/>
+</svg>
+```
+
+</details>
+
+スライドでは：Slidev には `v-click` があり、クリックごとに要素を順に出せます。スライドの「動き」は CSS のアニメーションよりこちらが向いています。タブ（11.5）はクリックしないと中身が見えないので、発表よりも、あとで読む資料に向いています。
 
 ## 12. Mermaid のほかの図
 
@@ -1892,11 +2801,182 @@ treemap
 
 </details>
 
-スライドでは：Slidev も同じ Mermaid のソースを描けます。ただしこの節の図は文字が小さくなりやすいので、スライドではカンバンやブロック図のように、要素の少ない図が向いています。
+### 12.7. 特性要因図
+
+`ishikawa-beta` で、問題の原因を魚の骨の形に分けて描きます。インデントで階層を表します。
+
+```mermaid
+ishikawa-beta
+    ビルドが遅い
+    コード
+        依存が多い
+        生成ファイルが大きい
+    環境
+        キャッシュが効かない
+        マシンが古い
+    手順
+        毎回すべてをビルドする
+```
+
+<details>
+<summary>ソース</summary>
+
+```text
+ishikawa-beta
+    ビルドが遅い
+    コード
+        依存が多い
+        生成ファイルが大きい
+    環境
+        キャッシュが効かない
+        マシンが古い
+    手順
+        毎回すべてをビルドする
+```
+
+</details>
+
+### 12.8. ファイルツリー
+
+`treeView-beta` は、インデントか罫線の文字からファイルツリーを描きます。`##` のあとは説明として表示されます。既定の文字色は黒で、ダークモードでは読めないので、`config` で色を決めています。
+
+```mermaid
+---
+config:
+  themeVariables:
+    treeView:
+      labelColor: "#3b82f6"
+      lineColor: "#888888"
+      descriptionColor: "#10b981"
+---
+treeView-beta
+    my-site/
+        src/
+            pages/
+            content/ ## 記事の Markdown
+        public/
+        package.json
+```
+
+<details>
+<summary>ソース</summary>
+
+```text
+---
+config:
+  themeVariables:
+    treeView:
+      labelColor: "#3b82f6"
+      lineColor: "#888888"
+      descriptionColor: "#10b981"
+---
+treeView-beta
+    my-site/
+        src/
+            pages/
+            content/ ## 記事の Markdown
+        public/
+        package.json
+```
+
+</details>
+
+### 12.9. ユースケース図
+
+`usecase-beta` で、だれがシステムで何をするかを描きます。
+
+```mermaid
+usecase-beta
+direction LR
+actor User("利用者")
+actor Admin("管理者")
+systemBoundary "記事サイト"
+  Read("記事を読む")
+  Search("記事を探す")
+  Post("記事を書く")
+end
+User --> Read
+User --> Search
+Admin --> Post
+```
+
+<details>
+<summary>ソース</summary>
+
+```text
+usecase-beta
+direction LR
+actor User("利用者")
+actor Admin("管理者")
+systemBoundary "記事サイト"
+  Read("記事を読む")
+  Search("記事を探す")
+  Post("記事を書く")
+end
+User --> Read
+User --> Search
+Admin --> Post
+```
+
+</details>
+
+### 12.10. 構文図（レールロード図）
+
+`railroad-ebnf-beta` は、EBNF で書いた文法を線路のような図にします。
+
+```mermaid
+railroad-ebnf-beta
+title "バージョン番号"
+version = number "." number "." number ;
+number = digit { digit } ;
+digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+```
+
+<details>
+<summary>ソース</summary>
+
+```text
+railroad-ebnf-beta
+title "バージョン番号"
+version = number "." number "." number ;
+number = digit { digit } ;
+digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+```
+
+</details>
+
+### 12.11. C4 のコンテキスト図
+
+`C4Context` で、システムと利用者、外部のシステムの関係を C4 モデルの形で描きます。
+
+```mermaid
+C4Context
+  title 記事サイトのコンテキスト
+  Person(reader, "読者", "記事を読む人")
+  System(site, "記事サイト", "Astro で作った静的サイト")
+  System_Ext(feed, "RSS リーダー", "フィードを読むアプリ")
+  Rel(reader, site, "読む")
+  Rel(feed, site, "フィードを取る")
+```
+
+<details>
+<summary>ソース</summary>
+
+```text
+C4Context
+  title 記事サイトのコンテキスト
+  Person(reader, "読者", "記事を読む人")
+  System(site, "記事サイト", "Astro で作った静的サイト")
+  System_Ext(feed, "RSS リーダー", "フィードを読むアプリ")
+  Rel(reader, site, "読む")
+  Rel(feed, site, "フィードを取る")
+```
+
+</details>
+
+スライドでは：Slidev も同じ Mermaid のソースを描けます。ただしこの節の図は文字が小さくなりやすいので、カンバンやブロック図のように、要素の少ない図が向いています。
 
 ## 13. うまくいかないこと
-
-試してみて、困ったことをまとめます。
 
 - `<style>` のクラス名を短くしすぎると、ほかの部分にも効いてしまいます。例ごとに `hp-` のような接頭辞を付けると安全です。
 - 色を `#000` や `#fff` のように固定すると、ダークモードで見えなくなります。線と文字は `currentColor`、塗りは半透明にします。
@@ -1904,11 +2984,15 @@ treemap
 - 横に長い図はスマートフォンの画面からはみ出します。折り返す（`flex-wrap`、`auto-fit`）か、`overflow-x: auto` で横スクロールにします。
 - Mermaid の図の種類によっては、日本語のラベルが通りません。サンキー図は英語のラベルしか受け付けず、XY グラフの軸のラベルは `"7月"` のように引用符で囲む必要があります。
 - Mermaid のグラフはダークモードでは既定の色が暗く、区別しにくいものがあります。`config` の `themeVariables` で色を決めておくと、両方のモードで読めます。
-- Mermaid の図は横幅に合わせて縮むので、スマートフォンではパケット図やユーザージャーニーの文字が読めないほど小さくなります。またダークモードでは、サンキー図の流れの帯がほとんど見えません。こうした図は要素を減らすか、HTML で描き直すと読みやすくなります。
+- Mermaid の図は横幅に合わせて縮むので、スマートフォンではパケット図やユーザージャーニーの文字が読めないほど小さくなります。C4 のコンテキスト図（12.11）も、スマートフォンでは文字がかなり小さくなります。またダークモードでは、サンキー図の流れの帯がほとんど見えません。こうした図は要素を減らすか、HTML で描き直すと読みやすくなります。
+- Mermaid の図のうち、名前に `-beta` が付くもの（`ishikawa-beta`、`treeView-beta`、`usecase-beta`、`railroad-ebnf-beta` など）は、公式のドキュメントでは、書き方がこれから変わることがあるとされています。
+- Mermaid の `venn-beta` はこのサイトのダークモードでは文字がほとんど見えませんでした。そのためベン図は CSS で描いたもの（5.7）だけを載せています。
+- `<pre>` に罫線の文字（`┌` や `─`）を並べると、このサイトでは文字の幅がそろわず、線がずれました。記号の図は `+`、`-`、`|` で描くと安全です。
 - Mermaid の図は配置を自動で決めるので、箱の位置を細かく指定できません。位置が大事な図は HTML や SVG で描きます。
 - Mermaid の図はページを開いたあとにブラウザで描かれます。RSS リーダーや一部の外部サービスでは、ソースのまま表示されます。
 - 記事の Markdown の中では HTML の途中に空行を入れると、そこで HTML が終わったとみなされます。HTML の例には空行を入れないようにします。
 - アニメーションは動きを減らす設定の人には止めます（`prefers-reduced-motion`）。
+- `:hover` で変わる図（11.3、11.7）は、スクリーンに映したスライドでは変化が見えず、タッチ画面ではタップしたときしか変わりません。キーボードやタップでも見えるよう、`:focus` にも同じ変化を付けておきます。
 
 ## 14. まとめ
 
@@ -1918,4 +3002,12 @@ treemap
 - 見た目を決めたい、文字を大きくしたいなら HTML と CSS。
 - 斜めの線や自由な形が要るなら SVG。
 
-どれもテキストなので、記事と同じリポジトリで管理でき、あとから直せます。図を画像にする前に、まずはこの記事の例から近いものを探してみてください。
+どれもテキストなので、記事と同じリポジトリで管理でき、あとから直せます。
+
+## 15. 参考にしたページ
+
+- Mermaid の公式ドキュメント（[特性要因図](https://mermaid.js.org/syntax/ishikawa.html)、[ファイルツリー](https://mermaid.js.org/syntax/treeView.html)、[ユースケース図](https://mermaid.js.org/syntax/usecase.html)、[構文図](https://mermaid.js.org/syntax/railroad.html)、[ベン図](https://mermaid.js.org/syntax/venn.html)、[C4 図](https://mermaid.js.org/syntax/c4.html)）：12 節の図と、13 節で触れたベン図の書き方。
+- [Slidev の LaTeX](https://sli.dev/features/latex)：スライドで数式を書く方法。
+- [Zenn の html-embed で CSS アニメーションを試した記事](https://zenn.dev/mavericks/articles/zenn-html-embed-css-animation)：スイッチで状態を変える図（11.6）と、関係する部分をマウスで強調する図（11.7）の着想。
+- [Zenn の html-embed をいろいろ試した記事](https://zenn.dev/sora_kumo/articles/html-embed-test)：チェックボックスで障害の状態に切り替える図（11.6）の着想。
+- [衛星のビームを CSS アニメーションで描いた記事](https://zenn.dev/syu_tan/articles/002_zenn_satellite_beam)：SVG の図の中の要素を CSS で動かす考え方（11.8）。
