@@ -18,7 +18,7 @@ const coverage = new Set(readFileSync(join(fontDir, 'NotoSansJP-Bold-subset.char
 
 const publicDir = join(process.cwd(), 'public');
 
-// The small description: 28 px, at most two lines (the clamp cuts by line, so a long English description can end mid-word).
+// The small description: 28 px, at most two lines. visibleText backs off to a word end; the clamp is a safety net.
 export const DESCRIPTION_SIZE = 28;
 export const DESCRIPTION_LINES = 2;
 
