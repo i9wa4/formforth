@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { buildOgSvg } from '../src/lib/og-card.ts';
+import { buildOgSvg, DESCRIPTION_LINES, DESCRIPTION_SIZE } from '../src/lib/og-card.ts';
 import { estimateLines, visibleText } from '../src/lib/og-title.mjs';
 import { renderFeed } from '../src/lib/feeds.mjs';
 
 // A description has no length limit: it may be as long as a LinkedIn post. The page meta, the feed and the article page keep the
-// whole text; only the OG card shows at most two lines, ending in an ellipsis, without cutting a word in half.
+// whole text. The OG card shows at most two lines, ending in an ellipsis, without cutting a word in half (list and tag rows have
+// their own clamps).
 
 const english = Array.from({ length: 12 }, (_, i) => `Paragraph ${i + 1} explains how the team builds data platforms, reviews pull requests and ships small changes every day.`).join(' ');
 const japanese = Array.from({ length: 12 }, (_, i) => `${i + 1} つ目の段落では、データ基盤の作り方と、小さな変更を毎日出すための進め方を説明します。`).join('');
@@ -14,9 +15,9 @@ const japanese = Array.from({ length: 12 }, (_, i) => `${i + 1} つ目の段落�
 for (const [lang, text] of [['en', english], ['ja', japanese]]) {
 	test(`a long ${lang} description (${text.length} characters) is cut to two lines with an ellipsis on the OG card`, async () => {
 		assert.ok(text.length > 500, 'the fixture is long');
-		const cut = visibleText(text, 28, 2);
+		const cut = visibleText(text, DESCRIPTION_SIZE, DESCRIPTION_LINES);
 		assert.ok(cut.endsWith('…'), cut);
-		assert.ok(estimateLines(cut, 28) <= 2, cut);
+		assert.ok(estimateLines(cut, DESCRIPTION_SIZE) <= DESCRIPTION_LINES, cut);
 		assert.ok(text.startsWith(cut.slice(0, -1).trimEnd()), 'the shown part is the start of the description');
 		if (lang === 'en') assert.match(text.slice(cut.length - 1), /^[\s.,]/, `no word is cut in half: ${cut}`);
 		const svg = await buildOgSvg(`test/long-${lang}`, 'A long description', text);

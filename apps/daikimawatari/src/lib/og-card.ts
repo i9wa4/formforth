@@ -19,8 +19,8 @@ const coverage = new Set(readFileSync(join(fontDir, 'NotoSansJP-Bold-subset.char
 const publicDir = join(process.cwd(), 'public');
 
 // The small description: 28 px, at most two lines (the clamp cuts by line, so a long English description can end mid-word).
-const DESCRIPTION_SIZE = 28;
-const DESCRIPTION_LINES = 2;
+export const DESCRIPTION_SIZE = 28;
+export const DESCRIPTION_LINES = 2;
 
 // Markdown code marks in a front matter title or description are not shown on the card.
 const plain = (text: string) => text.replaceAll('`', '');
