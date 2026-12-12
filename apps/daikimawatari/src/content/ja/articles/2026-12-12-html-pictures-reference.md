@@ -1,9 +1,9 @@
 ---
 title: "画像ファイルを使わずに描く図のリファレンス：HTML・CSS・SVG・Mermaid"
-description: "技術記事やスライドで使える図を、HTML と CSS、インライン SVG、Mermaid だけで描いた例を種類ごとにたくさん並べたリファレンスです。それぞれの例にソースを付けています。"
+description: "技術記事やスライドで使える図を HTML、CSS、SVG、Mermaid だけで描いた作例集です。どの例にもソースを付けています。"
 publishedAt: "2026-12-12T16:00:00+09:00"
 draft: false
-listed: false
+listed: true
 tags:
   - "diagram"
   - "ai-generated"
@@ -19,9 +19,9 @@ tags:
 - 例の下の「ソース」を開くと、その例のコードがそのまま見られます。
 - 節の終わりに、スライドでも使えるかどうかを短く書いています。
 
-## 2. 前提：このサイトで書けるもの
+## 2. 前提：Astro のサイトで書けるもの
 
-このサイトの記事は Markdown で書き、HTML はそのまま出力されます。書けるものと気をつけることをまとめておきます。
+この記事の例は、Astro（7.4）で作ったこのサイトで書いて、表示を確かめたものです。記事は Markdown で書き、HTML はそのまま出力されます。ほかのツールやサービスでは、同じソースでも表示が変わることがあります。書けるものと気をつけることをまとめておきます。
 
 - 生の HTML、インライン SVG、`<style>` ブロックがそのまま使えます。
 - `<style>` はページ全体に効きます。この記事では例ごとに `hp-` で始まるクラスを付けて、その中だけに効くように書いています。
@@ -30,7 +30,7 @@ tags:
 - 本文の幅は約 700 px です。スマートフォンではもっと狭くなるので、横に長い図は折り返すか、横スクロールにします。
 - 図には `role="img"` と `aria-label` を付けて、読み上げでも内容が伝わるようにしています。
 
-スライド（Slidev）でも同じ HTML と CSS が使えます。ただしスライドはこのサイトの色の設定を読み込まず、ライトモード固定です。スライドの `<style>` はそのスライドの中だけに効きます。
+スライド（Slidev）でも同じ HTML と CSS が使えます。ただしスライドは記事のページの色の設定を読み込まず、ライトモード固定です。スライドの `<style>` はそのスライドの中だけに効きます。
 
 ## 3. 箱と矢印
 
@@ -162,7 +162,7 @@ tags:
 手順の説明には丸数字と線でつないだステップが読みやすいです。`counter()` で番号を自動で振ります。
 
 <style>
-.hp-steps { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem; counter-reset: hp-step; }
+.hp-steps { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: hp-step; }
 .hp-steps li { counter-increment: hp-step; position: relative; padding-top: 2.75rem; text-align: center; }
 .hp-steps li::before { content: counter(hp-step); position: absolute; top: 0; left: 50%; translate: -50% 0; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: #3b82f6; color: #fff; font-weight: 700; }
 .hp-steps li + li::after { content: ""; position: absolute; top: 1rem; right: calc(50% + 1.25rem); width: calc(100% - 1.5rem); height: 2px; background: color-mix(in srgb, currentColor 40%, transparent); }
@@ -181,7 +181,7 @@ tags:
 
 ```html
 <style>
-.hp-steps { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem; counter-reset: hp-step; }
+.hp-steps { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: hp-step; }
 .hp-steps li { counter-increment: hp-step; position: relative; padding-top: 2.75rem; text-align: center; }
 .hp-steps li::before { content: counter(hp-step); position: absolute; top: 0; left: 50%; translate: -50% 0; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: #3b82f6; color: #fff; font-weight: 700; }
 .hp-steps li + li::after { content: ""; position: absolute; top: 1rem; right: calc(50% + 1.25rem); width: calc(100% - 1.5rem); height: 2px; background: color-mix(in srgb, currentColor 40%, transparent); }
@@ -806,7 +806,7 @@ HTML の `<progress>` と `<meter>` はそれだけでバーを描きます。`a
 
 ### 6.6. Mermaid のグラフ
 
-Mermaid には円グラフ、XY グラフ、四象限図、サンキー図、レーダーチャートなどもあります。データを書くだけで描けますが、色や文字の大きさは細かく調整できません。サンキー図はこのサイトの Mermaid（12.4）ではラベルに日本語を使えないので、英語で書いています。
+Mermaid には円グラフ、XY グラフ、四象限図、サンキー図、レーダーチャートなどもあります。データを書くだけで描けますが、色や文字の大きさは細かく調整できません。サンキー図はこのサイトで使っている Mermaid（12.4）ではラベルに日本語を使えないので、英語で書いています。
 
 円グラフとレーダーチャートは、ソースの先頭の `config` で色を決めています。決めないとダークモードでは灰色ばかりになり、見分けにくくなります。
 
@@ -1011,10 +1011,10 @@ radar-beta
 grid の列を月に見立て、帯を `grid-column` で置きます。ガントチャートを簡単にしたものです。
 
 <style>
-.hp-road { display: grid; grid-template-columns: 6rem repeat(6, 1fr); gap: .35rem .25rem; margin: 1rem 0; font-size: .85rem; overflow-x: auto; }
+.hp-road { display: grid; grid-template-columns: 3.5rem repeat(6, 1fr); gap: .35rem .25rem; margin: 1rem 0; font-size: .85rem; overflow-x: auto; }
 .hp-road > span:not(.m, .task) { grid-column: 1; }
 .hp-road .m { text-align: center; opacity: .75; }
-.hp-road .task { padding: .2rem .5rem; border-radius: .35rem; background: color-mix(in srgb, var(--c) 25%, transparent); border-left: 4px solid var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hp-road .task { padding: .2rem .15rem; border-radius: .35rem; background: color-mix(in srgb, var(--c) 25%, transparent); border-left: 4px solid var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 <div class="hp-road" role="img" aria-label="1月から6月のロードマップ。調査が1月から2月、開発が2月から5月、テストが4月から6月、公開が6月">
   <span></span><span class="m">1月</span><span class="m">2月</span><span class="m">3月</span><span class="m">4月</span><span class="m">5月</span><span class="m">6月</span>
@@ -1029,10 +1029,10 @@ grid の列を月に見立て、帯を `grid-column` で置きます。ガント
 
 ```html
 <style>
-.hp-road { display: grid; grid-template-columns: 6rem repeat(6, 1fr); gap: .35rem .25rem; margin: 1rem 0; font-size: .85rem; overflow-x: auto; }
+.hp-road { display: grid; grid-template-columns: 3.5rem repeat(6, 1fr); gap: .35rem .25rem; margin: 1rem 0; font-size: .85rem; overflow-x: auto; }
 .hp-road > span:not(.m, .task) { grid-column: 1; }
 .hp-road .m { text-align: center; opacity: .75; }
-.hp-road .task { padding: .2rem .5rem; border-radius: .35rem; background: color-mix(in srgb, var(--c) 25%, transparent); border-left: 4px solid var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hp-road .task { padding: .2rem .15rem; border-radius: .35rem; background: color-mix(in srgb, var(--c) 25%, transparent); border-left: 4px solid var(--c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 <div class="hp-road" role="img" aria-label="1月から6月のロードマップ。調査が1月から2月、開発が2月から5月、テストが4月から6月、公開が6月">
   <span></span><span class="m">1月</span><span class="m">2月</span><span class="m">3月</span><span class="m">4月</span><span class="m">5月</span><span class="m">6月</span>
@@ -1551,10 +1551,10 @@ done in 8.1s</pre>
 
 ### 10.5. 二段組み
 
-文章と図を左右に並べます。狭い画面では一段になります。
+文章と図を左右に並べます。列の幅を `3fr 2fr` の比で決めているので、スマートフォンの幅でも二段のままです。
 
 <style>
-.hp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; align-items: center; margin: 1rem 0; }
+.hp-two { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: center; margin: 1rem 0; }
 .hp-two .fig { aspect-ratio: 4 / 3; border-radius: .5rem; display: grid; place-items: center; font-size: 3rem; background: color-mix(in srgb, #8b5cf6 15%, transparent); }
 .hp-two p { margin: 0; }
 </style>
@@ -1568,7 +1568,7 @@ done in 8.1s</pre>
 
 ```html
 <style>
-.hp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; align-items: center; margin: 1rem 0; }
+.hp-two { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: center; margin: 1rem 0; }
 .hp-two .fig { aspect-ratio: 4 / 3; border-radius: .5rem; display: grid; place-items: center; font-size: 3rem; background: color-mix(in srgb, #8b5cf6 15%, transparent); }
 .hp-two p { margin: 0; }
 </style>
